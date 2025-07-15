@@ -43,6 +43,17 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.9.0-beta03")
+
+            implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1")
+
+            val koin_version = "4.1.0"
+
+            implementation("io.insert-koin:koin-compose:$koin_version")
+            implementation("io.insert-koin:koin-compose-viewmodel:$koin_version")
+            implementation("io.insert-koin:koin-compose-viewmodel-navigation:$koin_version")
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
