@@ -4,12 +4,12 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,17 +20,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.coracao
-import dateplan.composeapp.generated.resources.iconsvg
-import dateplan.composeapp.generated.resources.logo
+import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.resources.imageResource
-import org.jetbrains.compose.resources.vectorResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-@Preview()
 @Composable
-fun WelcomeScreen(){
+fun WelcomeScreen(
+    proximaTela: () -> Unit
+){
 
     AppTheme {
 
@@ -39,11 +38,13 @@ fun WelcomeScreen(){
             .background(MaterialTheme.colorScheme.background)
             .systemBarsPadding()
 
-        ) { // logo ,texto e botão
+        ) {
+
+            // logo ,texto e botão
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 56.dp, vertical = 35.dp)
+                    .padding(horizontal = 56.dp, vertical = 40.dp)
             ) {
 
                 LogoImage(modifier = Modifier.align(Alignment.TopCenter))
@@ -57,27 +58,25 @@ fun WelcomeScreen(){
                 )
 
                 ExtendedFloatingActionButton(
-                    onClick = {},
+                    onClick = { proximaTela() },
                     modifier = Modifier.align(Alignment.BottomEnd),
                     containerColor = MaterialTheme.colorScheme.background
                 ) {
-
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
 
 
-                        Image(
-                            imageVector = vectorResource(Res.drawable.iconsvg),
-                            contentDescription = "icon Avançar"
-                        )
-
-                        Spacer(Modifier.size(5.dp))
-
                         Text(
                             text = "Começar",
                             color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Icon(
+                            imageVector = Icons.FowardArrow,
+                            contentDescription = "avançar",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
 
@@ -140,6 +139,10 @@ fun WelcomeScreen(){
 
         }
     }
-
 }
 
+@Preview()
+@Composable
+fun WelcomePreview(){
+    WelcomeScreen(proximaTela = {})
+}

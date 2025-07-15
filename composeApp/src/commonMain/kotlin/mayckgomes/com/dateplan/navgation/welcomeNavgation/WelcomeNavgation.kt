@@ -1,0 +1,43 @@
+package mayckgomes.com.dateplan.navgation.welcomeNavgation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import kotlinx.serialization.Serializable
+import mayckgomes.com.dateplan.presentation.login.LoginScreen
+import mayckgomes.com.dateplan.presentation.register.RegisterScreen
+import mayckgomes.com.dateplan.presentation.welcome.WelcomeScreen
+
+@Serializable
+object WelcomeRoute
+
+@Serializable
+object LoginRoute
+
+@Serializable
+object RegisterRoute
+
+@Composable
+fun WelcomeNavgation() {
+
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = WelcomeRoute){
+
+        composable<WelcomeRoute>{ WelcomeScreen(
+            proximaTela = { navController.navigate(LoginRoute) }
+        ) }
+
+        composable<LoginRoute>{ LoginScreen(
+            cadastro = { navController.navigate(RegisterRoute) },
+            login = {  }
+        ) }
+
+        composable<RegisterRoute>{ RegisterScreen(
+            voltar = {navController.navigateUp()}
+        ) }
+
+    }
+
+}

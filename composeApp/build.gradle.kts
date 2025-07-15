@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    kotlin("plugin.serialization") version "2.1.20"
 }
 
 kotlin {
@@ -54,6 +55,7 @@ kotlin {
             implementation("io.insert-koin:koin-compose-viewmodel:$koin_version")
             implementation("io.insert-koin:koin-compose-viewmodel-navigation:$koin_version")
 
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

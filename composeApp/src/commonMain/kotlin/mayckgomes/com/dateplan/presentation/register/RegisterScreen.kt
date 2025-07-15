@@ -1,44 +1,43 @@
 package mayckgomes.com.dateplan.presentation.register
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import dateplan.composeapp.generated.resources.Res
-import dateplan.composeapp.generated.resources.iconsvg
-import dateplan.composeapp.generated.resources.view
+import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import org.jetbrains.compose.resources.imageResource
-import org.jetbrains.compose.resources.vectorResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+
+/*
+*   Essa tela é organizada em layers
+*/
+
 
 @Preview
 @Composable
-fun RegisterScreen(){
+fun RegisterScreen(
+    voltar: () -> Unit
+){
 
     AppTheme {
 
@@ -48,19 +47,34 @@ fun RegisterScreen(){
                 .background(MaterialTheme.colorScheme.background)
                 .padding(top = 40.dp)
                 .padding(horizontal = 50.dp)
+                .systemBarsPadding()
         ){
 
-            LogoImage(modifier = Modifier.align(Alignment.TopCenter))
-            
-            Image(
-                imageVector = vectorResource(Res.drawable.iconsvg),
-                contentDescription = "Back",
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
+            //layer da logo
+            Box(
+                modifier = Modifier.fillMaxSize()
+            ){
+                LogoImage(modifier = Modifier.align(Alignment.TopCenter))
+            }
+
+            // layer do botão de voltar
+            Box(
                 modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .rotate(180F)
-            )
-            
+                    .fillMaxSize()
+            ){
+
+                IconButton(onClick = {
+                    voltar()
+                }){
+                    Icon(
+                        imageVector = Icons.BackArrow,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+            }
+
+            // layer dos campos e botão
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
@@ -80,6 +94,23 @@ fun RegisterScreen(){
                 Spacer(Modifier.height(67.dp))
 
                 Text(
+                    text = "Nome",
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.align(Alignment.Start),
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.height(15.dp))
+
+                StyledTextfield(
+                    value = "",
+                    onValueChange = { "" },
+                    label = "Digite seu nome..."
+                )
+
+                Spacer(Modifier.height(20.dp))
+
+                Text(
                     text = "Email",
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.align(Alignment.Start),
@@ -94,7 +125,7 @@ fun RegisterScreen(){
                     label = "Digite seu email..."
                 )
 
-                Spacer(Modifier.height(30.dp))
+                Spacer(Modifier.height(20.dp))
 
                 Text(
                     text = "Senha",
@@ -110,41 +141,15 @@ fun RegisterScreen(){
                     onValueChange = { "" },
                     label = "Digite sua senha...",
                     trailingIcon = {
-                        Image(
-                            bitmap = imageResource(Res.drawable.view),
-                            contentDescription = null,
-                            modifier = Modifier.size(24.dp)
-                        )
+                       Icon(
+                           imageVector = Icons.Eye,
+                           contentDescription = "visibilidade"
+                       )
                     },
                     visualTransformation = VisualTransformation.None
                 )
 
-                Spacer(Modifier.height(20.dp))
-
-                Text(
-                    text = "Confirme a Senha",
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.align(Alignment.Start),
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-
-                Spacer(Modifier.height(15.dp))
-
-                StyledTextfield(
-                    value = "",
-                    onValueChange = { "" },
-                    label = "Confirme sua senha...",
-                    trailingIcon = {
-                        Image(
-                            bitmap = imageResource(Res.drawable.view),
-                            contentDescription = null,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    },
-                    visualTransformation = VisualTransformation.None
-                )
-
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(30.dp))
 
                 Button(
                     onClick = {},

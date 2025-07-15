@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.presentation.login
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,13 +10,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,8 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import dateplan.composeapp.generated.resources.Res
-import dateplan.composeapp.generated.resources.view
+import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -34,7 +33,10 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Preview
 @Composable
-fun LoginScreen(){
+fun LoginScreen(
+    cadastro: () -> Unit,
+    login: () -> Unit
+){
 
     AppTheme {
 
@@ -43,7 +45,8 @@ fun LoginScreen(){
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(vertical = 50.dp, horizontal = 40.dp)
+                .padding(40.dp)
+                .systemBarsPadding()
         ) {
 
             LogoImage()
@@ -89,10 +92,9 @@ fun LoginScreen(){
                 onValueChange = {""},
                 label = "Digite sua senha...",
                 trailingIcon = {
-                    Image(
-                        bitmap = imageResource(Res.drawable.view),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp)
+                    Icon(
+                        imageVector = Icons.Eye,
+                        contentDescription = "visibilidade"
                     )
                 },
                 visualTransformation = VisualTransformation.None
@@ -115,14 +117,17 @@ fun LoginScreen(){
                 Text(
                     text = "Cadastre-se",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable{
+                        cadastro()
+                    }
                 )
             }
 
             Spacer(Modifier.height(20.dp))
 
             Button(
-                onClick = {},
+                onClick = {login()},
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
@@ -168,11 +173,7 @@ fun LoginScreen(){
                     thickness = 2.dp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
-
-
             }
         }
     }
-
-
 }
