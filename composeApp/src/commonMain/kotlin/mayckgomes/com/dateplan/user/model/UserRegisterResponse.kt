@@ -1,0 +1,11 @@
+package mayckgomes.com.dateplan.user.model
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class UserRegisterResponse(
+    val id: Int,
+    val idRelacionamento: Int?,
+    val token: String,
+    val plano: String
+)

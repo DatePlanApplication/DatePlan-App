@@ -19,7 +19,6 @@ fun App() {
             config = koinConfig()
         ){
 
-
             WelcomeNavgation()
 
         }

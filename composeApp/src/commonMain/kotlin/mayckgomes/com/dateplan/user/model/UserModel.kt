@@ -1,0 +1,7 @@
+package mayckgomes.com.dateplan.user.model
+
+data class UserModel(
+    val id: Int?,
+    val token: String?,
+    val idRelacionamento: Int?
+)

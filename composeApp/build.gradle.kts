@@ -56,6 +56,17 @@ kotlin {
             implementation("io.insert-koin:koin-compose-viewmodel-navigation:$koin_version")
 
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+
+            implementation("androidx.datastore:datastore:1.1.7")
+            implementation("androidx.datastore:datastore-preferences:1.1.7")
+
+            val ktor_version = "3.2.2"
+
+            implementation("io.ktor:ktor-client-core:${ktor_version}")
+            implementation("io.ktor:ktor-client-cio:${ktor_version}")
+            implementation("io.ktor:ktor-client-content-negotiation:${ktor_version}")
+            implementation("io.ktor:ktor-serialization-kotlinx-json:${ktor_version}")
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

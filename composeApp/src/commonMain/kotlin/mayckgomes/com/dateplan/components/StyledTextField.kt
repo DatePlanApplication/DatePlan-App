@@ -39,7 +39,8 @@ fun StyledTextfield(
              },
              shape = RoundedCornerShape(12.dp),
              trailingIcon = trailingIcon,
-             visualTransformation = visualTransformation
+             visualTransformation = visualTransformation,
+             textStyle = MaterialTheme.typography.bodySmall
          )
      }
 }

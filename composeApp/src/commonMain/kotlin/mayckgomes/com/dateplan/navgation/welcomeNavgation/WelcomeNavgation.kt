@@ -39,7 +39,8 @@ fun WelcomeNavgation() {
         ) }
 
         composable<RegisterRoute>{ RegisterScreen(
-            voltar = {navController.navigateUp()}
+            voltar = {navController.navigateUp()},
+            menu = {navController.navigate(MainRoute)}
         ) }
 
         composable<MainRoute> {

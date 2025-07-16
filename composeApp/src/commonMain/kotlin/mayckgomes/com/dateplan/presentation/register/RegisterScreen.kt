@@ -13,20 +13,30 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledTextfield
+import mayckgomes.com.dateplan.domain.models.RegisterResult
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 /*
 *   Essa tela é organizada em layers
@@ -36,8 +46,20 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Preview
 @Composable
 fun RegisterScreen(
-    voltar: () -> Unit
+    voltar: () -> Unit,
+    menu: () -> Unit
 ){
+
+    val viewmodel: RegisterViewmodel = koinViewModel()
+
+    val nome by viewmodel.nome.collectAsStateWithLifecycle()
+    val email by viewmodel.email.collectAsStateWithLifecycle()
+    val senha by viewmodel.senha.collectAsStateWithLifecycle()
+
+    val show by viewmodel.show.collectAsStateWithLifecycle()
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -103,8 +125,8 @@ fun RegisterScreen(
                 Spacer(Modifier.height(15.dp))
 
                 StyledTextfield(
-                    value = "",
-                    onValueChange = { "" },
+                    value = nome,
+                    onValueChange = { viewmodel.nomeChange(it) },
                     label = "Digite seu nome..."
                 )
 
@@ -120,8 +142,8 @@ fun RegisterScreen(
                 Spacer(Modifier.height(15.dp))
 
                 StyledTextfield(
-                    value = "",
-                    onValueChange = { "" },
+                    value = email,
+                    onValueChange = { viewmodel.emailChange(it) },
                     label = "Digite seu email..."
                 )
 
@@ -137,22 +159,45 @@ fun RegisterScreen(
                 Spacer(Modifier.height(15.dp))
 
                 StyledTextfield(
-                    value = "",
-                    onValueChange = { "" },
+                    value = senha,
+                    onValueChange = { viewmodel.senhaChange(it) },
                     label = "Digite sua senha...",
                     trailingIcon = {
-                       Icon(
-                           imageVector = Icons.Eye,
-                           contentDescription = "visibilidade"
-                       )
+
+                        IconButton(onClick = {
+                            viewmodel.showChange()
+                        }){
+
+                            Icon(
+                                imageVector = Icons.Eye,
+                                contentDescription = "visibilidade"
+                            )
+
+                        }
+
                     },
-                    visualTransformation = VisualTransformation.None
+                    visualTransformation = if (!show) {
+                        PasswordVisualTransformation('*')
+                    } else {
+                        VisualTransformation.None
+                    }
                 )
 
                 Spacer(Modifier.height(30.dp))
 
+                if (resultado == RegisterResult.Fail){
+
+                    Text(
+                        text = "Esse email ja foi cadastrado",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(Modifier.height(30.dp))
+                }
+
                 Button(
-                    onClick = {},
+                    onClick = { viewmodel.register() },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary
                     ),
@@ -162,15 +207,35 @@ fun RegisterScreen(
                         .height(55.dp)
                 ) {
 
-                    Text(
-                        text = "Entrar",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.background
-                    )
+                    if (isLoading){
+
+                        CircularProgressIndicator(color = MaterialTheme.colorScheme.background)
+
+                    } else {
+
+                        Text(
+                            text = "Entrar",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.background
+                        )
+
+                    }
 
                 }
 
+                if (resultado == RegisterResult.Sucess){
 
+                    menu()
+
+                    CoroutineScope(Dispatchers.IO).launch {
+
+                        viewmodel.resultadoNone()
+                        viewmodel.nomeChange("")
+                        viewmodel.emailChange("")
+                        viewmodel.senhaChange("")
+
+                    }
+                }
             }
         }
     }
