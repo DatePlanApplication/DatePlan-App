@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.presentation.login.LoginScreen
+import mayckgomes.com.dateplan.presentation.main.MainScreen
 import mayckgomes.com.dateplan.presentation.register.RegisterScreen
 import mayckgomes.com.dateplan.presentation.welcome.WelcomeScreen
 
@@ -17,6 +18,9 @@ object LoginRoute
 
 @Serializable
 object RegisterRoute
+
+@Serializable
+object MainRoute
 
 @Composable
 fun WelcomeNavgation() {
@@ -31,12 +35,16 @@ fun WelcomeNavgation() {
 
         composable<LoginRoute>{ LoginScreen(
             cadastro = { navController.navigate(RegisterRoute) },
-            login = {  }
+            login = { navController.navigate(MainRoute) }
         ) }
 
         composable<RegisterRoute>{ RegisterScreen(
             voltar = {navController.navigateUp()}
         ) }
+
+        composable<MainRoute> {
+            MainScreen()
+        }
 
     }
 

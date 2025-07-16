@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,9 +23,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.StyledButton
 import mayckgomes.com.dateplan.components.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Preview
@@ -126,24 +123,16 @@ fun LoginScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            Button(
+            StyledButton(
                 onClick = {login()},
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                ),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(55.dp)
-            ){
-
-                Text(
-                    text = "Entrar",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.background
-                )
-
-            }
+                text = {
+                    Text(
+                        text = "Entrar",
+                        color = MaterialTheme.colorScheme.background
+                    )
+                },
+                conteinerColor = MaterialTheme.colorScheme.primary
+            )
 
             Spacer(Modifier.height(20.dp))
 
