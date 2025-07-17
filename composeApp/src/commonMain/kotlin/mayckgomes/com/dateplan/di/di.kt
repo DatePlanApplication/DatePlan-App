@@ -4,6 +4,9 @@ package mayckgomes.com.dateplan.di
 import androidx.lifecycle.viewmodel.compose.viewModel
 import mayckgomes.com.dateplan.data.api.ApiLoginUser
 import mayckgomes.com.dateplan.data.api.ApiRegisterUser
+import mayckgomes.com.dateplan.domain.useCases.LoginUser
+import mayckgomes.com.dateplan.domain.useCases.RegisterUser
+import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.repository.UserLoginRepository
@@ -16,14 +19,18 @@ expect val platafromModules: Module
 
 val commonModules = module {
 
-    viewModel { RegisterViewmodel(get(), get()) }
+    viewModel { RegisterViewmodel(get()) }
+    viewModel { LoginViewmodel(get()) }
 
     single { UserClass() }
 
     single { UserLoginRepository(get(), get()) }
 
-    single { ApiLoginUser(get(), get()) }
-    single { ApiRegisterUser(get()) }
+    single { LoginUser(get(),get()) }
+    single { RegisterUser(get(),get()) }
+
+    single { ApiLoginUser() }
+    single { ApiRegisterUser() }
 
 }
 

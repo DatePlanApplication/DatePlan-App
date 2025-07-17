@@ -9,6 +9,7 @@ class UserClass(){
     val _actualUser = MutableStateFlow(
         UserModel(
             id = null,
+            nome = null,
             token = null,
             idRelacionamento = null
         )
@@ -22,6 +23,7 @@ class UserClass(){
     fun logoutUser(){
         _actualUser.value = UserModel(
             id = null,
+            nome = null,
             token = null,
             idRelacionamento = null
         )

@@ -34,6 +34,8 @@ import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledTextfield
 import mayckgomes.com.dateplan.domain.models.RegisterResult
+import mayckgomes.com.dateplan.domain.models.isFail
+import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
@@ -185,7 +187,7 @@ fun RegisterScreen(
 
                 Spacer(Modifier.height(30.dp))
 
-                if (resultado == RegisterResult.Fail){
+                if (resultado.isFail()){
 
                     Text(
                         text = "Esse email ja foi cadastrado",
@@ -223,21 +225,24 @@ fun RegisterScreen(
 
                 }
 
-                if (resultado == RegisterResult.Sucess){
 
-                    menu()
-
-                    CoroutineScope(Dispatchers.IO).launch {
-
-                        viewmodel.resultadoNone()
-                        viewmodel.nomeChange("")
-                        viewmodel.emailChange("")
-                        viewmodel.senhaChange("")
-
-                    }
-                }
             }
         }
+
+        if (resultado.isSucess()){
+
+            menu()
+
+            CoroutineScope(Dispatchers.IO).launch {
+
+                viewmodel.clearResults()
+                viewmodel.nomeChange("")
+                viewmodel.emailChange("")
+                viewmodel.senhaChange("")
+
+            }
+        }
+
     }
 
 

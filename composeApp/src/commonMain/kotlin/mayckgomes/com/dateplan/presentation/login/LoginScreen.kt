@@ -12,21 +12,34 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledButton
 import mayckgomes.com.dateplan.components.StyledTextfield
+import mayckgomes.com.dateplan.domain.models.LoginResult
+import mayckgomes.com.dateplan.domain.models.isFail
+import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @Preview
 @Composable
@@ -34,6 +47,16 @@ fun LoginScreen(
     cadastro: () -> Unit,
     login: () -> Unit
 ){
+
+    val viewmodel: LoginViewmodel = koinViewModel()
+
+    val email by viewmodel.email.collectAsStateWithLifecycle()
+    val senha by viewmodel.senha.collectAsStateWithLifecycle()
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
+
+    val show by viewmodel.show.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -68,8 +91,8 @@ fun LoginScreen(
             Spacer(Modifier.height(15.dp))
 
             StyledTextfield(
-                value = "",
-                onValueChange = {""},
+                value = email,
+                onValueChange = {viewmodel.emailChange(it)},
                 label = "Digite seu email..."
             )
 
@@ -85,16 +108,26 @@ fun LoginScreen(
             Spacer(Modifier.height(15.dp))
 
             StyledTextfield(
-                value = "",
-                onValueChange = {""},
+                value = senha,
+                onValueChange = {viewmodel.senhaChange(it)},
                 label = "Digite sua senha...",
                 trailingIcon = {
-                    Icon(
-                        imageVector = Icons.Eye,
-                        contentDescription = "visibilidade"
-                    )
+
+                    IconButton(onClick = {viewmodel.showChange()}){
+
+                        Icon(
+                            imageVector = Icons.Eye,
+                            contentDescription = "visibilidade"
+                        )
+
+                    }
+
                 },
-                visualTransformation = VisualTransformation.None
+                visualTransformation = if(show) {
+                    VisualTransformation.None
+                } else {
+                    PasswordVisualTransformation('*')
+                }
             )
 
             Spacer(Modifier.height(20.dp))
@@ -123,13 +156,37 @@ fun LoginScreen(
 
             Spacer(Modifier.height(20.dp))
 
+            if (resultado.isFail()){
+
+                Text(
+                    text = "email ou senha invalidos",
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+
+                Spacer(Modifier.height(20.dp))
+
+            }
+
             StyledButton(
-                onClick = {login()},
+                onClick = {
+
+                    viewmodel.login()
+                },
                 text = {
-                    Text(
-                        text = "Entrar",
-                        color = MaterialTheme.colorScheme.background
-                    )
+                    if (isLoading){
+
+                        CircularProgressIndicator(
+                            color = MaterialTheme.colorScheme.background
+                        )
+
+                    } else {
+
+                        Text(
+                            text = "Entrar",
+                            color = MaterialTheme.colorScheme.background
+                        )
+                    }
                 },
                 conteinerColor = MaterialTheme.colorScheme.primary
             )
@@ -163,6 +220,19 @@ fun LoginScreen(
                     color = MaterialTheme.colorScheme.onBackground
                 )
             }
+        }
+
+        if (resultado.isSucess()){
+
+            login()
+
+            CoroutineScope(Dispatchers.IO).launch {
+                viewmodel.clearResult()
+                viewmodel.emailChange("")
+                viewmodel.senhaChange("")
+            }
+
+
         }
     }
 }

@@ -9,15 +9,13 @@ import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserRegisterRequest
 import mayckgomes.com.dateplan.user.model.UserRegisterResponse
 
-class ApiRegisterUser(
-    private val userClass: UserClass
-): Api() {
+class ApiRegisterUser: Api() {
 
     suspend fun registerUser(user: UserRegisterRequest): UserRegisterResponse? {
 
         try {
 
-            val request = client.post("http://192.168.0.1:8080/register") {
+            val request = client.post(url+"/register") {
                 contentType(ContentType.Application.Json)
                 setBody(user)
             }.body<UserRegisterResponse>()

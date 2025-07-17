@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UserLoginResponse(
     val id: Int,
+    val nome: String,
     val idRelacionamento: Int?,
     val token: String,
     val plano: String

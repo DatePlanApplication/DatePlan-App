@@ -5,15 +5,10 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.ApiRegisterUser
-import mayckgomes.com.dateplan.domain.models.RegisterResult
-import mayckgomes.com.dateplan.user.UserClass
-import mayckgomes.com.dateplan.user.model.UserModel
-import mayckgomes.com.dateplan.user.model.UserRegisterRequest
+import mayckgomes.com.dateplan.domain.useCases.RegisterUser
 
 class RegisterViewmodel(
-    private val apiRegister: ApiRegisterUser,
-    private val user: UserClass
+    private val registerUser: RegisterUser
 ): ViewModel() {
 
     private val _nome = MutableStateFlow("")
@@ -52,55 +47,30 @@ class RegisterViewmodel(
     fun isLoadingFalse(){ _isLoading.value = false }
 
 
-
-    private val _resultado = MutableStateFlow<RegisterResult>(RegisterResult.None)
-    val resultado = _resultado.asStateFlow()
-
-    fun resultadoNone(){ _resultado.value = RegisterResult.None }
-    fun resultadoFail(){ _resultado.value = RegisterResult.Fail }
-    fun resultadoSucess(){ _resultado.value = RegisterResult.Sucess }
-
+    val resultado = registerUser.resultado
 
 
     fun register(){
 
-        _resultado.value = RegisterResult.None
-
-
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             isLoadingTrue()
 
-            val resultado = apiRegister.registerUser(
-
-                UserRegisterRequest(
-                    _nome.value,
-                    _email.value,
-                    _senha.value
-                )
+            registerUser.register(
+                nome.value,
+                email.value,
+                senha.value
             )
-
-            if (resultado != null){
-
-                user.loginUser(
-                    UserModel(
-                        id = resultado.id,
-                        token = resultado.token,
-                        idRelacionamento = resultado.idRelacionamento
-                    )
-                )
-
-                resultadoSucess()
-
-            } else {
-
-                resultadoFail()
-
-            }
 
             isLoadingFalse()
 
         }
+
+    }
+
+    fun clearResults(){
+
+        registerUser.resultadoNone()
 
     }
 
