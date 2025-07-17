@@ -28,17 +28,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledButton
 import mayckgomes.com.dateplan.components.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.UserClass
 import org.jetbrains.compose.resources.vectorResource
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen() {
+
+    val userClass: UserClass = koinInject()
+    val user = userClass.actualUser.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -85,6 +91,13 @@ fun ProfileScreen() {
             Text(
                 text = "Perfil",
                 style = MaterialTheme.typography.titleLarge
+            )
+
+            Spacer(Modifier.height(25.dp))
+
+            Text(
+                text = "Olá, ${user.value.nome!!}" ,
+                style = MaterialTheme.typography.titleMedium
             )
 
             Spacer(Modifier.height(25.dp))

@@ -34,6 +34,7 @@ import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledTextfield
 import mayckgomes.com.dateplan.domain.models.RegisterResult
+import mayckgomes.com.dateplan.domain.models.isConflited
 import mayckgomes.com.dateplan.domain.models.isFail
 import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -62,6 +63,7 @@ fun RegisterScreen(
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
     val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
+    val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -187,16 +189,61 @@ fun RegisterScreen(
 
                 Spacer(Modifier.height(30.dp))
 
-                if (resultado.isFail()){
+                when{
 
-                    Text(
-                        text = "Esse email ja foi cadastrado",
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    resultado.isFail() -> {
 
-                    Spacer(Modifier.height(30.dp))
+                        Text(
+                            text = "Preencha os campos corretamente",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        Spacer(Modifier.height(30.dp))
+
+                    }
+
+                    resultadoRequest.isFail() -> {
+
+                        Text(
+                            text = "Ocorreu um erro, Porfavor tente mais tarde",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        Spacer(Modifier.height(30.dp))
+
+                    }
+
+                    resultadoRequest.isConflited() -> {
+
+                        Text(
+                            text = "Esse email já esta sendo usado",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        Spacer(Modifier.height(30.dp))
+
+                    }
+
+                    resultadoRequest.isSucess() -> {
+
+                        menu()
+
+                        CoroutineScope(Dispatchers.IO).launch {
+
+                            viewmodel.clearResults()
+                            viewmodel.nomeChange("")
+                            viewmodel.emailChange("")
+                            viewmodel.senhaChange("")
+
+                        }
+
+                    }
+
                 }
+
 
                 Button(
                     onClick = { viewmodel.register() },
@@ -228,22 +275,5 @@ fun RegisterScreen(
 
             }
         }
-
-        if (resultado.isSucess()){
-
-            menu()
-
-            CoroutineScope(Dispatchers.IO).launch {
-
-                viewmodel.clearResults()
-                viewmodel.nomeChange("")
-                viewmodel.emailChange("")
-                viewmodel.senhaChange("")
-
-            }
-        }
-
     }
-
-
 }

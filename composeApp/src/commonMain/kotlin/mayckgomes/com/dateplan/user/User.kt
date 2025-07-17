@@ -6,7 +6,7 @@ import mayckgomes.com.dateplan.user.model.UserModel
 
 class UserClass(){
 
-    val _actualUser = MutableStateFlow(
+    private val _actualUser = MutableStateFlow(
         UserModel(
             id = null,
             nome = null,
@@ -14,7 +14,7 @@ class UserClass(){
             idRelacionamento = null
         )
     )
-    val actualUser = _actualUser.asStateFlow().value
+    val actualUser = _actualUser.asStateFlow()
 
     fun loginUser(user: UserModel){
         _actualUser.value = user

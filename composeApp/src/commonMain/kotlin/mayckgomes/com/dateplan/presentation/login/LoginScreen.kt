@@ -34,8 +34,9 @@ import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.StyledButton
 import mayckgomes.com.dateplan.components.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.LoginResult
+import mayckgomes.com.dateplan.domain.models.isConflited
 import mayckgomes.com.dateplan.domain.models.isFail
+import mayckgomes.com.dateplan.domain.models.isNotFound
 import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -55,6 +56,7 @@ fun LoginScreen(
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
     val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
+    val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
 
     val show by viewmodel.show.collectAsStateWithLifecycle()
 
@@ -156,17 +158,61 @@ fun LoginScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            if (resultado.isFail()){
+            when{
 
-                Text(
-                    text = "email ou senha invalidos",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                resultado.isFail() -> {
 
-                Spacer(Modifier.height(20.dp))
+                    Text(
+                        text = "Preencha os campos corretamente",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(Modifier.height(20.dp))
+
+                }
+
+                resultadoRequest.isFail() -> {
+
+                    Text(
+                        text = "Ocorreu um erro, Por favor tente mais tarde",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(Modifier.height(20.dp))
+                }
+
+                resultadoRequest.isNotFound() -> {
+
+                    Text(
+                        text = "Email ou Senha incorreto",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(Modifier.height(20.dp))
+
+                }
+
+                resultadoRequest.isSucess() -> {
+
+                    login()
+
+                    CoroutineScope(Dispatchers.IO).launch {
+
+                        viewmodel.clearResults()
+
+                        viewmodel.resultadoNone()
+
+                        viewmodel.emailChange("")
+                        viewmodel.senhaChange("")
+                    }
+
+                }
 
             }
+
 
             StyledButton(
                 onClick = {
@@ -220,19 +266,6 @@ fun LoginScreen(
                     color = MaterialTheme.colorScheme.onBackground
                 )
             }
-        }
-
-        if (resultado.isSucess()){
-
-            login()
-
-            CoroutineScope(Dispatchers.IO).launch {
-                viewmodel.clearResult()
-                viewmodel.emailChange("")
-                viewmodel.senhaChange("")
-            }
-
-
         }
     }
 }

@@ -5,6 +5,9 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.domain.models.LoginResult
+import mayckgomes.com.dateplan.domain.models.RegisterResult
+import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.domain.useCases.RegisterUser
 
 class RegisterViewmodel(
@@ -14,21 +17,21 @@ class RegisterViewmodel(
     private val _nome = MutableStateFlow("")
     val nome = _nome.asStateFlow()
 
-    fun nomeChange(string: String){ _nome.value = string }
+    fun nomeChange(string: String){ _nome.value = string.trim() }
 
 
 
     private val _email = MutableStateFlow("")
     val email = _email.asStateFlow()
 
-    fun emailChange(string: String){ _email.value = string }
+    fun emailChange(string: String){ _email.value = string.trim() }
 
 
 
     private val _senha = MutableStateFlow("")
     val senha = _senha.asStateFlow()
 
-    fun senhaChange(string: String){ _senha.value = string }
+    fun senhaChange(string: String){ _senha.value = string.trim() }
 
 
 
@@ -47,30 +50,53 @@ class RegisterViewmodel(
     fun isLoadingFalse(){ _isLoading.value = false }
 
 
-    val resultado = registerUser.resultado
+    val resultadoRequest = registerUser.resultado
 
+    private val _resultado = MutableStateFlow(RegisterResult.None)
+    val resultado = _resultado.asStateFlow()
+
+    fun resultadoNone(){ _resultado.value = RegisterResult.None }
+    fun resultadoSucess(){ _resultado.value = RegisterResult.Sucess }
+    fun resultadoFail(){ _resultado.value = RegisterResult.Fail }
+
+
+    fun validRegister(){
+
+        resultadoNone()
+
+        if (nome.value.isNotEmpty() && (email.value.isNotEmpty() && '@' in email.value) && senha.value.isNotEmpty()){
+            resultadoSucess()
+        } else {
+            resultadoFail()
+        }
+
+    }
 
     fun register(){
 
-        viewModelScope.launch {
+        validRegister()
 
-            isLoadingTrue()
+        if(resultado.value.isSucess()) {
+            viewModelScope.launch {
 
-            registerUser.register(
-                nome.value,
-                email.value,
-                senha.value
-            )
+                isLoadingTrue()
 
-            isLoadingFalse()
+                registerUser.register(
+                    nome.value,
+                    email.value,
+                    senha.value
+                )
 
+                isLoadingFalse()
+
+            }
         }
 
     }
 
     fun clearResults(){
 
-        registerUser.resultadoNone()
+        registerUser.clearResults()
 
     }
 
