@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -39,14 +40,18 @@ fun ShimmerListItem(
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = modifier.padding(24.dp),
+                modifier = modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
             ) {
 
                 ShimmerBox(modifier.size(46.dp))
 
                 Spacer(modifier.size(24.dp))
 
-                Column {
+                Column(
+                    modifier.fillMaxSize()
+                ) {
 
                     ShimmerBox(
                         modifier

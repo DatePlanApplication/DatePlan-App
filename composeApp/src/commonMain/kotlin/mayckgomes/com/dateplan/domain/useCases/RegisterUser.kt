@@ -20,13 +20,15 @@ class RegisterUser(
         if (resultado.value.isSucess()){
 
             userClass.loginUser(
-                UserModel(
+                user = UserModel(
                     id = request!!.id,
                     nome = request.nome,
                     token = request.token,
                     idRelacionamento = request.idRelacionamento,
                     plano = request.plano
-                )
+                ),
+                email = request.email,
+                senha = request.senha
             )
 
         }

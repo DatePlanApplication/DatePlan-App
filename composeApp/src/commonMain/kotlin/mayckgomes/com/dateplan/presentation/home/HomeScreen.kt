@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.home
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,20 +15,26 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.ShimmerBox
 import mayckgomes.com.dateplan.components.shimmerListItem.ShimmerListItem
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.UserClass
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun HomeScreen(){
 
     val viewmodel: HomeViewmodel = koinViewModel()
+    val userClass: UserClass = koinInject()
 
+    val user by userClass.actualUser.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
     AppTheme {
@@ -68,37 +75,54 @@ fun HomeScreen(){
 
                 Spacer(Modifier.size(20.dp))
 
-                if (isLoading){
 
-                    LazyColumn(
-                        Modifier.fillMaxSize()
+                if (user.idRelacionamento == null){
+
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
 
-                        items(6){
+                        Text(
+                            text = "Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center
+                        )
 
-                            ShimmerListItem(
-                               // modifier = Modifier.fillMaxHeight(0.20f)
-                            )
+                        Spacer(Modifier.size(15.dp))
 
-                            Spacer(Modifier.size(12.dp))
-
-                        }
+                        Text(
+                            text = "Vá em Perfil, no icone de + para enviar um convite",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
 
                     }
 
                 } else {
 
+                    if (isLoading) {
 
+                        LazyColumn(
+                            Modifier.fillMaxSize()
+                        ) {
 
+                            items(6) {
+
+                                ShimmerListItem(
+                                    // modifier = Modifier.fillMaxHeight(0.20f)
+                                )
+
+                                Spacer(Modifier.size(12.dp))
+
+                            }
+                        }
+                    }
                 }
-
-
-
-
             }
-
         }
-
     }
-
 }

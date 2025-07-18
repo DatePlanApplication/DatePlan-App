@@ -6,6 +6,8 @@ import kotlinx.serialization.Serializable
 data class UserLoginResponse(
     val id: Int,
     val nome: String,
+    val email: String,
+    val senha: String,
     val idRelacionamento: Int?,
     val token: String,
     val plano: String

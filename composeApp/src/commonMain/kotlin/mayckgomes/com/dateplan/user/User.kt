@@ -25,17 +25,23 @@ class UserClass(
     )
     val actualUser = _actualUser.asStateFlow()
 
-    fun loginUser(user: UserModel){
+    fun loginUser(
+        user: UserModel,
+        email: String,
+        senha: String
+    ){
         _actualUser.value = user
 
         CoroutineScope(Dispatchers.IO).launch {
 
-              repository.saveLoginData(_actualUser.value)
+              repository.saveLoginData(email,senha)
 
         }
     }
 
-    fun logoutUser(){
+    suspend fun logoutUser(){
+        repository.saveLoginData("","")
+
         _actualUser.value = UserModel(
             id = null,
             nome = null,

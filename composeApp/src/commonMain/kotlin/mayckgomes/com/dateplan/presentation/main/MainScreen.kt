@@ -1,12 +1,10 @@
 package mayckgomes.com.dateplan.presentation.main
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,22 +17,23 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
+import mayckgomes.com.dateplan.navgation.welcomeNavgation.WelcomeRoute
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen(){
+fun MainScreen(
+    navController: NavController
+){
 
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
 
@@ -142,7 +141,9 @@ fun MainScreen(){
                 when {
 
                     pages.currentPage == 0 -> HomeScreen()
-                    pages.currentPage == 1 -> ProfileScreen()
+                    pages.currentPage == 1 -> ProfileScreen(
+                        logoutNav = { navController.popBackStack(route = WelcomeRoute,inclusive = false) }
+                    )
 
                 }
 

@@ -25,7 +25,7 @@ fun MainNavgation(
     NavHost(navController, startDestination = if (haveData) MainRoute else WelcomeNavRoute ){
 
         composable<MainRoute>{
-            MainScreen()
+            MainScreen(navController)
         }
 
         composable<WelcomeNavRoute>{

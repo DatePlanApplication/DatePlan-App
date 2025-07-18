@@ -5,12 +5,13 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.domain.useCases.LoginUpdateUser
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 
 class SplashViewmodel(
     private val repository: UserLoginRepository,
-    private val userClass: UserClass
+    private val useCase: LoginUpdateUser
 ): ViewModel() {
 
     private val _isLoading = MutableStateFlow(true)
@@ -44,13 +45,13 @@ class SplashViewmodel(
 
             val user = repository.getLoginData()
 
-            if (user.id == null){
+            if (user.email.isEmpty() || user.email == null){
 
                 haveDataFalse()
 
             } else {
 
-                userClass.loginUser(user)
+                useCase.login(user.email,user.senha)
 
                 haveDataTrue()
 

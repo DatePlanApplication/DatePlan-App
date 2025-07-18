@@ -21,18 +21,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.UserClass
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen() {
+fun ProfileScreen(logoutNav: () -> Boolean) {
 
     val userClass: UserClass = koinInject()
+    val viewModel: ProfileViewmodel = koinViewModel()
+
     val user = userClass.actualUser.collectAsStateWithLifecycle()
 
     AppTheme {
@@ -63,13 +70,16 @@ fun ProfileScreen() {
                     horizontalArrangement = Arrangement.Center
                 ){
 
-                    Text(
-                        text = "Você ainda não esta em um relacionamento,\n" +
-                                "clique em + para iniciar um.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
-                    )
+                    if (user.value.idRelacionamento == null){
+
+                        Text(
+                            text = "Você ainda não esta em um relacionamento,\n" +
+                                    "clique em + para iniciar um.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center
+                        )
+                    }
 
                 }
 
@@ -120,7 +130,16 @@ fun ProfileScreen() {
             Spacer(Modifier.height(15.dp))
 
             StyledOutlinedButton(
-                onClick = {},
+                onClick = {
+
+                    CoroutineScope(Dispatchers.IO).launch{
+
+                        logoutNav()
+                        viewModel.logout()
+
+                    }
+
+                },
                 conteinerColor = MaterialTheme.colorScheme.background,
                 borderColor = MaterialTheme.colorScheme.primary,
                 text = {

@@ -44,7 +44,7 @@ fun WelcomeNavgation() {
         ) }
 
         composable<MainRoute> {
-            MainScreen()
+            MainScreen(navController)
         }
 
     }
