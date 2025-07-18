@@ -9,6 +9,9 @@ import kotlinx.serialization.json.Json
 open class Api {
 
     val client = HttpClient(CIO){
+
+        expectSuccess = false
+
         install(ContentNegotiation){
             json(Json {
                 isLenient = true

@@ -6,6 +6,7 @@ import mayckgomes.com.dateplan.data.api.ApiRegisterUser
 import mayckgomes.com.dateplan.domain.models.LoginResult
 import mayckgomes.com.dateplan.domain.models.RegisterRequestResult
 import mayckgomes.com.dateplan.domain.models.RegisterResult
+import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.presentation.register.RegisterScreen
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserModel
@@ -22,11 +23,11 @@ class RegisterUser(
 
         val request = api.registerUser(UserRegisterRequest(nome,email,senha))
 
-        if (request != null){
+        if (resultado.value.isSucess()){
 
             userClass.loginUser(
                 UserModel(
-                    id = request.id,
+                    id = request!!.id,
                     nome = request.nome,
                     token = request.token,
                     idRelacionamento = request.idRelacionamento

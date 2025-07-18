@@ -50,46 +50,25 @@ class RegisterViewmodel(
     fun isLoadingFalse(){ _isLoading.value = false }
 
 
+
     val resultadoRequest = registerUser.resultado
 
-    private val _resultado = MutableStateFlow(RegisterResult.None)
-    val resultado = _resultado.asStateFlow()
 
-    fun resultadoNone(){ _resultado.value = RegisterResult.None }
-    fun resultadoSucess(){ _resultado.value = RegisterResult.Sucess }
-    fun resultadoFail(){ _resultado.value = RegisterResult.Fail }
-
-
-    fun validRegister(){
-
-        resultadoNone()
-
-        if (nome.value.isNotEmpty() && (email.value.isNotEmpty() && '@' in email.value) && senha.value.isNotEmpty()){
-            resultadoSucess()
-        } else {
-            resultadoFail()
-        }
-
-    }
 
     fun register(){
 
-        validRegister()
+        viewModelScope.launch {
 
-        if(resultado.value.isSucess()) {
-            viewModelScope.launch {
+            isLoadingTrue()
 
-                isLoadingTrue()
+            registerUser.register(
+                nome.value,
+                email.value,
+                senha.value
+            )
 
-                registerUser.register(
-                    nome.value,
-                    email.value,
-                    senha.value
-                )
+            isLoadingFalse()
 
-                isLoadingFalse()
-
-            }
         }
 
     }

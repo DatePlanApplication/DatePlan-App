@@ -9,7 +9,6 @@ import io.ktor.http.contentType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.domain.models.RegisterRequestResult
-import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserRegisterRequest
 import mayckgomes.com.dateplan.user.model.UserRegisterResponse
 
@@ -26,29 +25,40 @@ open class ApiRegisterUser: Api() {
     suspend fun registerUser(user: UserRegisterRequest): UserRegisterResponse? {
 
         try {
-
             resultadoNone()
 
-            val request = client.post(url+"/register") {
+            val request = client.post(url + "/register") {
                 contentType(ContentType.Application.Json)
                 setBody(user)
             }
 
-            when{
+            return when (request.status) {
 
-                request.status == HttpStatusCode.Created -> resultadoSucess()
-                request.status == HttpStatusCode.Conflict -> resultadoConflit()
+                HttpStatusCode.Created -> {
+
+                    resultadoSucess()
+
+                    request.body<UserRegisterResponse>()
+
+                }
+
+                HttpStatusCode.Conflict -> {
+
+                    resultadoConflit()
+
+                    null
+
+                }
+
+                else -> {
+
+                    resultadoFail()
+
+                    null
+
+                }
 
             }
-
-            return request.body<UserRegisterResponse>()
-
-        } catch (e: io.ktor.client.call.NoTransformationFoundException){
-
-            resultadoConflit()
-
-            return null
-
         } catch (e: Exception){
 
             resultadoFail()
@@ -56,6 +66,7 @@ open class ApiRegisterUser: Api() {
             return null
 
         }
+
     }
 
 }

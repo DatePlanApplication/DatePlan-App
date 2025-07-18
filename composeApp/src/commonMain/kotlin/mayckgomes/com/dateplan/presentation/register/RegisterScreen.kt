@@ -20,6 +20,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -62,8 +65,11 @@ fun RegisterScreen(
     val show by viewmodel.show.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
-    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
+    var isValid by remember { mutableStateOf(true) }
+    var isEmpty by remember { mutableStateOf(false) }
+
     val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
+
 
     AppTheme {
 
@@ -191,10 +197,22 @@ fun RegisterScreen(
 
                 when{
 
-                    resultado.isFail() -> {
+                    isEmpty -> {
 
                         Text(
-                            text = "Preencha os campos corretamente",
+                            text = "Preencha os campos corretamente.",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        Spacer(Modifier.height(30.dp))
+
+                    }
+
+                    !isValid -> {
+
+                        Text(
+                            text = "Digite um email valido.",
                             color = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.bodyMedium
                         )
@@ -246,7 +264,18 @@ fun RegisterScreen(
 
 
                 Button(
-                    onClick = { viewmodel.register() },
+                    onClick = {
+
+                        isValid = "@" in email
+
+                        isEmpty = (nome.isEmpty() || email.isEmpty() || senha.isEmpty())
+
+                        if (isValid && !isEmpty){
+                            viewmodel.register()
+                        }
+
+
+                    },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary
                     ),
