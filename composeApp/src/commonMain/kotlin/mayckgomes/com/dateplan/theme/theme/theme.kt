@@ -22,7 +22,7 @@ fun AppTheme(content: @Composable () -> Unit){
         background = Color(0xFFF0F0F0F),
         onBackground = Color(0xFFF0F0F0),
         primary = Color(0xFFFF0000),
-        onSurface = Color(0xFF474747)
+        onSurface = Color(0xFF848484)
     )
 
 

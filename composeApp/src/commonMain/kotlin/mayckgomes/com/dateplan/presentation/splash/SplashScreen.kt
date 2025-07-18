@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.navgation.mainNavgation.MainNavgation
+import mayckgomes.com.dateplan.navgation.welcomeNavgation.WelcomeNavgation
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -38,7 +38,7 @@ fun SplashScreen(){
 
     if (!isLoading){
 
-        MainNavgation(haveData)
+        WelcomeNavgation(haveData)
 
     }
 

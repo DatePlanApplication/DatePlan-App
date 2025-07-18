@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -28,6 +29,7 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.navgation.welcomeNavgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.UserClass
 import org.koin.compose.koinInject
@@ -35,7 +37,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen(logoutNav: () -> Boolean) {
+fun ProfileScreen(navController: NavController) {
 
     val userClass: UserClass = koinInject()
     val viewModel: ProfileViewmodel = koinViewModel()
@@ -132,11 +134,12 @@ fun ProfileScreen(logoutNav: () -> Boolean) {
             StyledOutlinedButton(
                 onClick = {
 
+                    navController.popBackStack(route = WelcomeRoute, inclusive = true)
+                    navController.navigate(WelcomeRoute)
+
                     CoroutineScope(Dispatchers.IO).launch{
 
-                        logoutNav()
                         viewModel.logout()
-
                     }
 
                 },

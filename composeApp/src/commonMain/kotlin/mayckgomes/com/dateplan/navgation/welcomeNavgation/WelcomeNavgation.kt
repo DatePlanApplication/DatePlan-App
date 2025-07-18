@@ -23,11 +23,13 @@ object RegisterRoute
 object MainRoute
 
 @Composable
-fun WelcomeNavgation() {
+fun WelcomeNavgation(
+    haveData: Boolean
+) {
 
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = WelcomeRoute){
+    NavHost(navController = navController, startDestination = if (haveData) MainRoute else WelcomeRoute){
 
         composable<WelcomeRoute>{ WelcomeScreen(
             proximaTela = { navController.navigate(LoginRoute) }

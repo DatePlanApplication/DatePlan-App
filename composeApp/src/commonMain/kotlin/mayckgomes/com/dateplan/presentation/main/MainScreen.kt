@@ -142,7 +142,7 @@ fun MainScreen(
 
                     pages.currentPage == 0 -> HomeScreen()
                     pages.currentPage == 1 -> ProfileScreen(
-                        logoutNav = { navController.popBackStack(route = WelcomeRoute,inclusive = false) }
+                        navController = navController
                     )
 
                 }
