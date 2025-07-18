@@ -9,34 +9,23 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import mayckgomes.com.dateplan.components.Icons
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.StyledButton
-import mayckgomes.com.dateplan.components.StyledOutlinedButton
-import mayckgomes.com.dateplan.components.StyledTextfield
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.UserClass
-import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)

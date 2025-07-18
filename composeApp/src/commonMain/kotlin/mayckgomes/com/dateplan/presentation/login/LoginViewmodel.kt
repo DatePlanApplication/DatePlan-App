@@ -44,38 +44,17 @@ class LoginViewmodel(
     val resultadoRequest = loginUser.resultado
 
 
-    private val _resultado = MutableStateFlow(LoginResult.None)
-    val resultado = _resultado.asStateFlow()
-
-    fun resultadoNone(){ _resultado.value = LoginResult.None }
-    fun resultadoSucess(){ _resultado.value = LoginResult.Sucess }
-    fun resultadoFail(){ _resultado.value = LoginResult.Fail }
-
-
-    fun validLogin() {
-
-        resultadoNone()
-
-        if (email.value.isNotEmpty() && senha.value.isNotEmpty()){
-            resultadoSucess()
-        } else {
-            resultadoFail()
-        }
-    }
 
     fun login(){
 
-        validLogin()
+        viewModelScope.launch {
+            isLoadingTrue()
 
-        if (resultado.value.isSucess()){
-            viewModelScope.launch {
-                isLoadingTrue()
+            loginUser.login(email.value, senha.value)
 
-                loginUser.login(email.value, senha.value)
-
-                isLoadingFalse()
-            }
+            isLoadingFalse()
         }
+
     }
 
     fun clearResults(){

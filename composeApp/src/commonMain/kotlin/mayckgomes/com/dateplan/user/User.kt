@@ -1,23 +1,38 @@
 package mayckgomes.com.dateplan.user
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.di.platafromModules
 import mayckgomes.com.dateplan.user.model.UserModel
+import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 
-class UserClass(){
+class UserClass(
+    private val repository: UserLoginRepository
+){
 
     private val _actualUser = MutableStateFlow(
         UserModel(
             id = null,
             nome = null,
             token = null,
-            idRelacionamento = null
+            idRelacionamento = null,
+            plano = null
         )
     )
     val actualUser = _actualUser.asStateFlow()
 
     fun loginUser(user: UserModel){
         _actualUser.value = user
+
+        CoroutineScope(Dispatchers.IO).launch {
+
+              repository.saveLoginData(_actualUser.value)
+
+        }
     }
 
     fun logoutUser(){
@@ -25,7 +40,8 @@ class UserClass(){
             id = null,
             nome = null,
             token = null,
-            idRelacionamento = null
+            idRelacionamento = null,
+            plano = null
         )
     }
 

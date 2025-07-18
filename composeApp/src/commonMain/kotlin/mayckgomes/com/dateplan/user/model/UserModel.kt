@@ -4,5 +4,6 @@ data class UserModel(
     val id: Int?,
     val nome: String?,
     val token: String?,
-    val idRelacionamento: Int?
+    val idRelacionamento: Int?,
+    val plano: String?
 )

@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases
 
 import mayckgomes.com.dateplan.data.api.ApiLoginUser
+import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserLoginRequest
 import mayckgomes.com.dateplan.user.model.UserModel
@@ -16,14 +17,15 @@ class LoginUser(
 
         val request = api.login(UserLoginRequest(email,senha))
 
-        if (request != null){
+        if (resultado.value.isSucess()){
 
             userClass.loginUser(
                 UserModel(
-                    id = request.id,
+                    id = request!!.id,
                     nome = request.nome,
                     token = request.token,
-                    idRelacionamento = request.idRelacionamento
+                    idRelacionamento = request.idRelacionamento,
+                    plano = request.plano
                 )
             )
         }

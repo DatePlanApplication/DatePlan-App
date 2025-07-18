@@ -37,18 +37,42 @@ open class ApiLoginUser: Api() {
             val request = client.post(url + "/login") {
                 contentType(ContentType.Application.Json)
                 setBody(user)
-            }.body<UserLoginResponse>()
+            }
 
-            resultadoSucess()
+            return when(request.status){
 
-            return request
+                HttpStatusCode.OK -> {
 
+                    resultadoSucess()
 
-        } catch (e: io.ktor.client.call.NoTransformationFoundException){
+                    request.body<UserLoginResponse>()
+                }
 
-            resultadoNotFound()
+                HttpStatusCode.NotFound -> {
 
-            return null
+                    resultadoNotFound()
+
+                    null
+
+                }
+
+                HttpStatusCode.BadRequest -> {
+
+                    resultadoNotFound()
+
+                    null
+
+                }
+
+                else -> {
+
+                    resultadoFail()
+
+                    null
+
+                }
+
+            }
 
         } catch (e: Exception){
 

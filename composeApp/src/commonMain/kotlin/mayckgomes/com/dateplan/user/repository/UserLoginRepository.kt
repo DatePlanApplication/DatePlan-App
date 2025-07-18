@@ -3,48 +3,55 @@ package mayckgomes.com.dateplan.user.repository
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.first
 import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.model.UserModel
 
 class UserLoginRepository(
-    private val repository: DataStore<Preferences>,
-    private val user: UserClass
+    private val repository: DataStore<Preferences>
 ){
 
-    suspend fun getLoginData(): Map<String, String?> {
+    suspend fun getLoginData(): UserModel {
 
+        val userIdKey = intPreferencesKey("id")
         val userNameKey = stringPreferencesKey("name")
-        val userEmailKey = stringPreferencesKey("email")
-        val userPasswordkey = stringPreferencesKey("password")
+        val userTokenKey = stringPreferencesKey("token")
+        val userRelationshipkey = intPreferencesKey("idRelationship")
+        val userPlankey = stringPreferencesKey("plan")
 
         val dataStore = repository.data.first()
 
-        val userName = dataStore[userNameKey]
-        val userEmail = dataStore[userEmailKey]
-        val userPassword = dataStore[userPasswordkey]
-
-        return mapOf(
-            "nome" to userName,
-            "email" to userEmail,
-            "senha" to userPassword,
+        return UserModel(
+            id = dataStore[userIdKey],
+            nome = dataStore[userNameKey],
+            token = dataStore[userTokenKey],
+            idRelacionamento = dataStore[userRelationshipkey],
+            plano = dataStore[userPlankey]
         )
+
     }
 
-    suspend fun saveLoginData(
-        name: String,
-        email: String,
-        password: String
-    ) {
+    suspend fun saveLoginData(user: UserModel) {
 
+        val userIdKey = intPreferencesKey("id")
         val userNameKey = stringPreferencesKey("name")
-        val userEmailKey = stringPreferencesKey("email")
-        val userPasswordkey = stringPreferencesKey("password")
+        val userTokenKey = stringPreferencesKey("token")
+        val userRelationshipkey = intPreferencesKey("idRelationship")
+        val userPlankey = stringPreferencesKey("plan")
 
-        repository.edit {
-            it[userNameKey] = name
-            it[userEmailKey] = email
-            it[userPasswordkey] = password
+        repository.edit { dataStore ->
+            dataStore[userIdKey] = user.id!!
+            dataStore[userNameKey] = user.nome!!
+            dataStore[userTokenKey] = user.token!!
+            dataStore[userPlankey] = user.plano!!
+
+            if (user.idRelacionamento == null){
+                dataStore.remove(userRelationshipkey)
+            } else {
+                dataStore[userRelationshipkey] = user.idRelacionamento
+            }
         }
     }
 

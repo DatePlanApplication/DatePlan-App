@@ -20,6 +20,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -32,9 +35,8 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.StyledButton
-import mayckgomes.com.dateplan.components.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.isConflited
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.models.isFail
 import mayckgomes.com.dateplan.domain.models.isNotFound
 import mayckgomes.com.dateplan.domain.models.isSucess
@@ -55,8 +57,11 @@ fun LoginScreen(
     val senha by viewmodel.senha.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
-    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
     val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
+
+    //neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
+    var isValid by remember { mutableStateOf(true) }
+    var isEmpty by remember { mutableStateOf(false) }
 
     val show by viewmodel.show.collectAsStateWithLifecycle()
 
@@ -159,11 +164,36 @@ fun LoginScreen(
             Spacer(Modifier.height(20.dp))
 
             when{
-
-                resultado.isFail() -> {
+                isEmpty -> {
 
                     Text(
-                        text = "Preencha os campos corretamente",
+                        text = "Preencha os campos corretamente.",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(Modifier.height(20.dp))
+
+
+                }
+
+                !isValid ->{
+
+                    Text(
+                        text = "Email invalido.",
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(Modifier.height(20.dp))
+
+
+                }
+
+                resultadoRequest.isNotFound() -> {
+
+                    Text(
+                        text = "Email ou Senha incorreto",
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -183,18 +213,6 @@ fun LoginScreen(
                     Spacer(Modifier.height(20.dp))
                 }
 
-                resultadoRequest.isNotFound() -> {
-
-                    Text(
-                        text = "Email ou Senha incorreto",
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
-                    Spacer(Modifier.height(20.dp))
-
-                }
-
                 resultadoRequest.isSucess() -> {
 
                     login()
@@ -202,8 +220,6 @@ fun LoginScreen(
                     CoroutineScope(Dispatchers.IO).launch {
 
                         viewmodel.clearResults()
-
-                        viewmodel.resultadoNone()
 
                         viewmodel.emailChange("")
                         viewmodel.senhaChange("")
@@ -217,7 +233,12 @@ fun LoginScreen(
             StyledButton(
                 onClick = {
 
-                    viewmodel.login()
+                    isValid = "@" in email
+                    isEmpty = email.isEmpty() || senha.isEmpty()
+
+                    if (isValid && !isEmpty){
+                        viewmodel.login()
+                    }
                 },
                 text = {
                     if (isLoading){

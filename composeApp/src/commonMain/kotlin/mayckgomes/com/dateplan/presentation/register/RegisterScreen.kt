@@ -35,8 +35,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons
 import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.RegisterResult
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.models.isConflited
 import mayckgomes.com.dateplan.domain.models.isFail
 import mayckgomes.com.dateplan.domain.models.isSucess
@@ -65,6 +64,7 @@ fun RegisterScreen(
     val show by viewmodel.show.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
+    // neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
     var isValid by remember { mutableStateOf(true) }
     var isEmpty by remember { mutableStateOf(false) }
 
@@ -77,8 +77,7 @@ fun RegisterScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(top = 40.dp)
-                .padding(horizontal = 50.dp)
+                .padding(40.dp)
                 .systemBarsPadding()
         ){
 
