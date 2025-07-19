@@ -1,11 +1,10 @@
 package mayckgomes.com.dateplan.di
 
 
-import androidx.lifecycle.viewmodel.compose.viewModel
-import mayckgomes.com.dateplan.data.api.ApiLoginUpdate
+import mayckgomes.com.dateplan.data.api.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.ApiLoginUser
 import mayckgomes.com.dateplan.data.api.ApiRegisterUser
-import mayckgomes.com.dateplan.domain.useCases.LoginUpdateUser
+import mayckgomes.com.dateplan.domain.useCases.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.RegisterUser
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
@@ -36,11 +35,11 @@ val commonModules = module {
 
     single { LoginUser(get(),get()) }
     single { RegisterUser(get(),get()) }
-    single { LoginUpdateUser(get(),get()) }
+    single { AutoLoginUser(get(),get()) }
 
     single { ApiLoginUser() }
     single { ApiRegisterUser() }
-    single { ApiLoginUpdate() }
+    single { ApiAutoLogin() }
 
 }
 

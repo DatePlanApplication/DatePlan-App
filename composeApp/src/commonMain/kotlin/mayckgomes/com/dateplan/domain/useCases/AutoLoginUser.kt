@@ -1,13 +1,13 @@
 package mayckgomes.com.dateplan.domain.useCases
 
-import mayckgomes.com.dateplan.data.api.ApiLoginUpdate
+import mayckgomes.com.dateplan.data.api.ApiAutoLogin
 import mayckgomes.com.dateplan.domain.models.isSucess
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserLoginRequest
 import mayckgomes.com.dateplan.user.model.UserModel
 
-class LoginUpdateUser(
-    private val api: ApiLoginUpdate,
+class AutoLoginUser(
+    private val api: ApiAutoLogin,
     private val userClass: UserClass
 ){
 

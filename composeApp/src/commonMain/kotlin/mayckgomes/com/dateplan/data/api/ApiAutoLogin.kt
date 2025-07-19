@@ -12,7 +12,7 @@ import mayckgomes.com.dateplan.domain.models.LoginRequestResult
 import mayckgomes.com.dateplan.user.model.UserLoginRequest
 import mayckgomes.com.dateplan.user.model.UserLoginResponse
 
-open class ApiLoginUpdate: Api() {
+open class ApiAutoLogin: Api() {
 
     private val _resultado = MutableStateFlow(LoginRequestResult.None)
     val resultado = _resultado.asStateFlow()
