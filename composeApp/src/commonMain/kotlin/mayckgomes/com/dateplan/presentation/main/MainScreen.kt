@@ -21,10 +21,9 @@ import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.Icons
+import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
-import mayckgomes.com.dateplan.navgation.welcomeNavgation.WelcomeRoute
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -140,7 +139,9 @@ fun MainScreen(
 
                 when {
 
-                    pages.currentPage == 0 -> HomeScreen()
+                    pages.currentPage == 0 -> HomeScreen(
+                        navController = navController
+                    )
                     pages.currentPage == 1 -> ProfileScreen(
                         navController = navController
                     )

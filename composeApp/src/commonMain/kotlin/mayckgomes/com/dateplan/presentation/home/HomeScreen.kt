@@ -3,16 +3,20 @@ package mayckgomes.com.dateplan.presentation.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -20,22 +24,44 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import mayckgomes.com.dateplan.components.Icons
-import mayckgomes.com.dateplan.components.ShimmerBox
-import mayckgomes.com.dateplan.components.shimmerListItem.ShimmerListItem
+import androidx.navigation.NavController
+import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
+import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
+import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.UserClass
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(){
+fun HomeScreen(navController: NavController) {
 
     val viewmodel: HomeViewmodel = koinViewModel()
+
     val userClass: UserClass = koinInject()
+    val saveCompromisso: SaveCompromisso = koinInject()
+    val syncScreens: SyncScreens = koinInject()
 
     val user by userClass.actualUser.collectAsStateWithLifecycle()
+
+    val needRefresh by syncScreens.updateHome.collectAsStateWithLifecycle()
+
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
+    val compromissosList by viewmodel.compromissosList.collectAsStateWithLifecycle()
+
+
+    if (needRefresh){
+
+        viewmodel.loadCompromissos()
+
+        syncScreens.updateHomeFalse()
+
+    }
 
     AppTheme {
 
@@ -45,7 +71,9 @@ fun HomeScreen(){
             floatingActionButton = {
 
                 FloatingActionButton(
-                    onClick = {},
+                    onClick = {
+                        navController.navigate(EditAddRoute(false))
+                    },
                     containerColor = MaterialTheme.colorScheme.background,
                     modifier = Modifier.padding(end = 24.dp)
                 ){
@@ -62,49 +90,26 @@ fun HomeScreen(){
 
         ) { paddingValues ->
 
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 24.dp)
+            PullToRefreshBox(
+                modifier = Modifier.padding(paddingValues),
+                isRefreshing = isLoading,
+                onRefresh = {viewmodel.loadCompromissos()}
             ){
 
-                Text(
-                    text = "Compromissos",
-                    style = MaterialTheme.typography.titleLarge
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp)
+                ){
 
-                Spacer(Modifier.size(20.dp))
+                    Text(
+                        text = "Compromissos",
+                        style = MaterialTheme.typography.titleLarge
+                    )
 
+                    Spacer(Modifier.size(20.dp))
 
-                if (user.idRelacionamento == null){
-
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-
-                        Text(
-                            text = "Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            textAlign = TextAlign.Center
-                        )
-
-                        Spacer(Modifier.size(15.dp))
-
-                        Text(
-                            text = "Vá em Perfil, no icone de + para enviar um convite",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            textAlign = TextAlign.Center
-                        )
-
-                    }
-
-                } else {
-
-                    if (isLoading) {
+                    if (isLoading){
 
                         LazyColumn(
                             Modifier.fillMaxSize()
@@ -120,9 +125,97 @@ fun HomeScreen(){
 
                             }
                         }
+
+                    } else {
+
+                        when (loadingResult) {
+
+                            HomeLoadingResult.NoRelacionamento -> {
+
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .verticalScroll(rememberScrollState())
+                                    ,
+                                    verticalArrangement = Arrangement.Center,
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+
+                                    Text(
+                                        text = "Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        textAlign = TextAlign.Center
+                                    )
+
+                                    Spacer(Modifier.size(15.dp))
+
+                                    Text(
+                                        text = "Vá em Perfil, no icone de + para enviar um convite",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        textAlign = TextAlign.Center
+                                    )
+
+                                }
+
+                            }
+
+                            HomeLoadingResult.NoCompromisso -> {
+
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .verticalScroll(rememberScrollState())
+                                    ,
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+
+                                    Text(
+                                        text = "Você ainda não tem compromissos.\n" +
+                                                "Clique em + e crie um!",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        textAlign = TextAlign.Center
+                                    )
+
+                                }
+
+
+                            }
+
+                            HomeLoadingResult.HaveCompromisso -> {
+
+                                LazyColumn(
+                                    Modifier.fillMaxSize()
+                                ) {
+
+                                    items(compromissosList!!) {
+
+                                        HomeListItem(it, onClick = {
+
+                                            saveCompromisso.saveCompromisso(it)
+
+                                            navController.navigate(EditAddRoute(true))
+                                        })
+
+                                        Spacer(Modifier.size(5.dp))
+
+                                    }
+
+                                }
+
+                            }
+
+                            else -> {}
+
+                        }
                     }
                 }
+
             }
+
         }
     }
 }

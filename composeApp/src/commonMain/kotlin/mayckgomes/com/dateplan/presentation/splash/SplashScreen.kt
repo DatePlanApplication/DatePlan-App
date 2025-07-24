@@ -12,8 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.domain.models.LoginRequestResult
-import mayckgomes.com.dateplan.domain.models.isSucess
+import mayckgomes.com.dateplan.domain.models.login.isFail
+import mayckgomes.com.dateplan.domain.models.login.isNotFound
+import mayckgomes.com.dateplan.domain.models.login.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -44,29 +45,25 @@ fun SplashScreen(
 
             if (!isLoading){
 
-                if (haveData && resultado.isSucess()){
 
-                    main()
+                when{
 
-                } else {
+                    haveData && resultado.isSucess() -> main()
+                    haveData && resultado.isNotFound() -> welcome()
+                    haveData && resultado.isFail() -> {
 
-                    when(resultado){
-
-                        LoginRequestResult.NotFound -> welcome()
-                        else -> {
-                            Text(
-                                text = "Ocorreu um Erro, Porfavor tente mais tarde.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.align(Alignment.BottomCenter)
-                            )
-                        }
+                        Text(
+                            text = "Ocorreu um Erro, Porfavor tente mais tarde.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.BottomCenter)
+                        )
 
                     }
 
+                    !haveData -> welcome()
+
                 }
-
-
             }
 
         }

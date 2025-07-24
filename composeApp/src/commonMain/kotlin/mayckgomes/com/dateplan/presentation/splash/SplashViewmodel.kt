@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.domain.useCases.AutoLoginUser
+import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 
 class SplashViewmodel(

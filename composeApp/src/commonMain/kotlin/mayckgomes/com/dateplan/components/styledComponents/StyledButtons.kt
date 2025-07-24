@@ -14,9 +14,11 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun StyledButton(
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
-    text: @Composable () -> Unit,
-    conteinerColor: Color
+    enable: Boolean = true,
+    conteinerColor: Color,
+    text: @Composable () -> Unit
 ) {
 
     Button(
@@ -25,7 +27,8 @@ fun StyledButton(
             containerColor = conteinerColor
         ),
         shape = RoundedCornerShape(12.dp),
-        modifier = Modifier
+        enabled = enable,
+        modifier = modifier
             .fillMaxWidth()
             .height(55.dp)
     ){
@@ -39,19 +42,22 @@ fun StyledButton(
 @Composable
 fun StyledOutlinedButton(
     onClick: () -> Unit,
-    text: @Composable () -> Unit,
+    enable: Boolean = true,
+    modifier: Modifier = Modifier,
     conteinerColor: Color,
-    borderColor: Color
+    borderColor: Color,
+    text: @Composable () -> Unit
 ) {
 
     OutlinedButton(
+        enabled = enable,
         onClick = onClick,
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = conteinerColor
         ),
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(2.dp, color = borderColor),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(55.dp)
     ){

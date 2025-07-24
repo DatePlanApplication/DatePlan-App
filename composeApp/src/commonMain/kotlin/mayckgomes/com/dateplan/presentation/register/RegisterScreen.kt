@@ -33,12 +33,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.Icons
+import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.isConflited
-import mayckgomes.com.dateplan.domain.models.isFail
-import mayckgomes.com.dateplan.domain.models.isSucess
+import mayckgomes.com.dateplan.domain.models.register.isConflited
+import mayckgomes.com.dateplan.domain.models.register.isFail
+import mayckgomes.com.dateplan.domain.models.register.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel

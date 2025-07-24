@@ -66,6 +66,8 @@ kotlin {
             implementation("io.ktor:ktor-client-cio:${ktor_version}")
             implementation("io.ktor:ktor-client-content-negotiation:${ktor_version}")
             implementation("io.ktor:ktor-serialization-kotlinx-json:${ktor_version}")
+            
+            implementation("network.chaintech:kmp-date-time-picker:1.1.1")
 
         }
         commonTest.dependencies {

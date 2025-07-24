@@ -32,7 +32,7 @@ val typography: Typography @Composable get() = Typography(
     bodySmall = TextStyle(
         fontFamily = Alexandria,
         fontWeight = FontWeight.Normal,
-        fontSize = 12.sp
+        fontSize = 12.sp,
     ),
     bodyMedium = TextStyle(
         fontFamily = Alexandria,

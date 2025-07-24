@@ -1,0 +1,589 @@
+package mayckgomes.com.dateplan.presentation.compromissos
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.Icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.dialog.SimpleDialog
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
+import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
+import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.domain.useCases.funcs.dateFormat
+import mayckgomes.com.dateplan.domain.useCases.funcs.timeFormat
+import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Compromissos(
+    navController: NavController,
+    isEdit: Boolean
+) {
+
+    val viewmodel: CompromissosViewmodel = koinViewModel()
+    val saveCompromisso: SaveCompromisso = koinInject()
+
+    val actualCompromisso = saveCompromisso.compromisso.value
+
+    val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
+    val data by viewmodel.data.collectAsStateWithLifecycle()
+    val hora by viewmodel.hora.collectAsStateWithLifecycle()
+    val local by viewmodel.local.collectAsStateWithLifecycle()
+    val titulo by viewmodel.titulo.collectAsStateWithLifecycle()
+    val descricao by viewmodel.descricao.collectAsStateWithLifecycle()
+
+    val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
+    val showTimePicker by viewmodel.showTimePicker.collectAsStateWithLifecycle()
+    val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
+
+    val resultadoCreate by viewmodel.resultadoCreate.collectAsStateWithLifecycle()
+    val resultadoEdit by viewmodel.resultadoEdit.collectAsStateWithLifecycle()
+
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val isValid by remember(data, hora, titulo, local, descricao) {
+        derivedStateOf {
+            data.isNotEmpty() && hora.isNotEmpty() && titulo.isNotEmpty() && local.isNotEmpty() && descricao.isNotEmpty()
+        }
+    }
+
+
+    LaunchedEffect(Unit){
+        if (isEdit) {
+
+            viewmodel.changeIdIcon(actualCompromisso!!.idIcone)
+            viewmodel.dataUpdate(actualCompromisso.data)
+            viewmodel.horaUpdate(actualCompromisso.hora)
+            viewmodel.localUpdate(actualCompromisso.lugar)
+            viewmodel.tituloUpdate(actualCompromisso.titulo)
+            viewmodel.descricaoUpdate(actualCompromisso.descricao)
+
+        }
+    }
+
+    AppTheme {
+
+        Scaffold(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(bottom = 62.dp),
+
+            topBar = {
+
+                TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                    title = {
+                        LogoImage()
+                    },
+                    navigationIcon = {
+
+                        IconButton(onClick = {navController.navigateUp()}){
+                            Icon(
+                                imageVector = Icons.BackArrow,
+                                contentDescription = "Back"
+                            )
+                        }
+
+                    }
+                )
+
+            },
+
+            bottomBar = {
+
+                when{
+
+                    isEdit -> {
+
+                        if (isLoading){
+
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                CircularProgressIndicator()
+
+                            }
+
+
+                        } else {
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+
+                                StyledButton(
+
+                                    modifier = Modifier
+                                        .fillMaxWidth(0.5f)
+                                        .padding(horizontal = 12.dp),
+
+                                    onClick = {
+
+                                        viewmodel.editCompromissos(
+                                            actualCompromisso!!.id
+                                        ) {
+                                            navController.navigateUp()
+                                        }
+
+                                    },
+
+                                    conteinerColor = MaterialTheme.colorScheme.primary
+                                ) {
+                                    Text(
+                                        text = "Salvar",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.background
+                                    )
+                                }
+
+                                StyledOutlinedButton(
+                                    modifier = Modifier
+                                        .fillMaxWidth(1f)
+                                        .padding(horizontal = 12.dp),
+                                    onClick = {
+
+                                        viewmodel.deleteCompromisso(
+                                            idCompromisso = actualCompromisso!!.id
+                                        ){
+                                            navController.navigateUp()
+                                        }
+
+                                    },
+                                    conteinerColor = MaterialTheme.colorScheme.background,
+                                    borderColor = MaterialTheme.colorScheme.primary
+                                ) {
+                                    Text(
+                                        text = "Excluir",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                    !isEdit -> {
+
+                        StyledButton(
+                            enable = isValid && !isLoading ,
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            onClick = {
+
+                                viewmodel.saveCompromissos {
+                                    navController.navigateUp()
+                                }
+
+                            },
+                            conteinerColor = MaterialTheme.colorScheme.primary
+                        ) {
+                            if (isLoading) {
+
+                                CircularProgressIndicator()
+
+                            } else {
+
+                                Text(
+                                    text = "Salvar",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.background
+                                )
+
+                            }
+                        }
+
+                    }
+
+                }
+
+            }
+
+        ) { paddingValues ->
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(top = 40.dp, start = 24.dp, end = 24.dp)
+                    .verticalScroll(rememberScrollState())
+            ){
+
+                Text(
+                    text = if (isEdit) "Editar Compromisso" else "Criar Compromisso",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                if(isEdit){
+
+                    Text(
+                        text = "Ultima vez modificado por: ${actualCompromisso!!.autor}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+
+                Spacer(Modifier.size(40.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ){
+
+                    Text(
+                        text = "Icone",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Surface(
+                        color = MaterialTheme.colorScheme.background,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.onBackground)
+                    ) {
+
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .padding(12.dp)
+                        ) {
+
+                            Icon(
+                                imageVector = getCompromissosListIcons()[idIcone],
+                                contentDescription = "Icon",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+
+                            IconButton(onClick = {
+                                viewmodel.showMenuTrue()
+                            }){
+
+                                Icon(
+                                    imageVector = Icons.DownArrow,
+                                    contentDescription = "Icon",
+                                    tint = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier.rotate(if (showMenu) 180f else 0f)
+                                )
+
+                            }
+
+                            DropdownMenu(
+                                expanded = showMenu,
+                                onDismissRequest = {viewmodel.showMenuFalse()}
+                            ){
+
+                                getCompromissosListIcons().forEachIndexed { index, Icon ->
+
+                                    DropdownMenuItem(
+                                        text = {
+                                            Icon(
+                                                imageVector = Icon,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary
+                                            )
+                                        },
+                                        onClick = {
+                                            viewmodel.changeIdIcon(index)
+                                            viewmodel.showMenuFalse()
+                                        }
+                                    )
+
+
+                                }
+
+                            }
+                        }
+
+                    }
+
+                }
+
+                Text(
+                    text = "Data",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.onBackground)
+                ) {
+
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .padding(12.dp)
+                    ) {
+
+                        Text(
+                            text = if (data.isEmpty()) "Não definido" else data,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+
+                        Button(
+                            onClick = {viewmodel.showDatePickerTrue()},
+                            shape = RoundedCornerShape(12.dp)
+                        ){
+                            Text(
+                                text = "Selecionar",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.background
+                            )
+                        }
+
+
+                    }
+
+                }
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = "Hora",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.onBackground)
+                ) {
+
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .padding(12.dp)
+                    ) {
+
+                        Text(
+                            text = if (hora.isEmpty()) "Não definido" else hora,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+
+                        Button(
+                            onClick = {viewmodel.showTimePickerTrue()},
+                            shape = RoundedCornerShape(12.dp)
+                        ){
+                            Text(
+                                text = "Selecionar",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.background
+                            )
+                        }
+
+                    }
+
+                }
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = "Local",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    value = local,
+                    label = "Digite um Local...",
+                    onValueChange = { viewmodel.localUpdate(it) }
+                )
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = "Titulo",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    value = titulo,
+                    label = "Digite um titulo",
+                    onValueChange = { viewmodel.tituloUpdate(it) }
+                )
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = "Descrição",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    modifier = Modifier.height(140.dp),
+                    value = descricao,
+                    label = "Digite uma descrição...",
+                    onValueChange = { viewmodel.descricaoUpdate(it) }
+                )
+            }
+
+        }
+
+        StyledDatePicker(
+            show = showDatePicker,
+            title = "Selecione uma data",
+            doneText = "Pronto",
+            onDimiss = {
+                viewmodel.showDatePickerFalse()
+            },
+            onConfirm = {
+                viewmodel.dataUpdate((dateFormat( it.toString())))
+                viewmodel.showDatePickerFalse()
+            }
+        )
+
+        StyledTimePicker(
+            show = showTimePicker,
+            title = "Selecione uma hora",
+            doneText = "Pronto",
+            onDimiss = {
+                viewmodel.showTimePickerFalse()
+            },
+            onConfirm = {
+                viewmodel.horaUpdate(timeFormat(it.toString()))
+                viewmodel.showTimePickerFalse()
+            }
+        )
+
+
+        when{
+
+            resultadoCreate == CompromissoResult.None -> {}
+
+            resultadoCreate ==CompromissoResult.NotFound -> {
+
+                SimpleDialog(
+                    textMain = "o relacionamento atual não existe mais",
+                    onConfirmRequest = {
+
+                        viewmodel.changeUserRelacionamento()
+
+                        navController.navigateUp()
+
+                    }
+                )
+
+            }
+
+            resultadoCreate == CompromissoResult.Fail  -> {
+
+                SimpleDialog(
+                    textMain = "Ocorreu um erro",
+                    onConfirmRequest = {
+
+                        navController.navigateUp()
+
+                    }
+                )
+
+            }
+        }
+
+        when{
+
+            resultadoEdit == CompromissoResult.None -> {}
+
+            resultadoEdit ==CompromissoResult.NotFound -> {
+
+                SimpleDialog(
+                    textMain = "o relacionamento atual não existe mais",
+                    onConfirmRequest = {
+
+                        viewmodel.changeUserRelacionamento()
+
+                        navController.navigateUp()
+
+                    }
+                )
+
+            }
+
+            resultadoEdit == CompromissoResult.Fail -> {
+
+                SimpleDialog(
+                    textMain = "Ocorreu um erro",
+                    onConfirmRequest = {
+
+                        navController.navigateUp()
+
+                    }
+                )
+
+            }
+
+        }
+    }
+}

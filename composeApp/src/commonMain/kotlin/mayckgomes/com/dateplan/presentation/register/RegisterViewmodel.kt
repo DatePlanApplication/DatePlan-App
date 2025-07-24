@@ -5,10 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.domain.models.LoginResult
-import mayckgomes.com.dateplan.domain.models.RegisterResult
-import mayckgomes.com.dateplan.domain.models.isSucess
-import mayckgomes.com.dateplan.domain.useCases.RegisterUser
+import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 
 class RegisterViewmodel(
     private val registerUser: RegisterUser

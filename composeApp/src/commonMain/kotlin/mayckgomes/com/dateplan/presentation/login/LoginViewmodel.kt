@@ -5,9 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.domain.models.LoginResult
-import mayckgomes.com.dateplan.domain.models.isSucess
-import mayckgomes.com.dateplan.domain.useCases.LoginUser
+import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 
 class LoginViewmodel(
     private val loginUser: LoginUser

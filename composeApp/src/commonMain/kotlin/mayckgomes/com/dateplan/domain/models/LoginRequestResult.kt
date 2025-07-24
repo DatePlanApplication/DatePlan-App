@@ -1,9 +1,0 @@
-package mayckgomes.com.dateplan.domain.models
-
-enum class LoginRequestResult {
-    None, Sucess, NotFound, Fail
-}
-
-fun LoginRequestResult.isSucess() = this == LoginRequestResult.Sucess
-fun LoginRequestResult.isNotFound() = this == LoginRequestResult.NotFound
-fun LoginRequestResult.isFail() = this == LoginRequestResult.Fail

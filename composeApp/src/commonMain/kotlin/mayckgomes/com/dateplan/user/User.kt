@@ -51,4 +51,16 @@ class UserClass(
         )
     }
 
+    fun changeRelacionamentoState(){
+
+        _actualUser.value = UserModel(
+            id = _actualUser.value.id,
+            nome = _actualUser.value.nome,
+            token = _actualUser.value.token,
+            idRelacionamento = null,
+            plano = _actualUser.value.plano
+        )
+
+    }
+
 }
