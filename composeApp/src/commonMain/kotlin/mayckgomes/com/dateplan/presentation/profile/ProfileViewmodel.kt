@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.presentation.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -15,6 +16,22 @@ class ProfileViewmodel(
 
     val user = userClass.actualUser
 
+
+
+    private val _loadingIndicator = MutableStateFlow(false)
+    val loadingIndicator = _loadingIndicator.asStateFlow()
+
+    suspend fun loadingIndicatorTrue(){
+        _loadingIndicator.value = true
+
+        delay(100)
+
+        _loadingIndicator.value = false
+
+    }
+
+
+
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
@@ -25,6 +42,8 @@ class ProfileViewmodel(
     fun isLoadingFalse(){
         _isLoading.value = false
     }
+
+
 
     private val _nomeRelacionamento = MutableStateFlow("")
     val nomeRelacionamento = _nomeRelacionamento.asStateFlow()
@@ -38,6 +57,9 @@ class ProfileViewmodel(
         viewModelScope.launch {
 
             if (user.value.idRelacionamento != null){
+
+                loadingIndicatorTrue()
+
                 isLoadingTrue()
 
                 val relacionamento =

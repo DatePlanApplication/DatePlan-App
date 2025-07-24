@@ -21,12 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ShimmerBox(
-    modifier: Modifier = Modifier
-        .fillMaxWidth()
-        .height(50.dp)
-        .clip(RoundedCornerShape(12.dp))
-) {
+fun Modifier.shimmerEffect(): Modifier {
     val shimmerColors = listOf(
         Color.LightGray.copy(alpha = 0.6f),
         Color.LightGray.copy(alpha = 0.2f),
@@ -49,8 +44,5 @@ fun ShimmerBox(
         end = Offset(x = translateAnim, y = translateAnim)
     )
 
-    Spacer(
-        modifier = modifier
-            .background(brush)
-    )
+    return this.background(brush)
 }

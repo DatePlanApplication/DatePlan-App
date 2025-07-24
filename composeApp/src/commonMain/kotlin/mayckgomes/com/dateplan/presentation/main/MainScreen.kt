@@ -27,6 +27,9 @@ import mayckgomes.com.dateplan.components.navBarList.navBarItens
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.utils.BackAction
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,6 +37,7 @@ fun MainScreen(
     navController: NavController
 ){
 
+    val user: UserClass = koinInject()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
 
     AppTheme {
@@ -51,7 +55,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage == 1){
+                        if (pages.currentPage == 1 && user.actualUser.value.idRelacionamento == null){
 
                             IconButton(
                                 onClick = {}
@@ -151,6 +155,8 @@ fun MainScreen(
             }
 
         }
+
+        BackAction()
     }
 
 }

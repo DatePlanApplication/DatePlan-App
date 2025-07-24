@@ -488,6 +488,8 @@ fun Compromissos(
                     label = "Digite uma descrição...",
                     onValueChange = { viewmodel.descricaoUpdate(it) }
                 )
+
+                Spacer(Modifier.size(20.dp))
             }
 
         }

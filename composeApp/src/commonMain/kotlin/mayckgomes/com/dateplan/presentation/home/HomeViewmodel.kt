@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -37,6 +38,18 @@ class HomeViewmodel(
     }
 
 
+    private val _loadingIndicator = MutableStateFlow(false)
+    val loadingIndicator = _loadingIndicator.asStateFlow()
+
+    suspend fun loadingIndicatorTrue(){
+        _loadingIndicator.value = true
+
+        delay(100)
+
+        _loadingIndicator.value = false
+
+    }
+
 
     private val _loadingResult = MutableStateFlow(HomeLoadingResult.None)
     val loadingResult = _loadingResult.asStateFlow()
@@ -51,6 +64,8 @@ class HomeViewmodel(
     fun loadCompromissos(){
 
         viewModelScope.launch {
+
+            loadingIndicatorTrue()
 
             isLoadingTrue()
 

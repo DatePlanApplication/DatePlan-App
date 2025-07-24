@@ -42,11 +42,10 @@ fun HomeScreen(navController: NavController) {
 
     val viewmodel: HomeViewmodel = koinViewModel()
 
-    val userClass: UserClass = koinInject()
     val saveCompromisso: SaveCompromisso = koinInject()
     val syncScreens: SyncScreens = koinInject()
 
-    val user by userClass.actualUser.collectAsStateWithLifecycle()
+    val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
 
     val needRefresh by syncScreens.updateHome.collectAsStateWithLifecycle()
 
@@ -91,8 +90,8 @@ fun HomeScreen(navController: NavController) {
         ) { paddingValues ->
 
             PullToRefreshBox(
-                modifier = Modifier.padding(paddingValues),
-                isRefreshing = isLoading,
+                modifier = Modifier.padding(top = 40.dp),
+                isRefreshing = loadingIndicator,
                 onRefresh = {viewmodel.loadCompromissos()}
             ){
 

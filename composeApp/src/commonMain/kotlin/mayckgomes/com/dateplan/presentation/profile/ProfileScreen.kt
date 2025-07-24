@@ -30,7 +30,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerBox
+import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
@@ -48,10 +48,12 @@ fun ProfileScreen(navController: NavController) {
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val nomeRelacionamento by viewModel.nomeRelacionamento.collectAsStateWithLifecycle()
 
+    val loadingIndicator by viewModel.loadingIndicator.collectAsStateWithLifecycle()
+
     AppTheme {
 
         PullToRefreshBox(
-            isRefreshing = isLoading,
+            isRefreshing = loadingIndicator,
             onRefresh = {viewModel.getRelacionamentoName()}
         ){
 
@@ -106,7 +108,11 @@ fun ProfileScreen(navController: NavController) {
 
                             if (isLoading){
 
-                                ShimmerBox()
+                                Text(
+                                    text = "                              ",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.shimmerEffect()
+                                )
 
                             } else {
 

@@ -1,16 +1,16 @@
 package mayckgomes.com.dateplan.components.shimmerComponents
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,58 +24,53 @@ fun ShimmerListItem(
     modifier: Modifier = Modifier
 ){
 
-    AppTheme {
+    AppTheme{
 
         Surface(
+            color = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(12.dp),
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = modifier
-                .fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
         ) {
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(24.dp),
+            Row (
+                modifier = Modifier.padding(24.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
 
-                ShimmerBox(modifier.size(46.dp))
+                Box(modifier
+                    .size(46.dp)
+                    .shimmerEffect())
 
-                Spacer(modifier.size(24.dp))
+                Spacer(Modifier.size(24.dp))
 
-                Column(
-                    modifier.fillMaxSize()
-                ) {
+                Column {
 
-                    ShimmerBox(
-                        modifier
-                            .fillMaxWidth(0.4f)
-                            .fillMaxHeight(0.1f)
+                    Text(
+                        text = "                                            ",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = modifier.shimmerEffect()
                     )
 
-                    Spacer(modifier.size(5.dp))
+                    Spacer(Modifier.size(9.dp))
 
-                    ShimmerBox(
-                        modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.1f)
+                    Text(
+                        text = "                                            ",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = modifier.shimmerEffect()
                     )
 
-                    Spacer(modifier.size(5.dp))
+                    Spacer(Modifier.size(9.dp))
 
-                    ShimmerBox(
-                        modifier
-                            .fillMaxWidth(0.4f)
-                            .fillMaxHeight(0.1f)
+                    Text(
+                        text = "                                            ",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = modifier.shimmerEffect()
                     )
-
                 }
-
             }
 
         }
-
     }
 
 }

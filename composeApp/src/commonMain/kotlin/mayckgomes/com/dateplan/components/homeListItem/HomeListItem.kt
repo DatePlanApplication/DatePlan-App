@@ -32,7 +32,7 @@ fun HomeListItem(
     AppTheme{
 
         Surface(
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
                 .clickable{
@@ -42,18 +42,18 @@ fun HomeListItem(
         ) {
 
             Row (
-                modifier = Modifier.padding(12.dp),
+                modifier = Modifier.padding(24.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 
                 Icon(
                     imageVector = iconsList[compromisso.idIcone],
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier.size(46.dp),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
                 
-                Spacer(Modifier.size(9.dp))
+                Spacer(Modifier.size(24.dp))
 
                 Column {
 

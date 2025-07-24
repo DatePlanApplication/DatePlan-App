@@ -1,5 +1,7 @@
 package mayckgomes.com.dateplan.navgation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -39,7 +41,35 @@ fun Navgation() {
 
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = SplashRoute){
+    NavHost(
+        navController = navController,
+        startDestination = SplashRoute,
+        enterTransition = {
+            slideIntoContainer(
+                AnimatedContentTransitionScope.SlideDirection.Left, // entra da direita para a esquerda
+                animationSpec = tween(300)
+            )
+        },
+        exitTransition = {
+            slideOutOfContainer(
+                AnimatedContentTransitionScope.SlideDirection.Left, // sai para a esquerda
+                animationSpec = tween(300)
+            )
+        },
+        popEnterTransition = {
+            slideIntoContainer(
+                AnimatedContentTransitionScope.SlideDirection.Right, // volta da esquerda para a direita
+                animationSpec = tween(300)
+            )
+        },
+        popExitTransition = {
+            slideOutOfContainer(
+                AnimatedContentTransitionScope.SlideDirection.Right, // sai para a direita
+                animationSpec = tween(300)
+            )
+        }
+
+    ){
 
         composable<WelcomeRoute>{ WelcomeScreen(
             proximaTela = { navController.navigate(LoginRoute) }
