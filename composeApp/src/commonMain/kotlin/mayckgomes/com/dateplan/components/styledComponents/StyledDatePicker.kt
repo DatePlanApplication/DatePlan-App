@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import network.chaintech.kmp_date_time_picker.ui.datepicker.WheelDatePickerView
+import network.chaintech.kmp_date_time_picker.utils.DateTimePickerView
 import network.chaintech.kmp_date_time_picker.utils.WheelPickerDefaults
 import network.chaintech.kmp_date_time_picker.utils.now
 
@@ -46,6 +47,7 @@ fun StyledDatePicker(
                 "Novembro",
                 "Dezembro"
             ),
+            dateTimePickerView = DateTimePickerView.DIALOG_VIEW,
             minDate = LocalDate.now(),
             showDatePicker = show,
             onDismiss = onDimiss,

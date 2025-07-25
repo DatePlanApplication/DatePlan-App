@@ -29,6 +29,7 @@ class ApiCompromissos: Api() {
     fun resultadoFail(){ _resultado.value = CompromissoResult.Fail }
     fun resultadoSucess(){ _resultado.value = CompromissoResult.Sucess }
     fun resultadoNotFound(){ _resultado.value = CompromissoResult.NotFound }
+    fun resultadoConflict(){ _resultado.value = CompromissoResult.Conflict }
 
 
     suspend fun getCompromissos(idRelacionamento: Int,token: String): List<CompromissoResponse>? {
@@ -101,6 +102,14 @@ class ApiCompromissos: Api() {
             request.status == HttpStatusCode.NotFound -> {
 
                 resultadoNotFound()
+
+                null
+
+            }
+
+            request.status == HttpStatusCode.Conflict -> {
+
+                resultadoConflict()
 
                 null
 

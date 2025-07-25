@@ -3,12 +3,11 @@ package mayckgomes.com.dateplan.components.styledComponents
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import network.chaintech.kmp_date_time_picker.ui.timepicker.WheelTimePickerView
+import network.chaintech.kmp_date_time_picker.utils.DateTimePickerView
 import network.chaintech.kmp_date_time_picker.utils.WheelPickerDefaults
-import network.chaintech.kmp_date_time_picker.utils.now
 
 @Composable
 fun StyledTimePicker(
@@ -37,7 +36,8 @@ fun StyledTimePicker(
             ),
             defaultTextStyle = MaterialTheme.typography.headlineMedium.copy(
                 color = MaterialTheme.colorScheme.onBackground
-            )
+            ),
+            dateTimePickerView = DateTimePickerView.DIALOG_VIEW
         )
 
     }

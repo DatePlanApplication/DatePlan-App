@@ -18,8 +18,7 @@ class RegisterUser(
 
         val request = api.registerUser(UserRegisterRequest(nome, email, senha))
 
-        if (resultado.value.
-            isSucess()){
+        if (resultado.value.isSucess()){
 
             userClass.loginUser(
                 user = UserModel(

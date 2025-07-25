@@ -528,10 +528,24 @@ fun Compromissos(
             resultadoCreate ==CompromissoResult.NotFound -> {
 
                 SimpleDialog(
-                    textMain = "o relacionamento atual não existe mais",
+                    textMain = "o compromisso atual não existe mais",
                     onConfirmRequest = {
 
                         viewmodel.changeUserRelacionamento()
+
+                        navController.navigateUp()
+
+                    }
+                )
+
+            }
+
+            resultadoCreate == CompromissoResult.Conflict -> {
+
+                SimpleDialog(
+                    textMain = "o relacionamento atual não existe mais",
+                    onConfirmRequest = {
+
 
                         navController.navigateUp()
 
