@@ -30,7 +30,7 @@ open class ApiAutoLogin: Api() {
 
             resultadoNone()
 
-            val request = client.post(url + "/loginUpdate") {
+            val request = client.post(url + "/autoLogin") {
                 contentType(ContentType.Application.Json)
                 setBody(user)
             }

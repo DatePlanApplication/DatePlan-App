@@ -23,6 +23,7 @@ class AutoLoginUser(
 
                 user = UserModel(
                     id = request!!.id,
+                    publicId = request.publicId,
                     nome = request.nome,
                     token = request.token,
                     idRelacionamento = request.idRelacionamento,

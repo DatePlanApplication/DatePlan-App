@@ -21,7 +21,7 @@ open class Api {
         }
 
         install(HttpTimeout) {
-            requestTimeoutMillis = 30000 // 30 segundos
+            requestTimeoutMillis = 100000
         }
     }
 

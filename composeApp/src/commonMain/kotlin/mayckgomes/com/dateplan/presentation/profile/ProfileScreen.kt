@@ -64,8 +64,37 @@ fun ProfileScreen(navController: NavController) {
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
-                    text = "Relacionamento",
+                    text = "Perfil",
                     style = MaterialTheme.typography.titleLarge
+                )
+
+                Spacer(Modifier.height(25.dp))
+
+                Text(
+                    text = "Olá, ${user.nome!!} 👋" ,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+
+                )
+
+                Spacer(Modifier.height(25.dp))
+
+                Text(
+                    text = "ID: ${user.publicId}" ,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+
+                )
+
+                Spacer(Modifier.height(40.dp))
+
+                Text(
+                    text = "Relacionamento",
+                    style = MaterialTheme.typography.titleMedium
                 )
 
                 Spacer(Modifier.height(25.dp))
@@ -73,7 +102,7 @@ fun ProfileScreen(navController: NavController) {
                 Surface(
                     color = MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(2.dp, color = MaterialTheme.colorScheme.onBackground),
+                    border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.onBackground),
                     modifier = Modifier
                         .fillMaxWidth()
                         .fillMaxHeight(0.2f)
@@ -130,20 +159,6 @@ fun ProfileScreen(navController: NavController) {
                     }
 
                 }
-
-                Spacer(Modifier.height(80.dp))
-
-                Text(
-                    text = "Perfil",
-                    style = MaterialTheme.typography.titleLarge
-                )
-
-                Spacer(Modifier.height(25.dp))
-
-                Text(
-                    text = "Olá, ${user.nome!!}" ,
-                    style = MaterialTheme.typography.titleMedium
-                )
 
                 Spacer(Modifier.height(25.dp))
 

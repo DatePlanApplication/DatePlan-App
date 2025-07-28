@@ -67,7 +67,7 @@ class ProfileViewmodel(
 
                 when {
 
-                    relacionamento.idUser1 == user.value.id -> nomeRelacionamentoUpdate(
+                    relacionamento.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
                         relacionamento.nomeUser2
                     )
 
