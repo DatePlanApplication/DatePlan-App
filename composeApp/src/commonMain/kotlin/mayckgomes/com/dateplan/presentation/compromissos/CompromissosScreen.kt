@@ -31,9 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -43,6 +41,7 @@ import androidx.navigation.NavController
 import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.Icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.SimpleDialog
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
@@ -79,6 +78,7 @@ fun Compromissos(
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
     val showTimePicker by viewmodel.showTimePicker.collectAsStateWithLifecycle()
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
+    val showDeleteDialog by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
 
     val resultadoCreate by viewmodel.resultadoCreate.collectAsStateWithLifecycle()
     val resultadoEdit by viewmodel.resultadoEdit.collectAsStateWithLifecycle()
@@ -91,16 +91,27 @@ fun Compromissos(
         }
     }
 
+    val isChange by remember(data, hora, local, titulo, descricao) {
+
+        derivedStateOf {
+            data != viewmodel.datainicialValue.value ||
+            hora != viewmodel.horaInicialValue.value ||
+            local != viewmodel.localInicialValue.value ||
+            titulo != viewmodel.tituloInicialValue.value ||
+            descricao != viewmodel.descricaoInicialValue.value
+
+        }
+    }
 
     LaunchedEffect(Unit){
         if (isEdit) {
 
-            viewmodel.changeIdIcon(actualCompromisso!!.idIcone)
-            viewmodel.dataUpdate(actualCompromisso.data)
-            viewmodel.horaUpdate(actualCompromisso.hora)
-            viewmodel.localUpdate(actualCompromisso.lugar)
-            viewmodel.tituloUpdate(actualCompromisso.titulo)
-            viewmodel.descricaoUpdate(actualCompromisso.descricao)
+            viewmodel.setIconInicialValue(actualCompromisso!!.idIcone)
+            viewmodel.setDataInicialValue(actualCompromisso.data)
+            viewmodel.setHoraInicialValue(actualCompromisso.hora)
+            viewmodel.setlocalInicialValue(actualCompromisso.lugar)
+            viewmodel.settituloInicialValue(actualCompromisso.titulo)
+            viewmodel.setDescricaoInicialValue(actualCompromisso.descricao)
 
         }
     }
@@ -167,10 +178,18 @@ fun Compromissos(
 
                                     onClick = {
 
-                                        viewmodel.editCompromissos(
-                                            actualCompromisso!!.id
-                                        ) {
+                                        if (isChange){
+
+                                            viewmodel.editCompromissos(
+                                                actualCompromisso!!.id
+                                            ) {
+                                                navController.navigateUp()
+                                            }
+
+                                        } else {
+
                                             navController.navigateUp()
+
                                         }
 
                                     },
@@ -190,11 +209,7 @@ fun Compromissos(
                                         .padding(horizontal = 12.dp),
                                     onClick = {
 
-                                        viewmodel.deleteCompromisso(
-                                            idCompromisso = actualCompromisso!!.id
-                                        ){
-                                            navController.navigateUp()
-                                        }
+                                        viewmodel.showDeleteDialogTrue()
 
                                     },
                                     conteinerColor = MaterialTheme.colorScheme.background,
@@ -520,6 +535,28 @@ fun Compromissos(
             }
         )
 
+        if (showDeleteDialog){
+
+            Dialog(
+                textMain = "Tem Certeza que quer excluir esse compromisso?",
+                textDimiss = "Cancelar",
+                textConfirm = "Excluir",
+                onDimissRequest = { viewmodel.showDeleteDialogFalse() },
+                onConfirmRequest = {
+
+                    viewmodel.showDeleteDialogFalse()
+
+                    viewmodel.deleteCompromisso(
+                        idCompromisso = actualCompromisso!!.id
+                    ){
+                        navController.navigateUp()
+                    }
+
+                }
+            )
+
+        }
+
 
         when{
 
@@ -572,10 +609,25 @@ fun Compromissos(
 
             resultadoEdit == CompromissoResult.None -> {}
 
-            resultadoEdit ==CompromissoResult.NotFound -> {
+            resultadoEdit == CompromissoResult.Conflict -> {
 
                 SimpleDialog(
                     textMain = "o relacionamento atual não existe mais",
+                    onConfirmRequest = {
+
+                        viewmodel.changeUserRelacionamento()
+
+                        navController.navigateUp()
+
+                    }
+                )
+
+            }
+
+            resultadoEdit ==CompromissoResult.NotFound -> {
+
+                SimpleDialog(
+                    textMain = "o compromisso atual não existe mais",
                     onConfirmRequest = {
 
                         viewmodel.changeUserRelacionamento()

@@ -23,8 +23,15 @@ class CompromissosViewmodel(
     private val syncUseCase: SyncScreens
 ): ViewModel() {
 
-    val resultadoCreate = createUseCase.resultado
-    val resultadoEdit = editUseCase.resultado
+
+
+    private val _iconInicialValue = MutableStateFlow(0)
+    val iconInicialValue = _iconInicialValue.asStateFlow()
+
+    fun setIconInicialValue(value: Int){
+        _iconInicialValue.value = value
+        _idIcon.value = value
+    }
 
     private val _idIcon = MutableStateFlow(0)
     val idIcon = _idIcon.asStateFlow()
@@ -33,8 +40,18 @@ class CompromissosViewmodel(
         _idIcon.value = id
     }
 
-    
-    
+
+
+    private val _datainicialValue = MutableStateFlow("")
+    val datainicialValue = _datainicialValue.asStateFlow()
+
+    fun setDataInicialValue(value: String){
+
+        _datainicialValue.value = value
+        _data.value = value
+
+    }
+
     private val _data = MutableStateFlow("")
     val data = _data.asStateFlow()
     
@@ -43,7 +60,15 @@ class CompromissosViewmodel(
     }
 
     
-    
+
+    private val _horaInicialValue = MutableStateFlow("")
+    val horaInicialValue = _horaInicialValue.asStateFlow()
+
+    fun setHoraInicialValue(value: String){
+        _horaInicialValue.value = value
+        _hora.value = value
+    }
+
     private val _hora = MutableStateFlow("")
     val hora = _hora.asStateFlow()
     
@@ -52,6 +77,14 @@ class CompromissosViewmodel(
     }
     
 
+
+    private val _localInicialValue = MutableStateFlow("")
+    val localInicialValue = _localInicialValue.asStateFlow()
+
+    fun setlocalInicialValue(value: String){
+        _localInicialValue.value = value
+        _local.value = value
+    }
 
     private val _local = MutableStateFlow("")
     val local = _local.asStateFlow()
@@ -62,6 +95,14 @@ class CompromissosViewmodel(
 
 
 
+    private val _tituloInicialValue = MutableStateFlow("")
+    val tituloInicialValue = _tituloInicialValue.asStateFlow()
+
+    fun settituloInicialValue(value: String){
+        _tituloInicialValue.value = value
+        _titulo.value = value
+    }
+
     private val _titulo = MutableStateFlow("")
     val titulo = _titulo.asStateFlow()
 
@@ -70,6 +111,14 @@ class CompromissosViewmodel(
     }
 
 
+
+    private val _descricaoInicialValue = MutableStateFlow("")
+    val descricaoInicialValue = _descricaoInicialValue.asStateFlow()
+
+    fun setDescricaoInicialValue(value: String){
+        _descricaoInicialValue.value = value
+        _descricao.value = value
+    }
 
     private val _descricao = MutableStateFlow("")
     val descricao = _descricao.asStateFlow()
@@ -117,7 +166,20 @@ class CompromissosViewmodel(
         _showMenu.value = false
     }
 
-    
+
+
+    private val _showDeleteDialog = MutableStateFlow(false)
+    val showDeleteDialog = _showDeleteDialog.asStateFlow()
+
+    fun showDeleteDialogTrue(){
+        _showDeleteDialog.value = true
+    }
+
+    fun showDeleteDialogFalse(){
+        _showDeleteDialog.value = false
+    }
+
+
     
     private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
     val compromisso = _compromisso.asStateFlow()
@@ -135,9 +197,10 @@ class CompromissosViewmodel(
         _isLoading.value = false
     }
 
-    fun isLoadingChange(){
-        _isLoading.value = !_isLoading.value
-    }
+
+
+    val resultadoCreate = createUseCase.resultado
+    val resultadoEdit = editUseCase.resultado
 
 
 
@@ -238,8 +301,5 @@ class CompromissosViewmodel(
         syncUseCase.updateAllTrue()
     }
 
-
-    private val _isValid = MutableStateFlow(!(data.value.isEmpty() || hora.value.isEmpty() || titulo.value.isEmpty() || local.value.isEmpty() || descricao.value.isEmpty()))
-    val isValid = _isValid.asStateFlow()
 
 }
