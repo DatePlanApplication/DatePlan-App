@@ -8,6 +8,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -16,7 +17,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,18 +27,24 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
+import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosScreen
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.utils.BackAction
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     navController: NavController
 ){
+
+    val viewmodel: MainScreenViewmodel = koinViewModel()
+
+    val showPedidoRequest by viewmodel.showPedidoRequest.collectAsStateWithLifecycle()
 
     val user: UserClass = koinInject()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
@@ -58,7 +67,7 @@ fun MainScreen(
                         if (pages.currentPage == 1 && user.actualUser.value.idRelacionamento == null){
 
                             IconButton(
-                                onClick = {}
+                                onClick = {viewmodel.showPedidoRequestTrue()}
                             ) {
 
                                 Icon(
@@ -157,6 +166,27 @@ fun MainScreen(
         }
 
         BackAction()
+
+        if (showPedidoRequest){
+
+            ModalBottomSheet(
+                containerColor = MaterialTheme.colorScheme.background,
+                onDismissRequest = {
+                    viewmodel.showPedidoRequestFalse()
+                }
+            ){
+
+                EnviarPedidosScreen(
+                    onDimiss = {
+                        viewmodel.showPedidoRequestFalse()
+                    }
+                )
+
+
+            }
+
+        }
+
     }
 
 }

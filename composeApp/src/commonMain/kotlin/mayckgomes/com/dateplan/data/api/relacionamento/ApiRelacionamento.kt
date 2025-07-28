@@ -36,7 +36,7 @@ class ApiRelacionamento: Api() {
             }
 
             url {
-                parameters.append("idRelacionamento",idRelacionamento.toString())
+                parameters.append("id",idRelacionamento.toString())
             }
         }
 

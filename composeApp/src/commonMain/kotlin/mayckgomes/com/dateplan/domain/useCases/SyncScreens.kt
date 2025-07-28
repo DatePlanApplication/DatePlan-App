@@ -9,10 +9,7 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 
-class SyncScreens(
-    private val homeViewmodel: HomeViewmodel,
-    private val profileViewmodel: ProfileViewmodel
-) {
+class SyncScreens {
 
     private val _updateHome = MutableStateFlow(false)
     val updateHome = _updateHome.asStateFlow()

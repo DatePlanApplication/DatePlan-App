@@ -269,9 +269,11 @@ fun Compromissos(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(top = 40.dp, start = 24.dp, end = 24.dp)
+                    .padding(horizontal = 24.dp)
                     .verticalScroll(rememberScrollState())
             ){
+
+                Spacer(Modifier.size(40.dp))
 
                 Text(
                     text = if (isEdit) "Editar Compromisso" else "Criar Compromisso",

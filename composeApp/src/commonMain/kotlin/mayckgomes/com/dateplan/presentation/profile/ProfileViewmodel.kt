@@ -7,14 +7,42 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
 
 class ProfileViewmodel(
     private val userClass: UserClass,
+    private val relacionamentoUseCase: DeleteRelacionamento,
     private val api: ApiRelacionamento
 ): ViewModel() {
 
     val user = userClass.actualUser
+
+
+
+    private val _showDeleteMenu = MutableStateFlow(false)
+    val showDeleteMenu = _showDeleteMenu.asStateFlow()
+
+    fun showDeleteMenuTrue(){
+        _showDeleteMenu.value = true
+    }
+
+    fun showDeleteMenuFalse(){
+        _showDeleteMenu.value = false
+    }
+
+
+
+    private val _showDeleteDialog = MutableStateFlow(false)
+    val showDeleteDialog = _showDeleteDialog.asStateFlow()
+
+    fun showDeleteDialogTrue(){
+        _showDeleteDialog.value = true
+    }
+
+    fun showDeleteDialogFalse(){
+        _showDeleteDialog.value = false
+    }
 
 
 
@@ -80,6 +108,27 @@ class ProfileViewmodel(
         }
 
     }
+
+
+
+    fun deleteRelacionamento(){
+
+        viewModelScope.launch {
+
+            isLoadingTrue()
+
+            relacionamentoUseCase.deleteRelacionamento()
+
+            userClass.changeRelacionamentoState()
+
+            isLoadingFalse()
+
+        }
+
+
+    }
+
+
 
     suspend fun logout(){
 

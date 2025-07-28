@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,6 +33,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
@@ -46,9 +49,13 @@ fun ProfileScreen(navController: NavController) {
     val viewModel: ProfileViewmodel = koinViewModel()
 
     val user by viewModel.user.collectAsStateWithLifecycle()
-    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+
     val nomeRelacionamento by viewModel.nomeRelacionamento.collectAsStateWithLifecycle()
 
+    val showDeleteDialog by viewModel.showDeleteDialog.collectAsStateWithLifecycle()
+    val showDeleteMenu by viewModel.showDeleteMenu.collectAsStateWithLifecycle()
+
+    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val loadingIndicator by viewModel.loadingIndicator.collectAsStateWithLifecycle()
 
     AppTheme {
@@ -159,7 +166,7 @@ fun ProfileScreen(navController: NavController) {
                                     color = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.clickable {
 
-
+                                        viewModel.showDeleteMenuTrue()
 
                                     }
                                 )
@@ -226,6 +233,21 @@ fun ProfileScreen(navController: NavController) {
                 )
 
             }
+
+        }
+
+        if (showDeleteDialog){
+
+            Dialog(
+                textMain = "Deseja Acabar com o relacionamento?",
+                textDimiss = "Não",
+                textConfirm = "Sim",
+                onDimissRequest = { viewModel.showDeleteDialogFalse() },
+                onConfirmRequest = {
+                    viewModel.showDeleteDialogFalse()
+                    viewModel.deleteRelacionamento()
+                }
+            )
 
         }
 

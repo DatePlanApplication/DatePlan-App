@@ -1,0 +1,148 @@
+package mayckgomes.com.dateplan.presentation.enviarPedidos
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.domain.models.pedidos.PedidoRequestResult
+import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun EnviarPedidosScreen(
+    onDimiss: () -> Unit
+) {
+
+    val viewmodel: EnviarPedidosViewmodel = koinViewModel()
+
+    val id by viewmodel.id.collectAsStateWithLifecycle()
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
+
+    AppTheme{
+
+        if (isLoading){
+
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ){
+                CircularProgressIndicator()
+            }
+
+        } else {
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp)
+            ) {
+
+                Text(
+                    text = "Enviar um convite",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(25.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    Text(
+                        text = "ID do usuario",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Spacer(Modifier.size(25.dp))
+
+                    StyledTextfield(
+                        value = id,
+                        onValueChange = {viewmodel.idUpdate(it.uppercase())},
+                        label = "Insira o ID"
+                    )
+
+
+                }
+
+                when{
+
+                    resultado == PedidoRequestResult.None -> {}
+
+                    resultado == PedidoRequestResult.Sucess -> {
+                        onDimiss()
+                        viewmodel.clearResults()
+                    }
+
+                    resultado == PedidoRequestResult.Fail -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = "Ocorreu um erro, Tente novamente mais tarde.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(Modifier.size(12.dp))
+                    }
+
+                    resultado == PedidoRequestResult.Conflict -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = "Este usuario ja está em um relacionamento.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(Modifier.size(12.dp))
+
+                    }
+                }
+
+                Spacer(Modifier.size(25.dp))
+
+                StyledButton(
+                    onClick = {
+
+                        viewmodel.enviarPedido()
+
+                    },
+                    conteinerColor = MaterialTheme.colorScheme.primary
+                ){
+                    Text(
+                        text = "Enviar pedido",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.background
+                    )
+                }
+
+            }
+
+        }
+
+
+    }
+
+}

@@ -4,6 +4,7 @@ package mayckgomes.com.dateplan.di
 import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
@@ -15,11 +16,14 @@ import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
+import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
+import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
@@ -37,8 +41,8 @@ val commonModules = module {
     viewModel { SplashViewmodel(get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
-    viewModel { HomeViewmodel(get(),get(), get()) }
-    viewModel { ProfileViewmodel(get(),get()) }
+    viewModel { HomeViewmodel(get(),get(), get(), get()) }
+    viewModel { ProfileViewmodel(get(),get(), get()) }
     viewModel { CompromissosViewmodel(
         get(),
         get(),
@@ -46,6 +50,8 @@ val commonModules = module {
         get(),
         get()
     ) }
+    viewModel { EnviarPedidosViewmodel(get()) }
+    viewModel { MainScreenViewmodel() }
 
     single { UserClass(get()) }
 
@@ -54,7 +60,7 @@ val commonModules = module {
     single { LoginUser(get(),get()) }
     single { RegisterUser(get(),get()) }
     single { AutoLoginUser(get(),get()) }
-    single { SyncScreens(get(), get()) }
+    single { SyncScreens() }
     single { SaveCompromisso() }
     single { GetCompromissos(get()) }
     single { CreateCompromissos(get()) }
@@ -62,12 +68,14 @@ val commonModules = module {
     single { DeleteCompromissos(get()) }
     single { DeleteRelacionamento(get(), get()) }
     single { VerifyRelacionamento(get()) }
+    single { RequestPedido(get(), get()) }
 
     single { ApiLoginUser() }
     single { ApiRegisterUser() }
     single { ApiAutoLogin() }
     single { ApiCompromissos() }
     single { ApiRelacionamento() }
+    single { ApiPedidos() }
 
 }
 

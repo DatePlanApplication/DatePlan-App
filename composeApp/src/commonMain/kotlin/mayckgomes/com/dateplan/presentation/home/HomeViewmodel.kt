@@ -6,9 +6,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
-import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
@@ -16,7 +15,8 @@ import mayckgomes.com.dateplan.user.UserClass
 class HomeViewmodel(
     private val user: UserClass,
     private val compromissosUseCase: GetCompromissos,
-    private val relacionamentoUseCase: VerifyRelacionamento
+    private val relacionamentoUseCase: VerifyRelacionamento,
+    private val syncScreens: SyncScreens
 ): ViewModel() {
 
     private val _compromissosList = MutableStateFlow<List<CompromissoResponse>?>(emptyList())

@@ -1,0 +1,20 @@
+package mayckgomes.com.dateplan.presentation.main
+
+import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+class MainScreenViewmodel: ViewModel() {
+
+    private val _showPedidoRequest = MutableStateFlow(false)
+    val showPedidoRequest = _showPedidoRequest.asStateFlow()
+
+    fun showPedidoRequestTrue(){
+        _showPedidoRequest.value = true
+    }
+
+    fun showPedidoRequestFalse(){
+        _showPedidoRequest.value = false
+    }
+
+}
