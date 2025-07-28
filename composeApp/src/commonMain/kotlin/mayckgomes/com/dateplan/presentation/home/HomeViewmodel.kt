@@ -7,12 +7,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
+import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
 
 class HomeViewmodel(
     private val user: UserClass,
-    private val api: ApiCompromissos
+    private val compromissosUseCase: GetCompromissos,
+    private val relacionamentoUseCase: VerifyRelacionamento
 ): ViewModel() {
 
     private val _compromissosList = MutableStateFlow<List<CompromissoResponse>?>(emptyList())
@@ -61,7 +65,7 @@ class HomeViewmodel(
 
 
 
-    fun loadCompromissos(){
+    fun startLoadCompromissos(){
 
         viewModelScope.launch {
 
@@ -77,7 +81,53 @@ class HomeViewmodel(
 
             } else {
 
-                changeList(api.getCompromissos(user.actualUser.value.idRelacionamento!!,user.actualUser.value.token!!))
+                changeList(compromissosUseCase.getCompromissos(user.actualUser.value.idRelacionamento!!,user.actualUser.value.token!!))
+
+                if (compromissosList.value!!.isEmpty()){
+
+                    setResultNoCompromisso()
+
+                } else {
+
+                    setResultHaveCompromisso()
+
+                }
+
+            }
+
+
+            isLoadingFalse()
+
+
+        }
+
+    }
+
+
+
+    fun loadCompromissos(){
+
+        viewModelScope.launch {
+
+            loadingIndicatorTrue()
+
+            isLoadingTrue()
+
+            setResultNone()
+
+            val relacionamento = relacionamentoUseCase.verifyRelacionamento(user.actualUser.value.id!!,user.actualUser.value.token!!)
+
+            if (relacionamento == null){
+
+                user.changeRelacionamentoState(relacionamento)
+
+                setResultNoRelacionamento()
+
+            } else {
+
+                user.changeRelacionamentoState(relacionamento)
+
+                changeList(compromissosUseCase.getCompromissos(user.actualUser.value.idRelacionamento!!,user.actualUser.value.token!!))
 
                 if (compromissosList.value!!.isEmpty()){
 
@@ -103,7 +153,7 @@ class HomeViewmodel(
 
     init {
 
-        loadCompromissos()
+        startLoadCompromissos()
 
     }
 

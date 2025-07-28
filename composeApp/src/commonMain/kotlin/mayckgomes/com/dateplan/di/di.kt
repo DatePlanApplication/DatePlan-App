@@ -13,8 +13,10 @@ import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
+import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.RelacionamentoUseCase
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
@@ -35,7 +37,7 @@ val commonModules = module {
     viewModel { SplashViewmodel(get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
-    viewModel { HomeViewmodel(get(),get()) }
+    viewModel { HomeViewmodel(get(),get(), get()) }
     viewModel { ProfileViewmodel(get(),get()) }
     viewModel { CompromissosViewmodel(
         get(),
@@ -54,10 +56,12 @@ val commonModules = module {
     single { AutoLoginUser(get(),get()) }
     single { SyncScreens(get(), get()) }
     single { SaveCompromisso() }
+    single { GetCompromissos(get()) }
     single { CreateCompromissos(get()) }
     single { EditCompromissos(get()) }
     single { DeleteCompromissos(get()) }
-    single { RelacionamentoUseCase(get(), get()) }
+    single { DeleteRelacionamento(get(), get()) }
+    single { VerifyRelacionamento(get()) }
 
     single { ApiLoginUser() }
     single { ApiRegisterUser() }

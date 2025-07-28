@@ -42,4 +42,21 @@ class ApiRelacionamento: Api() {
 
     }
 
+    suspend fun verifyRelacionamento(idUser: Int, token: String): String {
+
+        return client.get(url+"/userRelacionamento"){
+            headers {
+
+                append(HttpHeaders.Authorization, "Bearer $token")
+
+            }
+
+            url {
+                parameters.append("idUser",idUser.toString())
+            }
+
+        }
+            .body<String>()
+
+    }
 }
