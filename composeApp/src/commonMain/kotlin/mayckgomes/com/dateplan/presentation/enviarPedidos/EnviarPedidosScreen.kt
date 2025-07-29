@@ -56,7 +56,7 @@ fun EnviarPedidosScreen(
 
                 Text(
                     text = "Enviar um convite",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
 

@@ -15,9 +15,10 @@ import mayckgomes.com.dateplan.user.UserClass
 class HomeViewmodel(
     private val user: UserClass,
     private val compromissosUseCase: GetCompromissos,
-    private val relacionamentoUseCase: VerifyRelacionamento,
-    private val syncScreens: SyncScreens
+    private val relacionamentoUseCase: VerifyRelacionamento
 ): ViewModel() {
+
+
 
     private val _compromissosList = MutableStateFlow<List<CompromissoResponse>?>(emptyList())
     val compromissosList = _compromissosList.asStateFlow()

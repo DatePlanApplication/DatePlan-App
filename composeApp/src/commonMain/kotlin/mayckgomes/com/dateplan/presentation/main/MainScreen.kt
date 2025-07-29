@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
+import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosScreen
 import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosScreen
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
@@ -45,6 +46,7 @@ fun MainScreen(
     val viewmodel: MainScreenViewmodel = koinViewModel()
 
     val showPedidoRequest by viewmodel.showPedidoRequest.collectAsStateWithLifecycle()
+    val showPedidoList by viewmodel.showPedidoList.collectAsStateWithLifecycle()
 
     val user: UserClass = koinInject()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
@@ -79,7 +81,7 @@ fun MainScreen(
                             }
 
                             IconButton(
-                                onClick = {}
+                                onClick = {viewmodel.showPedidoListTrue()}
                             ) {
 
                                 Icon(
@@ -182,6 +184,21 @@ fun MainScreen(
                     }
                 )
 
+
+            }
+
+        }
+
+        if (showPedidoList){
+
+            ModalBottomSheet(
+                containerColor = MaterialTheme.colorScheme.background,
+                onDismissRequest = {viewmodel.showPedidoListFalse()}
+            ){
+
+                AceitarPedidosScreen(
+                    onDimiss = { viewmodel.showPedidoListFalse() }
+                )
 
             }
 

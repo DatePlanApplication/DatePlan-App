@@ -3,6 +3,7 @@ package mayckgomes.com.dateplan.components.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.accept
 import dateplan.composeapp.generated.resources.add
 import dateplan.composeapp.generated.resources.arrow_left
 import dateplan.composeapp.generated.resources.arrow_right
@@ -11,6 +12,8 @@ import dateplan.composeapp.generated.resources.build
 import dateplan.composeapp.generated.resources.cake
 import dateplan.composeapp.generated.resources.cine
 import dateplan.composeapp.generated.resources.arrow_down
+import dateplan.composeapp.generated.resources.copy
+import dateplan.composeapp.generated.resources.decline
 import dateplan.composeapp.generated.resources.eye
 import dateplan.composeapp.generated.resources.fitness
 import dateplan.composeapp.generated.resources.flight
@@ -19,10 +22,11 @@ import dateplan.composeapp.generated.resources.health
 import dateplan.composeapp.generated.resources.heart_icon
 import dateplan.composeapp.generated.resources.job
 import dateplan.composeapp.generated.resources.mail
-import dateplan.composeapp.generated.resources.menu
 import dateplan.composeapp.generated.resources.party
 import dateplan.composeapp.generated.resources.person
+import dateplan.composeapp.generated.resources.refresh
 import dateplan.composeapp.generated.resources.restaurant
+import dateplan.composeapp.generated.resources.send
 import dateplan.composeapp.generated.resources.shopping
 import dateplan.composeapp.generated.resources.warning
 import org.jetbrains.compose.resources.vectorResource
@@ -52,6 +56,21 @@ object Icons {
 
     val Menu: ImageVector
         @Composable get() = vectorResource(Res.drawable.mail)
+
+    val Refresh: ImageVector
+        @Composable get()= vectorResource(Res.drawable.refresh)
+
+    val Accept: ImageVector
+        @Composable get()= vectorResource(Res.drawable.accept)
+
+    val Decline: ImageVector
+        @Composable get()= vectorResource(Res.drawable.decline)
+
+    val Copy: ImageVector
+        @Composable get()= vectorResource(Res.drawable.copy)
+
+    val Send: ImageVector
+        @Composable get()= vectorResource(Res.drawable.send)
 
     val Warning: ImageVector
         @Composable get() = vectorResource(Res.drawable.warning)

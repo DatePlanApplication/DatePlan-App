@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
 
@@ -17,6 +18,19 @@ class ProfileViewmodel(
 ): ViewModel() {
 
     val user = userClass.actualUser
+
+
+
+    private val _needCopy = MutableStateFlow(false)
+    val needCopy = _needCopy.asStateFlow()
+
+    fun needCopyTrue(){
+        _needCopy.value = true
+    }
+
+    fun needCopyFalse(){
+        _needCopy.value = false
+    }
 
 
 

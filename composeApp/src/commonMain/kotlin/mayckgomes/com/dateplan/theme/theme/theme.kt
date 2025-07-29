@@ -15,8 +15,8 @@ fun AppTheme(content: @Composable () -> Unit){
         background = Color(0xFFF0F0F0),
         onBackground = Color(0xFFF0F0F0F),
         primary = Color(0xFFFF0000),
+        surface = Color(0xFFD9D9D9),
         onSurface = Color(0xFF848484),
-        surface = Color(0xFF848484),
     )
 
     val darkColors = darkColorScheme(

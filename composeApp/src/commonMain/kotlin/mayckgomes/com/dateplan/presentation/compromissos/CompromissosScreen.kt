@@ -94,6 +94,7 @@ fun Compromissos(
     val isChange by remember(data, hora, local, titulo, descricao) {
 
         derivedStateOf {
+            idIcone != viewmodel.iconInicialValue.value ||
             data != viewmodel.datainicialValue.value ||
             hora != viewmodel.horaInicialValue.value ||
             local != viewmodel.localInicialValue.value ||

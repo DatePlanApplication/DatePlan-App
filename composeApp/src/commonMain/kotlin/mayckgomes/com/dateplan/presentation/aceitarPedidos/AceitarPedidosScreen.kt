@@ -1,0 +1,126 @@
+package mayckgomes.com.dateplan.presentation.aceitarPedidos
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusModifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.pedidoListItem.PedidoListItem
+import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.jetbrains.compose.resources.vectorResource
+import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun AceitarPedidosScreen(
+    onDimiss: () -> Unit
+) {
+
+    val syncScreens: SyncScreens = koinInject()
+
+    val viewmodel: AceitarPedidosViewmodel = koinViewModel()
+
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val list by viewmodel.list.collectAsStateWithLifecycle()
+
+    AppTheme {
+
+        if (isLoading){
+
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ){
+                CircularProgressIndicator()
+            }
+
+        } else {
+
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+            ){
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ){
+                    Text(
+                        text = "Pedidos Recebidos",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    IconButton(onClick = {
+                        viewmodel.pegarPedidos()
+                    }){
+                        Icon(
+                            imageVector = Icons.Refresh,
+                            contentDescription = "Refresh",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+
+                Spacer(Modifier.size(45.dp))
+
+                if (list.isEmpty()){
+
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ){
+                        Text(
+                            text = "Você ainda não tem pedidos",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                } else {
+
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+
+                        items(list){
+
+                            PedidoListItem(
+                                pedido = it,
+                                onConfirm = {
+                                    viewmodel.aceitarPedido(it.id)
+                                    syncScreens.updateAllTrue()
+                                    onDimiss()
+                                },
+                                onDecline = {viewmodel.recusarPedido(it.id)}
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

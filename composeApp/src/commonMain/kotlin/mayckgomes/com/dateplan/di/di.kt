@@ -16,9 +16,13 @@ import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
+import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
+import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
 import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
+import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
 import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
@@ -41,7 +45,7 @@ val commonModules = module {
     viewModel { SplashViewmodel(get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
-    viewModel { HomeViewmodel(get(),get(), get(), get()) }
+    viewModel { HomeViewmodel(get(),get(), get()) }
     viewModel { ProfileViewmodel(get(),get(), get()) }
     viewModel { CompromissosViewmodel(
         get(),
@@ -52,6 +56,7 @@ val commonModules = module {
     ) }
     viewModel { EnviarPedidosViewmodel(get()) }
     viewModel { MainScreenViewmodel() }
+    viewModel { AceitarPedidosViewmodel(get(),get(),get()) }
 
     single { UserClass(get()) }
 
@@ -60,15 +65,23 @@ val commonModules = module {
     single { LoginUser(get(),get()) }
     single { RegisterUser(get(),get()) }
     single { AutoLoginUser(get(),get()) }
+
     single { SyncScreens() }
+
     single { SaveCompromisso() }
     single { GetCompromissos(get()) }
     single { CreateCompromissos(get()) }
     single { EditCompromissos(get()) }
     single { DeleteCompromissos(get()) }
+
     single { DeleteRelacionamento(get(), get()) }
     single { VerifyRelacionamento(get()) }
+
     single { RequestPedido(get(), get()) }
+    single { GetPedidos(get(),get()) }
+    single { AcceptPedido(get(),get()) }
+    single { DeclinePedido(get(),get()) }
+
 
     single { ApiLoginUser() }
     single { ApiRegisterUser() }

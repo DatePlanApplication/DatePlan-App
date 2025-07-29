@@ -6,7 +6,7 @@ import mayckgomes.com.dateplan.user.UserClass
 
 class RequestPedido(
     private val api: ApiPedidos,
-    private val user: UserClass
+    private val userClass: UserClass
 ) {
 
     val resultado = api.resultado
@@ -17,8 +17,8 @@ class RequestPedido(
 
         return api.enviarPedido(
             pedido = PedidoRequest(
-                idRemetente = user.actualUser.value.publicId!!,
-                nomeRemetente = user.actualUser.value.nome!!,
+                idRemetente = userClass.actualUser.value.publicId!!,
+                nomeRemetente = userClass.actualUser.value.nome!!,
                 idDestino = idDestino
             ))
 

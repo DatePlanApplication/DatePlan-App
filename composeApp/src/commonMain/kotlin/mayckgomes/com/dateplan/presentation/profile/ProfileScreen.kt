@@ -17,6 +17,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -33,13 +35,17 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.navgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.CopyFun
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,6 +53,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ProfileScreen(navController: NavController) {
 
     val viewModel: ProfileViewmodel = koinViewModel()
+    val syncScreens: SyncScreens = koinInject()
 
     val user by viewModel.user.collectAsStateWithLifecycle()
 
@@ -57,6 +64,15 @@ fun ProfileScreen(navController: NavController) {
 
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val loadingIndicator by viewModel.loadingIndicator.collectAsStateWithLifecycle()
+    val needSync by syncScreens.updateProfile.collectAsStateWithLifecycle()
+    val needCopy by viewModel.needCopy.collectAsStateWithLifecycle()
+
+    if (needSync){
+
+        viewModel.getRelacionamentoName()
+        syncScreens.updateProfileFalse()
+
+    }
 
     AppTheme {
 
@@ -89,14 +105,33 @@ fun ProfileScreen(navController: NavController) {
 
                 Spacer(Modifier.height(25.dp))
 
-                Text(
-                    text = "ID: ${user.publicId}" ,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ){
+                    Text(
+                        text = "ID: ${user.publicId}",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
 
-                )
+
+                    IconButton(
+                        onClick = {
+                            viewModel.needCopyTrue()
+                        }
+                    ) {
+
+                        Icon(
+                            imageVector = Icons.Copy,
+                            contentDescription = "copy Id",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+
+                    }
+
+                }
 
                 Spacer(Modifier.height(40.dp))
 
@@ -175,6 +210,29 @@ fun ProfileScreen(navController: NavController) {
 
                         }
 
+                        DropdownMenu(
+                            expanded = showDeleteMenu,
+                            onDismissRequest = {viewModel.showDeleteMenuFalse()}
+                        ){
+
+                            DropdownMenuItem(
+                                text = {
+
+                                    Text(
+                                        text = "Acabar Relacionamento"
+                                    )
+
+                                },
+                                onClick = {
+
+                                    viewModel.showDeleteMenuFalse()
+                                    viewModel.showDeleteDialogTrue()
+
+                                }
+                            )
+
+                        }
+
                     }
 
                 }
@@ -246,8 +304,17 @@ fun ProfileScreen(navController: NavController) {
                 onConfirmRequest = {
                     viewModel.showDeleteDialogFalse()
                     viewModel.deleteRelacionamento()
+                    syncScreens.updateHomeTrue()
                 }
             )
+
+        }
+
+        if (needCopy){
+
+            CopyFun(user.publicId!!)
+
+            viewModel.needCopyFalse()
 
         }
 

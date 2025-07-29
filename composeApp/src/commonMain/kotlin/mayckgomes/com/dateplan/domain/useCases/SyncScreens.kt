@@ -1,15 +1,10 @@
 package mayckgomes.com.dateplan.domain.useCases
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
-import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 
 class SyncScreens {
+
 
     private val _updateHome = MutableStateFlow(false)
     val updateHome = _updateHome.asStateFlow()
@@ -36,15 +31,9 @@ class SyncScreens {
     }
 
 
-    private val _updateAll = MutableStateFlow(false)
-    val updateAll = _updateAll.asStateFlow()
-
     fun updateAllTrue(){
-        _updateAll.value = true
-    }
-
-    fun updateAllFalse(){
-        _updateAll.value = false
+        _updateProfile.value = true
+        _updateHome.value = true
     }
 
 

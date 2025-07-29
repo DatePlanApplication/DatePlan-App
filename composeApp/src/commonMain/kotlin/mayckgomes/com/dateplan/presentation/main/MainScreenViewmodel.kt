@@ -17,4 +17,16 @@ class MainScreenViewmodel: ViewModel() {
         _showPedidoRequest.value = false
     }
 
+    private val _showPedidoList = MutableStateFlow(false)
+    val showPedidoList = _showPedidoList.asStateFlow()
+
+    fun showPedidoListTrue(){
+        _showPedidoList.value = true
+    }
+
+    fun showPedidoListFalse(){
+        _showPedidoList.value = false
+    }
+
+
 }
