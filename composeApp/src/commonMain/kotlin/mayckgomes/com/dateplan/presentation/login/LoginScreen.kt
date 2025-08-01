@@ -44,7 +44,6 @@ import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
-@Preview
 @Composable
 fun LoginScreen(
     cadastro: () -> Unit,
@@ -59,7 +58,7 @@ fun LoginScreen(
 
     val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
 
-    //neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
+    //neste caso usa-se remember pois, se usado o stateFlow, haverá problemas de sincronização
     var isValid by remember { mutableStateOf(true) }
     var isEmpty by remember { mutableStateOf(false) }
 

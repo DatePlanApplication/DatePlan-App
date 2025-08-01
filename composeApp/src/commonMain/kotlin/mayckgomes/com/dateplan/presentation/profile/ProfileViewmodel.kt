@@ -6,8 +6,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
 
@@ -15,7 +15,7 @@ class ProfileViewmodel(
     private val userClass: UserClass,
     private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoUseCase: DeleteRelacionamento,
-    private val api: ApiRelacionamento
+    private val getRelacionamento: GetRelacionamento
 ): ViewModel() {
 
     val user = userClass.actualUser
@@ -114,7 +114,7 @@ class ProfileViewmodel(
                 userClass.changeRelacionamentoState(verifyRelacionamento)
 
                 val relacionamento =
-                    api.getRelacionamento(user.value.idRelacionamento!!, user.value.token!!)
+                    getRelacionamento.getRelacionamento()
 
                 when {
 
@@ -142,7 +142,7 @@ class ProfileViewmodel(
                 isLoadingTrue()
 
                 val relacionamento =
-                    api.getRelacionamento(user.value.idRelacionamento!!, user.value.token!!)
+                    getRelacionamento.getRelacionamento()
 
                 when {
 

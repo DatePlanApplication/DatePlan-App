@@ -46,7 +46,6 @@ fun MainScreen(
     val showPedidoRequest by viewmodel.showPedidoRequest.collectAsStateWithLifecycle()
     val showPedidoList by viewmodel.showPedidoList.collectAsStateWithLifecycle()
 
-
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
 
@@ -151,15 +150,15 @@ fun MainScreen(
                 userScrollEnabled = false
             ) {
 
-                when {
+                when (pages.currentPage) {
 
-                    pages.currentPage == 0 -> HomeScreen(
-                        navController = navController
-                    )
-                    pages.currentPage == 1 -> ProfileScreen(
+                    0 -> HomeScreen(
                         navController = navController
                     )
 
+                    1 -> ProfileScreen(
+                        navController = navController
+                    )
                 }
 
             }
@@ -176,14 +175,7 @@ fun MainScreen(
                     viewmodel.showPedidoRequestFalse()
                 }
             ){
-
-                EnviarPedidosScreen(
-                    onDimiss = {
-                        viewmodel.showPedidoRequestFalse()
-                    }
-                )
-
-
+                EnviarPedidosScreen()
             }
 
         }

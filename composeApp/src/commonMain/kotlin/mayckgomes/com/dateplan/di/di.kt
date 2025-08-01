@@ -1,6 +1,5 @@
 package mayckgomes.com.dateplan.di
 
-
 import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
@@ -21,6 +20,7 @@ import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
 import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
@@ -41,6 +41,7 @@ import org.koin.dsl.module
 expect val platafromModules: Module
 
 val commonModules = module {
+
 
     viewModel { SplashViewmodel(get(), get()) }
     viewModel { RegisterViewmodel(get()) }
@@ -76,6 +77,7 @@ val commonModules = module {
 
     single { DeleteRelacionamento(get(), get()) }
     single { VerifyRelacionamento(get()) }
+    single { GetRelacionamento(get(),get()) }
 
     single { RequestPedido(get(), get()) }
     single { GetPedidos(get(),get()) }

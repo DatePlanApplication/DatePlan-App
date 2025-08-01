@@ -343,12 +343,12 @@ fun Compromissos(
                                 onDismissRequest = {viewmodel.showMenuFalse()}
                             ){
 
-                                getCompromissosListIcons().forEachIndexed { index, Icon ->
+                                getCompromissosListIcons().forEachIndexed { index, icon ->
 
                                     DropdownMenuItem(
                                         text = {
                                             Icon(
-                                                imageVector = Icon,
+                                                imageVector = icon,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.primary
                                             )
@@ -566,7 +566,7 @@ fun Compromissos(
 
             resultadoCreate == CompromissoResult.None -> {}
 
-            resultadoCreate ==CompromissoResult.NotFound -> {
+            resultadoCreate == CompromissoResult.NotFound -> {
 
                 SimpleDialog(
                     textMain = "o compromisso atual não existe mais",

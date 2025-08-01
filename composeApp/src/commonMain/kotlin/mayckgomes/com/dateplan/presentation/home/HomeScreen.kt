@@ -41,15 +41,12 @@ fun HomeScreen(navController: NavController) {
 
     val viewmodel: HomeViewmodel = koinViewModel()
 
-    val user by viewmodel.user.collectAsStateWithLifecycle()
-
     val saveCompromisso: SaveCompromisso = koinInject()
     val syncScreens: SyncScreens = koinInject()
 
+    val user by viewmodel.user.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
-
     val needRefresh by syncScreens.updateHome.collectAsStateWithLifecycle()
-
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
     val compromissosList by viewmodel.compromissosList.collectAsStateWithLifecycle()
