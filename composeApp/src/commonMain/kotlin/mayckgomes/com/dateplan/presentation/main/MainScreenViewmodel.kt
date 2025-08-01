@@ -3,8 +3,13 @@ package mayckgomes.com.dateplan.presentation.main
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import mayckgomes.com.dateplan.user.UserClass
 
-class MainScreenViewmodel: ViewModel() {
+class MainScreenViewmodel(
+    private val userClass: UserClass
+): ViewModel() {
+
+    val user = userClass.actualUser
 
     private val _showPedidoRequest = MutableStateFlow(false)
     val showPedidoRequest = _showPedidoRequest.asStateFlow()

@@ -7,16 +7,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
 
 class HomeViewmodel(
-    private val user: UserClass,
+    private val userClass: UserClass,
     private val compromissosUseCase: GetCompromissos,
     private val relacionamentoUseCase: VerifyRelacionamento
 ): ViewModel() {
+
+
+    val user = userClass.actualUser
 
 
 
@@ -76,13 +78,13 @@ class HomeViewmodel(
 
             setResultNone()
 
-            if (user.actualUser.value.idRelacionamento == null || compromissosList.value == null){
+            if (userClass.actualUser.value.idRelacionamento == null || compromissosList.value == null){
 
                 setResultNoRelacionamento()
 
             } else {
 
-                changeList(compromissosUseCase.getCompromissos(user.actualUser.value.idRelacionamento!!,user.actualUser.value.token!!))
+                changeList(compromissosUseCase.getCompromissos(userClass.actualUser.value.idRelacionamento!!,userClass.actualUser.value.token!!))
 
                 if (compromissosList.value!!.isEmpty()){
 
@@ -116,19 +118,19 @@ class HomeViewmodel(
 
             setResultNone()
 
-            val relacionamento = relacionamentoUseCase.verifyRelacionamento(user.actualUser.value.id!!,user.actualUser.value.token!!)
+            val relacionamento = relacionamentoUseCase.verifyRelacionamento(userClass.actualUser.value.id!!,userClass.actualUser.value.token!!)
 
             if (relacionamento == null){
 
-                user.changeRelacionamentoState(relacionamento)
+                userClass.changeRelacionamentoState(relacionamento)
 
                 setResultNoRelacionamento()
 
             } else {
 
-                user.changeRelacionamentoState(relacionamento)
+                userClass.changeRelacionamentoState(relacionamento)
 
-                changeList(compromissosUseCase.getCompromissos(user.actualUser.value.idRelacionamento!!,user.actualUser.value.token!!))
+                changeList(compromissosUseCase.getCompromissos(userClass.actualUser.value.idRelacionamento!!,userClass.actualUser.value.token!!))
 
                 if (compromissosList.value!!.isEmpty()){
 

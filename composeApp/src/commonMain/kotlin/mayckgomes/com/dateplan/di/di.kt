@@ -46,7 +46,7 @@ val commonModules = module {
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
     viewModel { HomeViewmodel(get(),get(), get()) }
-    viewModel { ProfileViewmodel(get(),get(), get()) }
+    viewModel { ProfileViewmodel(get(),get(), get(), get()) }
     viewModel { CompromissosViewmodel(
         get(),
         get(),
@@ -55,7 +55,7 @@ val commonModules = module {
         get()
     ) }
     viewModel { EnviarPedidosViewmodel(get()) }
-    viewModel { MainScreenViewmodel() }
+    viewModel { MainScreenViewmodel(get()) }
     viewModel { AceitarPedidosViewmodel(get(),get(),get()) }
 
     single { UserClass(get()) }
@@ -79,7 +79,7 @@ val commonModules = module {
 
     single { RequestPedido(get(), get()) }
     single { GetPedidos(get(),get()) }
-    single { AcceptPedido(get(),get()) }
+    single { AcceptPedido(get(),get(),get()) }
     single { DeclinePedido(get(),get()) }
 
 

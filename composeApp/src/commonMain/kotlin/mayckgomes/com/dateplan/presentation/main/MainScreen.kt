@@ -32,9 +32,7 @@ import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosScreen
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.utils.BackAction
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,7 +46,8 @@ fun MainScreen(
     val showPedidoRequest by viewmodel.showPedidoRequest.collectAsStateWithLifecycle()
     val showPedidoList by viewmodel.showPedidoList.collectAsStateWithLifecycle()
 
-    val user: UserClass = koinInject()
+
+    val user by viewmodel.user.collectAsStateWithLifecycle()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
 
     AppTheme {
@@ -66,7 +65,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage == 1 && user.actualUser.value.idRelacionamento == null){
+                        if (pages.currentPage == 1 && user.idRelacionamento == null){
 
                             IconButton(
                                 onClick = {viewmodel.showPedidoRequestTrue()}

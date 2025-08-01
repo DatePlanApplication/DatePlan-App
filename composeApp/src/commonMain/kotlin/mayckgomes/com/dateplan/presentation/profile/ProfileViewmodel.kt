@@ -7,12 +7,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.user.UserClass
 
 class ProfileViewmodel(
     private val userClass: UserClass,
+    private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoUseCase: DeleteRelacionamento,
     private val api: ApiRelacionamento
 ): ViewModel() {
@@ -92,6 +93,42 @@ class ProfileViewmodel(
 
     fun nomeRelacionamentoUpdate(text: String){
         _nomeRelacionamento.value = text
+    }
+
+    fun updateRelacionamentoName(){
+
+        viewModelScope.launch {
+
+            loadingIndicatorTrue()
+
+            isLoadingTrue()
+
+            val verifyRelacionamento = verifyRelacionamento.verifyRelacionamento(user.value.id!!,user.value.token!!)
+
+            if (verifyRelacionamento == null){
+
+                userClass.changeRelacionamentoState()
+
+            } else {
+
+                userClass.changeRelacionamentoState(verifyRelacionamento)
+
+                val relacionamento =
+                    api.getRelacionamento(user.value.idRelacionamento!!, user.value.token!!)
+
+                when {
+
+                    relacionamento.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                        relacionamento.nomeUser2
+                    )
+
+                    else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                }
+            }
+
+            isLoadingFalse()
+        }
+
     }
 
     fun getRelacionamentoName(){

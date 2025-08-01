@@ -32,7 +32,6 @@ import mayckgomes.com.dateplan.domain.useCases.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
 import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.user.UserClass
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -41,6 +40,8 @@ import org.koin.compose.viewmodel.koinViewModel
 fun HomeScreen(navController: NavController) {
 
     val viewmodel: HomeViewmodel = koinViewModel()
+
+    val user by viewmodel.user.collectAsStateWithLifecycle()
 
     val saveCompromisso: SaveCompromisso = koinInject()
     val syncScreens: SyncScreens = koinInject()
@@ -69,20 +70,22 @@ fun HomeScreen(navController: NavController) {
 
             floatingActionButton = {
 
-                FloatingActionButton(
-                    onClick = {
-                        navController.navigate(EditAddRoute(false))
-                    },
-                    containerColor = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.padding(end = 24.dp)
-                ){
+                if (user.idRelacionamento != null){
+                    FloatingActionButton(
+                        onClick = {
+                            navController.navigate(EditAddRoute(false))
+                        },
+                        containerColor = MaterialTheme.colorScheme.background,
+                        modifier = Modifier.padding(end = 24.dp)
+                    ) {
 
-                    Icon(
-                        imageVector = Icons.Add,
-                        contentDescription = "add compromisso",
-                        tint = MaterialTheme.colorScheme.primary
-                    )
+                        Icon(
+                            imageVector = Icons.Add,
+                            contentDescription = "add compromisso",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
 
+                    }
                 }
 
             }

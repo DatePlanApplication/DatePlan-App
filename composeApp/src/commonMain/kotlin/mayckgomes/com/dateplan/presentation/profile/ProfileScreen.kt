@@ -78,7 +78,7 @@ fun ProfileScreen(navController: NavController) {
 
         PullToRefreshBox(
             isRefreshing = loadingIndicator,
-            onRefresh = {viewModel.getRelacionamentoName()}
+            onRefresh = {viewModel.updateRelacionamentoName()}
         ){
 
             Column(
@@ -211,15 +211,19 @@ fun ProfileScreen(navController: NavController) {
                         }
 
                         DropdownMenu(
+                            containerColor = MaterialTheme.colorScheme.background,
                             expanded = showDeleteMenu,
                             onDismissRequest = {viewModel.showDeleteMenuFalse()}
                         ){
 
                             DropdownMenuItem(
+                                modifier = Modifier.align(Alignment.End),
                                 text = {
 
                                     Text(
-                                        text = "Acabar Relacionamento"
+                                        text = "Acabar Relacionamento",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.primary
                                     )
 
                                 },

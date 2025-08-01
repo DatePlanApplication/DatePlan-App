@@ -285,7 +285,7 @@ fun Compromissos(
                 if(isEdit){
 
                     Text(
-                        text = "Ultima vez modificado por: ${actualCompromisso!!.autor}",
+                        text = "Última vez modificado por: ${actualCompromisso!!.autor}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -338,6 +338,7 @@ fun Compromissos(
                             }
 
                             DropdownMenu(
+                                containerColor = MaterialTheme.colorScheme.background,
                                 expanded = showMenu,
                                 onDismissRequest = {viewmodel.showMenuFalse()}
                             ){
