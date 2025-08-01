@@ -25,7 +25,6 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun EnviarPedidosScreen(
-    onDimiss: () -> Unit
 ) {
 
     val viewmodel: EnviarPedidosViewmodel = koinViewModel()
@@ -89,8 +88,19 @@ fun EnviarPedidosScreen(
                     resultado == PedidoRequestResult.None -> {}
 
                     resultado == PedidoRequestResult.Sucess -> {
-                        onDimiss()
+
+                        viewmodel.clearId()
                         viewmodel.clearResults()
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = "Pedido enviado com sucesso!",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(Modifier.size(12.dp))
                     }
 
                     resultado == PedidoRequestResult.Fail -> {

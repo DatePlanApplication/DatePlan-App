@@ -20,6 +20,9 @@ class EnviarPedidosViewmodel(
         _id.value = text
     }
 
+    fun clearId(){
+        _id.value = ""
+    }
 
 
     private val _isLoading = MutableStateFlow(false)

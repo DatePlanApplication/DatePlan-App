@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 fun getCompromissosListIcons(): List<ImageVector> {
 
     return listOf(
+        Icons.House,
         Icons.Cake,
         Icons.Shopping,
         Icons.Restaurant,
