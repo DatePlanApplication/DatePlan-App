@@ -2,6 +2,9 @@ package mayckgomes.com.dateplan.presentation.splash
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -42,7 +45,9 @@ class SplashViewmodel(
 
     fun loadData(){
 
-        viewModelScope.launch {
+        val scope = CoroutineScope(Dispatchers.IO)
+
+        scope.launch {
 
             isLoadingTrue()
 
