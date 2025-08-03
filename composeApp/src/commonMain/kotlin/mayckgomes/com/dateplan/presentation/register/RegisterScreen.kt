@@ -135,7 +135,13 @@ fun RegisterScreen(
 
                 StyledTextfield(
                     value = nome,
-                    onValueChange = { viewmodel.nomeChange(it) },
+                    onValueChange = {
+
+                        if (nome.length < 50){
+                            viewmodel.nomeChange(it)
+                        }
+
+                    },
                     label = "Digite seu nome..."
                 )
 
@@ -152,7 +158,13 @@ fun RegisterScreen(
 
                 StyledTextfield(
                     value = email,
-                    onValueChange = { viewmodel.emailChange(it) },
+                    onValueChange = {
+
+                        if (email.length < 50){
+                            viewmodel.emailChange(it)
+                        }
+
+                    },
                     label = "Digite seu email..."
                 )
 

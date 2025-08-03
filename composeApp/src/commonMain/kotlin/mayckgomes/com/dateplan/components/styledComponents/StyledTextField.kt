@@ -19,6 +19,7 @@ fun StyledTextfield(
     onValueChange: (String) -> Unit,
     enable: Boolean = true,
     label: String = "",
+    singleLine: Boolean = true,
     trailingIcon: (@Composable () -> Unit)? = null,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     modifier: Modifier = Modifier
@@ -30,6 +31,7 @@ fun StyledTextfield(
              modifier = modifier
                  .fillMaxWidth(),
              enabled = enable,
+             singleLine = singleLine,
              placeholder = {
                  Text(
                      text = label,

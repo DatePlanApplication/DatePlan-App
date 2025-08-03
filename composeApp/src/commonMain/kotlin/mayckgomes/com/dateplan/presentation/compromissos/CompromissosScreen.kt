@@ -472,7 +472,15 @@ fun Compromissos(
                 StyledTextfield(
                     value = local,
                     label = "Digite um Local...",
-                    onValueChange = { viewmodel.localUpdate(it) }
+                    onValueChange = {
+
+                        if(local.length < 250){
+
+                            viewmodel.localUpdate(it)
+
+                        }
+
+                    }
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -488,7 +496,13 @@ fun Compromissos(
                 StyledTextfield(
                     value = titulo,
                     label = "Digite um titulo",
-                    onValueChange = { viewmodel.tituloUpdate(it) }
+                    onValueChange = {
+
+                        if (titulo.length < 500){
+                            viewmodel.tituloUpdate(it)
+                        }
+
+                    }
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -505,7 +519,14 @@ fun Compromissos(
                     modifier = Modifier.height(140.dp),
                     value = descricao,
                     label = "Digite uma descrição...",
-                    onValueChange = { viewmodel.descricaoUpdate(it) }
+                    singleLine = false,
+                    onValueChange = {
+
+                        if (descricao.length < 500){
+                            viewmodel.descricaoUpdate(it)
+                        }
+
+                    }
                 )
 
                 Spacer(Modifier.size(20.dp))
