@@ -36,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
@@ -84,15 +85,24 @@ fun ProfileScreen(navController: NavController) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(start = 24.dp, end = 24.dp, top = 40.dp )
+                    .padding(start = 24.dp, end = 24.dp, top = if (user.plano == "gratis") 0.dp else 40.dp  )
                     .verticalScroll(rememberScrollState())
             ) {
+
+                if (user.plano == "gratis"){
+                    AdsBanner(
+                        idAndroid = "ca-app-pub-3940256099942544/6300978111",
+                        idIos = null
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
+
                 Text(
                     text = "Perfil",
                     style = MaterialTheme.typography.titleLarge
                 )
 
-                Spacer(Modifier.height(25.dp))
+                Spacer(Modifier.height(20.dp))
 
                 Text(
                     text = "Olá, ${user.nome!!} 👋" ,

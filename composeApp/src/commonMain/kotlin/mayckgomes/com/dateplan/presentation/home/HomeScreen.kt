@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.domain.useCases.SyncScreens
@@ -90,7 +92,7 @@ fun HomeScreen(navController: NavController) {
         ) { paddingValues ->
 
             PullToRefreshBox(
-                modifier = Modifier.padding(top = 40.dp),
+                modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
                 onRefresh = {viewmodel.loadCompromissos()}
             ){
@@ -100,6 +102,14 @@ fun HomeScreen(navController: NavController) {
                         .fillMaxSize()
                         .padding(horizontal = 24.dp)
                 ){
+
+                    if (user.plano == "gratis"){
+                        AdsBanner(
+                            idAndroid = "ca-app-pub-3940256099942544/6300978111",
+                            idIos = null
+                        )
+                        Spacer(Modifier.height(10.dp))
+                    }
 
                     Text(
                         text = "Compromissos",

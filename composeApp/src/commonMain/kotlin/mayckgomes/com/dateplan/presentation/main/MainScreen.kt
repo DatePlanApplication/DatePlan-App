@@ -147,7 +147,7 @@ fun MainScreen(
             HorizontalPager(
                 state = pages,
                 modifier = Modifier.padding(padding),
-                userScrollEnabled = false
+                userScrollEnabled = true
             ) {
 
                 when (pages.currentPage) {
