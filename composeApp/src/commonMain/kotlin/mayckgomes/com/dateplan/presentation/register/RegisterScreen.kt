@@ -1,8 +1,10 @@
 package mayckgomes.com.dateplan.presentation.register
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,6 +15,8 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,8 +29,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
@@ -35,11 +44,13 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.models.register.isConflited
 import mayckgomes.com.dateplan.domain.models.register.isFail
 import mayckgomes.com.dateplan.domain.models.register.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.OpenUrl
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -63,6 +74,8 @@ fun RegisterScreen(
 
     val show by viewmodel.show.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val showPP by viewmodel.showPP.collectAsStateWithLifecycle()
+    val acceptPP by viewmodel.acceptPP.collectAsStateWithLifecycle()
 
     // neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
     var isValid by remember { mutableStateOf(true) }
@@ -204,7 +217,8 @@ fun RegisterScreen(
                     }
                 )
 
-                Spacer(Modifier.height(30.dp))
+
+                Spacer(Modifier.height(10.dp))
 
                 when{
 
@@ -216,7 +230,7 @@ fun RegisterScreen(
                             style = MaterialTheme.typography.bodyMedium
                         )
 
-                        Spacer(Modifier.height(30.dp))
+                        Spacer(Modifier.height(10.dp))
 
                     }
 
@@ -228,7 +242,7 @@ fun RegisterScreen(
                             style = MaterialTheme.typography.bodyMedium
                         )
 
-                        Spacer(Modifier.height(30.dp))
+                        Spacer(Modifier.height(10.dp))
 
                     }
 
@@ -240,7 +254,7 @@ fun RegisterScreen(
                             style = MaterialTheme.typography.bodyMedium
                         )
 
-                        Spacer(Modifier.height(30.dp))
+                        Spacer(Modifier.height(10.dp))
 
                     }
 
@@ -252,7 +266,7 @@ fun RegisterScreen(
                             style = MaterialTheme.typography.bodyMedium
                         )
 
-                        Spacer(Modifier.height(30.dp))
+                        Spacer(Modifier.height(10.dp))
 
                     }
 
@@ -266,6 +280,7 @@ fun RegisterScreen(
                             viewmodel.nomeChange("")
                             viewmodel.emailChange("")
                             viewmodel.senhaChange("")
+                            viewmodel.setacceptPP()
 
                         }
 
@@ -273,8 +288,52 @@ fun RegisterScreen(
 
                 }
 
+                Spacer(Modifier.height(15.dp))
 
-                Button(
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onBackground)) {
+                            append("Para continuar se cadastrando no aplicativo, é necessário ler e concordar com nossa ")
+                        }
+                        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
+                            append("Política de Privacidade.")
+                        }
+                    },
+                    modifier = Modifier.clickable{
+
+                        viewmodel.setShowPP(true)
+
+                    },
+                    style = MaterialTheme.typography.bodySmall
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = acceptPP,
+                        onCheckedChange = {
+                            viewmodel.setacceptPP()
+                        },
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = MaterialTheme.colorScheme.primary,
+                            checkmarkColor = MaterialTheme.colorScheme.background
+                        ),
+                        modifier = Modifier.clip(RoundedCornerShape(0.25f))
+                    )
+
+                    Text(
+                        text = "Li e Aceito.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+
+                Spacer(Modifier.height(15.dp))
+
+                StyledButton(
+                    enable = acceptPP,
+                    conteinerColor = MaterialTheme.colorScheme.primary,
                     onClick = {
 
                         isValid = "@" in email
@@ -284,16 +343,7 @@ fun RegisterScreen(
                         if (isValid && !isEmpty){
                             viewmodel.register()
                         }
-
-
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(55.dp)
+                    }
                 ) {
 
                     if (isLoading){
@@ -303,7 +353,7 @@ fun RegisterScreen(
                     } else {
 
                         Text(
-                            text = "Entrar",
+                            text = "Cadastrar",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.background
                         )
@@ -312,6 +362,13 @@ fun RegisterScreen(
 
                 }
 
+                if (showPP){
+
+                    viewmodel.setShowPP(false)
+
+                    OpenUrl("https://mayckgomes.github.io/Politica-de-privacidade-DatePlan/Política%20de%20Privacidade%20–%20DatePlan.pdf")
+
+                }
 
             }
         }

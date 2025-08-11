@@ -48,6 +48,24 @@ class RegisterViewmodel(
 
 
 
+    private val _showPP = MutableStateFlow(false)
+    val showPP = _showPP.asStateFlow()
+
+    fun setShowPP(state: Boolean){
+        _showPP.value = state
+    }
+
+
+
+    private val _acceptPP = MutableStateFlow(false)
+    val acceptPP = _acceptPP.asStateFlow()
+
+    fun setacceptPP(){
+        _acceptPP.value = !_acceptPP.value
+    }
+
+
+
     val resultadoRequest = registerUser.resultado
 
 
