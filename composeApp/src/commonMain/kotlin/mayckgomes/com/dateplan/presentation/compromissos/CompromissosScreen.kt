@@ -41,6 +41,7 @@ import androidx.navigation.NavController
 import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.Icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.SimpleDialog
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
@@ -67,6 +68,8 @@ fun Compromissos(
     val saveCompromisso: SaveCompromisso = koinInject()
 
     val actualCompromisso = saveCompromisso.compromisso.value
+
+    val user by viewmodel.userClass.collectAsStateWithLifecycle()
 
     val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
     val data by viewmodel.data.collectAsStateWithLifecycle()
@@ -274,7 +277,20 @@ fun Compromissos(
                     .verticalScroll(rememberScrollState())
             ){
 
-                Spacer(Modifier.size(40.dp))
+                if (user.plano == "gratis"){
+                    AdsBanner(
+                        idAndroid = "ca-app-pub-3940256099942544/6300978111",
+                        idIos = null
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
+                } else {
+
+                    Spacer(Modifier.size(40.dp))
+
+                }
+
 
                 Text(
                     text = if (isEdit) "Editar Compromisso" else "Criar Compromisso",

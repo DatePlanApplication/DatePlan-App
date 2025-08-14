@@ -24,6 +24,9 @@ class CompromissosViewmodel(
 ): ViewModel() {
 
 
+    val userClass = user.actualUser
+
+
 
     private val _iconInicialValue = MutableStateFlow(0)
     val iconInicialValue = _iconInicialValue.asStateFlow()
