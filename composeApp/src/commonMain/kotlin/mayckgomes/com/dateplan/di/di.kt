@@ -6,6 +6,7 @@ import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
@@ -63,7 +64,7 @@ val commonModules = module {
 
     single { UserLoginRepository(get()) }
 
-    single { LoginUser(get(),get()) }
+    single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get()) }
     single { AutoLoginUser(get(),get()) }
 
@@ -91,6 +92,7 @@ val commonModules = module {
     single { ApiCompromissos() }
     single { ApiRelacionamento() }
     single { ApiPedidos() }
+    single { ApiNotificationToken() }
 
 }
 

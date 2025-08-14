@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     kotlin("plugin.serialization") version "2.1.20"
+    id("com.google.gms.google-services")
 }
 
 kotlin {
@@ -34,7 +35,11 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+
             implementation("com.google.android.gms:play-services-ads:24.4.0")
+            
+            implementation(platform("com.google.firebase:firebase-bom:34.1.0"))
+            implementation("com.google.firebase:firebase-messaging")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -70,6 +75,7 @@ kotlin {
             implementation("io.ktor:ktor-client-logging:${ktor_version}")
 
             implementation("network.chaintech:kmp-date-time-picker:1.1.1")
+
 
         }
         commonTest.dependencies {
@@ -110,6 +116,7 @@ android {
 }
 
 dependencies {
+
     debugImplementation(compose.uiTooling)
 }
 

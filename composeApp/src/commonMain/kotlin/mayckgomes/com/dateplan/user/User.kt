@@ -6,7 +6,6 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.di.platafromModules
 import mayckgomes.com.dateplan.user.model.UserModel
 import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 

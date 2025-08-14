@@ -1,13 +1,16 @@
 package mayckgomes.com.dateplan.domain.useCases.login
 
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.domain.models.login.isSucess
+import mayckgomes.com.dateplan.notifications.CreateNotificationToken
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserLoginRequest
 import mayckgomes.com.dateplan.user.model.UserModel
 
 class LoginUser(
     private val api: ApiLoginUser,
+    private val apiNotificationToken: ApiNotificationToken,
     private val userClass: UserClass
 ){
 
@@ -31,6 +34,10 @@ class LoginUser(
                 email = request.email,
                 senha = request.senha
             )
+
+            CreateNotificationToken(request.id)
+
+
         }
 
     }

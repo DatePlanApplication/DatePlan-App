@@ -1,8 +1,10 @@
 package mayckgomes.com.dateplan.domain.useCases.register
 
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
+import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.domain.models.login.isSucess
 import mayckgomes.com.dateplan.domain.models.register.isSucess
+import mayckgomes.com.dateplan.notifications.CreateNotificationToken
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.model.UserModel
 import mayckgomes.com.dateplan.user.model.UserRegisterRequest
@@ -32,6 +34,9 @@ class RegisterUser(
                 email = request.email,
                 senha = request.senha
             )
+
+
+            CreateNotificationToken(request.id)
 
         }
 

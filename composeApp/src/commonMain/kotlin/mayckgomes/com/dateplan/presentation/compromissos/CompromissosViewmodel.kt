@@ -221,6 +221,7 @@ class CompromissosViewmodel(
                     titulo = titulo.value,
                     descricao = descricao.value,
                     autor = user.actualUser.value.nome!!,
+                    idAutor = user.actualUser.value.id!!,
                     idIcone = idIcon.value,
                     idRelacionamento = user.actualUser.value.idRelacionamento!!
                 )
@@ -257,6 +258,7 @@ class CompromissosViewmodel(
                     titulo = titulo.value,
                     descricao = descricao.value,
                     autor = user.actualUser.value.nome!!,
+                    idAutor = user.actualUser.value.id!!,
                     idIcone = idIcon.value,
                     idRelacionamento = user.actualUser.value.idRelacionamento!!
                 )
