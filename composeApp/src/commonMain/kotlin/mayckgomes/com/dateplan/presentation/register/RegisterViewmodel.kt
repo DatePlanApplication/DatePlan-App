@@ -14,21 +14,21 @@ class RegisterViewmodel(
     private val _nome = MutableStateFlow("")
     val nome = _nome.asStateFlow()
 
-    fun nomeChange(string: String){ _nome.value = string.trim() }
+    fun nomeChange(string: String){ _nome.value = string }
 
 
 
     private val _email = MutableStateFlow("")
     val email = _email.asStateFlow()
 
-    fun emailChange(string: String){ _email.value = string.trim() }
+    fun emailChange(string: String){ _email.value = string }
 
 
 
     private val _senha = MutableStateFlow("")
     val senha = _senha.asStateFlow()
 
-    fun senhaChange(string: String){ _senha.value = string.trim() }
+    fun senhaChange(string: String){ _senha.value = string }
 
 
 
@@ -77,9 +77,9 @@ class RegisterViewmodel(
             isLoadingTrue()
 
             registerUser.register(
-                nome.value,
-                email.value,
-                senha.value
+                nome.value.trim(),
+                email.value.trim(),
+                senha.value.trim()
             )
 
             isLoadingFalse()

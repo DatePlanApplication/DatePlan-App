@@ -253,33 +253,33 @@ fun ProfileScreen(navController: NavController) {
 
                 Spacer(Modifier.height(25.dp))
 
-                Text(
-                    text = "Nome",
-                    style = MaterialTheme.typography.bodyMedium
-                )
-
-                Spacer(Modifier.height(15.dp))
-
-                StyledTextfield(
-                    value = "",
-                    onValueChange = {""},
-                    label = "Digite seu novo nome..."
-                )
-
-                Spacer(Modifier.height(25.dp))
-
-                StyledButton(
-                    onClick = {},
-                    conteinerColor = MaterialTheme.colorScheme.primary,
-                    text = {
-                        Text(
-                            text = "Salvar",
-                            color = MaterialTheme.colorScheme.background
-                        )
-                    }
-                )
-
-                Spacer(Modifier.height(15.dp))
+//                Text(
+//                    text = "Nome",
+//                    style = MaterialTheme.typography.bodyMedium
+//                )
+//
+//                Spacer(Modifier.height(15.dp))
+//
+//                StyledTextfield(
+//                    value = "",
+//                    onValueChange = {""},
+//                    label = "Digite seu novo nome..."
+//                )
+//
+//                Spacer(Modifier.height(25.dp))
+//
+//                StyledButton(
+//                    onClick = {},
+//                    conteinerColor = MaterialTheme.colorScheme.primary,
+//                    text = {
+//                        Text(
+//                            text = "Salvar",
+//                            color = MaterialTheme.colorScheme.background
+//                        )
+//                    }
+//                )
+//
+//                Spacer(Modifier.height(15.dp))
 
                 StyledOutlinedButton(
                     onClick = {
