@@ -16,7 +16,7 @@ import mayckgomes.com.dateplan.R
 
 @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 @RequiresApi(Build.VERSION_CODES.O)
-fun CreateNotification(context: Context, titulo: String, text: String){
+fun CreateCompromissoUpdateNotification(context: Context, titulo: String, text: String){
 
     val channelId = "fcm_canal"
 

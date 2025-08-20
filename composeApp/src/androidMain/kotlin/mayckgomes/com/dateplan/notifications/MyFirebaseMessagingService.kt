@@ -2,12 +2,11 @@ package mayckgomes.com.dateplan.notifications
 
 import android.Manifest
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import mayckgomes.com.dateplan.components.notifications.CreateNotification
+import mayckgomes.com.dateplan.components.notifications.CreateCompromissoUpdateNotification
 
 
 class MyFirebaseMessagingService() : FirebaseMessagingService(){
@@ -21,7 +20,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(){
             val title = it.title
             val body = it.body
 
-            CreateNotification(applicationContext,title!!, body!!)
+            CreateCompromissoUpdateNotification(applicationContext,title!!, body!!)
         }
     }
 

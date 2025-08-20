@@ -6,7 +6,9 @@ import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
+import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
@@ -23,6 +25,8 @@ import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
+import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
 import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosViewmodel
@@ -30,6 +34,7 @@ import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
+import mayckgomes.com.dateplan.presentation.profileUpdate.ProfileUpdateViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
@@ -59,6 +64,7 @@ val commonModules = module {
     viewModel { EnviarPedidosViewmodel(get()) }
     viewModel { MainScreenViewmodel(get()) }
     viewModel { AceitarPedidosViewmodel(get(),get(),get()) }
+    viewModel { ProfileUpdateViewmodel(get(), get()) }
 
     single { UserClass(get()) }
 
@@ -67,6 +73,8 @@ val commonModules = module {
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get()) }
     single { AutoLoginUser(get(),get()) }
+    single { NameUpdateUser(get(),get()) }
+    single { PasswordUpdateUser(get(), get()) }
 
     single { SyncScreens() }
 
@@ -93,6 +101,8 @@ val commonModules = module {
     single { ApiRelacionamento() }
     single { ApiPedidos() }
     single { ApiNotificationToken() }
+    single { ApiPasswordUpdate() }
+    single { ApiNameUpdate() }
 
 }
 

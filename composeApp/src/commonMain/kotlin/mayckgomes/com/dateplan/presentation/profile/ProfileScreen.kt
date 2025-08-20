@@ -43,6 +43,7 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.navgation.ProfileUpdateRoute
 import mayckgomes.com.dateplan.navgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.CopyFun
@@ -253,33 +254,19 @@ fun ProfileScreen(navController: NavController) {
 
                 Spacer(Modifier.height(25.dp))
 
-//                Text(
-//                    text = "Nome",
-//                    style = MaterialTheme.typography.bodyMedium
-//                )
-//
-//                Spacer(Modifier.height(15.dp))
-//
-//                StyledTextfield(
-//                    value = "",
-//                    onValueChange = {""},
-//                    label = "Digite seu novo nome..."
-//                )
-//
-//                Spacer(Modifier.height(25.dp))
-//
-//                StyledButton(
-//                    onClick = {},
-//                    conteinerColor = MaterialTheme.colorScheme.primary,
-//                    text = {
-//                        Text(
-//                            text = "Salvar",
-//                            color = MaterialTheme.colorScheme.background
-//                        )
-//                    }
-//                )
-//
-//                Spacer(Modifier.height(15.dp))
+
+                StyledButton(
+                    onClick = {navController.navigate(ProfileUpdateRoute)},
+                    conteinerColor = MaterialTheme.colorScheme.primary,
+                    text = {
+                        Text(
+                            text = "Editar Informações",
+                            color = MaterialTheme.colorScheme.background
+                        )
+                    }
+                )
+
+                Spacer(Modifier.height(15.dp))
 
                 StyledOutlinedButton(
                     onClick = {

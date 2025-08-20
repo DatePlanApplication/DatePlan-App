@@ -65,4 +65,15 @@ class UserClass(
 
     }
 
+    fun changeName(newName: String){
+        _actualUser.value = UserModel(
+            id = _actualUser.value.id,
+            publicId = _actualUser.value.publicId,
+            nome = newName,
+            token = _actualUser.value.token,
+            idRelacionamento = _actualUser.value.idRelacionamento,
+            plano = _actualUser.value.plano
+        )
+    }
+
 }

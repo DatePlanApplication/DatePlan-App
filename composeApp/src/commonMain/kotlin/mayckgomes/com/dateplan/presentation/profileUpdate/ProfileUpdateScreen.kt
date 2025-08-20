@@ -1,0 +1,183 @@
+package mayckgomes.com.dateplan.presentation.profileUpdate
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProfileUpdateScreen(
+    back: () -> Unit
+) {
+
+    val viewmodel: ProfileUpdateViewmodel = koinViewModel()
+
+    val name by viewmodel.name.collectAsStateWithLifecycle()
+    val password by viewmodel.password.collectAsStateWithLifecycle()
+    val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
+
+    AppTheme {
+
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+
+            topBar = {
+                TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                    title = {
+                        LogoImage()
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = {
+                            back()
+                        }){
+                            Icon(
+                                imageVector = Icons.BackArrow,
+                                contentDescription = "Back",
+                                tint = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
+                    }
+                )
+            }
+
+
+        ) { paddingValues ->
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(horizontal = 24.dp)
+            ){
+
+                Spacer(Modifier.size(40.dp))
+
+                Text(
+                    text = "Editar Perfil",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(40.dp))
+
+                Text(
+                    text = "Nome",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    value = name,
+                    onValueChange = {viewmodel.updateName(it)},
+                    label = "Digite seu novo nome..."
+                )
+
+                Spacer(Modifier.size(15.dp))
+
+                StyledButton(
+                    onClick = {
+                        viewmodel.updateName()
+                        back()
+                    },
+                    enable = name != "",
+                    conteinerColor = MaterialTheme.colorScheme.primary
+                ){
+
+                    Text(
+                        text = "Salvar novo nome",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.background
+                    )
+
+                }
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = "Senha",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    value = password,
+                    onValueChange = {viewmodel.updatePassword(it)},
+                    label = "Digite sua nova senha...",
+                    trailingIcon = {
+
+                        IconButton(
+                            onClick = {
+                                viewmodel.updateShowPassword(!showPassword)
+                            }
+                        ) {
+
+                            Icon(
+                                imageVector = Icons.Eye,
+                                contentDescription = "See password"
+                            )
+                        }
+                    },
+                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation()
+                )
+
+                Spacer(Modifier.size(15.dp))
+
+                StyledButton(
+                    onClick = {
+                        viewmodel.updatePassword()
+                        back()
+                    },
+                    enable = password != "",
+                    conteinerColor = MaterialTheme.colorScheme.primary
+                ){
+
+                    Text(
+                        text = "Salvar nova senha",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.background
+                    )
+
+                }
+
+            }
+
+        }
+    }
+
+}
+
+@Preview
+@Composable
+fun profilePreview(){
+    ProfileUpdateScreen({})
+}
