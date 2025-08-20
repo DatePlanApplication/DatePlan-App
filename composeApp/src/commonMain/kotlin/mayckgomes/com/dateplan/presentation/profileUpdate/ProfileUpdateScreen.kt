@@ -15,10 +15,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -29,7 +25,6 @@ import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,14 +38,6 @@ fun ProfileUpdateScreen(
     val name by viewmodel.name.collectAsStateWithLifecycle()
     val password by viewmodel.password.collectAsStateWithLifecycle()
     val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
-
-    var isNameEmpty by rememberSaveable{
-        mutableStateOf(false)
-    }
-
-    var isPasswordEmpty by rememberSaveable{
-        mutableStateOf(false)
-    }
 
     AppTheme {
 
