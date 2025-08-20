@@ -338,7 +338,7 @@ fun RegisterScreen(
 
                         isValid = "@" in email
 
-                        isEmpty = (nome.isEmpty() || email.isEmpty() || senha.isEmpty())
+                        isEmpty = (nome.trim().isEmpty() || email.isEmpty() || senha.trim().isEmpty())
 
                         if (isValid && !isEmpty){
                             viewmodel.register()

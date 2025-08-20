@@ -1,6 +1,5 @@
 package mayckgomes.com.dateplan.presentation.profileUpdate
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +15,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -40,6 +43,14 @@ fun ProfileUpdateScreen(
     val name by viewmodel.name.collectAsStateWithLifecycle()
     val password by viewmodel.password.collectAsStateWithLifecycle()
     val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
+
+    var isNameEmpty by rememberSaveable{
+        mutableStateOf(false)
+    }
+
+    var isPasswordEmpty by rememberSaveable{
+        mutableStateOf(false)
+    }
 
     AppTheme {
 
@@ -107,7 +118,7 @@ fun ProfileUpdateScreen(
                         viewmodel.updateName()
                         back()
                     },
-                    enable = name != "",
+                    enable = name.trim() != "",
                     conteinerColor = MaterialTheme.colorScheme.primary
                 ){
 
@@ -147,7 +158,7 @@ fun ProfileUpdateScreen(
                             )
                         }
                     },
-                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation()
+                    visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation('*')
                 )
 
                 Spacer(Modifier.size(15.dp))
@@ -157,7 +168,7 @@ fun ProfileUpdateScreen(
                         viewmodel.updatePassword()
                         back()
                     },
-                    enable = password != "",
+                    enable = password.trim() != "",
                     conteinerColor = MaterialTheme.colorScheme.primary
                 ){
 
@@ -174,10 +185,4 @@ fun ProfileUpdateScreen(
         }
     }
 
-}
-
-@Preview
-@Composable
-fun profilePreview(){
-    ProfileUpdateScreen({})
 }
