@@ -11,8 +11,9 @@ import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.compromisso.comprimissosCreateRequest
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 
 class CompromissosViewmodel(
@@ -20,13 +21,14 @@ class CompromissosViewmodel(
     private val editUseCase: EditCompromissos,
     private val deleteUseCase: DeleteCompromissos,
     private val user: UserClass,
-    private val syncUseCase: SyncScreens
+    private val syncUseCase: SyncScreens,
+    private val networkUseCase: NetworkScreens
 ): ViewModel() {
 
 
     val userClass = user.actualUser
 
-
+    val isConnected = networkUseCase.isConected
 
     private val _iconInicialValue = MutableStateFlow(0)
     val iconInicialValue = _iconInicialValue.asStateFlow()

@@ -1,4 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -8,6 +7,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     kotlin("plugin.serialization") version "2.1.20"
+    id("app.cash.sqldelight") version "2.1.0"
     id("com.google.gms.google-services")
 }
 
@@ -40,6 +40,8 @@ kotlin {
             
             implementation(platform("com.google.firebase:firebase-bom:34.1.0"))
             implementation("com.google.firebase:firebase-messaging")
+
+            implementation("app.cash.sqldelight:android-driver:2.1.0")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -78,8 +80,8 @@ kotlin {
 
 
         }
-        commonTest.dependencies {
-            implementation(libs.kotlin.test)
+        iosMain.dependencies {
+            implementation("app.cash.sqldelight:native-driver:2.1.0")
         }
     }
 }
@@ -92,8 +94,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 7
-        versionName = "3.0.0"
+        versionCode = 8
+        versionName = "3.0.1"
     }
     packaging {
         resources {
@@ -112,6 +114,14 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+sqldelight {
+    databases {
+        create("Database"){
+            packageName.set("DatePlan")
+        }
     }
 }
 

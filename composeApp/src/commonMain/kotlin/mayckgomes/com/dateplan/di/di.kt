@@ -3,21 +3,26 @@ package mayckgomes.com.dateplan.di
 import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
+import mayckgomes.com.dateplan.data.repository.sqldelight.CompromissosDataBase
+import mayckgomes.com.dateplan.data.repository.sqldelight.RelacionamentoDataBase
+import mayckgomes.com.dateplan.data.repository.sqldelight.UserDataBase
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
 import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
@@ -25,8 +30,11 @@ import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
+import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
 import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
 import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosViewmodel
@@ -49,12 +57,13 @@ expect val platafromModules: Module
 val commonModules = module {
 
 
-    viewModel { SplashViewmodel(get(), get()) }
+    viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
-    viewModel { HomeViewmodel(get(),get(), get()) }
-    viewModel { ProfileViewmodel(get(),get(), get(), get()) }
+    viewModel { HomeViewmodel(get(),get(), get(), get(), get()) }
+    viewModel { ProfileViewmodel(get(),get(), get(), get(), get()) }
     viewModel { CompromissosViewmodel(
+        get(),
         get(),
         get(),
         get(),
@@ -62,31 +71,39 @@ val commonModules = module {
         get()
     ) }
     viewModel { EnviarPedidosViewmodel(get()) }
-    viewModel { MainScreenViewmodel(get()) }
+    viewModel { MainScreenViewmodel(get(), get()) }
     viewModel { AceitarPedidosViewmodel(get(),get(),get()) }
     viewModel { ProfileUpdateViewmodel(get(), get()) }
 
     single { UserClass(get()) }
 
     single { UserLoginRepository(get()) }
+    single { CompromissosDataBase(get()) }
+    single { UserDataBase(get()) }
+    single { RelacionamentoDataBase(get()) }
 
     single { LoginUser(get(),get(),get()) }
-    single { RegisterUser(get(),get()) }
-    single { AutoLoginUser(get(),get()) }
+    single { RegisterUser(get(),get(), get()) }
+    single { AutoLoginUser(get(),get(), get()) }
     single { NameUpdateUser(get(),get()) }
     single { PasswordUpdateUser(get(), get()) }
+    single { SaveInfoUser(get()) }
+    single { GetInfoUser(get(), get()) }
 
     single { SyncScreens() }
+    single { NetworkScreens() }
+
+    single { VerifyNetworkUser(get()) }
 
     single { SaveCompromisso() }
-    single { GetCompromissos(get()) }
+    single { GetCompromissos(get(), get()) }
     single { CreateCompromissos(get()) }
     single { EditCompromissos(get()) }
     single { DeleteCompromissos(get()) }
 
     single { DeleteRelacionamento(get(), get()) }
-    single { VerifyRelacionamento(get()) }
-    single { GetRelacionamento(get(),get()) }
+    single { VerifyRelacionamento(get(), get()) }
+    single { GetRelacionamento(get(),get(), get()) }
 
     single { RequestPedido(get(), get()) }
     single { GetPedidos(get(),get()) }
@@ -103,6 +120,7 @@ val commonModules = module {
     single { ApiNotificationToken() }
     single { ApiPasswordUpdate() }
     single { ApiNameUpdate() }
+    single { ApiVerifyNetwork() }
 
 }
 

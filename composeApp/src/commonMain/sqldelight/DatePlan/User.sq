@@ -1,0 +1,16 @@
+CREATE TABLE User (
+    id INTEGER NOT NULL,
+    publicId TEXT NOT NULL,
+    nome TEXT NOT NULL,
+    idRelacionamento INTEGER,
+    plano TEXT NOT NULL
+);
+
+getUser:
+SELECT * FROM User;
+
+clear:
+DELETE FROM User;
+
+insertUser:
+INSERT INTO User (id, publicId, nome, idRelacionamento, plano) VALUES (?,?,?,?,?);

@@ -7,7 +7,6 @@ import io.ktor.client.request.headers
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
@@ -25,54 +24,71 @@ class ApiCompromissos: Api() {
     private val _resultado = MutableStateFlow(CompromissoResult.None)
     val resultado = _resultado.asStateFlow()
 
-    fun resultadoNone(){ _resultado.value = CompromissoResult.None }
-    fun resultadoFail(){ _resultado.value = CompromissoResult.Fail }
-    fun resultadoSucess(){ _resultado.value = CompromissoResult.Sucess }
-    fun resultadoNotFound(){ _resultado.value = CompromissoResult.NotFound }
-    fun resultadoConflict(){ _resultado.value = CompromissoResult.Conflict }
+    private fun resultadoNone(){ _resultado.value = CompromissoResult.None }
+    private fun resultadoFail(){ _resultado.value = CompromissoResult.Fail }
+    private fun resultadoSucess(){ _resultado.value = CompromissoResult.Sucess }
+    private fun resultadoNotFound(){ _resultado.value = CompromissoResult.NotFound }
+    private fun resultadoConflict(){ _resultado.value = CompromissoResult.Conflict }
+    private fun resultadoOffline(){ _resultado.value = CompromissoResult.Offline }
 
 
-    suspend fun getCompromissos(idRelacionamento: Int,token: String): List<CompromissoResponse>? {
+    suspend fun getCompromissos(idRelacionamento: Int,token: String): List<CompromissoResponse> {
 
         resultadoNone()
 
-        val request = client.get(url+"/compromissos"){
+        try {
 
-            headers {
-                append(HttpHeaders.Authorization,"Bearer $token")
-            }
+            val request = client.get(url + "/compromissos") {
 
-            url {
-                parameters.append("idRelacionamento",idRelacionamento.toString())
-            }
+                headers {
+                    append(HttpHeaders.Authorization, "Bearer $token")
+                }
 
-        }
-
-
-        return when{
-
-            request.status == HttpStatusCode.OK -> {
-
-                resultadoSucess()
-
-                request.body<List<CompromissoResponse>>()
-            }
-
-            request.status == HttpStatusCode.NotFound -> {
-
-                resultadoNotFound()
-
-                null
+                url {
+                    parameters.append("idRelacionamento", idRelacionamento.toString())
+                }
 
             }
 
 
-            else -> {
+            return when {
 
-                resultadoFail()
+                request.status == HttpStatusCode.OK -> {
 
-                null
+                    resultadoSucess()
+
+                    request.body<List<CompromissoResponse>>()
+                }
+
+                request.status == HttpStatusCode.NotFound -> {
+
+                    resultadoNotFound()
+
+                    emptyList()
+
+                }
+
+
+                else -> {
+
+                    resultadoFail()
+
+                    emptyList()
+                }
             }
+
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultadoOffline()
+
+            return emptyList()
+
+        } catch (e: Exception){
+
+            resultadoFail()
+
+            return emptyList()
         }
 
     }
@@ -126,7 +142,7 @@ class ApiCompromissos: Api() {
 
 
 
-    suspend fun editCompromisso(compromisso: CompromissoEditRequest): String? {
+    suspend fun editCompromisso(compromisso: CompromissoEditRequest) {
 
         resultadoNone()
 
@@ -137,20 +153,17 @@ class ApiCompromissos: Api() {
         }
 
 
-        return when{
+        when{
 
             request.status == HttpStatusCode.OK -> {
 
                 resultadoSucess()
 
-                request.body<String>()
             }
 
             request.status == HttpStatusCode.NotFound -> {
 
                 resultadoNotFound()
-
-                null
 
             }
 
@@ -158,7 +171,6 @@ class ApiCompromissos: Api() {
 
                 resultadoFail()
 
-                null
             }
         }
 
@@ -166,16 +178,47 @@ class ApiCompromissos: Api() {
 
 
 
-    suspend fun deleteCompromisso(idCompromisso: Int, token: String): HttpResponse {
+    suspend fun deleteCompromisso(idCompromisso: Int, token: String) {
 
+        resultadoNone()
 
-        return client.delete(url+"/compromissos") {
-            headers{
-                append(HttpHeaders.Authorization, token)
+        try {
+
+            val request = client.delete(url + "/compromissos") {
+                headers {
+                    append(HttpHeaders.Authorization, token)
+                }
+                url {
+                    parameters.append("id", idCompromisso.toString())
+                }
             }
-            url {
-                parameters.append("id",idCompromisso.toString())
+
+            when{
+
+                request.status == HttpStatusCode.OK -> {
+
+                    resultadoSucess()
+
+                }
+
+                request.status == HttpStatusCode.Unauthorized -> {
+
+                    resultadoFail()
+
+                }
+
+                request.status == HttpStatusCode.BadRequest -> {
+
+                    resultadoFail()
+
+                }
+
             }
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultadoOffline()
+
         }
 
 

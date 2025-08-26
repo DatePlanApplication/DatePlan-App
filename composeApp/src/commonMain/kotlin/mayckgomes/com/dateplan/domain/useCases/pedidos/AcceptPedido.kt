@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.pedidos
 
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.UserClass
 
 class AcceptPedido(

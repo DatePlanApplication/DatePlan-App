@@ -1,0 +1,15 @@
+CREATE TABLE Relacionamento (
+    nomeUser1 TEXT NOT NULL,
+    idUser1 TEXT NOT NULL,
+    nomeUser2 TEXT NOT NULL,
+    idUser2 TEXT NOT NULL
+);
+
+get:
+SELECT * FROM Relacionamento;
+
+insert:
+INSERT INTO Relacionamento (nomeUser1,idUser1,nomeUser2,idUser2) VALUES (?,?,?,?);
+
+clear:
+DELETE FROM Relacionamento;

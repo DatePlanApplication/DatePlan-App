@@ -5,15 +5,24 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
+import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
+import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
+import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 
 class SplashViewmodel(
-    private val repository: UserLoginRepository,
-    private val useCase: AutoLoginUser
+    private val loginRepository: UserLoginRepository,
+    private val AutoLoginUseCase: AutoLoginUser,
+    private val VerifyNetworkUseCase: VerifyNetworkUser,
+    private val networkScreens: NetworkScreens,
+    private val userRepository: GetInfoUser
 ): ViewModel() {
 
     private val _isLoading = MutableStateFlow(true)
@@ -39,8 +48,9 @@ class SplashViewmodel(
         _haveData.value = false
     }
 
+    val network = networkScreens.isConected
 
-    val resultado = useCase.resultado
+    val resultado = AutoLoginUseCase.resultado
 
 
     fun loadData(){
@@ -51,17 +61,40 @@ class SplashViewmodel(
 
             isLoadingTrue()
 
-            val user = repository.getLoginData()
+            val user = loginRepository.getLoginData()
 
-            if (user.email.isEmpty() || user.email == null){
+            val haveNetwork = VerifyNetworkUseCase.verifyNetwork()
 
-                haveDataFalse()
+            if (haveNetwork) {
+
+                if (user.email.isEmpty() || user.email == null) {
+
+                    haveDataFalse()
+
+                } else {
+
+                    AutoLoginUseCase.login(user.email, user.senha)
+
+                    haveDataTrue()
+
+                }
+
 
             } else {
 
-                useCase.login(user.email,user.senha)
+                setNetworkFalse()
 
-                haveDataTrue()
+                userRepository.getUser()
+
+                if (user.email.isEmpty() || user.email == null) {
+
+                    haveDataFalse()
+
+                } else {
+
+                    haveDataTrue()
+
+                }
 
             }
 
@@ -69,6 +102,14 @@ class SplashViewmodel(
 
         }
 
+    }
+
+    fun loginOffline(){
+        userRepository.loginUser()
+    }
+
+    fun setNetworkFalse(){
+        networkScreens.setIsConected(false)
     }
 
     init {

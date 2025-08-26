@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.domain.useCases
+package mayckgomes.com.dateplan.domain.useCases.screens
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

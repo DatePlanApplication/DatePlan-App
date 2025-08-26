@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -87,6 +88,7 @@ fun Compromissos(
     val resultadoEdit by viewmodel.resultadoEdit.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val isConnected by viewmodel.isConnected    .collectAsStateWithLifecycle()
 
     val isValid by remember(data, hora, titulo, local, descricao) {
         derivedStateOf {
@@ -153,7 +155,7 @@ fun Compromissos(
 
                 when{
 
-                    isEdit -> {
+                    isConnected && isEdit -> {
 
                         if (isLoading){
 
@@ -232,7 +234,7 @@ fun Compromissos(
 
                     }
 
-                    !isEdit -> {
+                    isConnected && !isEdit -> {
 
                         StyledButton(
                             enable = isValid && !isLoading ,
@@ -260,6 +262,17 @@ fun Compromissos(
 
                             }
                         }
+
+                    }
+
+                    !isConnected -> {
+
+                        Text(
+                            text = "Conecte-se a uma rede para editar ou excluir um compromisso!",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
 
                     }
 

@@ -12,6 +12,7 @@ import dateplan.composeapp.generated.resources.build
 import dateplan.composeapp.generated.resources.cake
 import dateplan.composeapp.generated.resources.cine
 import dateplan.composeapp.generated.resources.arrow_down
+import dateplan.composeapp.generated.resources.connection
 import dateplan.composeapp.generated.resources.copy
 import dateplan.composeapp.generated.resources.decline
 import dateplan.composeapp.generated.resources.eye
@@ -63,6 +64,9 @@ object Icons {
 
     val Accept: ImageVector
         @Composable get()= vectorResource(Res.drawable.accept)
+
+    val Connection: ImageVector
+        @Composable get()= vectorResource(Res.drawable.connection)
 
     val Decline: ImageVector
         @Composable get()= vectorResource(Res.drawable.decline)

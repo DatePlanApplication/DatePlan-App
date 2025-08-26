@@ -22,6 +22,7 @@ open class ApiAutoLogin: Api() {
     fun resultadoFail(){ _resultado.value = LoginRequestResult.Fail }
     fun resultadoSucess(){ _resultado.value = LoginRequestResult.Sucess }
     fun resultadoNotFound(){ _resultado.value = LoginRequestResult.NotFound }
+    fun resultadoOffline(){ _resultado.value = LoginRequestResult.Offline }
 
 
     suspend fun login(user: UserLoginRequest): UserLoginResponse? {
@@ -35,7 +36,7 @@ open class ApiAutoLogin: Api() {
                 setBody(user)
             }
 
-            return when(request.status){
+            return when (request.status) {
 
                 HttpStatusCode.OK -> {
 
@@ -69,6 +70,12 @@ open class ApiAutoLogin: Api() {
                 }
 
             }
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
+
+            resultadoOffline()
+
+            return null
 
         } catch (e: Exception){
 

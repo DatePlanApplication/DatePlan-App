@@ -1,7 +1,10 @@
 package mayckgomes.com.dateplan.presentation.main
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -18,7 +21,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
@@ -46,6 +52,8 @@ fun MainScreen(
     val showPedidoRequest by viewmodel.showPedidoRequest.collectAsStateWithLifecycle()
     val showPedidoList by viewmodel.showPedidoList.collectAsStateWithLifecycle()
 
+    val isConected by viewmodel.network.collectAsStateWithLifecycle()
+
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
 
@@ -60,7 +68,28 @@ fun MainScreen(
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                     title = {
-                        LogoImage()
+
+                        if (isConected){
+
+                            LogoImage()
+
+                        } else {
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ){
+                                LogoImage()
+
+                                Spacer(Modifier.width(5.dp))
+
+                                Icon(
+                                    imageVector = Icons.Connection,
+                                    contentDescription = "network status",
+                                    tint = Color.Yellow
+                                )
+                            }
+
+                        }
                     },
                     actions = {
 

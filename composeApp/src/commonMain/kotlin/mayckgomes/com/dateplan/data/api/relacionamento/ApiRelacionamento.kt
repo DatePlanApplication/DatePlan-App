@@ -5,58 +5,114 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
+import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.relacionamento.RelacionamentoResponse
 
 class ApiRelacionamento: Api() {
 
-    suspend fun getRelacionamento(idRelacionamento:Int, token:String): RelacionamentoResponse {
+    private val _result = MutableStateFlow(RelacionamentoResult.None)
+    val result = _result.asStateFlow()
 
-        return client.get(url+"/relacionamento"){
-            headers {
+    private fun resultadoNone(){ _result.value = RelacionamentoResult.None }
+    private fun resultadoSucess(){ _result.value = RelacionamentoResult.Sucess }
+    private fun resultadoOffline(){ _result.value = RelacionamentoResult.Offline }
 
-                append(HttpHeaders.Authorization, "Bearer $token")
 
-            }
+    suspend fun getRelacionamento(idRelacionamento:Int, token:String): RelacionamentoResponse? {
 
-            url {
-                parameters.append("idRelacionamento",idRelacionamento.toString())
-            }
-        }.body<RelacionamentoResponse>()
+        resultadoNone()
+
+        try {
+
+            val request = client.get(url + "/relacionamento") {
+
+                headers {
+
+                    append(HttpHeaders.Authorization, "Bearer $token")
+
+                }
+
+                url {
+                    parameters.append("idRelacionamento", idRelacionamento.toString())
+                }
+
+            }.body<RelacionamentoResponse>()
+
+            resultadoSucess()
+
+            return request
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultadoOffline()
+
+            return null
+
+        }
 
     }
 
     suspend fun deleteRelacionamento(idRelacionamento: Int, token: String){
 
-        client.delete(url+"/relacionamento"){
-            headers {
+        try {
 
-                append(HttpHeaders.Authorization, "Bearer $token")
+            client.delete(url + "/relacionamento") {
+                headers {
+
+                    append(HttpHeaders.Authorization, "Bearer $token")
+
+                }
+
+                url {
+                    parameters.append("id", idRelacionamento.toString())
+                }
 
             }
 
-            url {
-                parameters.append("id",idRelacionamento.toString())
-            }
+            resultadoSucess()
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultadoOffline()
+
         }
 
     }
 
     suspend fun verifyRelacionamento(idUser: Int, token: String): String {
 
-        return client.get(url+"/userRelacionamento"){
-            headers {
+        resultadoNone()
 
-                append(HttpHeaders.Authorization, "Bearer $token")
+        try{
+
+            val request = client.get(url + "/userRelacionamento") {
+                headers {
+
+                    append(HttpHeaders.Authorization, "Bearer $token")
+
+                }
+
+                url {
+                    parameters.append("idUser", idUser.toString())
+                }
 
             }
 
-            url {
-                parameters.append("idUser",idUser.toString())
-            }
+            resultadoSucess()
+
+            return request.body<String>()
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultadoOffline()
+
+            return "null"
 
         }
-            .body<String>()
 
     }
 }

@@ -39,6 +39,12 @@ class UserClass(
         }
     }
 
+    fun loginOfflineUser(
+        user: UserModel
+    ){
+        _actualUser.value = user
+    }
+
     suspend fun logoutUser(){
         repository.saveLoginData("","")
 

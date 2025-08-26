@@ -6,21 +6,29 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
+import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 
 class ProfileViewmodel(
     private val userClass: UserClass,
+    private val network : NetworkScreens,
     private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoUseCase: DeleteRelacionamento,
-    private val getRelacionamento: GetRelacionamento
+    private val getRelacionamento: GetRelacionamento,
 ): ViewModel() {
 
     val user = userClass.actualUser
 
+    val isConnected = network.isConected
 
+    val relacionamentoRequestResult = getRelacionamento.requestResult
+
+    val verifyRelacionamentoRequestResult = verifyRelacionamento.requestResult
 
     private val _needCopy = MutableStateFlow(false)
     val needCopy = _needCopy.asStateFlow()
@@ -103,28 +111,72 @@ class ProfileViewmodel(
 
             isLoadingTrue()
 
-            val verifyRelacionamento = verifyRelacionamento.verifyRelacionamento(user.value.id!!,user.value.token!!)
+            val verifyRelacionamento = verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
 
-            if (verifyRelacionamento == null){
+            if (relacionamentoRequestResult.value.isSucess()){
 
-                userClass.changeRelacionamentoState()
+                if (verifyRelacionamento == null) {
 
+                    userClass.changeRelacionamentoState()
+
+                } else {
+
+                    userClass.changeRelacionamentoState(verifyRelacionamento)
+
+                    val relacionamento =
+                        getRelacionamento.getRelacionamento()
+
+                    when {
+
+                        relacionamentoRequestResult.value.isSucess() -> {
+
+                            network.setIsConected(true)
+
+                            when {
+
+                                relacionamento!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                                    relacionamento.nomeUser2
+                                )
+
+                                else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                            }
+
+                        }
+
+                        relacionamentoRequestResult.value.isOffline() -> {
+
+                            network.setIsConected(false)
+
+                            val relacionamentoOffline = getRelacionamento.getRelacionamento()
+
+                            when {
+
+                                relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                                    relacionamentoOffline.nomeUser2
+                                )
+
+                                else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
+                            }
+                        }
+                    }
+                }
             } else {
 
-                userClass.changeRelacionamentoState(verifyRelacionamento)
+                network.setIsConected(false)
 
-                val relacionamento =
-                    getRelacionamento.getRelacionamento()
+                val relacionamentoOffline = getRelacionamento.getRelacionamento()
 
                 when {
 
-                    relacionamento.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                        relacionamento.nomeUser2
+                    relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                        relacionamentoOffline.nomeUser2
                     )
 
-                    else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                    else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
                 }
+
             }
+
 
             isLoadingFalse()
         }
@@ -135,26 +187,65 @@ class ProfileViewmodel(
 
         viewModelScope.launch {
 
-            if (user.value.idRelacionamento != null){
+            loadingIndicatorTrue()
 
-                loadingIndicatorTrue()
+            isLoadingTrue()
 
-                isLoadingTrue()
+            if (isConnected.value){
 
-                val relacionamento =
-                    getRelacionamento.getRelacionamento()
+                if (user.value.idRelacionamento != null) {
 
-                when {
+                    val relacionamento =
+                        getRelacionamento.getRelacionamento()
 
-                    relacionamento.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                        relacionamento.nomeUser2
-                    )
+                    if (relacionamentoRequestResult.value.isSucess()) {
 
-                    else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                        when {
+
+                            relacionamento!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                                relacionamento.nomeUser2
+                            )
+
+                            else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                        }
+
+                    } else {
+
+                        val relacionamentoOffline = getRelacionamento.getRelacionamento()
+
+                        when {
+
+
+                            relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                                relacionamentoOffline.nomeUser2
+                            )
+
+                            else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
+                        }
+                    }
                 }
 
-                isLoadingFalse()
+
+            } else {
+
+                if (user.value.idRelacionamento != null){
+
+                    val relacionamentoOffline = getRelacionamento.getRelacionamento()
+
+                    when {
+
+                        relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                            relacionamentoOffline.nomeUser2
+                        )
+
+                        else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
+                    }
+
+                }
+
             }
+
+            isLoadingFalse()
 
         }
 

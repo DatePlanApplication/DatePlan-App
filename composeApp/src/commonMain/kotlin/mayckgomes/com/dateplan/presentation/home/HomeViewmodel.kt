@@ -6,31 +6,30 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
+import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.compromisso.isOffline
+import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.user.UserClass
 
 class HomeViewmodel(
     private val userClass: UserClass,
     private val compromissosUseCase: GetCompromissos,
-    private val relacionamentoUseCase: VerifyRelacionamento
+    private val relacionamentoUseCase: VerifyRelacionamento,
+    private val networkUseCase: NetworkScreens,
+    private val userInfoUseCase: GetInfoUser
 ): ViewModel() {
 
+    val isConnected = networkUseCase.isConected
 
     val user = userClass.actualUser
 
-
-
-    private val _compromissosList = MutableStateFlow<List<CompromissoResponse>?>(emptyList())
-    val compromissosList = _compromissosList.asStateFlow()
-
-    fun changeList(list: List<CompromissoResponse>?){
-
-        _compromissosList.value = list
-
-    }
-
+    val compromissosList = compromissosUseCase.data
 
 
     private val _isLoading = MutableStateFlow(false)
@@ -78,21 +77,79 @@ class HomeViewmodel(
 
             setResultNone()
 
-            if (userClass.actualUser.value.idRelacionamento == null || compromissosList.value == null){
+            if (isConnected.value){
 
-                setResultNoRelacionamento()
+                if (userClass.actualUser.value.idRelacionamento == null) {
 
-            } else {
-
-                changeList(compromissosUseCase.getCompromissos(userClass.actualUser.value.idRelacionamento!!,userClass.actualUser.value.token!!))
-
-                if (compromissosList.value!!.isEmpty()){
-
-                    setResultNoCompromisso()
+                    setResultNoRelacionamento()
 
                 } else {
 
-                    setResultHaveCompromisso()
+                    compromissosUseCase.getCompromissos(
+                        userClass.actualUser.value.idRelacionamento!!,
+                        userClass.actualUser.value.token!!
+                    )
+
+                    val compromissoRequestResult = compromissosUseCase.resultado
+
+                    when {
+
+                        compromissoRequestResult.value.isSucess() -> {
+
+                            if (compromissosList.value.isEmpty()) {
+
+                                setResultNoCompromisso()
+
+                            } else {
+
+                                setResultHaveCompromisso()
+
+                            }
+
+                        }
+
+                        compromissoRequestResult.value.isOffline() -> {
+
+                            networkUseCase.setIsConected(false)
+
+                            compromissosUseCase.getCompromissosOffline()
+
+                            if (compromissosList.value.isEmpty()) {
+
+                                setResultNoCompromisso()
+
+                            } else {
+
+                                setResultHaveCompromisso()
+
+                            }
+
+
+                        }
+
+                    }
+
+                }
+
+            } else {
+
+                if (user.value.idRelacionamento == null){
+
+                    setResultNoRelacionamento()
+
+                } else {
+
+                    compromissosUseCase.getCompromissosOffline()
+
+                    if (compromissosList.value.isEmpty()) {
+
+                        setResultNoCompromisso()
+
+                    } else {
+
+                        setResultHaveCompromisso()
+
+                    }
 
                 }
 
@@ -118,35 +175,103 @@ class HomeViewmodel(
 
             setResultNone()
 
-            val relacionamento = relacionamentoUseCase.verifyRelacionamento(userClass.actualUser.value.id!!,userClass.actualUser.value.token!!)
+            val relacionamento = relacionamentoUseCase.verifyRelacionamento(
+                userClass.actualUser.value.id!!,
+                userClass.actualUser.value.token!!
+            )
 
-            if (relacionamento == null){
+            val VerifyRequestResult = relacionamentoUseCase.requestResult
 
-                userClass.changeRelacionamentoState(relacionamento)
+            when {
 
-                setResultNoRelacionamento()
+                VerifyRequestResult.value.isSucess() -> {
 
-            } else {
+                    if (relacionamento == null) {
 
-                userClass.changeRelacionamentoState(relacionamento)
+                        userClass.changeRelacionamentoState(relacionamento)
 
-                changeList(compromissosUseCase.getCompromissos(userClass.actualUser.value.idRelacionamento!!,userClass.actualUser.value.token!!))
+                        setResultNoRelacionamento()
 
-                if (compromissosList.value!!.isEmpty()){
+                    } else {
 
-                    setResultNoCompromisso()
+                        userClass.changeRelacionamentoState(relacionamento)
 
-                } else {
+                        compromissosUseCase.getCompromissos(
+                            userClass.actualUser.value.idRelacionamento!!,
+                            userClass.actualUser.value.token!!
+                        )
 
-                    setResultHaveCompromisso()
+                        val compromissoRequestResult = compromissosUseCase.resultado
+
+                        when {
+
+                            compromissoRequestResult.value.isSucess() -> {
+
+                                networkUseCase.setIsConected(true)
+
+                                if (compromissosList.value.isEmpty()) {
+
+                                    setResultNoCompromisso()
+
+                                } else {
+
+                                    setResultHaveCompromisso()
+
+                                }
+
+                            }
+
+                            compromissoRequestResult.value.isOffline() -> {
+
+                                networkUseCase.setIsConected(false)
+
+                                compromissosUseCase.getCompromissosOffline()
+
+                                if (compromissosList.value.isEmpty()) {
+
+                                    setResultNoCompromisso()
+
+                                } else {
+
+                                    setResultHaveCompromisso()
+
+                                }
+                            }
+                        }
+
+                    }
+
+                }
+
+                VerifyRequestResult.value.isOffline() -> {
+
+                    networkUseCase.setIsConected(false)
+
+                    if (user.value.idRelacionamento == null){
+
+                        setResultNoRelacionamento()
+
+                    } else {
+
+                        compromissosUseCase.getCompromissosOffline()
+
+                        if (compromissosList.value.isEmpty()) {
+
+                            setResultNoCompromisso()
+
+                        } else {
+
+                            setResultHaveCompromisso()
+
+                        }
+
+                    }
 
                 }
 
             }
 
-
             isLoadingFalse()
-
 
         }
 

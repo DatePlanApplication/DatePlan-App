@@ -30,7 +30,7 @@ import mayckgomes.com.dateplan.components.Icons.Icons
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
 import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -45,6 +45,7 @@ fun HomeScreen(navController: NavController) {
 
     val saveCompromisso: SaveCompromisso = koinInject()
     val syncScreens: SyncScreens = koinInject()
+    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
@@ -69,7 +70,7 @@ fun HomeScreen(navController: NavController) {
 
             floatingActionButton = {
 
-                if (user.idRelacionamento != null){
+                if (user.idRelacionamento != null && isConnected){
                     FloatingActionButton(
                         onClick = {
                             navController.navigate(EditAddRoute(false))
@@ -103,7 +104,7 @@ fun HomeScreen(navController: NavController) {
                         .padding(horizontal = 24.dp)
                 ){
 
-                    if (user.plano == "gratis"){
+                    if (user.plano == "gratis" && isConnected){
                         AdsBanner(
                             idAndroid = "ca-app-pub-3940256099942544/6300978111",
                             idIos = null

@@ -27,6 +27,7 @@ fun SplashScreen(
     val viewmodel: SplashViewmodel = koinViewModel()
 
     val haveData by viewmodel.haveData.collectAsStateWithLifecycle()
+    val haveNetwork by viewmodel.network.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
@@ -48,9 +49,9 @@ fun SplashScreen(
 
                 when{
 
-                    haveData && resultado.isSucess() -> main()
-                    haveData && resultado.isNotFound() -> welcome()
-                    haveData && resultado.isFail() -> {
+                    haveNetwork && haveData && resultado.isSucess() -> main()
+                    haveNetwork && haveData && resultado.isNotFound() -> welcome()
+                    haveNetwork && haveData && resultado.isFail() -> {
 
                         Text(
                             text = "Ocorreu um Erro, Porfavor tente mais tarde.",
@@ -61,7 +62,26 @@ fun SplashScreen(
 
                     }
 
-                    !haveData -> welcome()
+                    haveNetwork && !haveData -> welcome()
+
+                    !haveNetwork && haveData -> {
+
+                        viewmodel.setNetworkFalse()
+
+                        viewmodel.loginOffline()
+
+                        main()
+
+                    }
+
+                    !haveNetwork && !haveData -> {
+                        Text(
+                            text = "Conecte-se a uma internet antes de logar.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.BottomCenter)
+                        )
+                    }
 
                 }
             }

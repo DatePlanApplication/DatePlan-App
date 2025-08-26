@@ -42,7 +42,7 @@ import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.useCases.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.navgation.ProfileUpdateRoute
 import mayckgomes.com.dateplan.navgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -65,6 +65,8 @@ fun ProfileScreen(navController: NavController) {
     val showDeleteMenu by viewModel.showDeleteMenu.collectAsStateWithLifecycle()
 
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
+    val isConnected by viewModel.isConnected.collectAsStateWithLifecycle()
+
     val loadingIndicator by viewModel.loadingIndicator.collectAsStateWithLifecycle()
     val needSync by syncScreens.updateProfile.collectAsStateWithLifecycle()
     val needCopy by viewModel.needCopy.collectAsStateWithLifecycle()
@@ -90,7 +92,7 @@ fun ProfileScreen(navController: NavController) {
                     .verticalScroll(rememberScrollState())
             ) {
 
-                if (user.plano == "gratis"){
+                if (user.plano == "gratis" && isConnected){
                     AdsBanner(
                         idAndroid = "ca-app-pub-3940256099942544/6300978111",
                         idIos = null
@@ -206,16 +208,18 @@ fun ProfileScreen(navController: NavController) {
                                     textAlign = TextAlign.Center
                                 )
 
-                                Text(
-                                    text = "...",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.clickable {
+                                if (isConnected){
+                                    Text(
+                                        text = "...",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.clickable {
 
-                                        viewModel.showDeleteMenuTrue()
+                                            viewModel.showDeleteMenuTrue()
 
-                                    }
-                                )
+                                        }
+                                    )
+                                }
 
                             }
 
@@ -255,16 +259,19 @@ fun ProfileScreen(navController: NavController) {
                 Spacer(Modifier.height(25.dp))
 
 
-                StyledButton(
-                    onClick = {navController.navigate(ProfileUpdateRoute)},
-                    conteinerColor = MaterialTheme.colorScheme.primary,
-                    text = {
-                        Text(
-                            text = "Editar Informações",
-                            color = MaterialTheme.colorScheme.background
-                        )
-                    }
-                )
+                if(isConnected){
+
+                    StyledButton(
+                        onClick = { navController.navigate(ProfileUpdateRoute) },
+                        conteinerColor = MaterialTheme.colorScheme.primary,
+                        text = {
+                            Text(
+                                text = "Editar Informações",
+                                color = MaterialTheme.colorScheme.background
+                            )
+                        }
+                    )
+                }
 
                 Spacer(Modifier.height(15.dp))
 
