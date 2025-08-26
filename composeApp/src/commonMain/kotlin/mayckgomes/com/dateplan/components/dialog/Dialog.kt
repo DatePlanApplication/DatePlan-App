@@ -83,7 +83,7 @@ fun Dialog(
                         ) {
                             Text(
                                 text = textDimiss,
-                                color = MaterialTheme.colorScheme.onBackground
+                                color = MaterialTheme.colorScheme.primary
                             )
 
                         }

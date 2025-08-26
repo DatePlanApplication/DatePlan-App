@@ -18,6 +18,7 @@ import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 
 class SplashViewmodel(
+    private val userClass: UserClass,
     private val loginRepository: UserLoginRepository,
     private val AutoLoginUseCase: AutoLoginUser,
     private val VerifyNetworkUseCase: VerifyNetworkUser,
@@ -65,13 +66,11 @@ class SplashViewmodel(
 
             val haveNetwork = VerifyNetworkUseCase.verifyNetwork()
 
-            if (haveNetwork) {
+            when{
 
-                if (user.email.isEmpty() || user.email == null) {
+                haveNetwork && (user.email.isEmpty() || user.email == null) -> haveDataFalse()
 
-                    haveDataFalse()
-
-                } else {
+                haveNetwork && !(user.email.isEmpty() || user.email == null) -> {
 
                     AutoLoginUseCase.login(user.email, user.senha)
 
@@ -79,24 +78,24 @@ class SplashViewmodel(
 
                 }
 
+                !haveNetwork && !(user.email.isEmpty() || user.email == null) -> {
 
-            } else {
-
-                setNetworkFalse()
-
-                userRepository.getUser()
-
-                if (user.email.isEmpty() || user.email == null) {
-
-                    haveDataFalse()
-
-                } else {
+                    setNetworkFalse()
 
                     haveDataTrue()
 
                 }
 
+                !haveNetwork && (user.email.isEmpty() || user.email == null) -> {
+
+                    setNetworkFalse()
+
+                    haveDataFalse()
+
+                }
+
             }
+
 
             isLoadingFalse()
 

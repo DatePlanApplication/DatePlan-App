@@ -11,8 +11,6 @@ class GetInfoUser(
     private val user: UserClass
 ) {
 
-    val scope = CoroutineScope(Dispatchers.IO)
-
     fun getUser() = repository.getUser()
 
     fun loginUser(){

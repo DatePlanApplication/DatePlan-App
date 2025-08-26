@@ -9,6 +9,8 @@ import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.compromisso.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.compromisso.isOffline
+import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
@@ -185,6 +187,19 @@ class CompromissosViewmodel(
     }
 
 
+
+    private val _showOfflineDialog = MutableStateFlow(false)
+    val showOfflineDialog = _showOfflineDialog.asStateFlow()
+
+    fun showOfflineDialogTrue(){
+        _showOfflineDialog.value = true
+    }
+
+    fun showOfflineDialogFalse(){
+        _showOfflineDialog.value = false
+    }
+
+
     
     private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
     val compromisso = _compromisso.asStateFlow()
@@ -204,12 +219,12 @@ class CompromissosViewmodel(
 
 
 
-    val resultadoCreate = createUseCase.resultado
-    val resultadoEdit = editUseCase.resultado
+    val createRequestResult = createUseCase.resultado
+    val editRequestResult = editUseCase.resultado
+    val deleteRequestResult = deleteUseCase.result
 
 
-
-    fun saveCompromissos(
+    fun createCompromissos(
         onConfirm: () -> Unit
     ){
 
@@ -232,13 +247,23 @@ class CompromissosViewmodel(
                 )
             )
 
-            isLoadingFalse()
+            when{
 
-            if (resultadoCreate.value == CompromissoResult.Sucess){
-                onConfirm()
+                createRequestResult.value.isSucess() -> {
+
+                    onConfirm()
+
+                    syncUseCase.updateHomeTrue()
+
+                }
+
+                createRequestResult.value.isOffline() -> {
+                    showOfflineDialogTrue()
+                }
+
             }
 
-            syncUseCase.updateHomeTrue()
+            isLoadingFalse()
 
         }
 
@@ -269,14 +294,25 @@ class CompromissosViewmodel(
                 )
             )
 
-            isLoadingFalse()
+            when{
 
-            if (resultadoEdit.value == CompromissoResult.Sucess){
-                onConfirm()
+                editRequestResult.value.isSucess() -> {
+
+                    onConfirm()
+
+                    syncUseCase.updateHomeTrue()
+
+                }
+
+                editRequestResult.value.isOffline() -> {
+
+                    showOfflineDialogTrue()
+
+                }
+
             }
 
-
-            syncUseCase.updateHomeTrue()
+            isLoadingFalse()
         }
 
     }
@@ -292,11 +328,26 @@ class CompromissosViewmodel(
 
             deleteUseCase.deleteCompromisso(idCompromisso, user.actualUser.value.token!!)
 
+            when{
+
+                deleteRequestResult.value.isSucess() -> {
+
+                    onConfirm()
+
+                    syncUseCase.updateHomeTrue()
+
+                }
+
+                deleteRequestResult.value.isOffline() -> {
+
+                    showOfflineDialogTrue()
+
+                }
+
+            }
+
+
             isLoadingFalse()
-
-            onConfirm()
-
-            syncUseCase.updateHomeTrue()
         }
 
     }

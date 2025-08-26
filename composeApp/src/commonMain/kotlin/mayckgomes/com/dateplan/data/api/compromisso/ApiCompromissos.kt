@@ -97,46 +97,54 @@ class ApiCompromissos: Api() {
 
     suspend fun createCompromisso(compromissos: comprimissosCreateRequest): String? {
 
-        resultadoNone()
+        try {
+            resultadoNone()
 
-        val request = client.post(url+"/compromissos"){
-            contentType(ContentType.Application.Json)
-            setBody(compromissos)
-
-        }
-
-
-        return when{
-
-            request.status == HttpStatusCode.Created -> {
-
-                resultadoSucess()
-
-                request.body<String>()
-            }
-
-            request.status == HttpStatusCode.NotFound -> {
-
-                resultadoNotFound()
-
-                null
+            val request = client.post(url + "/compromissos") {
+                contentType(ContentType.Application.Json)
+                setBody(compromissos)
 
             }
 
-            request.status == HttpStatusCode.Conflict -> {
 
-                resultadoConflict()
+            return when {
 
-                null
+                request.status == HttpStatusCode.Created -> {
 
+                    resultadoSucess()
+
+                    request.body<String>()
+                }
+
+                request.status == HttpStatusCode.NotFound -> {
+
+                    resultadoNotFound()
+
+                    null
+
+                }
+
+                request.status == HttpStatusCode.Conflict -> {
+
+                    resultadoConflict()
+
+                    null
+
+                }
+
+                else -> {
+
+                    resultadoFail()
+
+                    null
+                }
             }
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
 
-            else -> {
+            resultadoOffline()
 
-                resultadoFail()
+            return null
 
-                null
-            }
         }
     }
 
@@ -144,34 +152,40 @@ class ApiCompromissos: Api() {
 
     suspend fun editCompromisso(compromisso: CompromissoEditRequest) {
 
-        resultadoNone()
+        try {
+            resultadoNone()
 
-        val request = client.patch(url+"/compromissos"){
-            contentType(ContentType.Application.Json)
-            setBody(compromisso)
-
-        }
-
-
-        when{
-
-            request.status == HttpStatusCode.OK -> {
-
-                resultadoSucess()
+            val request = client.patch(url + "/compromissos") {
+                contentType(ContentType.Application.Json)
+                setBody(compromisso)
 
             }
 
-            request.status == HttpStatusCode.NotFound -> {
 
-                resultadoNotFound()
+            when {
 
+                request.status == HttpStatusCode.OK -> {
+
+                    resultadoSucess()
+
+                }
+
+                request.status == HttpStatusCode.NotFound -> {
+
+                    resultadoNotFound()
+
+                }
+
+                else -> {
+
+                    resultadoFail()
+
+                }
             }
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
 
-            else -> {
+            resultadoOffline()
 
-                resultadoFail()
-
-            }
         }
 
     }

@@ -83,9 +83,10 @@ fun Compromissos(
     val showTimePicker by viewmodel.showTimePicker.collectAsStateWithLifecycle()
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
     val showDeleteDialog by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
+    val showOfflineDialog by viewmodel.showOfflineDialog.collectAsStateWithLifecycle()
 
-    val resultadoCreate by viewmodel.resultadoCreate.collectAsStateWithLifecycle()
-    val resultadoEdit by viewmodel.resultadoEdit.collectAsStateWithLifecycle()
+    val resultadoCreate by viewmodel.createRequestResult.collectAsStateWithLifecycle()
+    val resultadoEdit by viewmodel.editRequestResult.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected    .collectAsStateWithLifecycle()
@@ -241,7 +242,7 @@ fun Compromissos(
                             modifier = Modifier.padding(horizontal = 12.dp),
                             onClick = {
 
-                                viewmodel.saveCompromissos {
+                                viewmodel.createCompromissos {
                                     navController.navigateUp()
                                 }
 
@@ -605,6 +606,24 @@ fun Compromissos(
                     ){
                         navController.navigateUp()
                     }
+
+                }
+            )
+
+        }
+
+        if (showOfflineDialog){
+
+            Dialog(
+                textMain = "Não foi possivel concluir essa operação sem internet.",
+                textDimiss = "Cancelar",
+                textConfirm = "Sair",
+                onDimissRequest = { viewmodel.showOfflineDialogFalse() },
+                onConfirmRequest = {
+
+                    viewmodel.showOfflineDialogFalse()
+
+                    navController.navigateUp()
 
                 }
             )

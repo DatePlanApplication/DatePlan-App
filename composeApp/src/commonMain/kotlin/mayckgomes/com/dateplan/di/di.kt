@@ -57,7 +57,7 @@ expect val platafromModules: Module
 val commonModules = module {
 
 
-    viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
+    viewModel { SplashViewmodel(get(), get(), get(), get(), get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
     viewModel { HomeViewmodel(get(),get(), get(), get(), get()) }
