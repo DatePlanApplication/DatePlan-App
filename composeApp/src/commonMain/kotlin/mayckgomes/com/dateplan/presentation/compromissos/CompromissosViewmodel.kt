@@ -258,7 +258,11 @@ class CompromissosViewmodel(
                 }
 
                 createRequestResult.value.isOffline() -> {
+
+                    networkUseCase.setIsConected(false)
+
                     showOfflineDialogTrue()
+
                 }
 
             }
@@ -305,6 +309,8 @@ class CompromissosViewmodel(
                 }
 
                 editRequestResult.value.isOffline() -> {
+
+                    networkUseCase.setIsConected(false)
 
                     showOfflineDialogTrue()
 

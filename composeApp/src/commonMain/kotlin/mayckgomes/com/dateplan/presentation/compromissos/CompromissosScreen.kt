@@ -618,8 +618,16 @@ fun Compromissos(
                 textMain = "Não foi possivel concluir essa operação sem internet.",
                 textDimiss = "Cancelar",
                 textConfirm = "Sair",
-                onDimissRequest = { viewmodel.showOfflineDialogFalse() },
+                onDimissRequest = {
+
+                    viewmodel.showOfflineDialogFalse()
+
+
+
+                },
                 onConfirmRequest = {
+
+
 
                     viewmodel.showOfflineDialogFalse()
 
