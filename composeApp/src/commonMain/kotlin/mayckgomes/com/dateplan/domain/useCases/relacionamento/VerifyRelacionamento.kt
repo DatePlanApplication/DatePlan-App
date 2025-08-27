@@ -6,8 +6,7 @@ import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
 import mayckgomes.com.dateplan.data.repository.sqldelight.RelacionamentoDataBase
 
 class VerifyRelacionamento(
-    private val api: ApiRelacionamento,
-    private val repository: RelacionamentoDataBase
+    private val api: ApiRelacionamento
 ) {
 
     val requestResult = api.result
@@ -21,6 +20,7 @@ class VerifyRelacionamento(
         if (requestResult.value.isSucess()){
 
             if (resultado == "null") {
+
                 return null
 
             } else {

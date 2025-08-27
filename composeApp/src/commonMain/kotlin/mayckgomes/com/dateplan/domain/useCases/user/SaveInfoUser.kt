@@ -11,7 +11,7 @@ class SaveInfoUser(
 
     val scope = CoroutineScope(Dispatchers.IO)
 
-    fun saveUser(id: Int, publicId: String, nome: String, idRelacionamento: Int, plano: String){
+    fun saveUser(id: Int, publicId: String, nome: String, idRelacionamento: Int?, plano: String){
 
         scope.launch{
 

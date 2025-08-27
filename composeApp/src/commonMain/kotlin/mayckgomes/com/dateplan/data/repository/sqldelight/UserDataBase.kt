@@ -25,7 +25,7 @@ class UserDataBase(driverFactory: DriverFactory) {
         )
     }
 
-    suspend fun setUser(id: Int, publicId: String, nome: String, idRelacionamento: Int, plano: String){
+    suspend fun setUser(id: Int, publicId: String, nome: String, idRelacionamento: Int?, plano: String){
 
         clearUser()
 
@@ -33,7 +33,7 @@ class UserDataBase(driverFactory: DriverFactory) {
             id = id.toLong(),
             publicId = publicId,
             nome = nome,
-            idRelacionamento = idRelacionamento.toLong(),
+            idRelacionamento = idRelacionamento?.toLong(),
             plano = plano
         )
     }

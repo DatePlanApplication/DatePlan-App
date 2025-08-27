@@ -46,7 +46,7 @@ class LoginUser(
                     id = request.id,
                     publicId = request.publicId,
                     nome = request.nome,
-                    idRelacionamento = request.idRelacionamento!!,
+                    idRelacionamento = request.idRelacionamento,
                     plano = request.plano
                 )
             }

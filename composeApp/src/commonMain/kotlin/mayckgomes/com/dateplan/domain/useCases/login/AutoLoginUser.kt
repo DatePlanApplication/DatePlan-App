@@ -35,7 +35,7 @@ class AutoLoginUser(
                     id = request.id,
                     publicId = request.publicId,
                     nome = request.nome,
-                    idRelacionamento = request.idRelacionamento!!,
+                    idRelacionamento = request.idRelacionamento,
                     plano = request.plano
                 )
             }
@@ -46,11 +46,11 @@ class AutoLoginUser(
 
                 user = UserModel(
                     id = request!!.id,
-                    publicId = request!!.publicId,
-                    nome = request!!.nome,
-                    token = request!!.token,
-                    idRelacionamento = request!!.idRelacionamento,
-                    plano = request!!.plano
+                    publicId = request.publicId,
+                    nome = request.nome,
+                    token = request.token,
+                    idRelacionamento = request.idRelacionamento,
+                    plano = request.plano
                 ),
                 email = email,
                 senha = senha

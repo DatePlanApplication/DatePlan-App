@@ -102,7 +102,7 @@ val commonModules = module {
     single { DeleteCompromissos(get()) }
 
     single { DeleteRelacionamento(get(), get()) }
-    single { VerifyRelacionamento(get(), get()) }
+    single { VerifyRelacionamento(get()) }
     single { GetRelacionamento(get(),get(), get()) }
 
     single { RequestPedido(get(), get()) }

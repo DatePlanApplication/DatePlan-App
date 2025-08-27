@@ -58,8 +58,8 @@ fun PedidoListItem(
                     StyledOutlinedButton(
                         onClick = onDecline,
                         modifier = Modifier.size(70.dp),
-                        conteinerColor = MaterialTheme.colorScheme.background,
-                        borderColor = MaterialTheme.colorScheme.background
+                        conteinerColor = MaterialTheme.colorScheme.surface,
+                        borderColor = MaterialTheme.colorScheme.surface
                     ){
 
                         Icon(
@@ -74,8 +74,8 @@ fun PedidoListItem(
                     StyledOutlinedButton(
                         modifier = Modifier.size(70.dp),
                         onClick = onConfirm,
-                        borderColor = MaterialTheme.colorScheme.background,
-                        conteinerColor = MaterialTheme.colorScheme.background
+                        borderColor = MaterialTheme.colorScheme.surface,
+                        conteinerColor = MaterialTheme.colorScheme.surface
                     ){
 
                         Icon(
