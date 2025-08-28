@@ -93,7 +93,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage == 1 && user.idRelacionamento == null){
+                        if (pages.currentPage == 1 && isConected && user.idRelacionamento == null){
 
                             IconButton(
                                 onClick = {viewmodel.showPedidoRequestTrue()}

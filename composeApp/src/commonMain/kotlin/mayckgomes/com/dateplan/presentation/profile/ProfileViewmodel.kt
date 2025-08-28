@@ -164,11 +164,11 @@ class ProfileViewmodel(
 
                 network.setIsConected(false)
 
-                val relacionamentoOffline = getRelacionamento.getRelacionamento()
+                val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
                 when {
 
-                    relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                    relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
                         relacionamentoOffline.nomeUser2
                     )
 
@@ -211,12 +211,12 @@ class ProfileViewmodel(
 
                     } else {
 
-                        val relacionamentoOffline = getRelacionamento.getRelacionamento()
+                        val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
                         when {
 
 
-                            relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                            relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
                                 relacionamentoOffline.nomeUser2
                             )
 

@@ -25,6 +25,7 @@ class ApiPedidos: Api() {
     fun resultFail(){ _resultado.value = PedidoRequestResult.Fail }
     fun resultSucess(){ _resultado.value = PedidoRequestResult.Sucess }
     fun resultConflict(){ _resultado.value = PedidoRequestResult.Conflict }
+    fun resultOffline(){ _resultado.value = PedidoRequestResult.Offline }
 
     suspend fun enviarPedido(pedido: PedidoRequest): String? {
 
@@ -36,30 +37,39 @@ class ApiPedidos: Api() {
             contentType(ContentType.Application.Json)
         }
 
-        return when{
+        return try {
 
-            request.status == HttpStatusCode.Created -> {
+            when {
 
-                resultSucess()
+                request.status == HttpStatusCode.Created -> {
 
-                request.body<String>()
+                    resultSucess()
 
+                    request.body<String>()
+
+                }
+
+                request.status == HttpStatusCode.Conflict -> {
+
+                    resultConflict()
+
+                    null
+
+                }
+
+                else -> {
+
+                    resultFail()
+
+                    null
+                }
             }
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
 
-            request.status == HttpStatusCode.Conflict -> {
+            resultOffline()
 
-                resultConflict()
+            null
 
-                null
-
-            }
-
-            else -> {
-
-                resultFail()
-
-                null
-            }
         }
     }
 
@@ -69,67 +79,92 @@ class ApiPedidos: Api() {
 
         resultNone()
 
-        val request = client.get(url+"/aceitarPedidos"){
+        try {
+            val request = client.get(url + "/aceitarPedidos") {
 
-            headers {
-                append(HttpHeaders.Authorization, token)
+                headers {
+                    append(HttpHeaders.Authorization, token)
+                }
+
+                url {
+
+                    parameters.append("idPedido", id.toString())
+
+                }
+
             }
 
-            url {
+             return when {
 
-                parameters.append("idPedido", id.toString())
+                request.status == HttpStatusCode.Accepted -> {
+
+                    resultSucess()
+
+                    request.body<Int>()
+
+                }
+
+                request.status == HttpStatusCode.Conflict -> {
+
+                    resultConflict()
+
+                    null
+
+                }
+
+                else -> {
+
+                    resultFail()
+
+                    null
+
+                }
 
             }
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultOffline()
+
+            return null
 
         }
-
-        return when{
-
-            request.status == HttpStatusCode.Accepted -> {
-
-                resultSucess()
-
-                request.body<Int>()
-
-            }
-
-            request.status == HttpStatusCode.Conflict -> {
-
-                resultConflict()
-
-                null
-
-            }
-
-            else -> {
-
-                resultFail()
-
-                null
-
-            }
-
-        }
-
-
-
     }
 
 
 
     suspend fun negarPedido(id: Int, token: String){
 
-        client.get(url+"/recusarPedidos"){
+        resultNone()
 
-            headers {
-                append(HttpHeaders.Authorization, token)
+        try {
+
+            val request = client.get(url + "/recusarPedidos") {
+
+                headers {
+                    append(HttpHeaders.Authorization, token)
+                }
+
+                url {
+
+                    parameters.append("idPedido", id.toString())
+
+                }
+
             }
 
-            url {
+            when {
 
-                parameters.append("idPedido", id.toString())
+                request.status == HttpStatusCode.OK -> {
 
+                    resultSucess()
+
+                }
             }
+
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+
+            resultOffline()
 
         }
 
@@ -137,24 +172,53 @@ class ApiPedidos: Api() {
 
 
 
-    suspend fun pegarPedidos(publicId: String, token: String): List<PedidoListResponse> {
+    suspend fun pegarPedidos(publicId: String, token: String): List<PedidoListResponse>? {
 
-        val request = client.get(url+"/pedidos"){
+        resultNone()
 
-            headers {
+        try {
+            val request = client.get(url + "/pedidos") {
 
-                append(HttpHeaders.Authorization, "Bearer $token")
+                headers {
+
+                    append(HttpHeaders.Authorization, "Bearer $token")
+
+                }
+
+                url {
+                    parameters.append("idDestinatario", publicId)
+                }
+
 
             }
 
-            url {
-                parameters.append("idDestinatario",publicId)
+            return when {
+
+                request.status == HttpStatusCode.OK -> {
+
+                    resultSucess()
+
+                    request.body<List<PedidoListResponse>>()
+
+                }
+
+                else -> {
+
+                    resultFail()
+
+                    null
+
+                }
+
             }
 
+        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
 
-        }.body<List<PedidoListResponse>>()
+            resultOffline()
 
-        return request
+            return null
+
+        }
 
     }
 }

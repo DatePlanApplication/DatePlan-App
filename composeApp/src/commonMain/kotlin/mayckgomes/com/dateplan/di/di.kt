@@ -70,9 +70,9 @@ val commonModules = module {
         get(),
         get()
     ) }
-    viewModel { EnviarPedidosViewmodel(get()) }
+    viewModel { EnviarPedidosViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get()) }
-    viewModel { AceitarPedidosViewmodel(get(),get(),get()) }
+    viewModel { AceitarPedidosViewmodel(get(),get(),get(), get()) }
     viewModel { ProfileUpdateViewmodel(get(), get()) }
 
     single { UserClass(get()) }

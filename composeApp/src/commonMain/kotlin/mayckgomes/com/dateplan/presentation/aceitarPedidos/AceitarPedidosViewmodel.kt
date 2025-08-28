@@ -9,8 +9,10 @@ import mayckgomes.com.dateplan.domain.models.pedidos.PedidoListResponse
 import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 
 class AceitarPedidosViewmodel(
+    private val networkUseCase: NetworkScreens,
     private val pegarPedidos: GetPedidos,
     private val aceitarPedidos: AcceptPedido,
     private val negarPedidos: DeclinePedido,
@@ -74,7 +76,18 @@ class AceitarPedidosViewmodel(
 
             isLoadingTrue()
 
-            setList(pegarPedidos.pegarPedidos())
+            val pedidosList = pegarPedidos.pegarPedidos()
+
+            if (pedidosList != null){
+
+                setList(pedidosList)
+
+            } else {
+
+                networkUseCase.setIsConected(false)
+
+            }
+
 
             isLoadingFalse()
 

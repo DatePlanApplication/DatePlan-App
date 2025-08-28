@@ -5,13 +5,19 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.domain.models.pedidos.PedidoRequestResult
 import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.user.UserClass
 
 class EnviarPedidosViewmodel(
-    private val useCase: RequestPedido
+    private val requestuseCase: RequestPedido,
+    private val networkUseCase: NetworkScreens,
+    private val userClass: UserClass
+
 ): ViewModel() {
 
-    val resultado = useCase.resultado
+    val resultado = requestuseCase.resultado
 
     private val _id = MutableStateFlow("")
     val id = _id.asStateFlow()
@@ -37,6 +43,15 @@ class EnviarPedidosViewmodel(
     }
 
 
+    private val _showAlert = MutableStateFlow(false)
+    val showAlert = _showAlert.asStateFlow()
+
+    fun changeShowAlert(value: Boolean){
+
+        _showAlert.value = value
+
+    }
+
 
     fun enviarPedido(){
 
@@ -44,14 +59,25 @@ class EnviarPedidosViewmodel(
 
             isLoadingTrue()
 
-            useCase.enviarPedido(id.value)
+            if (id.value == userClass.actualUser.value.publicId){
+
+
+
+            } else {
+
+                requestuseCase.enviarPedido(id.value)
+
+            }
+
 
             isLoadingFalse()
         }
     }
 
     fun clearResults(){
-        useCase.clearResults()
+        requestuseCase.clearResults()
     }
+
+    
 
 }

@@ -96,7 +96,8 @@ fun HomeScreen(navController: NavController) {
             PullToRefreshBox(
                 modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
-                onRefresh = {viewmodel.loadCompromissos()}
+                onRefresh = {viewmodel.loadCompromissos()},
+
             ){
 
                 Column(
@@ -202,7 +203,7 @@ fun HomeScreen(navController: NavController) {
                                     Modifier.fillMaxSize()
                                 ) {
 
-                                    items(compromissosList!!) {
+                                    items(compromissosList) {
 
                                         HomeListItem(it, onClick = {
 

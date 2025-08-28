@@ -9,7 +9,7 @@ class GetPedidos(
     private val userClass: UserClass
 ) {
 
-    suspend fun pegarPedidos(): List<PedidoListResponse> {
+    suspend fun pegarPedidos(): List<PedidoListResponse>? {
 
         return api.pegarPedidos(
             publicId = userClass.actualUser.value.publicId!!,

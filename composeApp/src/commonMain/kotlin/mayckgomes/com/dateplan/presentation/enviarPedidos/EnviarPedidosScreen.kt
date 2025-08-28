@@ -24,13 +24,14 @@ import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun EnviarPedidosScreen(
-) {
+fun EnviarPedidosScreen() {
 
     val viewmodel: EnviarPedidosViewmodel = koinViewModel()
 
     val id by viewmodel.id.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val showAlert by viewmodel.showAlert.collectAsStateWithLifecycle()
 
     val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
 
@@ -83,6 +84,20 @@ fun EnviarPedidosScreen(
 
                 }
 
+                if (showAlert){
+
+                    Spacer(Modifier.size(12.dp))
+
+                    Text(
+                        text = "Você não pode enviar um pedido a si mesmo.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    Spacer(Modifier.size(12.dp))
+
+                }
+
                 when{
 
                     resultado == PedidoRequestResult.None -> {}
@@ -129,6 +144,21 @@ fun EnviarPedidosScreen(
                         Spacer(Modifier.size(12.dp))
 
                     }
+
+                    resultado == PedidoRequestResult.Offline -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = "Não foi possivel concluir essa operação sem internet.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(Modifier.size(12.dp))
+
+                    }
+
                 }
 
                 Spacer(Modifier.size(25.dp))
