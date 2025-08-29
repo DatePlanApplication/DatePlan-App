@@ -28,7 +28,6 @@ class ProfileViewmodel(
 
     val relacionamentoRequestResult = getRelacionamento.requestResult
 
-    val verifyRelacionamentoRequestResult = verifyRelacionamento.requestResult
 
     private val _needCopy = MutableStateFlow(false)
     val needCopy = _needCopy.asStateFlow()
@@ -111,56 +110,75 @@ class ProfileViewmodel(
 
             isLoadingTrue()
 
-            val verifyRelacionamento = verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
+            try {
+                val verifyRelacionamento =
+                    verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
 
-            if (relacionamentoRequestResult.value.isSucess()){
+                if (relacionamentoRequestResult.value.isSucess()) {
 
-                if (verifyRelacionamento == null) {
+                    if (verifyRelacionamento == null) {
 
-                    userClass.changeRelacionamentoState()
+                        userClass.changeRelacionamentoState()
 
-                } else {
+                    } else {
 
-                    userClass.changeRelacionamentoState(verifyRelacionamento)
+                        userClass.changeRelacionamentoState(verifyRelacionamento)
 
-                    val relacionamento =
-                        getRelacionamento.getRelacionamento()
+                        val relacionamento =
+                            getRelacionamento.getRelacionamento()
 
-                    when {
+                        when {
 
-                        relacionamentoRequestResult.value.isSucess() -> {
+                            relacionamentoRequestResult.value.isSucess() -> {
 
-                            network.setIsConected(true)
+                                network.setIsConected(true)
 
-                            when {
+                                when {
 
-                                relacionamento!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                                    relacionamento.nomeUser2
-                                )
+                                    relacionamento!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                                        relacionamento.nomeUser2
+                                    )
 
-                                else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                                    else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
+                                }
+
                             }
 
-                        }
+                            relacionamentoRequestResult.value.isOffline() -> {
 
-                        relacionamentoRequestResult.value.isOffline() -> {
+                                network.setIsConected(false)
 
-                            network.setIsConected(false)
+                                val relacionamentoOffline = getRelacionamento.getRelacionamento()
 
-                            val relacionamentoOffline = getRelacionamento.getRelacionamento()
+                                when {
 
-                            when {
+                                    relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                                        relacionamentoOffline.nomeUser2
+                                    )
 
-                                relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                                    relacionamentoOffline.nomeUser2
-                                )
-
-                                else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
+                                    else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
+                                }
                             }
                         }
                     }
+                } else {
+
+                    network.setIsConected(false)
+
+                    val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
+
+                    when {
+
+                        relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                            relacionamentoOffline.nomeUser2
+                        )
+
+                        else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
+                    }
+
                 }
-            } else {
+
+            } catch (e: Exception){
 
                 network.setIsConected(false)
 
