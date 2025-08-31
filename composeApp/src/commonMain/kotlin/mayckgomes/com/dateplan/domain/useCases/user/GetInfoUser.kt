@@ -1,8 +1,5 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import mayckgomes.com.dateplan.data.repository.sqldelight.UserDataBase
 import mayckgomes.com.dateplan.user.UserClass
 

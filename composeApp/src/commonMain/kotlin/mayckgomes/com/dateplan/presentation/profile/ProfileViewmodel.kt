@@ -13,9 +13,11 @@ import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class ProfileViewmodel(
     private val userClass: UserClass,
+    private val userRelacionamentoUseCase: UserRelacionamento,
     private val network : NetworkScreens,
     private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoUseCase: DeleteRelacionamento,
@@ -102,6 +104,8 @@ class ProfileViewmodel(
         _nomeRelacionamento.value = text
     }
 
+
+
     fun updateRelacionamentoName(){
 
         viewModelScope.launch {
@@ -118,11 +122,11 @@ class ProfileViewmodel(
 
                     if (verifyRelacionamento == null) {
 
-                        userClass.changeRelacionamentoState()
+                        userRelacionamentoUseCase.changeRelacionamentoState()
 
                     } else {
 
-                        userClass.changeRelacionamentoState(verifyRelacionamento)
+                        userRelacionamentoUseCase.changeRelacionamentoState(verifyRelacionamento)
 
                         val relacionamento =
                             getRelacionamento.getRelacionamento()
@@ -178,7 +182,7 @@ class ProfileViewmodel(
 
                 }
 
-            } catch (e: Exception){
+            } catch (_: Exception){
 
                 network.setIsConected(false)
 
@@ -194,7 +198,6 @@ class ProfileViewmodel(
                 }
 
             }
-
 
             isLoadingFalse()
         }
@@ -248,11 +251,11 @@ class ProfileViewmodel(
 
                 if (user.value.idRelacionamento != null){
 
-                    val relacionamentoOffline = getRelacionamento.getRelacionamento()
+                    val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
                     when {
 
-                        relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
+                        relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
                             relacionamentoOffline.nomeUser2
                         )
 
@@ -279,7 +282,7 @@ class ProfileViewmodel(
 
             relacionamentoUseCase.deleteRelacionamento()
 
-            userClass.changeRelacionamentoState()
+            userRelacionamentoUseCase.changeRelacionamentoState()
 
             isLoadingFalse()
 

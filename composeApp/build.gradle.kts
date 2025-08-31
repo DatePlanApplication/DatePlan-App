@@ -36,7 +36,7 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
 
-            implementation("com.google.android.gms:play-services-ads:24.4.0")
+            implementation("com.google.android.gms:play-services-ads:24.5.0")
             
             implementation(platform("com.google.firebase:firebase-bom:34.1.0"))
             implementation("com.google.firebase:firebase-messaging")
@@ -94,8 +94,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 12
-        versionName = "4.0.2"
+        versionCode = 14
+        versionName = "4.0.4"
     }
     packaging {
         resources {

@@ -78,13 +78,13 @@ class ApiCompromissos: Api() {
             }
 
 
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultadoOffline()
 
             return emptyList()
 
-        } catch (e: Exception){
+        } catch (_: Exception){
 
             resultadoFail()
 
@@ -139,7 +139,7 @@ class ApiCompromissos: Api() {
                     null
                 }
             }
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException) {
 
             resultadoOffline()
 
@@ -182,7 +182,7 @@ class ApiCompromissos: Api() {
 
                 }
             }
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultadoOffline()
 
@@ -229,7 +229,7 @@ class ApiCompromissos: Api() {
 
             }
 
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultadoOffline()
 

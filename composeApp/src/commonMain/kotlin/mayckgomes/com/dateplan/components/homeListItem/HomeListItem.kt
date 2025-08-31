@@ -16,10 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import mayckgomes.com.dateplan.components.Icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun HomeListItem(
@@ -84,23 +83,4 @@ fun HomeListItem(
         }
     }
 
-}
-
-@Preview
-@Composable
-fun preview(){
-    HomeListItem(
-        CompromissoResponse(
-            id = 0,
-            data = "21/07/2025",
-            hora = "10:02",
-            lugar = "Shopping carlos",
-            titulo = "Compras",
-            descricao = "Compras",
-            autor = "Mayck",
-            idIcone = 0,
-            idRelacionamento = 1
-        ),
-        onClick = {}
-    )
 }

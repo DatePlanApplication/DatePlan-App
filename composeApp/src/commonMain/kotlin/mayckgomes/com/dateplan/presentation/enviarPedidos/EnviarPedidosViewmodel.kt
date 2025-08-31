@@ -43,12 +43,12 @@ class EnviarPedidosViewmodel(
     }
 
 
-    private val _showAlert = MutableStateFlow(false)
-    val showAlert = _showAlert.asStateFlow()
+    private val _showConflitAlert = MutableStateFlow(false)
+    val showConflitAlert = _showConflitAlert.asStateFlow()
 
-    fun changeShowAlert(value: Boolean){
+    fun changeShowConflitAlert(value: Boolean){
 
-        _showAlert.value = value
+        _showConflitAlert.value = value
 
     }
 
@@ -61,9 +61,11 @@ class EnviarPedidosViewmodel(
 
             if (id.value == userClass.actualUser.value.publicId){
 
-
+                changeShowConflitAlert(true)
 
             } else {
+
+                changeShowConflitAlert(false)
 
                 requestuseCase.enviarPedido(id.value)
 

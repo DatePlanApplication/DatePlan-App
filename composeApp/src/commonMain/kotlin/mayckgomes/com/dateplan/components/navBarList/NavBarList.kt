@@ -2,13 +2,11 @@ package mayckgomes.com.dateplan.components.navBarList
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.icons.Icons
 
 data class NavBarList(
-
     val icon: ImageVector,
     val text: String,
-
 )
 
 @Composable

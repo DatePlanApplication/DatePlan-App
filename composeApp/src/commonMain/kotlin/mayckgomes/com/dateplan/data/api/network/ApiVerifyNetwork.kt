@@ -11,16 +11,9 @@ class ApiVerifyNetwork: Api() {
 
             val request = client.get("https://clients3.google.com/generate_204")
 
-            if (request.status.value == 204){
+            return request.status.value == 204
 
-                return true
-
-            } else {
-
-                return false
-
-            }
-        } catch (e: Exception){
+        } catch (_: Exception){
 
             return false
 

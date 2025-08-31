@@ -19,14 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.pedidoListItem.PedidoListItem
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 

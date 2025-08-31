@@ -7,8 +7,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
-import mayckgomes.com.dateplan.user.model.UserNameUpdate
-import mayckgomes.com.dateplan.user.model.UserPasswordUpdate
+import mayckgomes.com.dateplan.domain.models.user.UserPasswordUpdate
 
 class ApiPasswordUpdate: Api(){
 

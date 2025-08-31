@@ -30,7 +30,7 @@ import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
 import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosScreen

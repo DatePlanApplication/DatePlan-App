@@ -35,13 +35,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.Icons.Icons
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.navgation.ProfileUpdateRoute
 import mayckgomes.com.dateplan.navgation.WelcomeRoute

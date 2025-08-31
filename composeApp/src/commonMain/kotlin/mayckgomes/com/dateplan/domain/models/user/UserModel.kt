@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.user.model
+package mayckgomes.com.dateplan.domain.models.user
 
 data class UserModel(
     val id: Int?,

@@ -7,22 +7,23 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.compromisso.comprimissosCreateRequest
 import mayckgomes.com.dateplan.domain.models.compromisso.isOffline
 import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
-import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
+import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class CompromissosViewmodel(
+    private val user: UserClass,
+    private val userRelacionamentoUseCase: UserRelacionamento,
     private val createUseCase: CreateCompromissos,
     private val editUseCase: EditCompromissos,
     private val deleteUseCase: DeleteCompromissos,
-    private val user: UserClass,
     private val syncUseCase: SyncScreens,
     private val networkUseCase: NetworkScreens
 ): ViewModel() {
@@ -200,6 +201,17 @@ class CompromissosViewmodel(
     }
 
 
+
+    private val _showConflitDialog = MutableStateFlow(false)
+    val showConflitDialog = _showConflitDialog.asStateFlow()
+
+    fun setConflitDialog(Value: Boolean){
+
+        _showConflitDialog.value = Value
+
+    }
+
+
     
     private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
     val compromisso = _compromisso.asStateFlow()
@@ -360,7 +372,7 @@ class CompromissosViewmodel(
 
     fun changeUserRelacionamento(){
 
-        user.changeRelacionamentoState()
+        userRelacionamentoUseCase.changeRelacionamentoState()
 
         syncUseCase.updateAllTrue()
     }

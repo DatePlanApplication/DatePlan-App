@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.data.repository.sqldelight
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import mayckgomes.com.dateplan.user.model.UserModel
+import mayckgomes.com.dateplan.domain.models.user.UserModel
 
 class UserDataBase(driverFactory: DriverFactory) {
 
@@ -19,13 +19,13 @@ class UserDataBase(driverFactory: DriverFactory) {
             id = dbUser.id.toInt(),
             publicId = dbUser.publicId,
             nome = dbUser.nome,
-            token = "",
+            token = dbUser.token,
             idRelacionamento = dbUser.idRelacionamento!!.toInt(),
             plano = dbUser.plano
         )
     }
 
-    suspend fun setUser(id: Int, publicId: String, nome: String, idRelacionamento: Int?, plano: String){
+    suspend fun setUser(id: Int, publicId: String, nome: String, token: String, idRelacionamento: Int?, plano: String){
 
         clearUser()
 
@@ -33,6 +33,7 @@ class UserDataBase(driverFactory: DriverFactory) {
             id = id.toLong(),
             publicId = publicId,
             nome = nome,
+            token = token,
             idRelacionamento = idRelacionamento?.toLong(),
             plano = plano
         )

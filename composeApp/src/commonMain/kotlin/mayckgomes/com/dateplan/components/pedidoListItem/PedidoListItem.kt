@@ -15,8 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import mayckgomes.com.dateplan.components.Icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.domain.models.pedidos.PedidoListResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -44,7 +43,9 @@ fun PedidoListItem(
             ){
 
                 Text(
-                    text = pedido.nomeRemetente
+                    text = pedido.nomeRemetente,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Spacer(Modifier.size(25.dp))

@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.domain.models.login.LoginRequestResult
-import mayckgomes.com.dateplan.user.model.UserLoginRequest
-import mayckgomes.com.dateplan.user.model.UserLoginResponse
+import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
+import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 
 open class ApiAutoLogin: Api() {
 
@@ -71,13 +71,13 @@ open class ApiAutoLogin: Api() {
 
             }
 
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException) {
 
             resultadoOffline()
 
             return null
 
-        } catch (e: Exception){
+        } catch (_: Exception){
 
             resultadoFail()
 

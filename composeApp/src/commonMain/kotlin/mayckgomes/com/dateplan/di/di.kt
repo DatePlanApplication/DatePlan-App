@@ -46,7 +46,9 @@ import mayckgomes.com.dateplan.presentation.profileUpdate.ProfileUpdateViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
-import mayckgomes.com.dateplan.user.repository.UserLoginRepository
+import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
+import mayckgomes.com.dateplan.user.UserInfo
+import mayckgomes.com.dateplan.user.UserRelacionamento
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.KoinConfiguration
@@ -57,12 +59,26 @@ expect val platafromModules: Module
 val commonModules = module {
 
 
-    viewModel { SplashViewmodel(get(), get(), get(), get(), get(), get()) }
+    viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
-    viewModel { HomeViewmodel(get(),get(), get(), get(), get()) }
-    viewModel { ProfileViewmodel(get(),get(), get(), get(), get()) }
+    viewModel { HomeViewmodel(
+        get(),
+        get(),
+        get(),
+        get(),
+        get())
+    }
+    viewModel { ProfileViewmodel(
+        get(),
+        get(),
+        get(),
+        get(),
+        get(),
+        get())
+    }
     viewModel { CompromissosViewmodel(
+        get(),
         get(),
         get(),
         get(),
@@ -75,7 +91,9 @@ val commonModules = module {
     viewModel { AceitarPedidosViewmodel(get(),get(),get(), get()) }
     viewModel { ProfileUpdateViewmodel(get(), get()) }
 
-    single { UserClass(get()) }
+    single { UserClass() }
+    single { UserRelacionamento() }
+    single { UserInfo() }
 
     single { UserLoginRepository(get()) }
     single { CompromissosDataBase(get()) }
@@ -107,7 +125,7 @@ val commonModules = module {
 
     single { RequestPedido(get(), get()) }
     single { GetPedidos(get(),get()) }
-    single { AcceptPedido(get(),get(),get()) }
+    single { AcceptPedido(get(),get(),get(), get()) }
     single { DeclinePedido(get(),get()) }
 
 

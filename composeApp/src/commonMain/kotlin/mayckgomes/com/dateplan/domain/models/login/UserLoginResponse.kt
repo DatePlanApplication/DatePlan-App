@@ -1,9 +1,9 @@
-package mayckgomes.com.dateplan.user.model
+package mayckgomes.com.dateplan.domain.models.login
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class UserRegisterResponse(
+data class UserLoginResponse(
     val id: Int,
     val publicId: String,
     val nome: String,

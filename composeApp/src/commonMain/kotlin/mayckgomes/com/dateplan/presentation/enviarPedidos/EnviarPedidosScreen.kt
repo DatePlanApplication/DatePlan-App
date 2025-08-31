@@ -31,7 +31,7 @@ fun EnviarPedidosScreen() {
     val id by viewmodel.id.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
-    val showAlert by viewmodel.showAlert.collectAsStateWithLifecycle()
+    val showConflitAlert by viewmodel.showConflitAlert.collectAsStateWithLifecycle()
 
     val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
 
@@ -84,7 +84,7 @@ fun EnviarPedidosScreen() {
 
                 }
 
-                if (showAlert){
+                if (showConflitAlert){
 
                     Spacer(Modifier.size(12.dp))
 

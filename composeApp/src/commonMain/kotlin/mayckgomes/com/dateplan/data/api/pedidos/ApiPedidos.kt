@@ -39,24 +39,22 @@ class ApiPedidos: Api() {
 
         return try {
 
-            when {
+            when (request.status) {
 
-                request.status == HttpStatusCode.Created -> {
+                HttpStatusCode.Created -> {
 
                     resultSucess()
 
                     request.body<String>()
 
                 }
-
-                request.status == HttpStatusCode.Conflict -> {
+                HttpStatusCode.Conflict -> {
 
                     resultConflict()
 
                     null
 
                 }
-
                 else -> {
 
                     resultFail()
@@ -64,7 +62,7 @@ class ApiPedidos: Api() {
                     null
                 }
             }
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultOffline()
 
@@ -94,35 +92,32 @@ class ApiPedidos: Api() {
 
             }
 
-             return when {
+             return when (request.status) {
 
-                request.status == HttpStatusCode.Accepted -> {
+                 HttpStatusCode.Accepted -> {
 
-                    resultSucess()
+                     resultSucess()
 
-                    request.body<Int>()
+                     request.body<Int>()
 
-                }
+                 }
+                 HttpStatusCode.Conflict -> {
 
-                request.status == HttpStatusCode.Conflict -> {
+                     resultConflict()
 
-                    resultConflict()
+                     null
 
-                    null
+                 }
+                 else -> {
 
-                }
+                     resultFail()
 
-                else -> {
+                     null
 
-                    resultFail()
+                 }
+             }
 
-                    null
-
-                }
-
-            }
-
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultOffline()
 
@@ -162,7 +157,7 @@ class ApiPedidos: Api() {
                 }
             }
 
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultOffline()
 
@@ -212,7 +207,7 @@ class ApiPedidos: Api() {
 
             }
 
-        } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
+        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException) {
 
             resultOffline()
 

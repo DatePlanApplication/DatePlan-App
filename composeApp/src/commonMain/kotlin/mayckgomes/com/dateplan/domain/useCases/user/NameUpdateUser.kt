@@ -6,10 +6,11 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.UserInfo
 
 class NameUpdateUser(
     private val api: ApiNameUpdate,
-    private val user: UserClass
+    private val user: UserInfo
 ) {
 
     fun updateName(newName: String){

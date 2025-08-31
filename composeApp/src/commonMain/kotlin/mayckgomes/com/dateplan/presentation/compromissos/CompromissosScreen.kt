@@ -39,8 +39,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import mayckgomes.com.dateplan.components.Icons.Icons
-import mayckgomes.com.dateplan.components.Icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.icons.Icons
+import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
@@ -84,6 +84,7 @@ fun Compromissos(
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
     val showDeleteDialog by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
     val showOfflineDialog by viewmodel.showOfflineDialog.collectAsStateWithLifecycle()
+    val showConflitDialog by viewmodel.showConflitDialog.collectAsStateWithLifecycle()
 
     val resultadoCreate by viewmodel.createRequestResult.collectAsStateWithLifecycle()
     val resultadoEdit by viewmodel.editRequestResult.collectAsStateWithLifecycle()

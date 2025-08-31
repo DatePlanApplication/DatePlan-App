@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.Icons
+package mayckgomes.com.dateplan.components.icons
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector

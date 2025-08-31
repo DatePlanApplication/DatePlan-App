@@ -20,3 +20,6 @@ VALUES (?,?,?,?,?,?,?,?,?);
 clear:
 DELETE FROM CompromissosTable;
 
+verify:
+SELECT * FROM CompromissosTable WHERE data = ?;
+

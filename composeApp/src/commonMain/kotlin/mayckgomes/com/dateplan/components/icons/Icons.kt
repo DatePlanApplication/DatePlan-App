@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.Icons
+package mayckgomes.com.dateplan.components.icons
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -28,7 +28,6 @@ import dateplan.composeapp.generated.resources.party
 import dateplan.composeapp.generated.resources.person
 import dateplan.composeapp.generated.resources.refresh
 import dateplan.composeapp.generated.resources.restaurant
-import dateplan.composeapp.generated.resources.send
 import dateplan.composeapp.generated.resources.shopping
 import dateplan.composeapp.generated.resources.warning
 import org.jetbrains.compose.resources.vectorResource
@@ -73,9 +72,6 @@ object Icons {
 
     val Copy: ImageVector
         @Composable get()= vectorResource(Res.drawable.copy)
-
-    val Send: ImageVector
-        @Composable get()= vectorResource(Res.drawable.send)
 
     val Warning: ImageVector
         @Composable get() = vectorResource(Res.drawable.warning)

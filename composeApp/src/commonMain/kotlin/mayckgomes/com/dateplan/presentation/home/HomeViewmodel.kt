@@ -16,13 +16,14 @@ import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamen
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class HomeViewmodel(
     private val userClass: UserClass,
     private val compromissosUseCase: GetCompromissos,
     private val relacionamentoUseCase: VerifyRelacionamento,
     private val networkUseCase: NetworkScreens,
-    private val userInfoUseCase: GetInfoUser
+    private val userRelacionamentoUseCase: UserRelacionamento
 ): ViewModel() {
 
     val isConnected = networkUseCase.isConected
@@ -79,7 +80,7 @@ class HomeViewmodel(
 
             if (isConnected.value){
 
-                if (userClass.actualUser.value.idRelacionamento == null) {
+                if (user.value.idRelacionamento == null) {
 
                     setResultNoRelacionamento()
 
@@ -189,13 +190,13 @@ class HomeViewmodel(
 
                         if (relacionamento == null) {
 
-                            userClass.changeRelacionamentoState(relacionamento)
+                            userRelacionamentoUseCase.changeRelacionamentoState(relacionamento)
 
                             setResultNoRelacionamento()
 
                         } else {
 
-                            userClass.changeRelacionamentoState(relacionamento)
+                            userRelacionamentoUseCase.changeRelacionamentoState(relacionamento)
 
                             compromissosUseCase.getCompromissos(
                                 userClass.actualUser.value.idRelacionamento!!,

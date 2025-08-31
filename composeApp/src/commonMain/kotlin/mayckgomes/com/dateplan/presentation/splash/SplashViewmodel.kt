@@ -1,24 +1,19 @@
 package mayckgomes.com.dateplan.presentation.splash
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
-import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
-import mayckgomes.com.dateplan.user.UserClass
-import mayckgomes.com.dateplan.user.repository.UserLoginRepository
 
 class SplashViewmodel(
-    private val userClass: UserClass,
     private val loginRepository: UserLoginRepository,
     private val AutoLoginUseCase: AutoLoginUser,
     private val VerifyNetworkUseCase: VerifyNetworkUser,

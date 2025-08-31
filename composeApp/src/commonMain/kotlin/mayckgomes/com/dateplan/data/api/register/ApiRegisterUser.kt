@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.domain.models.register.RegisterRequestResult
-import mayckgomes.com.dateplan.user.model.UserRegisterRequest
-import mayckgomes.com.dateplan.user.model.UserRegisterResponse
+import mayckgomes.com.dateplan.domain.models.register.UserRegisterRequest
+import mayckgomes.com.dateplan.domain.models.register.UserRegisterResponse
 
 open class ApiRegisterUser: Api() {
 
@@ -60,7 +60,7 @@ open class ApiRegisterUser: Api() {
                 }
 
             }
-        } catch (e: Exception){
+        } catch (_: Exception){
 
             resultadoFail()
 
