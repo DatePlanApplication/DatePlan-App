@@ -53,6 +53,17 @@ class EnviarPedidosViewmodel(
     }
 
 
+
+    private val _showSucessAlert = MutableStateFlow(false)
+    val showSucessAlert = _showSucessAlert.asStateFlow()
+
+    fun changeShowSucessAlert(value: Boolean){
+
+        _showSucessAlert.value = value
+
+    }
+
+
     fun enviarPedido(){
 
         viewModelScope.launch {

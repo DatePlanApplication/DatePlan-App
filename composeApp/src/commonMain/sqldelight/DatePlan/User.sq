@@ -15,3 +15,6 @@ DELETE FROM User;
 
 insertUser:
 INSERT INTO User (id, publicId, nome, token, idRelacionamento, plano) VALUES (?,?,?,?,?,?);
+
+updateRelacionamento:
+UPDATE User SET idRelacionamento = ?;

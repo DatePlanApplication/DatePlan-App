@@ -32,6 +32,7 @@ fun EnviarPedidosScreen() {
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
     val showConflitAlert by viewmodel.showConflitAlert.collectAsStateWithLifecycle()
+    val showSucessAlert by viewmodel.showSucessAlert.collectAsStateWithLifecycle()
 
     val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
 
@@ -86,12 +87,32 @@ fun EnviarPedidosScreen() {
 
                 if (showConflitAlert){
 
+                    viewmodel.changeShowSucessAlert(false)
+
                     Spacer(Modifier.size(12.dp))
 
                     Text(
                         text = "Você não pode enviar um pedido a si mesmo.",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
+
+                    Spacer(Modifier.size(12.dp))
+
+                }
+
+                if (showSucessAlert){
+
+                    viewmodel.changeShowConflitAlert(false)
+
+                    Spacer(Modifier.size(12.dp))
+
+                    Text(
+                        text = "Pedido enviado!",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
                     )
 
                     Spacer(Modifier.size(12.dp))
@@ -100,10 +121,13 @@ fun EnviarPedidosScreen() {
 
                 when{
 
-                    resultado == PedidoRequestResult.None -> {}
+                    resultado == PedidoRequestResult.None -> {
+
+                    }
 
                     resultado == PedidoRequestResult.Sucess -> {
 
+                        viewmodel.changeShowConflitAlert(false)
                         viewmodel.clearId()
                         viewmodel.clearResults()
 

@@ -225,6 +225,7 @@ fun ProfileScreen(navController: NavController) {
                         }
 
                         DropdownMenu(
+                            modifier = Modifier.align(Alignment.End),
                             containerColor = MaterialTheme.colorScheme.background,
                             expanded = showDeleteMenu,
                             onDismissRequest = {viewModel.showDeleteMenuFalse()}

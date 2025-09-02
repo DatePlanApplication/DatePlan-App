@@ -92,7 +92,7 @@ val commonModules = module {
     viewModel { ProfileUpdateViewmodel(get(), get()) }
 
     single { UserClass() }
-    single { UserRelacionamento() }
+    single { UserRelacionamento(get(),get()) }
     single { UserInfo() }
 
     single { UserLoginRepository(get()) }

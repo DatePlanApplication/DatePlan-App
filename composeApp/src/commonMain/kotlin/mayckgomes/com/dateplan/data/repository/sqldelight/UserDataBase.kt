@@ -43,4 +43,10 @@ class UserDataBase(driverFactory: DriverFactory) {
         database.userQueries.clear()
     }
 
+    suspend fun updateRelacionamento(value: Int?){
+
+        database.userQueries.updateRelacionamento(value?.toLong())
+
+    }
+
 }
