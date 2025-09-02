@@ -1,10 +1,14 @@
 package mayckgomes.com.dateplan.presentation.profileUpdate
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,6 +29,8 @@ import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.GetVersion
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,6 +44,8 @@ fun ProfileUpdateScreen(
     val name by viewmodel.name.collectAsStateWithLifecycle()
     val password by viewmodel.password.collectAsStateWithLifecycle()
     val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
+
+    val buildVersion: GetVersion = koinInject()
 
     AppTheme {
 
@@ -62,6 +70,24 @@ fun ProfileUpdateScreen(
                         }
                     }
                 )
+            },
+
+            bottomBar = {
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .safeContentPadding()
+                ){
+                    Spacer(Modifier.size(30.dp))
+
+                    Text(
+                        text = buildVersion.getValue(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+
             }
 
 
