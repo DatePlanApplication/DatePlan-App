@@ -68,6 +68,7 @@ val commonModules = module {
         get(),
         get(),
         get(),
+        get(),
         get())
     }
     viewModel { ProfileViewmodel(

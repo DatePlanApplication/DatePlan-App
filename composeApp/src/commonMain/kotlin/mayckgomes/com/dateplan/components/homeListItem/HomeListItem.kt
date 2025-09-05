@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.components.homeListItem
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,14 +17,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.format.char
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import network.chaintech.kmp_date_time_picker.utils.now
 
 @Composable
 fun HomeListItem(
     compromisso: CompromissoResponse,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onDeleteCompromisso: () -> Unit
 ){
 
     val iconsList = getCompromissosListIcons()
@@ -40,44 +45,90 @@ fun HomeListItem(
                 .fillMaxWidth()
         ) {
 
-            Row (
-                modifier = Modifier.padding(24.dp),
-                verticalAlignment = Alignment.CenterVertically
+            val dateFormat = LocalDate.Format {
+                day()
+                char('/')
+                monthNumber()
+                char('/')
+                year()
+            }
+
+            val date = dateFormat.parse(compromisso.data)
+
+            Column(
+                modifier = Modifier.padding(24.dp)
             ) {
-                
-                Icon(
-                    imageVector = iconsList[compromisso.idIcone],
-                    modifier = Modifier.size(46.dp),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
-                )
-                
-                Spacer(Modifier.size(24.dp))
 
-                Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
 
-                    Text(
-                        text = "${compromisso.data} - ${compromisso.hora}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onBackground
+                    Icon(
+                        imageVector = iconsList[compromisso.idIcone],
+                        modifier = Modifier.size(46.dp),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
                     )
 
-                    Spacer(Modifier.size(9.dp))
+                    Spacer(Modifier.size(24.dp))
 
-                    Text(
-                        text = compromisso.titulo,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Column {
 
-                    Spacer(Modifier.size(9.dp))
+                        Text(
+                            text = "${compromisso.data} - ${compromisso.hora}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
 
-                    Text(
-                        text = compromisso.lugar,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                        Spacer(Modifier.size(9.dp))
+
+                        Text(
+                            text = compromisso.titulo,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(Modifier.size(9.dp))
+
+                        Text(
+                            text = compromisso.lugar,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
                 }
+
+                if (LocalDate.now() >= date){
+
+                    Spacer(Modifier.size(15.dp))
+
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+
+                        Text(
+                            text = "Finalizar compromisso?",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+
+                        Text(
+                            text = "Finalizar",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable {
+
+                                onDeleteCompromisso()
+
+                            }
+                        )
+
+                    }
+
+                }
+
             }
 
         }

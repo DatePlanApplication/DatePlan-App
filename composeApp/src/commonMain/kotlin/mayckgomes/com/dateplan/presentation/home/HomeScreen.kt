@@ -205,12 +205,20 @@ fun HomeScreen(navController: NavController) {
 
                                     items(compromissosList) {
 
-                                        HomeListItem(it, onClick = {
+                                        HomeListItem(it,
+                                            onClick = {
 
-                                            saveCompromisso.saveCompromisso(it)
+                                                saveCompromisso.saveCompromisso(it)
 
-                                            navController.navigate(EditAddRoute(true))
-                                        })
+                                                navController.navigate(EditAddRoute(true))
+                                            },
+
+                                            onDeleteCompromisso = {
+
+                                                viewmodel.deleteCompromisso(it.id)
+
+                                            }
+                                        )
 
                                         Spacer(Modifier.size(5.dp))
 

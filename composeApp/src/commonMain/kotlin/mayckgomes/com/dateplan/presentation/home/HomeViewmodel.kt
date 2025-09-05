@@ -8,19 +8,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.compromisso.isOffline
 import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
+import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
-import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class HomeViewmodel(
     private val userClass: UserClass,
-    private val compromissosUseCase: GetCompromissos,
+    private val getCompromissosUseCase: GetCompromissos,
+    private val deleteCompromissosUseCase: DeleteCompromissos,
     private val relacionamentoUseCase: VerifyRelacionamento,
     private val networkUseCase: NetworkScreens,
     private val userRelacionamentoUseCase: UserRelacionamento
@@ -30,7 +30,7 @@ class HomeViewmodel(
 
     val user = userClass.actualUser
 
-    val compromissosList = compromissosUseCase.data
+    val compromissosList = getCompromissosUseCase.data
 
 
     private val _isLoading = MutableStateFlow(false)
@@ -86,12 +86,12 @@ class HomeViewmodel(
 
                 } else {
 
-                    compromissosUseCase.getCompromissos(
+                    getCompromissosUseCase.getCompromissos(
                         userClass.actualUser.value.idRelacionamento!!,
                         userClass.actualUser.value.token!!
                     )
 
-                    val compromissoRequestResult = compromissosUseCase.resultado
+                    val compromissoRequestResult = getCompromissosUseCase.resultado
 
                     when {
 
@@ -113,7 +113,7 @@ class HomeViewmodel(
 
                             networkUseCase.setIsConected(false)
 
-                            compromissosUseCase.getCompromissosOffline()
+                            getCompromissosUseCase.getCompromissosOffline()
 
                             if (compromissosList.value.isEmpty()) {
 
@@ -140,7 +140,7 @@ class HomeViewmodel(
 
                 } else {
 
-                    compromissosUseCase.getCompromissosOffline()
+                    getCompromissosUseCase.getCompromissosOffline()
 
                     if (compromissosList.value.isEmpty()) {
 
@@ -198,12 +198,12 @@ class HomeViewmodel(
 
                             userRelacionamentoUseCase.changeRelacionamentoState(relacionamento)
 
-                            compromissosUseCase.getCompromissos(
+                            getCompromissosUseCase.getCompromissos(
                                 userClass.actualUser.value.idRelacionamento!!,
                                 userClass.actualUser.value.token!!
                             )
 
-                            val compromissoRequestResult = compromissosUseCase.resultado
+                            val compromissoRequestResult = getCompromissosUseCase.resultado
 
                             when {
 
@@ -227,7 +227,7 @@ class HomeViewmodel(
 
                                     networkUseCase.setIsConected(false)
 
-                                    compromissosUseCase.getCompromissosOffline()
+                                    getCompromissosUseCase.getCompromissosOffline()
 
                                     if (compromissosList.value.isEmpty()) {
 
@@ -255,7 +255,7 @@ class HomeViewmodel(
 
                         } else {
 
-                            compromissosUseCase.getCompromissosOffline()
+                            getCompromissosUseCase.getCompromissosOffline()
 
                             if (compromissosList.value.isEmpty()) {
 
@@ -272,7 +272,7 @@ class HomeViewmodel(
                     }
 
                 }
-            } catch (e: Exception){
+            } catch (_: Exception){
 
                 networkUseCase.setIsConected(false)
 
@@ -282,7 +282,7 @@ class HomeViewmodel(
 
                 } else {
 
-                    compromissosUseCase.getCompromissosOffline()
+                    getCompromissosUseCase.getCompromissosOffline()
 
                     if (compromissosList.value.isEmpty()) {
 
@@ -304,7 +304,21 @@ class HomeViewmodel(
 
     }
 
+    fun deleteCompromisso(id: Int){
 
+        viewModelScope.launch{
+
+            isLoadingTrue()
+
+            deleteCompromissosUseCase.deleteCompromisso(
+                idCompromisso = id,
+                token = userClass.actualUser.value.token!!
+            )
+
+            loadCompromissos()
+
+        }
+    }
 
     init {
 
