@@ -47,6 +47,7 @@ import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
+import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.user.UserInfo
 import mayckgomes.com.dateplan.user.UserRelacionamento
 import org.koin.core.module.Module
@@ -78,6 +79,7 @@ val commonModules = module {
         get())
     }
     viewModel { CompromissosViewmodel(
+        get(),
         get(),
         get(),
         get(),
@@ -118,6 +120,7 @@ val commonModules = module {
     single { CreateCompromissos(get()) }
     single { EditCompromissos(get()) }
     single { DeleteCompromissos(get()) }
+    single { VerifyCompromisso(get()) }
 
     single { DeleteRelacionamento(get(), get()) }
     single { VerifyRelacionamento(get()) }

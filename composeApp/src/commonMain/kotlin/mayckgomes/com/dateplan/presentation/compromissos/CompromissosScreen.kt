@@ -84,7 +84,8 @@ fun Compromissos(
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
     val showDeleteDialog by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
     val showOfflineDialog by viewmodel.showOfflineDialog.collectAsStateWithLifecycle()
-    val showConflitDialog by viewmodel.showConflitDialog.collectAsStateWithLifecycle()
+    val showCreateConflitDialog by viewmodel.showCreateConflitDialog.collectAsStateWithLifecycle()
+    val showEditConflitDialog by viewmodel.showEditConflitDialog.collectAsStateWithLifecycle()
 
     val resultadoCreate by viewmodel.createRequestResult.collectAsStateWithLifecycle()
     val resultadoEdit by viewmodel.editRequestResult.collectAsStateWithLifecycle()
@@ -94,11 +95,11 @@ fun Compromissos(
 
     val isValid by remember(data, hora, titulo, local, descricao) {
         derivedStateOf {
-            data.isNotEmpty() && hora.isNotEmpty() && titulo.isNotEmpty() && local.isNotEmpty() && descricao.isNotEmpty()
+            data.isNotEmpty() && hora.isNotEmpty() && titulo.isNotEmpty() && local.isNotEmpty()
         }
     }
 
-    val isChange by remember(data, hora, local, titulo, descricao) {
+    val isChange by remember(data, hora, local, titulo) {
 
         derivedStateOf {
             idIcone != viewmodel.iconInicialValue.value ||
@@ -107,7 +108,6 @@ fun Compromissos(
             local != viewmodel.localInicialValue.value ||
             titulo != viewmodel.tituloInicialValue.value ||
             descricao != viewmodel.descricaoInicialValue.value
-
         }
     }
 
@@ -188,11 +188,22 @@ fun Compromissos(
 
                                         if (isChange){
 
-                                            viewmodel.editCompromissos(
-                                                actualCompromisso!!.id
-                                            ) {
-                                                navController.navigateUp()
+                                            val existsCompromisso = viewmodel.verifyCompromisso()
+
+                                            if (existsCompromisso){
+
+                                                viewmodel.setEditConflitDialog(true)
+
+                                            } else {
+
+                                                viewmodel.editCompromissos(
+                                                    actualCompromisso!!.id
+                                                ) {
+                                                    navController.navigateUp()
+                                                }
+
                                             }
+
 
                                         } else {
 
@@ -243,8 +254,18 @@ fun Compromissos(
                             modifier = Modifier.padding(horizontal = 12.dp),
                             onClick = {
 
-                                viewmodel.createCompromissos {
-                                    navController.navigateUp()
+                                val existsCompromisso = viewmodel.verifyCompromisso()
+
+                                if (existsCompromisso) {
+
+                                    viewmodel.setCreateConflitDialog(true)
+
+                                } else {
+
+                                    viewmodel.createCompromissos {
+                                        navController.navigateUp()
+                                    }
+
                                 }
 
                             },
@@ -633,6 +654,56 @@ fun Compromissos(
                     viewmodel.showOfflineDialogFalse()
 
                     navController.navigateUp()
+
+                }
+            )
+
+        }
+
+        if (showCreateConflitDialog){
+
+            Dialog(
+                textMain = "Já existe um compromisso nesta data, Deseja continuar?",
+                textDimiss = "Cancelar",
+                textConfirm = "Continuar",
+                onDimissRequest = {
+
+                    viewmodel.setCreateConflitDialog(false)
+
+                },
+                onConfirmRequest = {
+
+                    viewmodel.setCreateConflitDialog(false)
+
+                    viewmodel.createCompromissos{
+                        navController.navigateUp()
+                    }
+
+                }
+            )
+
+        }
+
+        if (showEditConflitDialog){
+
+            Dialog(
+                textMain = "Já existe um compromisso nesta data, Deseja continuar?",
+                textDimiss = "Cancelar",
+                textConfirm = "Continuar",
+                onDimissRequest = {
+
+                    viewmodel.setEditConflitDialog(false)
+
+                },
+                onConfirmRequest = {
+
+                    viewmodel.setEditConflitDialog(false)
+
+                    viewmodel.editCompromissos(
+                        actualCompromisso!!.id
+                    ) {
+                        navController.navigateUp()
+                    }
 
                 }
             )

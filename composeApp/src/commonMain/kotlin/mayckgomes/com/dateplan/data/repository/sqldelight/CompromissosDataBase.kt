@@ -74,4 +74,10 @@ class CompromissosDataBase(driverFactory: DriverFactory) {
         }
     }
 
+    fun verifyDate(date: String): Int {
+
+        return database.compromissosQueries.verify(date).executeAsOne().toInt()
+
+    }
+
 }

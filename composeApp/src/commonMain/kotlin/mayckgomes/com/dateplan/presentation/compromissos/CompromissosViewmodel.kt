@@ -13,6 +13,7 @@ import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
+import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.UserClass
@@ -24,6 +25,7 @@ class CompromissosViewmodel(
     private val createUseCase: CreateCompromissos,
     private val editUseCase: EditCompromissos,
     private val deleteUseCase: DeleteCompromissos,
+    private val verifyUseCase: VerifyCompromisso,
     private val syncUseCase: SyncScreens,
     private val networkUseCase: NetworkScreens
 ): ViewModel() {
@@ -202,12 +204,23 @@ class CompromissosViewmodel(
 
 
 
-    private val _showConflitDialog = MutableStateFlow(false)
-    val showConflitDialog = _showConflitDialog.asStateFlow()
+    private val _showCreateConflitDialog = MutableStateFlow(false)
+    val showCreateConflitDialog = _showCreateConflitDialog.asStateFlow()
 
-    fun setConflitDialog(Value: Boolean){
+    fun setCreateConflitDialog(Value: Boolean){
 
-        _showConflitDialog.value = Value
+        _showCreateConflitDialog.value = Value
+
+    }
+
+
+
+    private val _showEditConflitDialog = MutableStateFlow(false)
+    val showEditConflitDialog = _showEditConflitDialog.asStateFlow()
+
+    fun setEditConflitDialog(Value: Boolean){
+
+        _showEditConflitDialog.value = Value
 
     }
 
@@ -229,12 +242,7 @@ class CompromissosViewmodel(
         _isLoading.value = false
     }
 
-
-
     val createRequestResult = createUseCase.resultado
-    val editRequestResult = editUseCase.resultado
-    val deleteRequestResult = deleteUseCase.result
-
 
     fun createCompromissos(
         onConfirm: () -> Unit
@@ -286,6 +294,8 @@ class CompromissosViewmodel(
 
     }
 
+    val editRequestResult = editUseCase.resultado
+
     fun editCompromissos(
         id: Int,
         onConfirm: () -> Unit
@@ -335,6 +345,8 @@ class CompromissosViewmodel(
 
     }
 
+    val deleteRequestResult = deleteUseCase.result
+
     fun deleteCompromisso(
         idCompromisso: Int,
         onConfirm: () -> Unit
@@ -369,6 +381,12 @@ class CompromissosViewmodel(
         }
 
     }
+
+
+
+    fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value)
+
+
 
     fun changeUserRelacionamento(){
 
