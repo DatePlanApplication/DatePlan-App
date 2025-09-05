@@ -10,7 +10,7 @@ class ApiVerifyNetwork: Api() {
 
         try {
 
-            val request = client.get("https://api.example.com")
+            val request = client.get("https://clients3.google.com/generate_204")
 
             return request.status.value == 204
 
