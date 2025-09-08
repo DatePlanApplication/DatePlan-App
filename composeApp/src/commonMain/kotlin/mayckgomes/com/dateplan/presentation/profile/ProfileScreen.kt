@@ -35,14 +35,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.navgation.ProfileUpdateRoute
+import mayckgomes.com.dateplan.navgation.ConfigRoute
 import mayckgomes.com.dateplan.navgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.CopyFun
@@ -262,11 +262,11 @@ fun ProfileScreen(navController: NavController) {
                 if(isConnected){
 
                     StyledButton(
-                        onClick = { navController.navigate(ProfileUpdateRoute) },
+                        onClick = { navController.navigate(ConfigRoute) },
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         text = {
                             Text(
-                                text = "Editar Informações",
+                                text = "Configurações",
                                 color = MaterialTheme.colorScheme.background
                             )
                         }

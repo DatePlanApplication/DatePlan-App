@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.presentation.compromissos.Compromissos
 import mayckgomes.com.dateplan.presentation.login.LoginScreen
 import mayckgomes.com.dateplan.presentation.main.MainScreen
-import mayckgomes.com.dateplan.presentation.profileUpdate.ProfileUpdateScreen
+import mayckgomes.com.dateplan.presentation.config.ConfigScreen
 import mayckgomes.com.dateplan.presentation.register.RegisterScreen
 import mayckgomes.com.dateplan.presentation.splash.SplashScreen
 import mayckgomes.com.dateplan.presentation.welcome.WelcomeScreen
@@ -32,7 +32,7 @@ object MainRoute
 object SplashRoute
 
 @Serializable
-object ProfileUpdateRoute
+object ConfigRoute
 
 @Serializable
 data class EditAddRoute(
@@ -114,8 +114,8 @@ fun Navgation() {
 
         }
 
-        composable<ProfileUpdateRoute> {
-            ProfileUpdateScreen(
+        composable<ConfigRoute> {
+            ConfigScreen(
                 back = {navController.navigateUp()}
             )
         }

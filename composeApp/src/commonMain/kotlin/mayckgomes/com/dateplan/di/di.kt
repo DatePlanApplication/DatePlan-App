@@ -42,7 +42,7 @@ import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
-import mayckgomes.com.dateplan.presentation.profileUpdate.ProfileUpdateViewmodel
+import mayckgomes.com.dateplan.presentation.config.ConfigViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
@@ -92,7 +92,7 @@ val commonModules = module {
     viewModel { EnviarPedidosViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get()) }
     viewModel { AceitarPedidosViewmodel(get(),get(),get(), get()) }
-    viewModel { ProfileUpdateViewmodel(get(), get()) }
+    viewModel { ConfigViewmodel(get(), get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }
