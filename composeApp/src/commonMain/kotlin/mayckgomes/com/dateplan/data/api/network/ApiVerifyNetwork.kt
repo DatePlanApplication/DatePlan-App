@@ -10,11 +10,11 @@ class ApiVerifyNetwork: Api() {
 
         try {
 
-            val request = client.get("https://clients3.google.com/generate_204")
+            val request = client.get("https://api.example.com")
 
             return request.status.value == 204
 
-        } catch (_: Exception){
+        } catch (e: Exception){
 
             return false
 

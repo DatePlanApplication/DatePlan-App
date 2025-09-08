@@ -12,6 +12,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.pedidos.PedidoRequestResult
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -30,11 +30,21 @@ fun EnviarPedidosScreen() {
 
     val id by viewmodel.id.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
     val showConflitAlert by viewmodel.showConflitAlert.collectAsStateWithLifecycle()
     val showSucessAlert by viewmodel.showSucessAlert.collectAsStateWithLifecycle()
+    val showFailAlert by viewmodel.showFailAlert.collectAsStateWithLifecycle()
+    val showOfflineAlert by viewmodel.showOfflineAlert.collectAsStateWithLifecycle()
+    val showNameAlert by viewmodel.showNameAlert.collectAsStateWithLifecycle()
+    val showEmptyNameAlert by viewmodel.showEmptyNameAlert.collectAsStateWithLifecycle()
 
-    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit){
+
+        viewmodel.clearAlerts()
+
+    }
 
     AppTheme{
 
@@ -85,113 +95,94 @@ fun EnviarPedidosScreen() {
 
                 }
 
-                if (showConflitAlert){
-
-                    viewmodel.changeShowSucessAlert(false)
-
-                    Spacer(Modifier.size(12.dp))
-
-                    Text(
-                        text = "Você não pode enviar um pedido a si mesmo.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                    )
-
-                    Spacer(Modifier.size(12.dp))
-
-                }
-
-                if (showSucessAlert){
-
-                    viewmodel.changeShowConflitAlert(false)
-
-                    Spacer(Modifier.size(12.dp))
-
-                    Text(
-                        text = "Pedido enviado!",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                    )
-
-                    Spacer(Modifier.size(12.dp))
-
-                }
-
                 when{
 
-                    resultado == PedidoRequestResult.None -> {
-
-                    }
-
-                    resultado == PedidoRequestResult.Sucess -> {
-
-                        viewmodel.changeShowConflitAlert(false)
-                        viewmodel.clearId()
-                        viewmodel.clearResults()
+                    showSucessAlert -> {
 
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = "Pedido enviado com sucesso!",
+                            text = "Pedido enviado!",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
-                        Spacer(Modifier.size(12.dp))
                     }
 
-                    resultado == PedidoRequestResult.Fail -> {
+                    showFailAlert -> {
 
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = "Ocorreu um erro, Tente novamente mais tarde.",
+                            text = "Ocorreu um erro, tente novamente mais tarde.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
-                        Spacer(Modifier.size(12.dp))
                     }
 
-                    resultado == PedidoRequestResult.Conflict -> {
+                    showConflitAlert -> {
 
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = "Este usuario ja está em um relacionamento.",
+                            text = "Este usuário já está em um relacionamento.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
-
-                        Spacer(Modifier.size(12.dp))
 
                     }
 
-                    resultado == PedidoRequestResult.Offline -> {
+                    showOfflineAlert -> {
 
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = "Não foi possivel concluir essa operação sem internet.",
+                            text = "Conecte-se primeiro para enviar um convite.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
+                    }
+
+                    showNameAlert -> {
+
                         Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = "Você não pode enviar um convite a si mesmo.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                    showEmptyNameAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = "Precisa digitar um id para enviar um pedido.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
 
                     }
 
                 }
 
-                Spacer(Modifier.size(25.dp))
+                Spacer(Modifier.size(12.dp))
 
                 StyledButton(
+                    enable = isConnected,
                     onClick = {
-
                         viewmodel.enviarPedido()
-
                     },
                     conteinerColor = MaterialTheme.colorScheme.primary
                 ){
@@ -205,7 +196,6 @@ fun EnviarPedidosScreen() {
             }
 
         }
-
 
     }
 

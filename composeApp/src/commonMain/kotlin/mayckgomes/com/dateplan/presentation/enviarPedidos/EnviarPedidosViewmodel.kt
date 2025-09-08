@@ -17,7 +17,9 @@ class EnviarPedidosViewmodel(
 
 ): ViewModel() {
 
-    val resultado = requestuseCase.resultado
+
+    val isConnected = networkUseCase.isConected
+
 
     private val _id = MutableStateFlow("")
     val id = _id.asStateFlow()
@@ -64,21 +66,126 @@ class EnviarPedidosViewmodel(
     }
 
 
+
+    private val _showFailAlert = MutableStateFlow(false)
+    val showFailAlert = _showFailAlert.asStateFlow()
+
+    fun changeShowFailAlert(value: Boolean){
+
+        _showFailAlert.value = value
+
+    }
+
+
+
+    private val _showOfflineAlert = MutableStateFlow(false)
+    val showOfflineAlert = _showOfflineAlert.asStateFlow()
+
+    fun changeShowOfflineAlert(value: Boolean){
+
+        _showOfflineAlert.value = value
+
+    }
+
+
+
+    private val _showNameAlert = MutableStateFlow(false)
+    val showNameAlert = _showNameAlert.asStateFlow()
+
+    fun changeShowNameAlert(value: Boolean){
+
+        _showNameAlert.value = value
+
+    }
+
+
+
+    private val _showEmptyNameAlert = MutableStateFlow(false)
+    val showEmptyNameAlert = _showEmptyNameAlert.asStateFlow()
+
+    fun changeShowEmptyNameAlert(value: Boolean){
+
+        _showEmptyNameAlert.value = value
+
+    }
+
+
+
     fun enviarPedido(){
 
         viewModelScope.launch {
 
             isLoadingTrue()
 
-            if (id.value == userClass.actualUser.value.publicId){
+            try {
 
-                changeShowConflitAlert(true)
+                clearAlerts()
 
-            } else {
+                if (id.value == userClass.actualUser.value.publicId) {
 
-                changeShowConflitAlert(false)
+                    changeShowNameAlert(true)
 
-                requestuseCase.enviarPedido(id.value)
+                } else {
+
+                    if (_id.value == ""){
+
+                        changeShowEmptyNameAlert(true)
+
+                    } else {
+
+                        changeShowConflitAlert(false)
+
+                        requestuseCase.enviarPedido(id.value)
+
+                        val requestResult = requestuseCase.resultado
+
+                        when(requestResult.value){
+
+                            PedidoRequestResult.None -> {}
+
+                            PedidoRequestResult.Sucess -> {
+
+                                clearId()
+
+                                changeShowSucessAlert(true)
+
+                            }
+
+                            PedidoRequestResult.Fail -> {
+
+                                clearId()
+
+                                changeShowFailAlert(true)
+
+                            }
+
+                            PedidoRequestResult.Conflict -> {
+
+                                clearId()
+
+                                changeShowConflitAlert(true)
+
+                            }
+
+                            PedidoRequestResult.Offline -> {
+
+                                clearId()
+
+                                changeShowOfflineAlert(true)
+
+                                networkUseCase.setIsConected(false)
+
+                            }
+                        }
+
+                    }
+                }
+
+            } catch (_: Exception) {
+
+                changeShowOfflineAlert(true)
+
+                networkUseCase.setIsConected(false)
 
             }
 
@@ -87,10 +194,14 @@ class EnviarPedidosViewmodel(
         }
     }
 
-    fun clearResults(){
-        requestuseCase.clearResults()
-    }
+    fun clearAlerts(){
 
-    
+        changeShowSucessAlert(false)
+        changeShowFailAlert(false)
+        changeShowOfflineAlert(false)
+        changeShowNameAlert(false)
+        changeShowEmptyNameAlert(false)
+
+    }
 
 }
