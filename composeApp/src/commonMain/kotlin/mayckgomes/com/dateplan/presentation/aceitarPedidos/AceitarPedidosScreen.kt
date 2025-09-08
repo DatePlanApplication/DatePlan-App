@@ -115,6 +115,8 @@ fun AceitarPedidosScreen(
                                 },
                                 onDecline = {viewmodel.recusarPedido(it.id)}
                             )
+
+                            Spacer(Modifier.size(12.dp))
                         }
                     }
                 }

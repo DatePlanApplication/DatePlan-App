@@ -220,7 +220,7 @@ fun HomeScreen(navController: NavController) {
                                             }
                                         )
 
-                                        Spacer(Modifier.size(5.dp))
+                                        Spacer(Modifier.size(12.dp))
 
                                     }
 
