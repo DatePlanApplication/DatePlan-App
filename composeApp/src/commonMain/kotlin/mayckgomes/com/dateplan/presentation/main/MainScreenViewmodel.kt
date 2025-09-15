@@ -1,14 +1,18 @@
 package mayckgomes.com.dateplan.presentation.main
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 
 class MainScreenViewmodel(
-    private val userClass: UserClass,
-    private val networkScreens: NetworkScreens
+    userClass: UserClass,
+    private val networkScreens: NetworkScreens,
+    private val verifyNetwork: ApiVerifyNetwork
 ): ViewModel() {
 
     val user = userClass.actualUser
@@ -37,5 +41,24 @@ class MainScreenViewmodel(
         _showPedidoList.value = false
     }
 
+    private val _isTestingNetwork = MutableStateFlow(false)
+    val isTestingNetwork = _isTestingNetwork.asStateFlow()
+
+    fun setIsTestingNetwork(value: Boolean){
+        _isTestingNetwork.value = value
+    }
+
+    fun networkTest(){
+
+        viewModelScope.launch {
+
+            setIsTestingNetwork(true)
+
+            networkScreens.setIsConected(verifyNetwork.verifyNetwork())
+
+            setIsTestingNetwork(false)
+        }
+
+    }
 
 }

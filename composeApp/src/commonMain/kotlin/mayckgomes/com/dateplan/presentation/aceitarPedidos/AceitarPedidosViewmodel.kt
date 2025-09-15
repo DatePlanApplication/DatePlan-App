@@ -18,6 +18,10 @@ class AceitarPedidosViewmodel(
     private val negarPedidos: DeclinePedido,
 ): ViewModel() {
 
+    val isConnected = networkUseCase.isConected
+
+
+
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
@@ -30,8 +34,6 @@ class AceitarPedidosViewmodel(
     }
 
 
-
-
     private val _list = MutableStateFlow<List<PedidoListResponse>>(emptyList())
     val list = _list.asStateFlow()
 
@@ -40,17 +42,30 @@ class AceitarPedidosViewmodel(
     }
 
 
-    fun aceitarPedido(idPedido: Int){
+    fun aceitarPedido(
+        idPedido: Int,
+        onSucess: () -> Unit
+    ){
 
         viewModelScope.launch {
 
             isLoadingTrue()
 
-            aceitarPedidos.aceitarPedido(idPedido)
+            try {
+
+                aceitarPedidos.aceitarPedido(idPedido)
+
+                networkUseCase.setIsConected(true)
+
+                onSucess()
+
+            } catch (_: Exception){
+
+                networkUseCase.setIsConected(false)
+
+            }
 
             isLoadingFalse()
-
-            pegarPedidos()
         }
 
     }
@@ -61,11 +76,21 @@ class AceitarPedidosViewmodel(
 
             isLoadingTrue()
 
-            negarPedidos.rejeitarPedido(idPedido)
+            try {
+
+                negarPedidos.rejeitarPedido(idPedido)
+
+                pegarPedidos()
+
+                networkUseCase.setIsConected(true)
+
+            }catch (_: Exception){
+
+                networkUseCase.setIsConected(false)
+
+            }
 
             isLoadingFalse()
-
-            pegarPedidos()
 
         }
     }
@@ -76,18 +101,23 @@ class AceitarPedidosViewmodel(
 
             isLoadingTrue()
 
-            val pedidosList = pegarPedidos.pegarPedidos()
+            try {
 
-            if (pedidosList != null){
+                val pedidosList = pegarPedidos.pegarPedidos()
 
-                setList(pedidosList)
+                if (pedidosList != null) {
 
-            } else {
+                    setList(pedidosList)
+
+                }
+
+                networkUseCase.setIsConected(true)
+
+            } catch (_: Exception){
 
                 networkUseCase.setIsConected(false)
 
             }
-
 
             isLoadingFalse()
 

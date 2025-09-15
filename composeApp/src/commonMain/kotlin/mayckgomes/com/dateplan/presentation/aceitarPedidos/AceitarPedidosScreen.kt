@@ -38,6 +38,7 @@ fun AceitarPedidosScreen(
     val viewmodel: AceitarPedidosViewmodel = koinViewModel()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
     val list by viewmodel.list.collectAsStateWithLifecycle()
 
@@ -85,40 +86,65 @@ fun AceitarPedidosScreen(
 
                 Spacer(Modifier.size(45.dp))
 
-                if (list.isEmpty()){
+                when{
 
-                    Box(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentAlignment = Alignment.Center
-                    ){
-                        Text(
-                            text = "Você ainda não tem pedidos",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
+                    !isConnected -> {
 
-                } else {
-
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-
-                        items(list){
-
-                            PedidoListItem(
-                                pedido = it,
-                                onConfirm = {
-                                    viewmodel.aceitarPedido(it.id)
-                                    syncScreens.updateAllTrue()
-                                    onDimiss()
-                                },
-                                onDecline = {viewmodel.recusarPedido(it.id)}
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ){
+                            Text(
+                                text = "Conecte-se na internet para continuar",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
-
-                            Spacer(Modifier.size(12.dp))
                         }
+
                     }
+
+                    list.isEmpty()  -> {
+
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ){
+                            Text(
+                                text = "Você ainda não tem pedidos",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+
+                    }
+
+                    list.isNotEmpty() -> {
+
+                        LazyColumn(
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+
+                            items(list){
+
+                                PedidoListItem(
+                                    pedido = it,
+                                    onConfirm = {
+                                        viewmodel.aceitarPedido(it.id){
+                                            syncScreens.updateAllTrue()
+                                            onDimiss()
+                                        }
+                                    },
+                                    onDecline = {
+                                        viewmodel.recusarPedido(it.id)
+                                    }
+                                )
+
+                                Spacer(Modifier.size(12.dp))
+                            }
+                        }
+
+                    }
+
                 }
             }
         }

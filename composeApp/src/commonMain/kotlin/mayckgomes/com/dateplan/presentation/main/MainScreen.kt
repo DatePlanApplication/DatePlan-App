@@ -1,12 +1,15 @@
 package mayckgomes.com.dateplan.presentation.main
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -53,6 +56,7 @@ fun MainScreen(
     val showPedidoList by viewmodel.showPedidoList.collectAsStateWithLifecycle()
 
     val isConected by viewmodel.network.collectAsStateWithLifecycle()
+    val isTestingNetwork by viewmodel.isTestingNetwork.collectAsStateWithLifecycle()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
@@ -82,11 +86,26 @@ fun MainScreen(
 
                                 Spacer(Modifier.width(5.dp))
 
-                                Icon(
-                                    imageVector = Icons.Connection,
-                                    contentDescription = "network status",
-                                    tint = Color.Yellow
-                                )
+                                if (isTestingNetwork) {
+
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(24.dp),
+                                        color = Color.Yellow
+                                    )
+
+                                } else {
+
+                                    Icon(
+                                        imageVector = Icons.Connection,
+                                        contentDescription = "network status",
+                                        tint = Color.Yellow,
+                                        modifier = Modifier.clickable {
+
+                                            viewmodel.networkTest()
+
+                                        }
+                                    )
+                                }
                             }
 
                         }
