@@ -32,7 +32,6 @@ class HomeViewmodel(
 
     val compromissosList = getCompromissosUseCase.data
 
-
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 

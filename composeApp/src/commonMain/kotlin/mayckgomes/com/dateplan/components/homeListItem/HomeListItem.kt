@@ -22,6 +22,7 @@ import kotlinx.datetime.format.char
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 
 @Composable
@@ -45,15 +46,7 @@ fun HomeListItem(
                 .fillMaxWidth()
         ) {
 
-            val dateFormat = LocalDate.Format {
-                day()
-                char('/')
-                monthNumber()
-                char('/')
-                year()
-            }
-
-            val date = dateFormat.parse(compromisso.data)
+            val date = DateParse(compromisso.data)
 
             Column(
                 modifier = Modifier.padding(24.dp)
