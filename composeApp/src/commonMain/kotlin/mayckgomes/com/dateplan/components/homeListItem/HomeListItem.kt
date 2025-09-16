@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.format.char
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme

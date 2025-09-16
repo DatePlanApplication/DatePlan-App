@@ -30,7 +30,6 @@ import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
 import mayckgomes.com.dateplan.navgation.EditAddRoute
