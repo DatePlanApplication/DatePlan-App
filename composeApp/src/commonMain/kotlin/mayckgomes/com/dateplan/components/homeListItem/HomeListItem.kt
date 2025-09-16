@@ -18,11 +18,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format.char
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.utils.TimeParse
 import network.chaintech.kmp_date_time_picker.utils.now
 
 @Composable
@@ -47,6 +49,8 @@ fun HomeListItem(
         ) {
 
             val date = DateParse(compromisso.data)
+
+            val time = TimeParse(compromisso.hora)
 
             Column(
                 modifier = Modifier.padding(24.dp)
@@ -91,7 +95,7 @@ fun HomeListItem(
                     }
                 }
 
-                if (LocalDate.now() >= date){
+                if (LocalDate.now() >= date && LocalTime.now() >= time){
 
                     Spacer(Modifier.size(15.dp))
 

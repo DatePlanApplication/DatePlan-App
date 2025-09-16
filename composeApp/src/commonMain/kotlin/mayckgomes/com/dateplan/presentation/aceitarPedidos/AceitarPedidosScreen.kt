@@ -90,15 +90,23 @@ fun AceitarPedidosScreen(
 
                     !isConnected -> {
 
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center
-                        ){
-                            Text(
-                                text = "Conecte-se na internet para continuar",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
+                        Column(
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+
+                            Box(
+                                modifier = Modifier.fillMaxWidth(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "Conecte-se na internet para continuar",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                                Spacer(Modifier.size(12.dp))
+
+                            }
                         }
 
                     }
@@ -109,11 +117,18 @@ fun AceitarPedidosScreen(
                             modifier = Modifier.fillMaxWidth(),
                             contentAlignment = Alignment.Center
                         ){
-                            Text(
-                                text = "Você ainda não tem pedidos",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
+                            Column(
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+
+                                Text(
+                                    text = "Você ainda não tem pedidos",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                                Spacer(Modifier.size(12.dp))
+                            }
                         }
 
                     }

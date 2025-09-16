@@ -5,14 +5,33 @@ import kotlinx.datetime.format.char
 
 fun DateParse(date: String): LocalDate {
 
-    val dateFormat = LocalDate.Format {
-        day()
-        char('/')
-        monthNumber()
-        char('/')
-        year()
+    return if (date[2] == '/'){
+
+        val dateFormat = LocalDate.Format {
+            day()
+            char('/')
+            monthNumber()
+            char('/')
+            year()
+        }
+
+        dateFormat.parse(date)
+
+    } else {
+
+        val dateFormat = LocalDate.Format {
+            year()
+            char('-')
+            monthNumber()
+            char('-')
+            day()
+        }
+
+        dateFormat.parse(date)
+
     }
 
-    return dateFormat.parse(date)
+
+
 
 }

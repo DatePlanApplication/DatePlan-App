@@ -30,11 +30,13 @@ import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
+import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
 import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.utils.TimeParse
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -204,9 +206,18 @@ fun HomeScreen(navController: NavController) {
                                     Modifier.fillMaxSize()
                                 ) {
 
-                                    items(compromissosList.sortedBy { (id, data, hora, lugar, titulo, descricao, autor, idIcone, idRelacionamento) ->
-                                        DateParse(data)
-                                    }) {
+                                    val compromissosListSorted = compromissosList.sortedWith(
+                                        compareBy(
+                                            {
+                                                DateParse(it.data)
+                                            }
+                                            ,{
+                                                TimeParse(it.hora)
+                                            }
+                                        )
+                                    )
+
+                                    items(compromissosListSorted) {
 
                                         HomeListItem(it,
                                             onClick = {
