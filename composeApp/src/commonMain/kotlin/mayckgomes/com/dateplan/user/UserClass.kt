@@ -55,7 +55,8 @@ open class UserClass: KoinComponent {
     }
 
     suspend fun logoutUser(){
-        repository.saveLoginData("","")
+
+        repository.clearLoginData()
 
         setActualUser(UserModel(
             id = null,

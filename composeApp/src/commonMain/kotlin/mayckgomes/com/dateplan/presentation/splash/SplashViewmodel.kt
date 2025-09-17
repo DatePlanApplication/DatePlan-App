@@ -63,9 +63,9 @@ class SplashViewmodel(
 
             when{
 
-                haveNetwork && (user.email.isEmpty() || user.email == null) -> haveDataFalse()
+                haveNetwork && (user.email.isEmpty()) -> haveDataFalse()
 
-                haveNetwork && !(user.email.isEmpty() || user.email == null) -> {
+                haveNetwork && !(user.email.isEmpty()) -> {
 
                     AutoLoginUseCase.login(user.email, user.senha)
 
@@ -73,7 +73,7 @@ class SplashViewmodel(
 
                 }
 
-                !haveNetwork && !(user.email.isEmpty() || user.email == null) -> {
+                !haveNetwork && !(user.email.isEmpty()) -> {
 
                     setNetworkFalse()
 
@@ -81,7 +81,7 @@ class SplashViewmodel(
 
                 }
 
-                !haveNetwork && (user.email.isEmpty() || user.email == null) -> {
+                !haveNetwork && (user.email.isEmpty()) -> {
 
                     setNetworkFalse()
 

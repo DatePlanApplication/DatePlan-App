@@ -1,41 +1,37 @@
 package mayckgomes.com.dateplan.domain.repository
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
-import kotlinx.coroutines.flow.first
+import eu.anifantakis.lib.ksafe.KSafe
+import eu.anifantakis.lib.ksafe.invoke
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 
 class UserLoginRepository(
-    private val repository: DataStore<Preferences>
+    private val repository: KSafe
 ){
 
-    suspend fun getLoginData(): UserLoginRequest {
+    private val email by repository("")
+    private val password by repository("")
 
-        val chaveEmail = stringPreferencesKey("email")
-        val chaveSenha = stringPreferencesKey("senha")
-
-        val dataStore = repository.data.first()
+    fun getLoginData(): UserLoginRequest {
 
         return UserLoginRequest(
-            email = if (dataStore[chaveEmail] == null) "" else dataStore[chaveEmail]!!,
-            senha = if (dataStore[chaveSenha] == null) "" else dataStore[chaveSenha]!!
+            email = email,
+            senha = password
         )
 
     }
 
     suspend fun saveLoginData(email: String, senha: String) {
 
-        val chaveEmail = stringPreferencesKey("email")
-        val chaveSenha = stringPreferencesKey("senha")
+        repository.put("email",email)
+        repository.put("password",senha)
 
-        repository.edit { dataStore ->
+    }
 
-            dataStore[chaveEmail] = email
-            dataStore[chaveSenha] = senha
+    suspend fun clearLoginData(){
 
-        }
+        repository.put("email","")
+        repository.put("password","")
+
     }
 
 }

@@ -47,6 +47,7 @@ import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
+import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.user.UserInfo
 import mayckgomes.com.dateplan.user.UserRelacionamento
@@ -92,7 +93,7 @@ val commonModules = module {
     viewModel { EnviarPedidosViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get()) }
     viewModel { AceitarPedidosViewmodel(get(),get(),get(), get()) }
-    viewModel { ConfigViewmodel(get(), get()) }
+    viewModel { ConfigViewmodel(get(), get(), get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }
@@ -102,6 +103,7 @@ val commonModules = module {
     single { CompromissosDataBase(get()) }
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }
+    single { UserTimeNotification(get()) }
 
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }

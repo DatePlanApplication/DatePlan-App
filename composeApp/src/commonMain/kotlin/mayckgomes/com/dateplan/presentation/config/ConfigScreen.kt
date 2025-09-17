@@ -16,6 +16,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -26,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.components.icons.Icons
@@ -49,7 +51,11 @@ fun ConfigScreen(
     val name by viewmodel.name.collectAsStateWithLifecycle()
     val password by viewmodel.password.collectAsStateWithLifecycle()
     val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
-    val showNameConfig by viewmodel.showNameConfig.collectAsStateWithLifecycle()
+    val showProfileConfig by viewmodel.showProfileConfig.collectAsStateWithLifecycle()
+    val showNotificationConfig by viewmodel.showNotificationConfig.collectAsStateWithLifecycle()
+
+    val timeNotificationOption by viewmodel.timeNotificationOption.collectAsStateWithLifecycle()
+    val timeNotificationOptions = listOf("2h antes","1h antes", "30min antes")
 
     val buildVersion: GetVersion = koinInject()
 
@@ -121,7 +127,7 @@ fun ConfigScreen(
                         .fillMaxWidth()
                         .clickable{
 
-                            viewmodel.updateShowNameConfig(!showNameConfig)
+                            viewmodel.updateShowProfileConfig(!showProfileConfig)
 
                         }
                     ,
@@ -129,21 +135,21 @@ fun ConfigScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Editar Perfil",
+                        text = "Perfil",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
 
 
                     Icon(
-                        modifier = Modifier.rotate(if (showNameConfig) 180f else 0f),
+                        modifier = Modifier.rotate(if (showProfileConfig) 180f else 0f),
                         imageVector = Icons.DownArrow,
                         contentDescription = "edit profile options"
                     )
 
                 }
 
-                AnimatedVisibility(showNameConfig){
+                AnimatedVisibility(showProfileConfig){
 
                     Column {
 
@@ -236,6 +242,87 @@ fun ConfigScreen(
                     }
 
                 }
+
+                Spacer(Modifier.size(30.dp))
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable{
+
+                            viewmodel.updateShowNotificationConfig(!showNotificationConfig)
+
+                        }
+                    ,
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Notificações",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+
+                    Icon(
+                        modifier = Modifier.rotate(if (showProfileConfig) 180f else 0f),
+                        imageVector = Icons.DownArrow,
+                        contentDescription = "edit notification options"
+                    )
+
+                }
+
+                AnimatedVisibility(showNotificationConfig){
+
+                    Column {
+
+                        Spacer(Modifier.size(20.dp))
+
+                        Text(
+                            text = "Mostrar notificação",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+
+                        Spacer(Modifier.size(10.dp))
+
+                        SingleChoiceSegmentedButtonRow(
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+
+                            timeNotificationOptions.forEachIndexed { index, text ->
+
+                                SegmentedButton(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    colors = SegmentedButtonDefaults.colors(
+                                        activeContainerColor = MaterialTheme.colorScheme.primary,
+                                        activeContentColor = MaterialTheme.colorScheme.background,
+                                        activeBorderColor = MaterialTheme.colorScheme.primary,
+                                        inactiveContainerColor = MaterialTheme.colorScheme.background,
+                                        inactiveContentColor = MaterialTheme.colorScheme.primary,
+                                        inactiveBorderColor = MaterialTheme.colorScheme.primary
+                                    ),
+                                    shape = SegmentedButtonDefaults.itemShape(
+                                        index = index,
+                                        count = timeNotificationOptions.size
+                                    ),
+                                    onClick = {
+                                        viewmodel.changeTimeNotification(index)
+                                    },
+                                    selected = index == timeNotificationOption,
+                                    label = {Text(text)}
+                                )
+
+                            }
+
+                        }
+
+
+
+                    }
+
+                }
+
             }
         }
     }
