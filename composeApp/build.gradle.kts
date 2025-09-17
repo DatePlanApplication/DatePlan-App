@@ -33,17 +33,29 @@ kotlin {
     sourceSets {
         
         androidMain.dependencies {
+
+            // cmp
+
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
 
-            implementation("com.google.android.gms:play-services-ads:24.5.0")
-            
-            implementation(platform("com.google.firebase:firebase-bom:34.1.0"))
-            implementation("com.google.firebase:firebase-messaging")
+            // ads
 
-            implementation("app.cash.sqldelight:android-driver:2.1.0")
+            implementation(libs.play.services.ads)
+
+            // firebase
+
+            implementation(project.dependencies.platform("com.google.firebase:firebase-bom:34.2.0"))
+            implementation(libs.google.firebase.messaging)
+
+            // database
+
+            implementation(libs.android.driver)
         }
         commonMain.dependencies {
+
+            // cmp
+
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
@@ -53,35 +65,49 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
-            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.9.0-beta03")
+            // navgation
 
-            implementation("org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1")
+            implementation(libs.navigation.compose)
 
-            val koin_version = "4.1.0"
+            // viewmodel
 
-            implementation("io.insert-koin:koin-compose:$koin_version")
-            implementation("io.insert-koin:koin-compose-viewmodel:$koin_version")
-            implementation("io.insert-koin:koin-compose-viewmodel-navigation:$koin_version")
+            implementation(libs.lifecycle.viewmodel.compose)
 
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+            // di
 
-            implementation("androidx.datastore:datastore:1.1.7")
-            implementation("androidx.datastore:datastore-preferences:1.1.7")
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
+            implementation(libs.koin.compose.viewmodel.navigation)
 
-            val ktor_version = "3.2.2"
+            // serialization
 
-            implementation("io.ktor:ktor-client-core:${ktor_version}")
-            implementation("io.ktor:ktor-client-cio:${ktor_version}")
-            implementation("io.ktor:ktor-client-content-negotiation:${ktor_version}")
-            implementation("io.ktor:ktor-serialization-kotlinx-json:${ktor_version}")
-            implementation("io.ktor:ktor-client-logging:${ktor_version}")
+            implementation(libs.kotlinx.serialization.json)
 
-            implementation("network.chaintech:kmp-date-time-picker:1.1.1")
+            // database
 
+            implementation(libs.androidx.datastore)
+            implementation(libs.androidx.datastore.preferences)
 
+            implementation(libs.ksafe)
+            implementation(libs.ksafe.compose)
+
+            // api client
+
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.cio)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.ktor.client.logging)
+
+            // calendar
+
+            implementation(libs.kmp.date.time.picker)
         }
         iosMain.dependencies {
-            implementation("app.cash.sqldelight:native-driver:2.1.0")
+
+            // database
+
+            implementation(libs.native.driver)
         }
     }
 }
@@ -94,8 +120,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 20
-        versionName = "4.1.8-alpha"
+        versionCode = 21
+        versionName = "4.2.8-alpha"
     }
     packaging {
         resources {
