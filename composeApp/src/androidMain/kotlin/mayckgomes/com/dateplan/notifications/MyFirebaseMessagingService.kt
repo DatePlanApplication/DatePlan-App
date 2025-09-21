@@ -6,10 +6,17 @@ import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import kotlinx.serialization.json.Json
 import mayckgomes.com.dateplan.components.notifications.CreateCompromissoUpdateNotification
+import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 
-class MyFirebaseMessagingService() : FirebaseMessagingService(){
+class MyFirebaseMessagingService : FirebaseMessagingService(), KoinComponent {
+
+    val alarmManager by inject<ScheduleCompromissosInterface>()
 
     @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     @RequiresApi(Build.VERSION_CODES.O)
@@ -20,7 +27,56 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(){
             val title = it.title
             val body = it.body
 
-            CreateCompromissoUpdateNotification(applicationContext,title!!, body!!)
+            when{
+
+                title?.contains("new: ") == true  -> {
+
+                    val compromissoTitle = title.removePrefix("new: ").trim()
+                    val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
+
+                    CreateCompromissoUpdateNotification(applicationContext,
+                        "Novo compromisso!",
+                        "o compromisso $compromissoTitle foi criado!")
+
+                    alarmManager.setSingleCompromissoAlarm(compromisso)
+
+                }
+
+                title?.contains("edit: ") == true  -> {
+
+                    val compromissoTitle = title.removePrefix("edit: ").trim()
+                    val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
+
+                    CreateCompromissoUpdateNotification(applicationContext,
+                        "Compromisso editado!",
+                        "o compromisso $compromissoTitle foi editado!")
+
+                    alarmManager.setSingleCompromissoAlarm(compromisso)
+
+                }
+
+                title?.contains("delete: ") == true  -> {
+
+                    val compromissoTitle = title.removePrefix("delete: ").trim()
+                    val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
+
+                    CreateCompromissoUpdateNotification(applicationContext,
+                        "Compromisso finalizado!",
+                        "o compromisso $compromissoTitle foi finalizado!")
+
+                    alarmManager.deleteCompromissoAlarm(compromisso.id,compromisso.titulo)
+
+                }
+
+                title?.contains("request: ") == true  -> {
+
+                    CreateCompromissoUpdateNotification(applicationContext,
+                        "Pedido recebido!",
+                        "Você recebeu um novo pedido de relacionamento!")
+
+                }
+
+            }
         }
     }
 

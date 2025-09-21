@@ -303,7 +303,7 @@ class HomeViewmodel(
 
     }
 
-    fun deleteCompromisso(id: Int){
+    fun deleteCompromisso(id: Int, titulo: String){
 
         viewModelScope.launch{
 
@@ -311,7 +311,7 @@ class HomeViewmodel(
 
             deleteCompromissosUseCase.deleteCompromisso(
                 idCompromisso = id,
-                token = userClass.actualUser.value.token!!
+                tituloCompromisso = titulo
             )
 
             loadCompromissos()

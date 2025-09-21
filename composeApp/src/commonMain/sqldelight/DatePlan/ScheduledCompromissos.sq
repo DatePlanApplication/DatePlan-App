@@ -1,0 +1,15 @@
+CREATE TABLE ScheduledCompromissos (
+    idCompromisso INTEGER,
+    data TEXT,
+    hora TEXT
+);
+
+getAll:
+SELECT * FROM ScheduledCompromissos;
+
+insert:
+INSERT INTO ScheduledCompromissos (idCompromisso, data, hora)
+VALUES (?, ?, ?);
+
+delete:
+DELETE FROM ScheduledCompromissos WHERE idCompromisso = ?;

@@ -644,8 +644,6 @@ fun Compromissos(
 
                     viewmodel.showOfflineDialogFalse()
 
-
-
                 },
                 onConfirmRequest = {
 

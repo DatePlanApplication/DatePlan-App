@@ -1,8 +1,10 @@
-package mayckgomes.com.dateplan.data.repository.sqldelight
+package mayckgomes.com.dateplan.domain.repository
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
 import mayckgomes.com.dateplan.domain.models.user.UserModel
 
 class UserDataBase(driverFactory: DriverFactory) {

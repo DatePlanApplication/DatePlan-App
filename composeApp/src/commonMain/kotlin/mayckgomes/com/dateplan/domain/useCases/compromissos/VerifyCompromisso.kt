@@ -1,6 +1,6 @@
 package mayckgomes.com.dateplan.domain.useCases.compromissos
 
-import mayckgomes.com.dateplan.data.repository.sqldelight.CompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
 
 class VerifyCompromisso(
     private val repository: CompromissosDataBase

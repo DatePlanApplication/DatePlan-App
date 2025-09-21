@@ -1,6 +1,6 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
-import mayckgomes.com.dateplan.data.repository.sqldelight.UserDataBase
+import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.user.UserClass
 
 class GetInfoUser(

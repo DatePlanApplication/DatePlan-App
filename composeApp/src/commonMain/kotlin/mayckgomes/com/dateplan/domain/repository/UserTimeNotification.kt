@@ -36,16 +36,16 @@ class UserTimeNotification(
         }
     }
 
-    fun getTimeNotificationInSeconds(option:Int): Int{
+    fun getTimeNotificationInMiliseconds(): Long {
+        val twoHours = 2 * 60 * 60 * 1000L
+        val oneHour = 1 * 60 * 60 * 1000L
+        val halfHour = 30 * 60 * 1000L
 
-        return when(option){
-
-            0-> 7200
-            1-> 3600
-            2-> 180
-
-            else -> 7200
+        return when(timeNotificationOption){
+            0 -> twoHours
+            1 -> oneHour
+            2 -> halfHour
+            else -> twoHours
         }
-
     }
 }

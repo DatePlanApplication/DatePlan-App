@@ -13,6 +13,7 @@ import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
+import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
@@ -24,7 +25,7 @@ class CompromissosViewmodel(
     private val userRelacionamentoUseCase: UserRelacionamento,
     private val createUseCase: CreateCompromissos,
     private val editUseCase: EditCompromissos,
-    private val deleteUseCase: DeleteCompromissos,
+    private val deleteCompromissoUseCase: DeleteCompromissos,
     private val verifyUseCase: VerifyCompromisso,
     private val syncUseCase: SyncScreens,
     private val networkUseCase: NetworkScreens
@@ -207,9 +208,9 @@ class CompromissosViewmodel(
     private val _showCreateConflitDialog = MutableStateFlow(false)
     val showCreateConflitDialog = _showCreateConflitDialog.asStateFlow()
 
-    fun setCreateConflitDialog(Value: Boolean){
+    fun setCreateConflitDialog(value: Boolean){
 
-        _showCreateConflitDialog.value = Value
+        _showCreateConflitDialog.value = value
 
     }
 
@@ -218,9 +219,9 @@ class CompromissosViewmodel(
     private val _showEditConflitDialog = MutableStateFlow(false)
     val showEditConflitDialog = _showEditConflitDialog.asStateFlow()
 
-    fun setEditConflitDialog(Value: Boolean){
+    fun setEditConflitDialog(value: Boolean){
 
-        _showEditConflitDialog.value = Value
+        _showEditConflitDialog.value = value
 
     }
 
@@ -345,7 +346,7 @@ class CompromissosViewmodel(
 
     }
 
-    val deleteRequestResult = deleteUseCase.result
+    val deleteRequestResult = deleteCompromissoUseCase.result
 
     fun deleteCompromisso(
         idCompromisso: Int,
@@ -356,7 +357,7 @@ class CompromissosViewmodel(
 
             isLoadingTrue()
 
-            deleteUseCase.deleteCompromisso(idCompromisso, user.actualUser.value.token!!)
+            deleteCompromissoUseCase.deleteCompromisso(idCompromisso, titulo.value)
 
             when{
 

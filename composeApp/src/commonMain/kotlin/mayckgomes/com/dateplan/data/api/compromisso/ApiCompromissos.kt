@@ -18,6 +18,7 @@ import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.compromisso.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.compromisso.compromissoDeleteRequest
 
 class ApiCompromissos: Api() {
 
@@ -192,19 +193,15 @@ class ApiCompromissos: Api() {
 
 
 
-    suspend fun deleteCompromisso(idCompromisso: Int, token: String) {
+    suspend fun deleteCompromisso(compromisso: compromissoDeleteRequest) {
 
         resultadoNone()
 
         try {
 
             val request = client.delete(url + "/compromissos") {
-                headers {
-                    append(HttpHeaders.Authorization, token)
-                }
-                url {
-                    parameters.append("id", idCompromisso.toString())
-                }
+                contentType(ContentType.Application.Json)
+                setBody(compromisso)
             }
 
             when{

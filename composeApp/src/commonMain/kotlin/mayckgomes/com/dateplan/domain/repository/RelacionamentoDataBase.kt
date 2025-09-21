@@ -1,5 +1,7 @@
-package mayckgomes.com.dateplan.data.repository.sqldelight
+package mayckgomes.com.dateplan.domain.repository
 
+import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
 import mayckgomes.com.dateplan.domain.models.relacionamento.RelacionamentoResponse
 
 class RelacionamentoDataBase(driverFactory: DriverFactory) {

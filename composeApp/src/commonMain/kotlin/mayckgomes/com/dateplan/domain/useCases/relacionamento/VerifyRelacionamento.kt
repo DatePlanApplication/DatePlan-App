@@ -1,9 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.relacionamento
 
-import DatePlan.Relacionamento
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
-import mayckgomes.com.dateplan.data.repository.sqldelight.RelacionamentoDataBase
 
 class VerifyRelacionamento(
     private val api: ApiRelacionamento

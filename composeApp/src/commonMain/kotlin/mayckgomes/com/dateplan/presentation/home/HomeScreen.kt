@@ -228,7 +228,7 @@ fun HomeScreen(navController: NavController) {
 
                                             onDeleteCompromisso = {
 
-                                                viewmodel.deleteCompromisso(it.id)
+                                                viewmodel.deleteCompromisso(it.id, it.titulo)
 
                                             }
                                         )

@@ -10,9 +10,10 @@ import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
-import mayckgomes.com.dateplan.data.repository.sqldelight.CompromissosDataBase
-import mayckgomes.com.dateplan.data.repository.sqldelight.RelacionamentoDataBase
-import mayckgomes.com.dateplan.data.repository.sqldelight.UserDataBase
+import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
+import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
@@ -48,6 +49,7 @@ import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
+import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteAlarmCompromisso
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.user.UserInfo
 import mayckgomes.com.dateplan.user.UserRelacionamento
@@ -103,6 +105,7 @@ val commonModules = module {
     single { CompromissosDataBase(get()) }
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }
+    single { ScheduledCompromissosDataBase(get()) }
     single { UserTimeNotification(get()) }
 
     single { LoginUser(get(),get(),get()) }
@@ -122,7 +125,8 @@ val commonModules = module {
     single { GetCompromissos(get(), get()) }
     single { CreateCompromissos(get()) }
     single { EditCompromissos(get()) }
-    single { DeleteCompromissos(get()) }
+    single { DeleteCompromissos(get(),get(),get()) }
+    single { DeleteAlarmCompromisso(get()) }
     single { VerifyCompromisso(get()) }
 
     single { DeleteRelacionamento(get(), get()) }
