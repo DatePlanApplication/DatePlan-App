@@ -1,6 +1,8 @@
 package mayckgomes.com.dateplan
 
 import android.Manifest
+import android.app.AlarmManager
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -9,11 +11,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
 import com.google.firebase.messaging.FirebaseMessaging
+import mayckgomes.com.dateplan.navgation.NavigationAndroid
 import mayckgomes.com.dateplan.notifications.MyFirebaseMessagingService
+import mayckgomes.com.dateplan.presentation.NotificationAlarmScreen
+import mayckgomes.com.dateplan.utils.verifyAlarmPermission
 
 class MainActivity : ComponentActivity() {
 
@@ -38,15 +44,15 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
             askNotificationPermission()
-            App()
+
+            NavigationAndroid(this)
+
         }
     }
 }

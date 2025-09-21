@@ -14,7 +14,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 
-class MyFirebaseMessagingService : FirebaseMessagingService(), KoinComponent {
+class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
     val alarmManager by inject<ScheduleCompromissosInterface>()
 
