@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -57,6 +59,7 @@ fun MainScreen(
 
     val isConected by viewmodel.network.collectAsStateWithLifecycle()
     val isTestingNetwork by viewmodel.isTestingNetwork.collectAsStateWithLifecycle()
+    val haveRequest by viewmodel.haveRequests.collectAsStateWithLifecycle()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val pages = rememberPagerState(initialPage = 0, pageCount = {2})
@@ -127,14 +130,29 @@ fun MainScreen(
                             }
 
                             IconButton(
-                                onClick = {viewmodel.showPedidoListTrue()}
+                                onClick = {
+                                    viewmodel.showPedidoListTrue()
+                                    viewmodel.setHaveRequest(false)
+                                }
                             ) {
 
-                                Icon(
-                                    imageVector = Icons.Menu,
-                                    contentDescription = "see requests",
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
+                                BadgedBox(
+                                    badge = {
+                                        if (haveRequest){
+
+                                            Badge(
+                                                containerColor = MaterialTheme.colorScheme.primary
+                                            )
+
+                                        }
+                                    }
+                                ){
+                                    Icon(
+                                        imageVector = Icons.Menu,
+                                        contentDescription = "see requests",
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
 
                             }
                         }
