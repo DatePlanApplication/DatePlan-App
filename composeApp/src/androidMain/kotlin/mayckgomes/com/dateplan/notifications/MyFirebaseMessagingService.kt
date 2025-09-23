@@ -66,7 +66,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                         "Compromisso finalizado!",
                         "o compromisso $compromissoTitle foi finalizado!")
 
-                    alarmManager.deleteCompromissoAlarm(compromisso.id,compromisso.titulo)
+                    alarmManager.deleteSingleCompromissoAlarm(compromisso.id,compromisso.titulo)
 
                 }
 

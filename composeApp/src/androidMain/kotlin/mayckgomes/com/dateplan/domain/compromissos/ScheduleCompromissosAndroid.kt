@@ -11,19 +11,24 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeParse
 import mayckgomes.com.dateplan.utils.generatePendingIntent
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 import kotlin.time.ExperimentalTime
 
 class ScheduleCompromissosAndroid(
     private val repositoryNotification: UserTimeNotification,
     private val repository: ScheduledCompromissosDataBase,
     private val context: Context
-): ScheduleCompromissosInterface {
+): ScheduleCompromissosInterface, KoinComponent {
+
+    private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
     @OptIn(ExperimentalTime::class)
     override fun setCompromissoAlarm(compromissos: List<CompromissoResponse>) {
@@ -42,8 +47,6 @@ class ScheduleCompromissosAndroid(
                 // se é no futuro
                 if (timeInMili > System.currentTimeMillis()){
 
-                    val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-
                     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
 
                         // Lembrete
@@ -58,7 +61,8 @@ class ScheduleCompromissosAndroid(
                                 context = context,
                                 id = compromisso.id,
                                 titulo = compromisso.titulo,
-                                isAnteciped = true
+                                isAnteciped = true,
+                                timeForAlarm = repositoryNotification.getTimeNotificationInString()
                             )
 
                             if (compromisso.id in repository.getScheduledCompromissosHistory()){
@@ -108,26 +112,24 @@ class ScheduleCompromissosAndroid(
         }
     }
 
-    override fun deleteCompromissoAlarm(id: Int, titulo: String) {
+    override fun deleteSingleCompromissoAlarm(id: Int, titulo: String) {
 
         CoroutineScope(Dispatchers.Default).launch{
 
             try {
 
-                val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-
                 val pendingIntent = generatePendingIntent(
                     context = context,
                     id = id,
-                    titulo = titulo,
-                    isAnteciped = false
+                    titulo = titulo
                 )
 
                 val pendingIntentAnteciped = generatePendingIntent(
                     context = context,
                     id = id,
                     titulo = titulo,
-                    isAnteciped = true
+                    isAnteciped = true,
+                    timeForAlarm = repositoryNotification.getTimeNotificationInString()
                 )
 
                 alarmManager.cancel(pendingIntent)
@@ -140,11 +142,30 @@ class ScheduleCompromissosAndroid(
 
             } catch (_: Exception){
 
-                Log.d("alarm", "deleteCompromissoAlarm: Não foi possivel deletar esse alarm")
+                Log.d("alarm", "deleteSingleCompromissoAlarm: Não foi possivel deletar esse alarm")
 
             }
 
         }
+    }
+
+    override fun deleteAllCompromissoAlarm() {
+
+        val db = inject<CompromissosDataBase>().value
+
+        val compromissos = db.data.value
+
+        CoroutineScope(Dispatchers.IO).launch {
+
+            db.getAll()
+
+            compromissos.forEach {
+
+                deleteSingleCompromissoAlarm(it.id,it.titulo)
+
+            }
+        }
+
     }
 
     @OptIn(ExperimentalTime::class)
@@ -160,7 +181,6 @@ class ScheduleCompromissosAndroid(
         // se é no futuro
         if (timeInMili > System.currentTimeMillis()) {
 
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
 
@@ -176,7 +196,8 @@ class ScheduleCompromissosAndroid(
                         context = context,
                         id = compromisso.id,
                         titulo = compromisso.titulo,
-                        isAnteciped = true
+                        isAnteciped = true,
+                        timeForAlarm = repositoryNotification.getTimeNotificationInString()
                     )
 
                     if (compromisso.id in repository.getScheduledCompromissosHistory()) {

@@ -9,9 +9,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.presentation.compromissos.Compromissos
+import mayckgomes.com.dateplan.presentation.config.ConfigScreen
 import mayckgomes.com.dateplan.presentation.login.LoginScreen
 import mayckgomes.com.dateplan.presentation.main.MainScreen
-import mayckgomes.com.dateplan.presentation.config.ConfigScreen
 import mayckgomes.com.dateplan.presentation.register.RegisterScreen
 import mayckgomes.com.dateplan.presentation.splash.SplashScreen
 import mayckgomes.com.dateplan.presentation.welcome.WelcomeScreen

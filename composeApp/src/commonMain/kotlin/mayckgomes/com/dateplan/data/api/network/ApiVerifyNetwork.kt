@@ -1,7 +1,6 @@
 package mayckgomes.com.dateplan.data.api.network
 
 import io.ktor.client.request.get
-import io.ktor.http.HttpStatusCode
 import mayckgomes.com.dateplan.data.api.Api
 
 class ApiVerifyNetwork: Api() {
@@ -14,7 +13,7 @@ class ApiVerifyNetwork: Api() {
 
             return request.status.value == 204
 
-        } catch (e: Exception){
+        } catch (_: Exception){
 
             return false
 

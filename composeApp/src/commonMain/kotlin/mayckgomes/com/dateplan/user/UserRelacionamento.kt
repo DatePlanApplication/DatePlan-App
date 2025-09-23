@@ -4,8 +4,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.models.user.UserModel
+import mayckgomes.com.dateplan.domain.repository.UserDataBase
 
 class UserRelacionamento(
     private val userRelacionamento: UserDataBase,

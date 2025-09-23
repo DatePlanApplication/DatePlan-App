@@ -34,8 +34,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.models.login.isFail

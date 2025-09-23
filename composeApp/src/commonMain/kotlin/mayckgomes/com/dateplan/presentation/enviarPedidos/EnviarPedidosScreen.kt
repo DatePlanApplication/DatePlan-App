@@ -104,7 +104,7 @@ fun EnviarPedidosScreen() {
                         Text(
                             text = "Pedido enviado!",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
@@ -117,7 +117,7 @@ fun EnviarPedidosScreen() {
                         Text(
                             text = "Ocorreu um erro, tente novamente mais tarde.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
@@ -130,7 +130,7 @@ fun EnviarPedidosScreen() {
                         Text(
                             text = "Este usuário já está em um relacionamento.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
@@ -143,7 +143,7 @@ fun EnviarPedidosScreen() {
                         Text(
                             text = "Conecte-se primeiro para enviar um convite.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
@@ -156,7 +156,7 @@ fun EnviarPedidosScreen() {
                         Text(
                             text = "Você não pode enviar um convite a si mesmo.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
@@ -169,7 +169,7 @@ fun EnviarPedidosScreen() {
                         Text(
                             text = "Precisa digitar um id para enviar um pedido.",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 

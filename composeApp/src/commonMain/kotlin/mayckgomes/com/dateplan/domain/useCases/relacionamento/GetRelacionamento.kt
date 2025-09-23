@@ -6,8 +6,8 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
-import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.models.relacionamento.RelacionamentoResponse
+import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.user.UserClass
 
 class GetRelacionamento(

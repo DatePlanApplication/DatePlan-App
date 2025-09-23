@@ -91,7 +91,8 @@ fun AceitarPedidosScreen(
                     !isConnected -> {
 
                         Column(
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
 
                             Box(
@@ -118,7 +119,8 @@ fun AceitarPedidosScreen(
                             contentAlignment = Alignment.Center
                         ){
                             Column(
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally
                             ) {
 
                                 Text(

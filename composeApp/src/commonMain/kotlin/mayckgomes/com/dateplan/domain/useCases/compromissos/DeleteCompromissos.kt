@@ -24,7 +24,7 @@ class DeleteCompromissos(
 
         if (result.value.isSucess()){
 
-            alarmManager.deleteCompromissoAlarm(idCompromisso,tituloCompromisso)
+            alarmManager.deleteSingleCompromissoAlarm(idCompromisso,tituloCompromisso)
 
         }
 

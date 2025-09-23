@@ -85,9 +85,6 @@ kotlin {
 
             // database
 
-            implementation(libs.androidx.datastore)
-            implementation(libs.androidx.datastore.preferences)
-
             implementation(libs.ksafe)
             implementation(libs.ksafe.compose)
 
@@ -120,7 +117,7 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 21
+        versionCode = 24
         versionName = "4.2.8-alpha"
     }
     packaging {

@@ -5,7 +5,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
-import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserInfo
 
 class NameUpdateUser(

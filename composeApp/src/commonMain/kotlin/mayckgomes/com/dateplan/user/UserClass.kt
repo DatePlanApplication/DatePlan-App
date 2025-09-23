@@ -10,7 +10,6 @@ import mayckgomes.com.dateplan.domain.models.user.UserModel
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import kotlin.getValue
 
 open class UserClass: KoinComponent {
 

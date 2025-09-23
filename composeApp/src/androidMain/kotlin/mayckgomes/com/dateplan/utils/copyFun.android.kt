@@ -1,7 +1,5 @@
 package mayckgomes.com.dateplan.utils
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext

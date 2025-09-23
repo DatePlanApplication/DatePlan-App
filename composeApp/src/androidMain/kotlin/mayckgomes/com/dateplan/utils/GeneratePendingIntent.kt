@@ -9,11 +9,14 @@ fun generatePendingIntent(
     context: Context,
     id: Int,
     titulo: String,
-    isAnteciped: Boolean = false
+    isAnteciped: Boolean = false,
+    timeForAlarm: String = ""
 ): PendingIntent {
 
+
+
     val intent = Intent(context, NotificationReceiver::class.java).apply {
-        putExtra("NOTIFICATION_TEXT", if(isAnteciped) "Olá, hoje é o dia do compromisso: ${titulo}" else "Seu compromisso: ${titulo}, começa agora!")
+        putExtra("NOTIFICATION_TEXT", if(isAnteciped) "Falta $timeForAlarm para o compromisso: $titulo" else "Seu compromisso: $titulo, começa agora!")
     }
 
     return PendingIntent.getBroadcast(

@@ -48,4 +48,15 @@ class UserTimeNotification(
             else -> twoHours
         }
     }
+
+    fun getTimeNotificationInString(): String {
+
+        return when(timeNotificationOption){
+            0 -> "Duas horas"
+            1 -> "Uma hora"
+            2 -> "Meia hora"
+            else -> "Duas horas"
+        }
+
+    }
 }

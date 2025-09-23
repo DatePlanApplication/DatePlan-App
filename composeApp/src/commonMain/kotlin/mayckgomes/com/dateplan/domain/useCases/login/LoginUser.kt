@@ -5,11 +5,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
+import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.isSucess
+import mayckgomes.com.dateplan.domain.models.user.UserModel
 import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
-import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
-import mayckgomes.com.dateplan.domain.models.user.UserModel
 import mayckgomes.com.dateplan.user.UserClass
 
 class LoginUser(

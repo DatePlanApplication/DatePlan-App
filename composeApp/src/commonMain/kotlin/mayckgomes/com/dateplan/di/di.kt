@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.di
 
-import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
+import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
@@ -15,43 +15,43 @@ import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
-import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
+import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
+import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
-import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
-import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
-import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteAlarmCompromisso
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
+import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
+import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
 import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
 import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
+import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
 import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
+import mayckgomes.com.dateplan.presentation.config.ConfigViewmodel
 import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
-import mayckgomes.com.dateplan.presentation.config.ConfigViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
-import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
-import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
-import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteAlarmCompromisso
-import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.user.UserInfo
 import mayckgomes.com.dateplan.user.UserRelacionamento
 import org.koin.core.module.Module
@@ -131,7 +131,7 @@ val commonModules = module {
     single { DeleteAlarmCompromisso(get()) }
     single { VerifyCompromisso(get()) }
 
-    single { DeleteRelacionamento(get(), get()) }
+    single { DeleteRelacionamento(get(), get(), get()) }
     single { VerifyRelacionamento(get()) }
     single { GetRelacionamento(get(),get(), get()) }
 

@@ -5,13 +5,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.accept
 import dateplan.composeapp.generated.resources.add
+import dateplan.composeapp.generated.resources.arrow_down
 import dateplan.composeapp.generated.resources.arrow_left
 import dateplan.composeapp.generated.resources.arrow_right
 import dateplan.composeapp.generated.resources.book
 import dateplan.composeapp.generated.resources.build
 import dateplan.composeapp.generated.resources.cake
 import dateplan.composeapp.generated.resources.cine
-import dateplan.composeapp.generated.resources.arrow_down
 import dateplan.composeapp.generated.resources.connection
 import dateplan.composeapp.generated.resources.copy
 import dateplan.composeapp.generated.resources.decline

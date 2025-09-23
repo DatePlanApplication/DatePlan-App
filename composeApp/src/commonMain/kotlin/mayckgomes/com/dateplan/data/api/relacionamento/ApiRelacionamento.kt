@@ -58,6 +58,8 @@ class ApiRelacionamento: Api() {
 
         try {
 
+            resultadoNone()
+
             client.delete(url + "/relacionamento") {
                 headers {
 
