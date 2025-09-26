@@ -5,6 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.data.api.relacionamento.isFail
+import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
 import mayckgomes.com.dateplan.domain.models.relacionamento.RelacionamentoResponse
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
@@ -29,30 +31,47 @@ class GetRelacionamento(
 
         val requestResult = apiRelacionamento.result
 
-        if (requestResult.value.isSucess()){
 
-            scope.launch {
+        return when{
 
-                repository.clear()
+            requestResult.value.isSucess() -> {
 
-                repository.insert(
-                    idUser1 = request!!.idUser1,
-                    nomeUser1 = request.nomeUser1,
-                    nomeUser2 = request.nomeUser2,
-                    idUser2 = request.idUser2
-                )
+                scope.launch {
+
+                    repository.clear()
+
+                    repository.insert(
+                        idUser1 = request!!.idUser1,
+                        nomeUser1 = request.nomeUser1,
+                        nomeUser2 = request.nomeUser2,
+                        idUser2 = request.idUser2
+                    )
+
+                }
+
+                request
 
             }
 
-            return request
+            requestResult.value.isFail() -> {
 
-        } else {
+                null
 
-            return repository.getAll()
+            }
+
+            requestResult.value.isOffline() -> {
+
+                repository.getAll()
+
+            }
+
+            else -> {
+
+                null
+
+            }
 
         }
-
-
     }
 
 

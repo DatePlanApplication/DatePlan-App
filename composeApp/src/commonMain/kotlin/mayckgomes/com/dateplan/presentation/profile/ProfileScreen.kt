@@ -72,7 +72,7 @@ fun ProfileScreen(navController: NavController) {
 
     if (needSync){
 
-        viewModel.getRelacionamentoName()
+        viewModel.updateRelacionamentoName()
         syncScreens.updateProfileFalse()
 
     }

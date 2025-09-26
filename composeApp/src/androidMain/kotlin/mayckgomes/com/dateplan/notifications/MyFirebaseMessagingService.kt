@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.notifications
 
 import android.Manifest
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import com.google.firebase.messaging.FirebaseMessagingService
@@ -11,6 +12,7 @@ import mayckgomes.com.dateplan.components.notifications.CreateCompromissoUpdateN
 import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
 import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -19,6 +21,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
     val alarmManager by inject<ScheduleCompromissosInterface>()
     val requestRepository by inject<PendingRequestsRepository>()
+    val syncScreens by inject<SyncScreens>()
 
     @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     @RequiresApi(Build.VERSION_CODES.O)
@@ -72,11 +75,19 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
                 title?.contains("request: ") == true  -> {
 
+                    Log.d("alarm", "onMessageReceived: request: ")
+
                     CreateCompromissoUpdateNotification(applicationContext,
                         "Pedido recebido!",
                         "Você recebeu um novo pedido de relacionamento!")
 
                     requestRepository.setPendingRequests(true)
+
+                }
+
+                title?.contains("refresh") == true  -> {
+
+                    syncScreens.updateAllTrue()
 
                 }
 

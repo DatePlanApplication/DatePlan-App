@@ -8,10 +8,12 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-class PendingRequestsRepository(
-    private val repository: KSafe
-) {
+class PendingRequestsRepository(): KoinComponent {
+
+    private val repository by inject<KSafe>()
 
     private val pendingRequests by repository(false,"pendingRequests",false)
 

@@ -46,7 +46,7 @@ class CompromissosViewmodel(
     private val _idIcon = MutableStateFlow(0)
     val idIcon = _idIcon.asStateFlow()
 
-    fun changeIdIcon(id: Int){
+    fun setIdIcon(id: Int){
         _idIcon.value = id
     }
 
@@ -65,7 +65,7 @@ class CompromissosViewmodel(
     private val _data = MutableStateFlow("")
     val data = _data.asStateFlow()
     
-    fun dataUpdate(text: String){
+    fun setData(text: String){
         _data.value = text
     }
 
@@ -82,7 +82,7 @@ class CompromissosViewmodel(
     private val _hora = MutableStateFlow("")
     val hora = _hora.asStateFlow()
     
-    fun horaUpdate(text: String){
+    fun setHora(text: String){
         _hora.value = text
     }
     
@@ -99,7 +99,7 @@ class CompromissosViewmodel(
     private val _local = MutableStateFlow("")
     val local = _local.asStateFlow()
     
-    fun localUpdate(text: String){
+    fun setLocal(text: String){
         _local.value = text
     }
 
@@ -116,7 +116,7 @@ class CompromissosViewmodel(
     private val _titulo = MutableStateFlow("")
     val titulo = _titulo.asStateFlow()
 
-    fun tituloUpdate(text: String){
+    fun setTitulo(text: String){
         _titulo.value = text
     }
 
@@ -133,7 +133,7 @@ class CompromissosViewmodel(
     private val _descricao = MutableStateFlow("")
     val descricao = _descricao.asStateFlow()
     
-    fun descricaoUpdate(text: String){
+    fun setDescricao(text: String){
         _descricao.value = text
     }
 
@@ -225,7 +225,18 @@ class CompromissosViewmodel(
     }
 
 
-    
+
+    private val _showBackDialog = MutableStateFlow(false)
+    val showBackDialog = _showBackDialog.asStateFlow()
+
+    fun setBackDialog(value: Boolean){
+
+        _showBackDialog.value = value
+
+    }
+
+
+
     private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
     val compromisso = _compromisso.asStateFlow()
 
@@ -241,6 +252,8 @@ class CompromissosViewmodel(
     fun isLoadingFalse(){
         _isLoading.value = false
     }
+
+
 
     val createRequestResult = createUseCase.resultado
 

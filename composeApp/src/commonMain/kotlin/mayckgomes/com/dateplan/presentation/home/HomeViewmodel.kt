@@ -6,6 +6,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.relacionamento.isFail
 import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
 import mayckgomes.com.dateplan.domain.models.compromisso.isOffline
@@ -267,6 +268,14 @@ class HomeViewmodel(
                             }
 
                         }
+
+                    }
+
+                    VerifyRequestResult.value.isFail() -> {
+
+                        userRelacionamentoUseCase.changeRelacionamentoState(null)
+
+                        setResultNoRelacionamento()
 
                     }
 

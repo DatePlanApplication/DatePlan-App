@@ -108,7 +108,7 @@ val commonModules = module {
     single { RelacionamentoDataBase(get()) }
     single { ScheduledCompromissosDataBase(get()) }
     single { UserTimeNotification(get()) }
-    single { PendingRequestsRepository(get()) }
+    single { PendingRequestsRepository() }
 
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }

@@ -231,7 +231,6 @@ fun MainScreen(
 
         }
 
-        BackAction()
 
         if (showPedidoRequest){
 
@@ -260,6 +259,8 @@ fun MainScreen(
             }
 
         }
+
+        BackAction{}
 
     }
 

@@ -5,6 +5,7 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
@@ -18,6 +19,7 @@ class ApiRelacionamento: Api() {
     private fun resultadoNone(){ _result.value = RelacionamentoResult.None }
     private fun resultadoSucess(){ _result.value = RelacionamentoResult.Sucess }
     private fun resultadoOffline(){ _result.value = RelacionamentoResult.Offline }
+    private fun resultadoFail(){ _result.value = RelacionamentoResult.Fail }
 
 
     suspend fun getRelacionamento(idRelacionamento:Int, token:String): RelacionamentoResponse? {
@@ -38,11 +40,34 @@ class ApiRelacionamento: Api() {
                     parameters.append("idRelacionamento", idRelacionamento.toString())
                 }
 
-            }.body<RelacionamentoResponse>()
+            }
 
-            resultadoSucess()
+            return when{
 
-            return request
+                request.status == HttpStatusCode.OK -> {
+
+                    resultadoSucess()
+
+                    request.body<RelacionamentoResponse>()
+
+                }
+
+                request.status == HttpStatusCode.NotFound -> {
+
+                    resultadoFail()
+
+                    null
+
+                }
+
+                else -> {
+
+                    resultadoFail()
+
+                    null
+
+                }
+            }
 
         } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
@@ -109,6 +134,12 @@ class ApiRelacionamento: Api() {
         } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
             resultadoOffline()
+
+            return "null"
+
+        } catch (_: Exception){
+
+            resultadoFail()
 
             return "null"
 

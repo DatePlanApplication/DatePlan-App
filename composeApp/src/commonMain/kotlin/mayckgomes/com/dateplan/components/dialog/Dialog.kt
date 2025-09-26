@@ -77,7 +77,7 @@ fun Dialog(
                         StyledOutlinedButton(
                             modifier = Modifier.fillMaxWidth(0.5f),
                             onClick = onDimissRequest,
-                            borderColor = MaterialTheme.colorScheme.primary,
+                            borderColor = MaterialTheme.colorScheme.surface,
                             conteinerColor = MaterialTheme.colorScheme.surface
                         ) {
                             Text(

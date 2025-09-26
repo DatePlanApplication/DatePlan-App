@@ -55,6 +55,7 @@ import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
 import mayckgomes.com.dateplan.domain.useCases.funcs.dateFormat
 import mayckgomes.com.dateplan.domain.useCases.funcs.timeFormat
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.BackAction
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +87,7 @@ fun Compromissos(
     val showOfflineDialog by viewmodel.showOfflineDialog.collectAsStateWithLifecycle()
     val showCreateConflitDialog by viewmodel.showCreateConflitDialog.collectAsStateWithLifecycle()
     val showEditConflitDialog by viewmodel.showEditConflitDialog.collectAsStateWithLifecycle()
+    val showBackDialog by viewmodel.showBackDialog.collectAsStateWithLifecycle()
 
     val resultadoCreate by viewmodel.createRequestResult.collectAsStateWithLifecycle()
     val resultadoEdit by viewmodel.editRequestResult.collectAsStateWithLifecycle()
@@ -141,7 +143,7 @@ fun Compromissos(
                     },
                     navigationIcon = {
 
-                        IconButton(onClick = {navController.navigateUp()}){
+                        IconButton(onClick = {viewmodel.setBackDialog(true)}){
                             Icon(
                                 imageVector = Icons.BackArrow,
                                 contentDescription = "Back"
@@ -406,7 +408,7 @@ fun Compromissos(
                                             )
                                         },
                                         onClick = {
-                                            viewmodel.changeIdIcon(index)
+                                            viewmodel.setIdIcon(index)
                                             viewmodel.showMenuFalse()
                                         }
                                     )
@@ -528,7 +530,7 @@ fun Compromissos(
 
                         if(local.length < 250){
 
-                            viewmodel.localUpdate(it)
+                            viewmodel.setLocal(it)
 
                         }
 
@@ -551,7 +553,7 @@ fun Compromissos(
                     onValueChange = {
 
                         if (titulo.length < 500){
-                            viewmodel.tituloUpdate(it)
+                            viewmodel.setTitulo(it)
                         }
 
                     }
@@ -575,7 +577,7 @@ fun Compromissos(
                     onValueChange = {
 
                         if (descricao.length < 500){
-                            viewmodel.descricaoUpdate(it)
+                            viewmodel.setDescricao(it)
                         }
 
                     }
@@ -594,7 +596,7 @@ fun Compromissos(
                 viewmodel.showDatePickerFalse()
             },
             onConfirm = {
-                viewmodel.dataUpdate((dateFormat( it.toString())))
+                viewmodel.setData((dateFormat( it.toString())))
                 viewmodel.showDatePickerFalse()
             }
         )
@@ -607,7 +609,7 @@ fun Compromissos(
                 viewmodel.showTimePickerFalse()
             },
             onConfirm = {
-                viewmodel.horaUpdate(timeFormat(it.toString()))
+                viewmodel.setHora(timeFormat(it.toString()))
                 viewmodel.showTimePickerFalse()
             }
         )
@@ -702,6 +704,24 @@ fun Compromissos(
                     ) {
                         navController.navigateUp()
                     }
+
+                }
+            )
+
+        }
+
+
+        if (showBackDialog){
+
+            Dialog(
+                textMain = "Deseja mesmo voltar?, opções não salvas serão perdidas!",
+                textDimiss = "Cancelr",
+                textConfirm = "Voltar",
+                onDimissRequest = {viewmodel.setBackDialog(false)},
+                onConfirmRequest = {
+
+                    navController.navigateUp()
+                    viewmodel.setBackDialog(false)
 
                 }
             )
@@ -804,5 +824,12 @@ fun Compromissos(
             }
 
         }
+
+        BackAction {
+
+            viewmodel.setBackDialog(true)
+
+        }
+
     }
 }

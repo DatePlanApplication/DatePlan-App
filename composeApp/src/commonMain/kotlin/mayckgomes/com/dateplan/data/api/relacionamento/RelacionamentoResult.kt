@@ -6,3 +6,4 @@ enum class RelacionamentoResult {
 
 fun RelacionamentoResult.isSucess() = this == RelacionamentoResult.Sucess
 fun RelacionamentoResult.isOffline() = this == RelacionamentoResult.Offline
+fun RelacionamentoResult.isFail() = this == RelacionamentoResult.Fail
