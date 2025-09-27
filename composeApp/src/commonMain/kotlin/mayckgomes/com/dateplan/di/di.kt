@@ -100,7 +100,7 @@ val commonModules = module {
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }
-    single { UserInfo() }
+    single { UserInfo(get()) }
 
     single { UserLoginRepository(get()) }
     single { CompromissosDataBase(get()) }
@@ -113,7 +113,7 @@ val commonModules = module {
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }
     single { AutoLoginUser(get(),get(), get()) }
-    single { NameUpdateUser(get(),get()) }
+    single { NameUpdateUser(get(),get(), get()) }
     single { PasswordUpdateUser(get(), get()) }
     single { SaveInfoUser(get()) }
     single { GetInfoUser(get(), get()) }
