@@ -21,7 +21,7 @@ class ProfileViewmodel(
     private val network : NetworkScreens,
     private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoUseCase: DeleteRelacionamento,
-    private val getRelacionamento: GetRelacionamento,
+    private val getRelacionamento: GetRelacionamento
 ): ViewModel() {
 
     val user = userClass.actualUser

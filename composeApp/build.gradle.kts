@@ -118,7 +118,7 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 26
-        versionName = "4.3.10-alpha"
+        versionName = "4.3.11-alpha"
     }
     packaging {
         resources {
