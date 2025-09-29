@@ -13,16 +13,21 @@ import org.koin.core.component.inject
 
 class PendingRequestsRepository(): KoinComponent {
 
+
     private val repository by inject<KSafe>()
 
-    private val pendingRequests by repository(false,"pendingRequests",false)
+    private val pendingRequests by repository(false,"pendingRequests")
 
     private val _pendingRequestsFlow = MutableStateFlow(pendingRequests)
     val pendingRequestsFlow = _pendingRequestsFlow.asStateFlow()
 
     fun setPendingRequests(value: Boolean){
 
+        print("foi set")
+
         CoroutineScope(Dispatchers.IO).launch{
+
+            print("foi set")
 
             repository.put("pendingRequests", value)
 
@@ -34,11 +39,15 @@ class PendingRequestsRepository(): KoinComponent {
 
     fun getPendingRequests() {
 
+        print("foi get")
+
         CoroutineScope(Dispatchers.IO).launch {
 
-            val result = repository.get("pendingRequests",false,encrypted = false)
+            val result = repository.get("pendingRequests",false)
 
             _pendingRequestsFlow.value = result
+
+            print("o resultdo foi: $result")
 
         }
     }

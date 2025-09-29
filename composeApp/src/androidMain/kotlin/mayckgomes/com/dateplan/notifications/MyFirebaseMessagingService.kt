@@ -16,17 +16,15 @@ import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-
 class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
-
-    val alarmManager by inject<ScheduleCompromissosInterface>()
-    val requestRepository by inject<PendingRequestsRepository>()
-    val syncScreens by inject<SyncScreens>()
 
     @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
+
+        val alarmManager by inject<ScheduleCompromissosInterface>()
+        val syncScreens by inject<SyncScreens>()
 
         remoteMessage.data.let {
             val title = it["title"]
@@ -80,6 +78,8 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     CreateCompromissoUpdateNotification(applicationContext,
                         "Pedido recebido!",
                         "Você recebeu um novo pedido de relacionamento!")
+
+                    val requestRepository = PendingRequestsRepository()
 
                     requestRepository.setPendingRequests(true)
 
