@@ -1,5 +1,8 @@
 package mayckgomes.com.dateplan.components.styledComponents
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -8,6 +11,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -21,31 +25,49 @@ fun StyledTextfield(
     singleLine: Boolean = true,
     trailingIcon: (@Composable () -> Unit)? = null,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    isError: Boolean = false,
+    errorText: String = "",
     modifier: Modifier = Modifier
 ){
     AppTheme {
-         OutlinedTextField(
-             value = value,
-             onValueChange = onValueChange,
-             modifier = modifier
-                 .fillMaxWidth(),
-             enabled = enable,
-             singleLine = singleLine,
-             placeholder = {
-                 Text(
-                     text = label,
-                     color = MaterialTheme.colorScheme.onSurface,
-                     style = MaterialTheme.typography.bodyMedium
-                 )
-             },
-             shape = RoundedCornerShape(12.dp),
-             trailingIcon = trailingIcon,
-             visualTransformation = visualTransformation,
-             textStyle = MaterialTheme.typography.bodySmall,
-             colors = OutlinedTextFieldDefaults.colors(
-                 focusedBorderColor = MaterialTheme.colorScheme.onBackground,
-                 unfocusedBorderColor = MaterialTheme.colorScheme.onBackground
-             )
-         )
-     }
+        Column {
+            OutlinedTextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = modifier
+                    .fillMaxWidth(),
+                enabled = enable,
+                singleLine = singleLine,
+                isError = isError,
+                placeholder = {
+                    Text(
+                        text = label,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                },
+                shape = RoundedCornerShape(12.dp),
+                trailingIcon = trailingIcon,
+                visualTransformation = visualTransformation,
+                textStyle = MaterialTheme.typography.bodySmall,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.onBackground,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onBackground
+                )
+            )
+
+            AnimatedVisibility(isError){
+
+                Spacer(Modifier.weight(0.1f))
+
+                Text(
+                    text = errorText,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Red
+                )
+
+            }
+
+        }
+    }
 }

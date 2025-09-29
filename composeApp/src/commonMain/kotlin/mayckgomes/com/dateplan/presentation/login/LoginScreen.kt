@@ -59,8 +59,8 @@ fun LoginScreen(
     val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
 
     //neste caso usa-se remember pois, se usado o stateFlow, haverá problemas de sincronização
-    var isValid by remember { mutableStateOf(true) }
-    var isEmpty by remember { mutableStateOf(false) }
+    var isEmailEmpty by remember { mutableStateOf(false) }
+    var isPasswordEmpty by remember { mutableStateOf(false) }
 
     val show by viewmodel.show.collectAsStateWithLifecycle()
 
@@ -99,7 +99,9 @@ fun LoginScreen(
             StyledTextfield(
                 value = email,
                 onValueChange = {viewmodel.emailChange(it)},
-                label = "Digite seu email..."
+                label = "Digite seu email...",
+                isError = isEmailEmpty,
+                errorText = if (isEmailEmpty) "Precisa digitar um email." else ""
             )
 
             Spacer(Modifier.height(30.dp))
@@ -129,6 +131,8 @@ fun LoginScreen(
                     }
 
                 },
+                isError = isPasswordEmpty,
+                errorText = if (isPasswordEmpty) "Precisa digitar uma senha." else "",
                 visualTransformation = if(show) {
                     VisualTransformation.None
                 } else {
@@ -138,41 +142,7 @@ fun LoginScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            Text(
-                text = "Esqueci minha senha",
-                color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.align(Alignment.End)
-            )
-
-            Spacer(Modifier.height(20.dp))
-
             when{
-                isEmpty -> {
-
-                    Text(
-                        text = "Preencha os campos corretamente.",
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
-                    Spacer(Modifier.height(20.dp))
-
-
-                }
-
-                !isValid ->{
-
-                    Text(
-                        text = "Email invalido.",
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
-                    Spacer(Modifier.height(20.dp))
-
-
-                }
 
                 resultadoRequest.isNotFound() -> {
 
@@ -217,10 +187,10 @@ fun LoginScreen(
             StyledButton(
                 onClick = {
 
-                    isValid = "@" in email
-                    isEmpty = email.isEmpty() || senha.isEmpty()
+                    isEmailEmpty = email.trim().isEmpty()
+                    isPasswordEmpty = senha.trim().isEmpty()
 
-                    if (isValid && !isEmpty){
+                    if (!isEmailEmpty && !isPasswordEmpty){
                         viewmodel.login()
                     }
                 },

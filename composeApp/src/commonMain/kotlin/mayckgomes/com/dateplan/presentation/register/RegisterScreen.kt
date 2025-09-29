@@ -74,8 +74,11 @@ fun RegisterScreen(
     val acceptPP by viewmodel.acceptPP.collectAsStateWithLifecycle()
 
     // neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
-    var isValid by remember { mutableStateOf(true) }
-    var isEmpty by remember { mutableStateOf(false) }
+    var isEmailInvalid by remember { mutableStateOf(false) }
+    var isPasswordInvalid by remember { mutableStateOf(false) }
+    var isNameEmpty by remember { mutableStateOf(false) }
+    var isEmailEmpty by remember { mutableStateOf(false) }
+    var isPasswordEmpty by remember { mutableStateOf(false) }
 
     val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
 
@@ -151,7 +154,9 @@ fun RegisterScreen(
                         }
 
                     },
-                    label = "Digite seu nome..."
+                    label = "Digite seu nome...",
+                    isError = isNameEmpty,
+                    errorText = "Precisa colocar um nome"
                 )
 
                 Spacer(Modifier.height(20.dp))
@@ -174,7 +179,16 @@ fun RegisterScreen(
                         }
 
                     },
-                    label = "Digite seu email..."
+                    label = "Digite seu email...",
+                    isError = isEmailEmpty || isEmailInvalid,
+                    errorText = when{
+
+                        isEmailEmpty -> "Digite um email"
+                        isEmailInvalid -> "Digite um email valido"
+
+                        else -> ""
+
+                    }
                 )
 
                 Spacer(Modifier.height(20.dp))
@@ -206,6 +220,15 @@ fun RegisterScreen(
                         }
 
                     },
+                    isError = isPasswordEmpty || isPasswordInvalid,
+                    errorText = when{
+
+                        isPasswordEmpty -> "Digite uma senha"
+                        isPasswordInvalid -> "A senha deve ter 8 digitos"
+
+                        else -> ""
+
+                    },
                     visualTransformation = if (!show) {
                         PasswordVisualTransformation('*')
                     } else {
@@ -217,30 +240,6 @@ fun RegisterScreen(
                 Spacer(Modifier.height(10.dp))
 
                 when{
-
-                    isEmpty -> {
-
-                        Text(
-                            text = "Preencha os campos corretamente.",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-
-                        Spacer(Modifier.height(10.dp))
-
-                    }
-
-                    !isValid -> {
-
-                        Text(
-                            text = "Digite um email valido.",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-
-                        Spacer(Modifier.height(10.dp))
-
-                    }
 
                     resultadoRequest.isFail() -> {
 
@@ -332,11 +331,13 @@ fun RegisterScreen(
                     conteinerColor = MaterialTheme.colorScheme.primary,
                     onClick = {
 
-                        isValid = "@" in email
+                        isEmailInvalid = "@" !in email || ".com" !in email
+                        isPasswordInvalid = senha.length < 8
+                        isNameEmpty = nome.trim().isEmpty()
+                        isEmailEmpty =  email.isEmpty()
+                        isPasswordEmpty = senha.trim().isEmpty()
 
-                        isEmpty = (nome.trim().isEmpty() || email.isEmpty() || senha.trim().isEmpty())
-
-                        if (isValid && !isEmpty){
+                        if (!isEmailEmpty && !isEmailEmpty && !isEmailInvalid && !isPasswordEmpty && !isPasswordInvalid){
                             viewmodel.register()
                         }
                     }
