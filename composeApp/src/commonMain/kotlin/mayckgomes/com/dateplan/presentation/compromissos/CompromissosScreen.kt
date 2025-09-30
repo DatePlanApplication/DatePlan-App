@@ -715,7 +715,7 @@ fun Compromissos(
 
             Dialog(
                 textMain = "Deseja mesmo voltar?, opções não salvas serão perdidas!",
-                textDimiss = "Cancelr",
+                textDimiss = "Cancelar",
                 textConfirm = "Voltar",
                 onDimissRequest = {viewmodel.setBackDialog(false)},
                 onConfirmRequest = {

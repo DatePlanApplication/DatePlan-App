@@ -88,7 +88,7 @@ fun NotificationAlarmScreen(
                 Spacer(Modifier.size(30.dp))
 
                 Text(
-                    text = "Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes, nas configurações do seu dispositivo",
+                    text = "Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes, nas configurações do seu dispositivo.",
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -96,7 +96,7 @@ fun NotificationAlarmScreen(
                 Spacer(Modifier.size(30.dp))
 
                 Text(
-                    text = "Clique em Redirecionar, para ir diretamente as configurações",
+                    text = "Clique em Redirecionar, para ir diretamente as configurações.",
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
