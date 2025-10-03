@@ -10,7 +10,6 @@ data class comprimissosCreateRequest(
     val lugar: String,
     val titulo: String,
     val descricao: String,
-    val autor: String,
     val idAutor: Int,
     val idIcone: Int,
     val idRelacionamento: Int
