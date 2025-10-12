@@ -165,7 +165,7 @@ fun HomeScreen(navController: NavController) {
                                     Spacer(Modifier.size(15.dp))
 
                                     Text(
-                                        text = "Vá em Perfil, no icone de + para enviar um convite",
+                                        text = "Vá em Perfil, para enviar um convite!",
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         textAlign = TextAlign.Center

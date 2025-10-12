@@ -74,10 +74,16 @@ fun RegisterScreen(
     val acceptPP by viewmodel.acceptPP.collectAsStateWithLifecycle()
 
     // neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
-    var isEmailInvalid by remember { mutableStateOf(false) }
-    var isPasswordInvalid by remember { mutableStateOf(false) }
     var isNameEmpty by remember { mutableStateOf(false) }
+
+    var isEmailConflited by remember { mutableStateOf(false) }
+    var isEmailInvalid by remember { mutableStateOf(false) }
     var isEmailEmpty by remember { mutableStateOf(false) }
+
+    var isPasswordInvalidSize by remember { mutableStateOf(false) }
+    var isPasswordInvalidUppercase by remember { mutableStateOf(false) }
+    var isPasswordInvalidNumber by remember { mutableStateOf(false) }
+    var isPasswordInvalidSymbol by remember { mutableStateOf(false) }
     var isPasswordEmpty by remember { mutableStateOf(false) }
 
     val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
@@ -180,11 +186,12 @@ fun RegisterScreen(
 
                     },
                     label = "Digite seu email...",
-                    isError = isEmailEmpty || isEmailInvalid,
+                    isError = isEmailEmpty || isEmailInvalid || isEmailConflited,
                     errorText = when{
 
-                        isEmailEmpty -> "Digite um email"
-                        isEmailInvalid -> "Digite um email valido"
+                        isEmailEmpty -> "Digite um email."
+                        isEmailInvalid -> "Digite um email valido."
+                        isEmailConflited -> "Já Existe uma conta com esse email!"
 
                         else -> ""
 
@@ -220,11 +227,14 @@ fun RegisterScreen(
                         }
 
                     },
-                    isError = isPasswordEmpty || isPasswordInvalid,
+                    isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
                     errorText = when{
 
                         isPasswordEmpty -> "Digite uma senha"
-                        isPasswordInvalid -> "A senha deve ter 8 digitos"
+                        isPasswordInvalidSize -> "A senha deve ter 8 digitos"
+                        isPasswordInvalidUppercase -> "A senha deve ter uma letra maiuscula"
+                        isPasswordInvalidNumber -> "A senha deve ter um digito"
+                        isPasswordInvalidSymbol -> "A senha deve ter um caractere especial"
 
                         else -> ""
 
@@ -255,13 +265,7 @@ fun RegisterScreen(
 
                     resultadoRequest.isConflited() -> {
 
-                        Text(
-                            text = "Esse email já esta sendo usado",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-
-                        Spacer(Modifier.height(10.dp))
+                        isEmailConflited = true
 
                     }
 
@@ -331,13 +335,18 @@ fun RegisterScreen(
                     conteinerColor = MaterialTheme.colorScheme.primary,
                     onClick = {
 
-                        isEmailInvalid = "@" !in email || ".com" !in email
-                        isPasswordInvalid = senha.length < 8
                         isNameEmpty = nome.trim().isEmpty()
-                        isEmailEmpty =  email.isEmpty()
-                        isPasswordEmpty = senha.trim().isEmpty()
 
-                        if (!isEmailEmpty && !isEmailEmpty && !isEmailInvalid && !isPasswordEmpty && !isPasswordInvalid){
+                        isEmailInvalid = "@" !in email
+                        isEmailEmpty =  email.isEmpty()
+
+                        isPasswordEmpty = senha.trim().isEmpty()
+                        isPasswordInvalidSize = senha.length < 8
+                        isPasswordInvalidUppercase = !senha.trim().any { it.isUpperCase() }
+                        isPasswordInvalidNumber = !senha.trim().any { it.isDigit() }
+                        isPasswordInvalidSymbol = !senha.trim().any { !it.isLetterOrDigit() }
+
+                        if (!isNameEmpty && !isEmailEmpty && !isEmailInvalid && !isPasswordEmpty && !isPasswordInvalidSize && !isPasswordInvalidUppercase && !isPasswordInvalidNumber && !isPasswordInvalidSymbol){
                             viewmodel.register()
                         }
                     }

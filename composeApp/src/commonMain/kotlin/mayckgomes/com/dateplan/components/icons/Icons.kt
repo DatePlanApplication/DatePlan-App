@@ -23,11 +23,14 @@ import dateplan.composeapp.generated.resources.health
 import dateplan.composeapp.generated.resources.heart_icon
 import dateplan.composeapp.generated.resources.house
 import dateplan.composeapp.generated.resources.job
+import dateplan.composeapp.generated.resources.logout
 import dateplan.composeapp.generated.resources.mail
 import dateplan.composeapp.generated.resources.party
 import dateplan.composeapp.generated.resources.person
 import dateplan.composeapp.generated.resources.refresh
 import dateplan.composeapp.generated.resources.restaurant
+import dateplan.composeapp.generated.resources.send
+import dateplan.composeapp.generated.resources.settings
 import dateplan.composeapp.generated.resources.shopping
 import dateplan.composeapp.generated.resources.warning
 import org.jetbrains.compose.resources.vectorResource
@@ -54,6 +57,15 @@ object Icons {
 
     val Add: ImageVector
         @Composable get() = vectorResource(Res.drawable.add)
+
+    val Send: ImageVector
+        @Composable get() = vectorResource(Res.drawable.send)
+
+    val Logout: ImageVector
+        @Composable get() = vectorResource(Res.drawable.logout)
+
+    val Settings: ImageVector
+        @Composable get() = vectorResource(Res.drawable.settings)
 
     val Menu: ImageVector
         @Composable get() = vectorResource(Res.drawable.mail)

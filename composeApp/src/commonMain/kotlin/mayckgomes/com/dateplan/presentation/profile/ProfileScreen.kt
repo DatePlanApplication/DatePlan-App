@@ -265,10 +265,21 @@ fun ProfileScreen(navController: NavController) {
                         onClick = { navController.navigate(ConfigRoute) },
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         text = {
-                            Text(
-                                text = "Configurações",
-                                color = MaterialTheme.colorScheme.background
-                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(15.dp)
+                            ){
+
+                                Icon(
+                                    imageVector = Icons.Settings,
+                                    contentDescription = "settings",
+                                    tint = MaterialTheme.colorScheme.background
+                                )
+
+                                Text(
+                                    text = "Configurações",
+                                    color = MaterialTheme.colorScheme.background
+                                )
+                            }
                         }
                     )
                 }
@@ -291,10 +302,20 @@ fun ProfileScreen(navController: NavController) {
                     borderColor = MaterialTheme.colorScheme.primary,
                     enable = !isLoading,
                     text = {
-                        Text(
-                            text = "Sair da conta",
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(15.dp)
+                        ){
+
+                            Icon(
+                                imageVector = Icons.Logout,
+                                contentDescription = "logout"
+                            )
+
+                            Text(
+                                text = "Sair da conta",
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 )
 

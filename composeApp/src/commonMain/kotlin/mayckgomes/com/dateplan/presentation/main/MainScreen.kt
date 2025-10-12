@@ -122,7 +122,7 @@ fun MainScreen(
                             ) {
 
                                 Icon(
-                                    imageVector = Icons.Add,
+                                    imageVector = Icons.Send,
                                     contentDescription = "add request",
                                     tint = MaterialTheme.colorScheme.primary
                                 )

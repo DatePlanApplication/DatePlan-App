@@ -26,6 +26,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -55,6 +58,12 @@ fun ConfigScreen(
     val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
     val showProfileConfig by viewmodel.showProfileConfig.collectAsStateWithLifecycle()
     val showNotificationConfig by viewmodel.showNotificationConfig.collectAsStateWithLifecycle()
+
+    var isPasswordInvalidSize by remember { mutableStateOf(false) }
+    var isPasswordInvalidUppercase by remember { mutableStateOf(false) }
+    var isPasswordInvalidNumber by remember { mutableStateOf(false) }
+    var isPasswordInvalidSymbol by remember { mutableStateOf(false) }
+    var isPasswordEmpty by remember { mutableStateOf(false) }
 
     val timeNotificationOption by viewmodel.timeNotificationOption.collectAsStateWithLifecycle()
     val timeNotificationOptions = listOf("2h antes","1h antes", "30min antes")
@@ -219,16 +228,38 @@ fun ConfigScreen(
                                     )
                                 }
                             },
+                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation('*'),
+                            isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
+                            errorText = when{
 
-                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation('*')
+                                isPasswordEmpty -> "Digite uma senha"
+                                isPasswordInvalidSize -> "A senha deve ter 8 digitos"
+                                isPasswordInvalidUppercase -> "A senha deve ter uma letra maiuscula"
+                                isPasswordInvalidNumber -> "A senha deve ter um digito"
+                                isPasswordInvalidSymbol -> "A senha deve ter um caractere especial"
+
+                                else -> ""
+
+                            },
                         )
 
                         Spacer(Modifier.size(15.dp))
 
                         StyledButton(
                             onClick = {
-                                viewmodel.updatePassword()
-                                back()
+
+                                isPasswordEmpty = password.trim().isEmpty()
+                                isPasswordInvalidSize = password.length < 8
+                                isPasswordInvalidUppercase = !password.trim().any { it.isUpperCase() }
+                                isPasswordInvalidNumber = !password.trim().any { it.isDigit() }
+                                isPasswordInvalidSymbol = !password.trim().any { !it.isLetterOrDigit() }
+
+                                if (!isPasswordEmpty && !isPasswordInvalidSize && !isPasswordInvalidUppercase && !isPasswordInvalidNumber && !isPasswordInvalidSymbol) {
+
+                                    viewmodel.updatePassword()
+                                    back()
+
+                                }
                             },
                             enable = password.trim() != "",
                             conteinerColor = MaterialTheme.colorScheme.primary
@@ -268,7 +299,7 @@ fun ConfigScreen(
 
 
                     Icon(
-                        modifier = Modifier.rotate(if (showProfileConfig) 180f else 0f),
+                        modifier = Modifier.rotate(if (showNotificationConfig) 180f else 0f),
                         imageVector = Icons.DownArrow,
                         contentDescription = "edit notification options"
                     )
