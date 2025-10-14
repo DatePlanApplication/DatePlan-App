@@ -136,7 +136,7 @@ fun LoginScreen(
                 visualTransformation = if(show) {
                     VisualTransformation.None
                 } else {
-                    PasswordVisualTransformation('*')
+                    PasswordVisualTransformation('•')
                 }
             )
 

@@ -228,7 +228,7 @@ fun ConfigScreen(
                                     )
                                 }
                             },
-                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation('*'),
+                            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation('•'),
                             isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
                             errorText = when{
 

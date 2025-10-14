@@ -308,7 +308,8 @@ fun ProfileScreen(navController: NavController) {
 
                             Icon(
                                 imageVector = Icons.Logout,
-                                contentDescription = "logout"
+                                contentDescription = "logout",
+                                tint = MaterialTheme.colorScheme.primary
                             )
 
                             Text(

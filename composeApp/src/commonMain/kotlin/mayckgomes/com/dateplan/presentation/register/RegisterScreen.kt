@@ -240,7 +240,7 @@ fun RegisterScreen(
 
                     },
                     visualTransformation = if (!show) {
-                        PasswordVisualTransformation('*')
+                        PasswordVisualTransformation('•')
                     } else {
                         VisualTransformation.None
                     }
