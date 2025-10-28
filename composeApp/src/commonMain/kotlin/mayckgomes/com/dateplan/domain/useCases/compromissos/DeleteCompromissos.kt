@@ -1,8 +1,8 @@
 package mayckgomes.com.dateplan.domain.useCases.compromissos
 
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
-import mayckgomes.com.dateplan.domain.models.compromisso.compromissoDeleteRequest
-import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
+import mayckgomes.com.dateplan.domain.models.date.compromissoDeleteRequest
+import mayckgomes.com.dateplan.domain.models.date.isSucess
 import mayckgomes.com.dateplan.user.UserClass
 
 class DeleteCompromissos(

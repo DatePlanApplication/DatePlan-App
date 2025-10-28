@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="notifications_title">डेट!</string>
+    <string name="notifications_text1"> वह डेट</string>
+
+    <string name="new_date_title">नई डेट</string>
+    <string name="new_date_text2">बन गई है!</string>
+
+    <string name="edit_date_title">डेट संपादित की गई!</string>
+    <string name="edit_date_text2">संपादित की गई है!</string>
+
+    <string name="delete_date_title">डेट समाप्त</string>
+    <string name="delete_date_text2">समाप्त हो गई है!</string>
+
+    <string name="new_request_title">अनुरोध प्राप्त!</string>
+    <string name="new_request_text">आपको एक नया रिश्ते का निमंत्रण मिला है!</string>
+
+    <string name="start_date_msg1">आपकी डेट:</string>
+    <string name="start_date_msg2">अब शुरू हो रही है!</string>
+
+    <string name="reminder_date_msg1">शेष है</string>
+    <string name="reminder_date_msg2">आपकी डेट तक:</string>
+
+    <string name="update_title">अपडेट!</string>
+    <string name="update_msg">एक नया अपडेट उपलब्ध है!</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">DatePlan में आपका स्वागत है!</string>
+    <string name="welcome_msg1">एप की सभी विशेषताओं का आनंद लेने के लिए, आपको अपने डिवाइस की सेटिंग्स में एप को अलार्म बनाने की अनुमति देनी होगी।</string>
+    <string name="welcome_msg2">सीधे सेटिंग्स में जाने के लिए “फिर निर्देशित करें” पर टैप करें।</string>
+    <string name="welcome_msg3">उसके बाद, DatePlan को अलार्म और रिमाइंडर सेट करने की अनुमति दें।</string>
+    <string name="redirect">फिर निर्देशित करें</string>
+
+</resources>

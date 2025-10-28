@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- months -->
+    <string name="january">1月</string>
+    <string name="february">2月</string>
+    <string name="march">3月</string>
+    <string name="april">4月</string>
+    <string name="may">5月</string>
+    <string name="june">6月</string>
+    <string name="july">7月</string>
+    <string name="august">8月</string>
+    <string name="september">9月</string>
+    <string name="october">10月</string>
+    <string name="november">11月</string>
+    <string name="december">12月</string>
+
+    <!-- time -->
+
+    <string name="30-minutes">30分</string>
+    <string name="1-hour">1時間</string>
+    <string name="2-hour">2時間</string>
+
+    <!-- dialog options -->
+
+    <string name="yes">はい</string>
+    <string name="no">いいえ</string>
+
+    <string name="cancel">キャンセル</string>
+    <string name="continue">続行</string>
+
+    <string name="save">保存</string>
+    <string name="delete">削除</string>
+
+    <string name="back">戻る</string>
+    <string name="exit">終了</string>
+
+    <string name="warning">注意</string>
+    <string name="warning-back-title">本当に戻りますか？</string>
+    <string name="warning-back-main">保存されていないオプションは失われます！</string>
+    <string name="warning-date-conflict">この日にデートがすでにあります。続行しますか？</string>
+    <string name="warning-date-no-exists">現在のデートは存在しません</string>
+    <string name="warning-relationship-no-exists">現在の関係は存在しません</string>
+    <string name="warning-delete">このデートを削除してもよろしいですか？</string>
+
+    <!-- calendar options -->
+
+    <string name="done">完了</string>
+    <string name="select-hour">時間を選択</string>
+    <string name="select-date">日付を選択</string>
+
+    <!-- inputtext labels -->
+
+    <string name="inputtext-name">名前を入力...</string>
+    <string name="inputtext-email">メールを入力...</string>
+    <string name="inputtext-password">パスワードを入力...</string>
+    <string name="inputtext-local">場所を入力...</string>
+    <string name="inputtext-title">タイトルを入力...</string>
+    <string name="inputtext-detalls">説明を入力（任意）...</string>
+    <string name="inputtext-id">IDを入力...</string>
+
+    <!-- inputtext titles -->
+
+    <string name="name">名前</string>
+    <string name="email">メール</string>
+    <string name="password">パスワード</string>
+    <string name="hour">時間</string>
+    <string name="date">日付</string>
+    <string name="icon">アイコン</string>
+    <string name="local">場所</string>
+    <string name="title">タイトル</string>
+    <string name="detalls">説明</string>
+
+    <!-- inputtext errors -->
+
+    <string name="name-empty">名前を入力する必要があります</string>
+    <string name="email-empty">メールを入力する必要があります</string>
+    <string name="password-empty">パスワードを入力する必要があります</string>
+
+    <string name="email-conflited">このメールはすでに使用されています！</string>
+    <string name="email-valid">有効なメールを入力してください</string>
+    <string name="password-valid">有効なパスワードを入力してください</string>
+
+    <string name="password-size">パスワードは8文字である必要があります</string>
+    <string name="password-uppercase">パスワードには大文字を含める必要があります</string>
+    <string name="password-number">パスワードには数字を含める必要があります</string>
+    <string name="password-symbol">パスワードには特殊文字を含める必要があります</string>
+
+    <string name="email-or-password-incorrect">メールまたはパスワードが正しくありません</string>
+
+    <!-- errors -->
+
+    <string name="error">エラーが発生しました</string>
+    <string name="error-msg">エラーが発生しました。後でもう一度お試しください。</string>
+    <string name="error-network-msg">ログインする前にインターネットに接続してください。</string>
+
+    <!-- buttons labels -->
+
+    <string name="login">ログイン</string>
+    <string name="signup">登録</string>
+    <string name="select">選択</string>
+
+    <!-- welcome -->
+
+    <string name="welcome1">愛する人とのデートを整理しますか？</string>
+    <string name="welcome2">お手伝いできます！</string>
+    <string name="next">開始</string>
+
+    <!-- login -->
+
+    <string name="login-title">続行するにはログインしてください</string>
+    <string name="login-msg">アカウントをお持ちでないですか？</string>
+    <string name="divider-text">または</string>
+
+    <!-- register -->
+
+    <string name="register-title">登録</string>
+    <string name="privacy-policy-txt1">アプリに登録を続けるには、プライバシーポリシーを読み、同意する必要があります </string>
+    <string name="privacy-policy-txt2">プライバシーポリシー</string>
+    <string name="checkbox-txt">読み、同意しました</string>
+
+    <!-- main -->
+
+    <string name="dates">デート</string>
+    <string name="profile">プロフィール</string>
+
+    <!-- home -->
+
+    <string name="home-no-relationship-msg1">まだ関係を始めていないようです！続行するには誰かを追加してください！</string>
+    <string name="home-no-relationship-msg2">プロフィールに移動して招待を送信してください。</string>
+
+    <string name="home-no-date-msg1">まだデートがありません。</string>
+    <string name="home-no-date-msg2">+を押して作成してください。</string>
+
+    <string name="delete-date-msg1">デートを終了しますか？</string>
+    <string name="delete-date-msg2">終了</string>
+
+    <!-- profile -->
+
+    <string name="hello">こんにちは、</string>
+    <string name="id">ID：</string>
+    <string name="relationship">関係</string>
+
+    <string name="profile-no-relationship-msg1">まだ関係にありません、</string>
+    <string name="profile-no-relationship-msg2">招待を送信してください！</string>
+
+    <string name="break-relationship">関係を終了</string>
+    <string name="break-relationship-msg">関係を終了しますか？</string>
+
+    <string name="settings">設定</string>
+    <string name="logout">アカウントからログアウト</string>
+
+    <!-- send requests -->
+
+    <string name="send-request">招待を送信</string>
+    <string name="user-id">ユーザーID</string>
+    <string name="request-sucess">招待送信完了！</string>
+    <string name="request-conflict">このユーザーはすでに関係にあります。</string>
+    <string name="request-self">自分自身に招待を送信できません。</string>
+    <string name="request-empty">招待を送信するにはIDを入力してください</string>
+
+    <!-- requests -->
+
+    <string name="requests">受信した招待</string>
+    <string name="no-requests">まだ招待はありません。</string>
+
+    <!-- dates -->
+
+    <string name="not-defined">未定</string>
+    <string name="create-date">デートを作成</string>
+    <string name="edit-date">デートを編集</string>
+    <string name="last-edit-by">最終編集者：</string>
+    <string name="date-network-error">デートを編集または削除するには接続してください。</string>
+
+    <!-- settings -->
+
+    <string name="2-hour-before">2時間前</string>
+    <string name="1-hour-before">1時間前</string>
+    <string name="30-minutes-before">30分前</string>
+
+    <string name="show-notifications-text">通知</string>
+    <string name="show-notifications">通知を表示</string>
+
+</resources>

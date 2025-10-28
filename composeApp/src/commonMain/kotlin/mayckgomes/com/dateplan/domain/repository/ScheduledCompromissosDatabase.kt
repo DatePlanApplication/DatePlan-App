@@ -2,7 +2,7 @@ package mayckgomes.com.dateplan.domain.repository
 
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 
 class ScheduledCompromissosDataBase(driverFactory: DriverFactory) {
 

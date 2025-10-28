@@ -20,10 +20,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.coracao
+import dateplan.composeapp.generated.resources.next
+import dateplan.composeapp.generated.resources.welcome1
+import dateplan.composeapp.generated.resources.welcome2
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.resources.imageResource
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -50,7 +54,7 @@ fun WelcomeScreen(
                 LogoImage(modifier = Modifier.align(Alignment.TopCenter))
 
                 Text(
-                    text = "Deseja organizar os compromissos com quem você ama?\nEu posso te ajudar!",
+                    text = "${stringResource(Res.string.welcome1)}\n${stringResource(Res.string.welcome2)}",
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
@@ -69,7 +73,7 @@ fun WelcomeScreen(
 
 
                         Text(
-                            text = "Começar",
+                            text = stringResource(Res.string.next),
                             color = MaterialTheme.colorScheme.primary
                         )
 

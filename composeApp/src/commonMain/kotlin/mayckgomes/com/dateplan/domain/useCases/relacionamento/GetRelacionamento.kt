@@ -8,7 +8,7 @@ import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
 import mayckgomes.com.dateplan.data.api.relacionamento.isFail
 import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
-import mayckgomes.com.dateplan.domain.models.relacionamento.RelacionamentoResponse
+import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoResponse
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.user.UserClass
 

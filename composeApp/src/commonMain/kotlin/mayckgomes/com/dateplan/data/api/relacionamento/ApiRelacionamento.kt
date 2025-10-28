@@ -9,7 +9,7 @@ import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
-import mayckgomes.com.dateplan.domain.models.relacionamento.RelacionamentoResponse
+import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoResponse
 
 class ApiRelacionamento: Api() {
 
@@ -69,7 +69,7 @@ class ApiRelacionamento: Api() {
                 }
             }
 
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: Exception){
 
             resultadoOffline()
 
@@ -131,15 +131,10 @@ class ApiRelacionamento: Api() {
 
             return request.body<String>()
 
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
-
-            resultadoOffline()
-
-            return "null"
 
         } catch (_: Exception){
 
-            resultadoFail()
+            resultadoOffline()
 
             return "null"
 

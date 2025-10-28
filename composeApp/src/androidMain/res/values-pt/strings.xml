@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="notifications_title">Compromisso!</string>
+    <string name="notifications_text1">O compromisso</string>
+
+    <string name="new_date_title">Novo compromisso</string>
+    <string name="new_date_text2">foi criado!</string>
+
+    <string name="edit_date_title">Compromisso editado!</string>
+    <string name="edit_date_text2">foi editado!</string>
+
+    <string name="delete_date_title">Compromisso finalizado</string>
+    <string name="delete_date_text2">foi finalizado!</string>
+
+    <string name="new_request_title">Pedido recebido!</string>
+    <string name="new_request_text">Você recebeu um novo convite de relacionamento!</string>
+
+    <string name="start_date_msg1">Seu Compromisso:</string>
+    <string name="start_date_msg2">começa agora!</string>
+
+    <string name="reminder_date_msg1">Falta</string>
+    <string name="reminder_date_msg2">para o compromisso:</string>
+
+    <string name="update_title">Atualização!</string>
+    <string name="update_msg">Existe uma atualização disponível!</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">Bem-vindo ao Dateplan!</string>
+    <string name="welcome_msg1">Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes, nas configurações do seu dispositivo.</string>
+    <string name="welcome_msg2">Clique em Redirecionar, para ir diretamente as configurações.</string>
+    <string name="welcome_msg3">Em seguida, autorize o DatePlan a definir Alarmes e Lembretes.</string>
+    <string name="redirect">Redirecionar</string>
+
+</resources>

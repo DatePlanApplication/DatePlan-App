@@ -13,7 +13,7 @@ actual val platafromModules = module {
 
     single { DriverFactory() }
     single<GetVersion> { GetVersionAndroid(androidContext()) }
-    single { KSafe(androidContext()) }
+    single { KSafe(androidContext().applicationContext) }
     single<ScheduleCompromissosInterface> { ScheduleCompromissosAndroid(get(),get(),androidContext()) }
 
 }

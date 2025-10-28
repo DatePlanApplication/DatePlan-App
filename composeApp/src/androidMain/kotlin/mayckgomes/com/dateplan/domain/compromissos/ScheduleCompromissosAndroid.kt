@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
@@ -171,77 +171,82 @@ class ScheduleCompromissosAndroid(
     @OptIn(ExperimentalTime::class)
     override fun setSingleCompromissoAlarm(compromisso: CompromissoResponse) {
 
-        val date = DateParse(compromisso.data)
-        val time = TimeParse(compromisso.hora)
+        CoroutineScope(Dispatchers.Default).launch{
 
-        val timeInMili = LocalDateTime(date, time)
-            .toInstant(TimeZone.currentSystemDefault())
-            .toEpochMilliseconds()
+            val date = DateParse(compromisso.data)
+            val time = TimeParse(compromisso.hora)
 
-        // se é no futuro
-        if (timeInMili > System.currentTimeMillis()) {
+            val timeInMili = LocalDateTime(date, time)
+                .toInstant(TimeZone.currentSystemDefault())
+                .toEpochMilliseconds()
 
-
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
-
-                // Lembrete
-                val antecipacao = repositoryNotification.getTimeNotificationInMiliseconds()
-                val lembreteTime = timeInMili - antecipacao
+            // se é no futuro
+            if (timeInMili > System.currentTimeMillis()) {
 
 
-                if (lembreteTime > System.currentTimeMillis()) {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
+
+                    // Lembrete
+                    val antecipacao = repositoryNotification.getTimeNotificationInMiliseconds()
+                    val lembreteTime = timeInMili - antecipacao
 
 
-                    val pendingIntentAntecipado = generatePendingIntent(
+                    if (lembreteTime > System.currentTimeMillis()) {
+
+
+                        val pendingIntentAntecipado = generatePendingIntent(
+                            context = context,
+                            id = compromisso.id,
+                            titulo = compromisso.titulo,
+                            isAnteciped = true,
+                            timeForAlarm = repositoryNotification.getTimeNotificationInString()
+                        )
+
+                        if (compromisso.id in repository.getScheduledCompromissosHistory()) {
+
+                            alarmManager.cancel(pendingIntentAntecipado)
+                            Log.d("alarm", "pendingIntentAntecipado: cancelado")
+                        }
+
+                        scheduleNotification(
+                            context,
+                            pendingIntent = pendingIntentAntecipado,
+                            timeInMillis = lembreteTime
+                        )
+                        Log.d("alarm", "pendingIntentAntecipado: Criado")
+                        repository.addScheduledCompromisso(compromisso.copy(id = compromisso.id))
+
+                    }
+
+                    // id tem 1000 somado, para se diferenciar
+                    val pendingIntent = generatePendingIntent(
                         context = context,
                         id = compromisso.id,
                         titulo = compromisso.titulo,
-                        isAnteciped = true,
-                        timeForAlarm = repositoryNotification.getTimeNotificationInString()
                     )
 
-                    if (compromisso.id in repository.getScheduledCompromissosHistory()) {
+                    if ((compromisso.id + 1000) in repository.getScheduledCompromissosHistory()) {
 
-                        alarmManager.cancel(pendingIntentAntecipado)
-                        Log.d("alarm", "pendingIntentAntecipado: cancelado")
+                        alarmManager.cancel(pendingIntent)
+                        Log.d("alarm", "pendingIntent: cancelado")
+
                     }
 
                     scheduleNotification(
                         context,
-                        pendingIntent = pendingIntentAntecipado,
-                        timeInMillis = lembreteTime
+                        pendingIntent = pendingIntent,
+                        timeInMillis = timeInMili
                     )
-                    Log.d("alarm", "pendingIntentAntecipado: Criado")
-                    repository.addScheduledCompromisso(compromisso.copy(id = compromisso.id))
 
+                    Log.d("alarm", "pendingIntent: Criado")
+                    repository.addScheduledCompromisso(compromisso.copy(id = compromisso.id + 1000))
+
+                } else {
+                    Log.d("alarm", "setCompromissoAlarm: não permitido")
                 }
-
-                // id tem 1000 somado, para se diferenciar
-                val pendingIntent = generatePendingIntent(
-                    context = context,
-                    id = compromisso.id,
-                    titulo = compromisso.titulo,
-                )
-
-                if ((compromisso.id + 1000) in repository.getScheduledCompromissosHistory()) {
-
-                    alarmManager.cancel(pendingIntent)
-                    Log.d("alarm", "pendingIntent: cancelado")
-
-                }
-
-                scheduleNotification(
-                    context,
-                    pendingIntent = pendingIntent,
-                    timeInMillis = timeInMili
-                )
-
-                Log.d("alarm", "pendingIntent: Criado")
-                repository.addScheduledCompromisso(compromisso.copy(id = compromisso.id + 1000))
-
-            } else {
-                Log.d("alarm", "setCompromissoAlarm: não permitido")
             }
+
         }
+
     }
 }

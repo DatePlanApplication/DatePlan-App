@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.compromissos
 
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject

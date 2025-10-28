@@ -6,11 +6,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.relacionamento.isFail
 import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
-import mayckgomes.com.dateplan.domain.models.compromisso.isOffline
-import mayckgomes.com.dateplan.domain.models.compromisso.isSucess
+import mayckgomes.com.dateplan.domain.models.date.isOffline
+import mayckgomes.com.dateplan.domain.models.date.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
@@ -175,6 +174,7 @@ class HomeViewmodel(
             isLoadingTrue()
 
             try {
+
                 setResultNone()
 
                 val relacionamento = relacionamentoUseCase.verifyRelacionamento(
@@ -182,11 +182,11 @@ class HomeViewmodel(
                     userClass.actualUser.value.token!!
                 )
 
-                val VerifyRequestResult = relacionamentoUseCase.requestResult
+                val verifyRequestResult = relacionamentoUseCase.requestResult
 
                 when {
 
-                    VerifyRequestResult.value.isSucess() -> {
+                    verifyRequestResult.value.isSucess() -> {
 
                         if (relacionamento == null) {
 
@@ -223,7 +223,7 @@ class HomeViewmodel(
 
                                 }
 
-                                compromissoRequestResult.value.isOffline() -> {
+                                compromissoRequestResult.value.isOffline()  -> {
 
                                     networkUseCase.setIsConected(false)
 
@@ -245,7 +245,7 @@ class HomeViewmodel(
 
                     }
 
-                    VerifyRequestResult.value.isOffline() -> {
+                    verifyRequestResult.value.isOffline() -> {
 
                         networkUseCase.setIsConected(false)
 
@@ -271,16 +271,10 @@ class HomeViewmodel(
 
                     }
 
-                    VerifyRequestResult.value.isFail() -> {
-
-                        userRelacionamentoUseCase.changeRelacionamentoState(null)
-
-                        setResultNoRelacionamento()
-
-                    }
-
                 }
-            } catch (_: Exception){
+            } catch (e: Exception){
+
+                print(e)
 
                 networkUseCase.setIsConected(false)
 

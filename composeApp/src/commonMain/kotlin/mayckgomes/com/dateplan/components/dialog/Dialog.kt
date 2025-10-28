@@ -18,15 +18,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.warning
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Dialog(
+    textTitle: String = stringResource(Res.string.warning),
     textMain: String,
     textDimiss: String,
     textConfirm: String,
@@ -56,7 +60,7 @@ fun Dialog(
                     Spacer(Modifier.size(20.dp))
 
                     Text(
-                        text = "Atenção!",
+                        text = textTitle,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

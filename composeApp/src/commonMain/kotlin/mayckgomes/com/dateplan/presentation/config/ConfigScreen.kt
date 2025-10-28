@@ -36,12 +36,31 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources._1_hour_before
+import dateplan.composeapp.generated.resources._2_hour_before
+import dateplan.composeapp.generated.resources._30_minutes_before
+import dateplan.composeapp.generated.resources.inputtext_name
+import dateplan.composeapp.generated.resources.inputtext_password
+import dateplan.composeapp.generated.resources.name
+import dateplan.composeapp.generated.resources.password
+import dateplan.composeapp.generated.resources.password_empty
+import dateplan.composeapp.generated.resources.password_number
+import dateplan.composeapp.generated.resources.password_size
+import dateplan.composeapp.generated.resources.password_symbol
+import dateplan.composeapp.generated.resources.password_uppercase
+import dateplan.composeapp.generated.resources.profile
+import dateplan.composeapp.generated.resources.save
+import dateplan.composeapp.generated.resources.settings
+import dateplan.composeapp.generated.resources.show_notifications
+import dateplan.composeapp.generated.resources.show_notifications_text
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.GetVersion
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -66,7 +85,7 @@ fun ConfigScreen(
     var isPasswordEmpty by remember { mutableStateOf(false) }
 
     val timeNotificationOption by viewmodel.timeNotificationOption.collectAsStateWithLifecycle()
-    val timeNotificationOptions = listOf("2h antes","1h antes", "30min antes")
+    val timeNotificationOptions = listOf(stringResource(Res.string._2_hour_before),stringResource(Res.string._1_hour_before),stringResource(Res.string._30_minutes_before))
 
     val buildVersion: GetVersion = koinInject()
 
@@ -127,7 +146,7 @@ fun ConfigScreen(
                 Spacer(Modifier.size(40.dp))
 
                 Text(
-                    text = "Configurações",
+                    text = stringResource(Res.string.settings),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -147,7 +166,7 @@ fun ConfigScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Perfil",
+                        text = stringResource(Res.string.profile),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -168,7 +187,7 @@ fun ConfigScreen(
                         Spacer(Modifier.size(20.dp))
 
                         Text(
-                            text = "Nome",
+                            text = stringResource(Res.string.name),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -178,7 +197,7 @@ fun ConfigScreen(
                         StyledTextfield(
                             value = name,
                             onValueChange = {viewmodel.updateName(it)},
-                            label = "Digite seu novo nome..."
+                            label = stringResource(Res.string.inputtext_name)
                         )
 
                         Spacer(Modifier.size(15.dp))
@@ -193,7 +212,7 @@ fun ConfigScreen(
                         ){
 
                             Text(
-                                text = "Salvar novo nome",
+                                text = stringResource(Res.string.save),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.background
                             )
@@ -203,7 +222,7 @@ fun ConfigScreen(
                         Spacer(Modifier.size(20.dp))
 
                         Text(
-                            text = "Senha",
+                            text = stringResource(Res.string.password),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -213,7 +232,7 @@ fun ConfigScreen(
                         StyledTextfield(
                             value = password,
                             onValueChange = {viewmodel.updatePassword(it)},
-                            label = "Digite sua nova senha...",
+                            label = stringResource(Res.string.inputtext_password),
                             trailingIcon = {
 
                                 IconButton(
@@ -232,11 +251,11 @@ fun ConfigScreen(
                             isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
                             errorText = when{
 
-                                isPasswordEmpty -> "Digite uma senha"
-                                isPasswordInvalidSize -> "A senha deve ter 8 digitos"
-                                isPasswordInvalidUppercase -> "A senha deve ter uma letra maiuscula"
-                                isPasswordInvalidNumber -> "A senha deve ter um digito"
-                                isPasswordInvalidSymbol -> "A senha deve ter um caractere especial"
+                                isPasswordEmpty -> stringResource(Res.string.password_empty)
+                                isPasswordInvalidSize -> stringResource(Res.string.password_size)
+                                isPasswordInvalidUppercase -> stringResource(Res.string.password_uppercase)
+                                isPasswordInvalidNumber -> stringResource(Res.string.password_number)
+                                isPasswordInvalidSymbol -> stringResource(Res.string.password_symbol)
 
                                 else -> ""
 
@@ -266,7 +285,7 @@ fun ConfigScreen(
                         ){
 
                             Text(
-                                text = "Salvar nova senha",
+                                text = stringResource(Res.string.save),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.background
                             )
@@ -292,7 +311,7 @@ fun ConfigScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Notificações",
+                        text = stringResource(Res.string.show_notifications_text),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -313,7 +332,7 @@ fun ConfigScreen(
                         Spacer(Modifier.size(20.dp))
 
                         Text(
-                            text = "Mostrar notificação",
+                            text = stringResource(Res.string.show_notifications),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )

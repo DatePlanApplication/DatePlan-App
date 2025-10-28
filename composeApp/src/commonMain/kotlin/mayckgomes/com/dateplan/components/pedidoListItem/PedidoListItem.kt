@@ -17,7 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.domain.models.pedidos.PedidoListResponse
+import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 
 @Composable

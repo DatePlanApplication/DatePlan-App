@@ -20,9 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -82,13 +84,13 @@ fun NotificationAlarmScreen(
                 Spacer(Modifier.size(40.dp))
 
                 Text(
-                    text = "Seja bem-vindo ao DatePlan!"
+                    text = stringResource(R.string.welcome_title)
                 )
 
                 Spacer(Modifier.size(30.dp))
 
                 Text(
-                    text = "Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes, nas configurações do seu dispositivo.",
+                    text = stringResource(R.string.welcome_msg1),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -96,7 +98,7 @@ fun NotificationAlarmScreen(
                 Spacer(Modifier.size(30.dp))
 
                 Text(
-                    text = "Clique em Redirecionar, para ir diretamente as configurações.",
+                    text = stringResource(R.string.welcome_msg2),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -104,7 +106,7 @@ fun NotificationAlarmScreen(
                 Spacer(Modifier.size(30.dp))
 
                 Text(
-                    text = "Em seguida, autorize o DatePlan a definir Alarmes e Lembretes.",
+                    text = stringResource(R.string.welcome_msg3),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -122,7 +124,7 @@ fun NotificationAlarmScreen(
                 }) {
 
                     Text(
-                        text = "Redirecionar",
+                        text = stringResource(R.string.redirect),
                         style = MaterialTheme.typography.titleMedium
                     )
 

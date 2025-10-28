@@ -1,3 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DatePlan</string>
+
+    <string name="app_name" translatable="false">DatePlan</string>
+
+    <string name="notifications_title">Date!</string>
+    <string name="notifications_text1">The date</string>
+
+    <string name="new_date_title">New date</string>
+    <string name="new_date_text2">has been created!</string>
+
+    <string name="edit_date_title">Date edited!</string>
+    <string name="edit_date_text2">has been edited!</string>
+
+    <string name="delete_date_title">Date finished</string>
+    <string name="delete_date_text2">has been finished!</string>
+
+    <string name="new_request_title">Request received!</string>
+    <string name="new_request_text">You’ve received a new relationship invite!</string>
+
+    <string name="start_date_msg1">Your date:</string>
+    <string name="start_date_msg2">starts now!</string>
+
+    <string name="reminder_date_msg1">Remaining</string>
+    <string name="reminder_date_msg2">until the date:</string>
+
+    <string name="update_title">Update!</string>
+    <string name="update_msg">A new update is available!</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">Welcome to DatePlan!</string>
+    <string name="welcome_msg1">To enjoy all app features, you need to allow the app to create alarms in your device settings.</string>
+    <string name="welcome_msg2">Tap Redirect to go directly to the settings.</string>
+    <string name="welcome_msg3">Then, allow DatePlan to set Alarms and Reminders.</string>
+    <string name="redirect">Redirect</string>
+
 </resources>

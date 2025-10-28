@@ -1,6 +1,6 @@
 package mayckgomes.com.dateplan.domain.useCases.compromissos
 
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 
 interface ScheduleCompromissosInterface {
 

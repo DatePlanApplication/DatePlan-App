@@ -17,12 +17,12 @@ import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
+import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteAlarmCompromisso
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
@@ -41,15 +41,15 @@ import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
-import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosViewmodel
-import mayckgomes.com.dateplan.presentation.compromissos.CompromissosViewmodel
+import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.config.ConfigViewmodel
-import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosViewmodel
+import mayckgomes.com.dateplan.presentation.dates.DatesViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
+import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserInfo
@@ -83,7 +83,7 @@ val commonModules = module {
         get(),
         get())
     }
-    viewModel { CompromissosViewmodel(
+    viewModel { DatesViewmodel(
         get(),
         get(),
         get(),
@@ -93,9 +93,9 @@ val commonModules = module {
         get(),
         get()
     ) }
-    viewModel { EnviarPedidosViewmodel(get(), get(), get()) }
+    viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(),get()) }
-    viewModel { AceitarPedidosViewmodel(get(),get(),get(), get()) }
+    viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
 
     single { UserClass() }
@@ -123,7 +123,7 @@ val commonModules = module {
 
     single { VerifyNetworkUser(get()) }
 
-    single { SaveCompromisso() }
+    single { ActualCompromisso() }
     single { GetCompromissos(get(), get()) }
     single { CreateCompromissos(get()) }
     single { EditCompromissos(get()) }

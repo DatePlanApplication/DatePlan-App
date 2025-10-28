@@ -11,11 +11,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.error_msg
+import dateplan.composeapp.generated.resources.error_network_msg
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.domain.models.login.isFail
 import mayckgomes.com.dateplan.domain.models.login.isNotFound
 import mayckgomes.com.dateplan.domain.models.login.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -54,7 +58,7 @@ fun SplashScreen(
                     haveNetwork && haveData && resultado.isFail() -> {
 
                         Text(
-                            text = "Ocorreu um Erro, Porfavor tente mais tarde.",
+                            text = stringResource(Res.string.error_msg),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.align(Alignment.BottomCenter)
@@ -76,7 +80,7 @@ fun SplashScreen(
 
                     !haveNetwork && !haveData -> {
                         Text(
-                            text = "Conecte-se a uma internet antes de logar.",
+                            text = stringResource(Res.string.error_network_msg),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.align(Alignment.BottomCenter)

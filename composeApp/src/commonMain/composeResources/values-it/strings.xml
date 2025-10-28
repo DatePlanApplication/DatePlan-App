@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- months -->
+    <string name="january">Gennaio</string>
+    <string name="february">Febbraio</string>
+    <string name="march">Marzo</string>
+    <string name="april">Aprile</string>
+    <string name="may">Maggio</string>
+    <string name="june">Giugno</string>
+    <string name="july">Luglio</string>
+    <string name="august">Agosto</string>
+    <string name="september">Settembre</string>
+    <string name="october">Ottobre</string>
+    <string name="november">Novembre</string>
+    <string name="december">Dicembre</string>
+
+    <!-- time -->
+
+    <string name="30-minutes">30 minuti</string>
+    <string name="1-hour">1 ora</string>
+    <string name="2-hour">2 ore</string>
+
+    <!-- dialog options -->
+
+    <string name="yes">Sì</string>
+    <string name="no">No</string>
+
+    <string name="cancel">Annulla</string>
+    <string name="continue">Continua</string>
+
+    <string name="save">Salva</string>
+    <string name="delete">Elimina</string>
+
+    <string name="back">Indietro</string>
+    <string name="exit">Esci</string>
+
+    <string name="warning">Attenzione</string>
+    <string name="warning-back-title">Vuoi davvero tornare indietro?</string>
+    <string name="warning-back-main">Le opzioni non salvate andranno perse!</string>
+    <string name="warning-date-conflict">Esiste già un appuntamento in questa data, vuoi continuare?</string>
+    <string name="warning-date-no-exists">L'appuntamento attuale non esiste più</string>
+    <string name="warning-relationship-no-exists">La relazione attuale non esiste più</string>
+    <string name="warning-delete">Sei sicuro di voler eliminare questo appuntamento?</string>
+
+    <!-- calendar options -->
+
+    <string name="done">Fatto</string>
+    <string name="select-hour">Seleziona un'ora</string>
+    <string name="select-date">Seleziona una data</string>
+
+    <!-- inputtext labels -->
+
+    <string name="inputtext-name">Inserisci il tuo nome...</string>
+    <string name="inputtext-email">Inserisci la tua email...</string>
+    <string name="inputtext-password">Inserisci la tua password...</string>
+    <string name="inputtext-local">Inserisci un luogo...</string>
+    <string name="inputtext-title">Inserisci un titolo...</string>
+    <string name="inputtext-detalls">Inserisci una descrizione (opzionale)...</string>
+    <string name="inputtext-id">Inserisci l'ID...</string>
+
+    <!-- inputtext titles -->
+
+    <string name="name">Nome</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="hour">Ora</string>
+    <string name="date">Data</string>
+    <string name="icon">Icona</string>
+    <string name="local">Luogo</string>
+    <string name="title">Titolo</string>
+    <string name="detalls">Descrizione</string>
+
+    <!-- inputtext errors -->
+
+    <string name="name-empty">Devi inserire un nome</string>
+    <string name="email-empty">Devi inserire un'email</string>
+    <string name="password-empty">Devi inserire una password</string>
+
+    <string name="email-conflited">Esiste già un account con questa email!</string>
+    <string name="email-valid">Devi inserire un'email valida</string>
+    <string name="password-valid">Devi inserire una password valida</string>
+
+    <string name="password-size">La password deve contenere 8 caratteri</string>
+    <string name="password-uppercase">La password deve contenere una lettera maiuscola</string>
+    <string name="password-number">La password deve contenere un numero</string>
+    <string name="password-symbol">La password deve contenere un carattere speciale</string>
+
+    <string name="email-or-password-incorrect">Email o password errata</string>
+
+    <!-- errors -->
+
+    <string name="error">Si è verificato un errore</string>
+    <string name="error-msg">Si è verificato un errore, riprova più tardi.</string>
+    <string name="error-network-msg">Connettiti a Internet prima di effettuare l'accesso.</string>
+
+    <!-- buttons labels -->
+
+    <string name="login">Accedi</string>
+    <string name="signup">Registrati</string>
+    <string name="select">Seleziona</string>
+
+    <!-- welcome -->
+
+    <string name="welcome1">Vuoi organizzare i tuoi appuntamenti con chi ami?</string>
+    <string name="welcome2">Posso aiutarti!</string>
+    <string name="next">Inizia</string>
+
+    <!-- login -->
+
+    <string name="login-title">Accedi per continuare</string>
+    <string name="login-msg">Non hai un account?</string>
+    <string name="divider-text">O</string>
+
+    <!-- register -->
+
+    <string name="register-title">Registrati</string>
+    <string name="privacy-policy-txt1">Per continuare la registrazione nell'app, è necessario leggere e accettare la nostra </string>
+    <string name="privacy-policy-txt2">Politica sulla privacy</string>
+    <string name="checkbox-txt">Ho letto e accetto</string>
+
+    <!-- main -->
+
+    <string name="dates">Appuntamenti</string>
+    <string name="profile">Profilo</string>
+
+    <!-- home -->
+
+    <string name="home-no-relationship-msg1">Sembra che tu non abbia ancora iniziato una relazione! Aggiungi qualcuno per continuare!</string>
+    <string name="home-no-relationship-msg2">Vai su Profilo per inviare un invito!</string>
+
+    <string name="home-no-date-msg1">Non hai ancora appuntamenti.</string>
+    <string name="home-no-date-msg2">Premi + e creane uno!</string>
+
+    <string name="delete-date-msg1">Terminare l'appuntamento?</string>
+    <string name="delete-date-msg2">Termina</string>
+
+    <!-- profile -->
+
+    <string name="hello">Ciao,</string>
+    <string name="id">ID:</string>
+    <string name="relationship">Relazione</string>
+
+    <string name="profile-no-relationship-msg1">Non sei ancora in una relazione,</string>
+    <string name="profile-no-relationship-msg2">Invia un invito!</string>
+
+    <string name="break-relationship">Termina la relazione</string>
+    <string name="break-relationship-msg">Vuoi terminare la relazione?</string>
+
+    <string name="settings">Impostazioni</string>
+    <string name="logout">Esci dall'account</string>
+
+    <!-- send requests -->
+
+    <string name="send-request">Invia un invito</string>
+    <string name="user-id">ID utente</string>
+    <string name="request-sucess">Invito inviato!</string>
+    <string name="request-conflict">Questo utente è già in una relazione.</string>
+    <string name="request-self">Non puoi inviarti un invito a te stesso.</string>
+    <string name="request-empty">Devi inserire un ID per inviare un invito</string>
+
+    <!-- requests -->
+
+    <string name="requests">Inviti ricevuti</string>
+    <string name="no-requests">Non hai ancora inviti.</string>
+
+    <!-- dates -->
+
+    <string name="not-defined">Non definito</string>
+    <string name="create-date">Crea appuntamento</string>
+    <string name="edit-date">Modifica appuntamento</string>
+    <string name="last-edit-by">Ultima modifica da:</string>
+    <string name="date-network-error">Connettiti per modificare o eliminare un appuntamento.</string>
+
+    <!-- settings -->
+
+    <string name="2-hour-before">2h prima</string>
+    <string name="1-hour-before">1h prima</string>
+    <string name="30-minutes-before">30min prima</string>
+
+    <string name="show-notifications-text">Notifiche</string>
+    <string name="show-notifications">Mostra notifica</string>
+
+</resources>

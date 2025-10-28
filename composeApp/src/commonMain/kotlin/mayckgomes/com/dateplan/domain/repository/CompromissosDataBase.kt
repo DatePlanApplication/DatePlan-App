@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 
 class CompromissosDataBase(driverFactory: DriverFactory) {
 

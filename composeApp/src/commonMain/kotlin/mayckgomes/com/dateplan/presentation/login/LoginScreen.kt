@@ -30,6 +30,20 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.divider_text
+import dateplan.composeapp.generated.resources.email
+import dateplan.composeapp.generated.resources.email_empty
+import dateplan.composeapp.generated.resources.email_or_password_incorrect
+import dateplan.composeapp.generated.resources.error_msg
+import dateplan.composeapp.generated.resources.inputtext_email
+import dateplan.composeapp.generated.resources.inputtext_password
+import dateplan.composeapp.generated.resources.login
+import dateplan.composeapp.generated.resources.login_msg
+import dateplan.composeapp.generated.resources.login_title
+import dateplan.composeapp.generated.resources.password
+import dateplan.composeapp.generated.resources.password_empty
+import dateplan.composeapp.generated.resources.register_title
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -42,6 +56,7 @@ import mayckgomes.com.dateplan.domain.models.login.isFail
 import mayckgomes.com.dateplan.domain.models.login.isNotFound
 import mayckgomes.com.dateplan.domain.models.login.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -80,7 +95,7 @@ fun LoginScreen(
             Spacer(Modifier.height(40.dp))
 
             Text(
-                text = "Faça login para continuar",
+                text = stringResource(Res.string.login_title),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onBackground
             )
@@ -88,7 +103,7 @@ fun LoginScreen(
             Spacer(Modifier.height(67.dp))
 
             Text(
-                text = "Email",
+                text = stringResource(Res.string.email),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.align(Alignment.Start),
                 color = MaterialTheme.colorScheme.onBackground
@@ -99,15 +114,15 @@ fun LoginScreen(
             StyledTextfield(
                 value = email,
                 onValueChange = {viewmodel.emailChange(it)},
-                label = "Digite seu email...",
+                label = stringResource(Res.string.inputtext_email),
                 isError = isEmailEmpty,
-                errorText = if (isEmailEmpty) "Precisa digitar um email." else ""
+                errorText = if (isEmailEmpty) stringResource(Res.string.email_empty) else ""
             )
 
             Spacer(Modifier.height(30.dp))
 
             Text(
-                text = "Senha",
+                text = stringResource(Res.string.password),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.align(Alignment.Start),
                 color = MaterialTheme.colorScheme.onBackground
@@ -118,7 +133,7 @@ fun LoginScreen(
             StyledTextfield(
                 value = senha,
                 onValueChange = {viewmodel.senhaChange(it)},
-                label = "Digite sua senha...",
+                label = stringResource(Res.string.inputtext_password),
                 trailingIcon = {
 
                     IconButton(onClick = {viewmodel.showChange()}){
@@ -132,7 +147,7 @@ fun LoginScreen(
 
                 },
                 isError = isPasswordEmpty,
-                errorText = if (isPasswordEmpty) "Precisa digitar uma senha." else "",
+                errorText = if (isPasswordEmpty) stringResource(Res.string.password_empty) else "",
                 visualTransformation = if(show) {
                     VisualTransformation.None
                 } else {
@@ -147,7 +162,7 @@ fun LoginScreen(
                 resultadoRequest.isNotFound() -> {
 
                     Text(
-                        text = "Email ou Senha incorreto",
+                        text = stringResource(Res.string.email_or_password_incorrect),
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -159,7 +174,7 @@ fun LoginScreen(
                 resultadoRequest.isFail() -> {
 
                     Text(
-                        text = "Ocorreu um erro, Por favor tente mais tarde",
+                        text = stringResource(Res.string.error_msg),
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodyMedium
                     )
@@ -204,7 +219,7 @@ fun LoginScreen(
                     } else {
 
                         Text(
-                            text = "Entrar",
+                            text = stringResource(Res.string.login),
                             color = MaterialTheme.colorScheme.background
                         )
                     }
@@ -228,7 +243,7 @@ fun LoginScreen(
                 Spacer(Modifier.width(10.dp))
 
                 Text(
-                    text = "ou",
+                    text = stringResource(Res.string.divider_text),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -251,13 +266,13 @@ fun LoginScreen(
             ) {
 
                 Text(
-                    text = "Não tem conta?",
+                    text = stringResource(Res.string.login_msg),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
 
                 Text(
-                    text = "Cadastre-se",
+                    text = stringResource(Res.string.register_title),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable{

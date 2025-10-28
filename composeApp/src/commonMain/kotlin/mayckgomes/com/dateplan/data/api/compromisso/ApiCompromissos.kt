@@ -14,11 +14,11 @@ import io.ktor.http.contentType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoEditRequest
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResult
-import mayckgomes.com.dateplan.domain.models.compromisso.comprimissosCreateRequest
-import mayckgomes.com.dateplan.domain.models.compromisso.compromissoDeleteRequest
+import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResult
+import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.date.compromissoDeleteRequest
 
 class ApiCompromissos: Api() {
 

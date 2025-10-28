@@ -34,6 +34,28 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.checkbox_txt
+import dateplan.composeapp.generated.resources.email
+import dateplan.composeapp.generated.resources.email_conflited
+import dateplan.composeapp.generated.resources.email_empty
+import dateplan.composeapp.generated.resources.email_valid
+import dateplan.composeapp.generated.resources.error_msg
+import dateplan.composeapp.generated.resources.inputtext_email
+import dateplan.composeapp.generated.resources.inputtext_name
+import dateplan.composeapp.generated.resources.inputtext_password
+import dateplan.composeapp.generated.resources.name
+import dateplan.composeapp.generated.resources.name_empty
+import dateplan.composeapp.generated.resources.password
+import dateplan.composeapp.generated.resources.password_empty
+import dateplan.composeapp.generated.resources.password_number
+import dateplan.composeapp.generated.resources.password_size
+import dateplan.composeapp.generated.resources.password_symbol
+import dateplan.composeapp.generated.resources.password_uppercase
+import dateplan.composeapp.generated.resources.privacy_policy_txt1
+import dateplan.composeapp.generated.resources.privacy_policy_txt2
+import dateplan.composeapp.generated.resources.register_title
+import dateplan.composeapp.generated.resources.signup
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -47,6 +69,7 @@ import mayckgomes.com.dateplan.domain.models.register.isFail
 import mayckgomes.com.dateplan.domain.models.register.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.OpenUrl
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -135,7 +158,7 @@ fun RegisterScreen(
                 Spacer(Modifier.size(40.dp))
 
                 Text(
-                    text = "Cadastre-se",
+                    text = stringResource(Res.string.register_title),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -143,7 +166,7 @@ fun RegisterScreen(
                 Spacer(Modifier.height(67.dp))
 
                 Text(
-                    text = "Nome",
+                    text = stringResource(Res.string.name),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.align(Alignment.Start),
                     color = MaterialTheme.colorScheme.onBackground
@@ -160,15 +183,15 @@ fun RegisterScreen(
                         }
 
                     },
-                    label = "Digite seu nome...",
+                    label = stringResource(Res.string.inputtext_name),
                     isError = isNameEmpty,
-                    errorText = "Precisa colocar um nome"
+                    errorText = stringResource(Res.string.name_empty)
                 )
 
                 Spacer(Modifier.height(20.dp))
 
                 Text(
-                    text = "Email",
+                    text = stringResource(Res.string.email),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.align(Alignment.Start),
                     color = MaterialTheme.colorScheme.onBackground
@@ -185,13 +208,13 @@ fun RegisterScreen(
                         }
 
                     },
-                    label = "Digite seu email...",
+                    label = stringResource(Res.string.inputtext_email),
                     isError = isEmailEmpty || isEmailInvalid || isEmailConflited,
                     errorText = when{
 
-                        isEmailEmpty -> "Digite um email."
-                        isEmailInvalid -> "Digite um email valido."
-                        isEmailConflited -> "Já Existe uma conta com esse email!"
+                        isEmailEmpty -> stringResource(Res.string.email_empty)
+                        isEmailInvalid -> stringResource(Res.string.email_valid)
+                        isEmailConflited -> stringResource(Res.string.email_conflited)
 
                         else -> ""
 
@@ -201,7 +224,7 @@ fun RegisterScreen(
                 Spacer(Modifier.height(20.dp))
 
                 Text(
-                    text = "Senha",
+                    text = stringResource(Res.string.password),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.align(Alignment.Start),
                     color = MaterialTheme.colorScheme.onBackground
@@ -212,7 +235,7 @@ fun RegisterScreen(
                 StyledTextfield(
                     value = senha,
                     onValueChange = { viewmodel.senhaChange(it) },
-                    label = "Digite sua senha...",
+                    label = stringResource(Res.string.inputtext_password),
                     trailingIcon = {
 
                         IconButton(onClick = {
@@ -230,11 +253,11 @@ fun RegisterScreen(
                     isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
                     errorText = when{
 
-                        isPasswordEmpty -> "Digite uma senha"
-                        isPasswordInvalidSize -> "A senha deve ter 8 digitos"
-                        isPasswordInvalidUppercase -> "A senha deve ter uma letra maiuscula"
-                        isPasswordInvalidNumber -> "A senha deve ter um digito"
-                        isPasswordInvalidSymbol -> "A senha deve ter um caractere especial"
+                        isPasswordEmpty -> stringResource(Res.string.password_empty)
+                        isPasswordInvalidSize -> stringResource(Res.string.password_size)
+                        isPasswordInvalidUppercase -> stringResource(Res.string.password_uppercase)
+                        isPasswordInvalidNumber -> stringResource(Res.string.password_number)
+                        isPasswordInvalidSymbol -> stringResource(Res.string.password_symbol)
 
                         else -> ""
 
@@ -254,7 +277,7 @@ fun RegisterScreen(
                     resultadoRequest.isFail() -> {
 
                         Text(
-                            text = "Ocorreu um erro, Porfavor tente mais tarde",
+                            text = stringResource(Res.string.error_msg),
                             color = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.bodyMedium
                         )
@@ -292,10 +315,13 @@ fun RegisterScreen(
                 Text(
                     text = buildAnnotatedString {
                         withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onBackground)) {
-                            append("Para continuar se cadastrando no aplicativo, é necessário ler e concordar com nossa ")
+                            append(stringResource(Res.string.privacy_policy_txt1))
                         }
                         withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.primary)) {
-                            append("Política de Privacidade.")
+                            append(stringResource(Res.string.privacy_policy_txt2))
+                        }
+                        withStyle(style = SpanStyle(color = MaterialTheme.colorScheme.onBackground)) {
+                            append(".")
                         }
                     },
                     modifier = Modifier.clickable{
@@ -322,7 +348,7 @@ fun RegisterScreen(
                     )
 
                     Text(
-                        text = "Li e Aceito.",
+                        text = stringResource(Res.string.checkbox_txt),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -359,7 +385,7 @@ fun RegisterScreen(
                     } else {
 
                         Text(
-                            text = "Cadastrar",
+                            text = stringResource(Res.string.signup),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.background
                         )

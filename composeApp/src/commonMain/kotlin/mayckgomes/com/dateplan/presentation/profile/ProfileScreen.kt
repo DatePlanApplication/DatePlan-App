@@ -31,6 +31,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.break_relationship
+import dateplan.composeapp.generated.resources.break_relationship_msg
+import dateplan.composeapp.generated.resources.hello
+import dateplan.composeapp.generated.resources.id
+import dateplan.composeapp.generated.resources.logout
+import dateplan.composeapp.generated.resources.no
+import dateplan.composeapp.generated.resources.profile
+import dateplan.composeapp.generated.resources.profile_no_relationship_msg1
+import dateplan.composeapp.generated.resources.profile_no_relationship_msg2
+import dateplan.composeapp.generated.resources.relationship
+import dateplan.composeapp.generated.resources.settings
+import dateplan.composeapp.generated.resources.yes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -42,10 +55,11 @@ import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.navgation.ConfigRoute
+import mayckgomes.com.dateplan.navgation.SettingsRoute
 import mayckgomes.com.dateplan.navgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.CopyFun
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -100,14 +114,14 @@ fun ProfileScreen(navController: NavController) {
                 }
 
                 Text(
-                    text = "Perfil",
+                    text = stringResource(Res.string.profile),
                     style = MaterialTheme.typography.titleLarge
                 )
 
                 Spacer(Modifier.height(20.dp))
 
                 Text(
-                    text = "Olá, ${user.nome!!} 👋" ,
+                    text = "${stringResource(Res.string.hello)} ${user.nome!!} 👋" ,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
@@ -123,7 +137,7 @@ fun ProfileScreen(navController: NavController) {
                     horizontalArrangement = Arrangement.Center
                 ){
                     Text(
-                        text = "ID: ${user.publicId}",
+                        text = "${stringResource(Res.string.id)} ${user.publicId}",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -148,7 +162,7 @@ fun ProfileScreen(navController: NavController) {
                 Spacer(Modifier.height(40.dp))
 
                 Text(
-                    text = "Relacionamento",
+                    text = stringResource(Res.string.relationship),
                     style = MaterialTheme.typography.titleMedium
                 )
 
@@ -171,8 +185,8 @@ fun ProfileScreen(navController: NavController) {
                         ){
 
                             Text(
-                                text = "Você ainda não esta em um relacionamento,\n" +
-                                        "clique em + para iniciar um.",
+                                text = "${stringResource(Res.string.profile_no_relationship_msg1)}\n" +
+                                        stringResource(Res.string.profile_no_relationship_msg2),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 textAlign = TextAlign.Center,
@@ -236,7 +250,7 @@ fun ProfileScreen(navController: NavController) {
                                 text = {
 
                                     Text(
-                                        text = "Acabar Relacionamento",
+                                        text = stringResource(Res.string.break_relationship),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.primary
                                     )
@@ -262,7 +276,7 @@ fun ProfileScreen(navController: NavController) {
                 if(isConnected){
 
                     StyledButton(
-                        onClick = { navController.navigate(ConfigRoute) },
+                        onClick = { navController.navigate(SettingsRoute) },
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         text = {
                             Row(
@@ -276,7 +290,7 @@ fun ProfileScreen(navController: NavController) {
                                 )
 
                                 Text(
-                                    text = "Configurações",
+                                    text = stringResource(Res.string.settings),
                                     color = MaterialTheme.colorScheme.background
                                 )
                             }
@@ -313,7 +327,7 @@ fun ProfileScreen(navController: NavController) {
                             )
 
                             Text(
-                                text = "Sair da conta",
+                                text = stringResource(Res.string.logout),
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -327,9 +341,9 @@ fun ProfileScreen(navController: NavController) {
         if (showDeleteDialog){
 
             Dialog(
-                textMain = "Deseja Acabar com o relacionamento?",
-                textDimiss = "Não",
-                textConfirm = "Sim",
+                textMain = stringResource(Res.string.break_relationship_msg),
+                textDimiss = stringResource(Res.string.no),
+                textConfirm = stringResource(Res.string.yes),
                 onDimissRequest = { viewModel.showDeleteDialogFalse() },
                 onConfirmRequest = {
                     viewModel.showDeleteDialogFalse()

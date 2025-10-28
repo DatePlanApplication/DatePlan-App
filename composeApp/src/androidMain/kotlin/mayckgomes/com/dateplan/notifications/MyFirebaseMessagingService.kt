@@ -8,8 +8,9 @@ import androidx.annotation.RequiresPermission
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.serialization.json.Json
+import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.components.notifications.CreateCompromissoUpdateNotification
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
@@ -26,6 +27,24 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
         val alarmManager by inject<ScheduleCompromissosInterface>()
         val syncScreens by inject<SyncScreens>()
 
+        remoteMessage.notification.let {
+            val title = it?.title
+
+            when{
+
+                title?.contains("update") == true  -> {
+
+                    CreateCompromissoUpdateNotification(applicationContext,
+                        getString(R.string.update_title),
+                        getString(R.string.update_msg)
+                    )
+
+                }
+
+            }
+
+        }
+
         remoteMessage.data.let {
             val title = it["title"]
             val body = it["body"]
@@ -38,8 +57,8 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
 
                     CreateCompromissoUpdateNotification(applicationContext,
-                        "Novo compromisso!",
-                        "o compromisso $compromissoTitle foi criado!")
+                        getString(R.string.new_date_title),
+                        "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.new_date_text2)}")
 
                     alarmManager.setSingleCompromissoAlarm(compromisso)
 
@@ -51,8 +70,8 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
 
                     CreateCompromissoUpdateNotification(applicationContext,
-                        "Compromisso editado!",
-                        "o compromisso $compromissoTitle foi editado!")
+                        getString(R.string.edit_date_title),
+                        "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.edit_date_text2)}")
 
                     alarmManager.setSingleCompromissoAlarm(compromisso)
 
@@ -64,8 +83,8 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
 
                     CreateCompromissoUpdateNotification(applicationContext,
-                        "Compromisso finalizado!",
-                        "o compromisso $compromissoTitle foi finalizado!")
+                        getString(R.string.delete_date_title),
+                        "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.delete_date_text2)}")
 
                     alarmManager.deleteSingleCompromissoAlarm(compromisso.id,compromisso.titulo)
 
@@ -76,8 +95,8 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     Log.d("alarm", "onMessageReceived: request: ")
 
                     CreateCompromissoUpdateNotification(applicationContext,
-                        "Pedido recebido!",
-                        "Você recebeu um novo pedido de relacionamento!")
+                        getString(R.string.new_request_title),
+                        getString(R.string.new_request_text))
 
                     val requestRepository = PendingRequestsRepository()
 

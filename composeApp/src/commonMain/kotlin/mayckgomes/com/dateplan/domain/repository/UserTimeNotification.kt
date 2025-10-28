@@ -1,9 +1,14 @@
 package mayckgomes.com.dateplan.domain.repository
 
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources._1_hour
+import dateplan.composeapp.generated.resources._2_hour
+import dateplan.composeapp.generated.resources._30_minutes
 import eu.anifantakis.lib.ksafe.KSafe
 import eu.anifantakis.lib.ksafe.invoke
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.jetbrains.compose.resources.getString
 
 
 class UserTimeNotification(
@@ -49,13 +54,13 @@ class UserTimeNotification(
         }
     }
 
-    fun getTimeNotificationInString(): String {
+    suspend fun getTimeNotificationInString(): String {
 
         return when(timeNotificationOption){
-            0 -> "Duas horas"
-            1 -> "Uma hora"
-            2 -> "Meia hora"
-            else -> "Duas horas"
+            0 -> getString(Res.string._2_hour)
+            1 -> getString(Res.string._1_hour)
+            2 -> getString(Res.string._30_minutes)
+            else -> getString(Res.string._2_hour)
         }
 
     }

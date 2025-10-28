@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="notifications_title">¡Cita!</string>
+    <string name="notifications_text1">La cita</string>
+
+    <string name="new_date_title">Nueva cita</string>
+    <string name="new_date_text2">ha sido creada!</string>
+
+    <string name="edit_date_title">¡Cita editada!</string>
+    <string name="edit_date_text2">ha sido editada!</string>
+
+    <string name="delete_date_title">Cita finalizada</string>
+    <string name="delete_date_text2">ha sido finalizada!</string>
+
+    <string name="new_request_title">¡Solicitud recibida!</string>
+    <string name="new_request_text">¡Has recibido una nueva invitación de relación!</string>
+
+    <string name="start_date_msg1">Tu cita:</string>
+    <string name="start_date_msg2">¡empieza ahora!</string>
+
+    <string name="reminder_date_msg1">Falta</string>
+    <string name="reminder_date_msg2">para la cita:</string>
+
+    <string name="update_title">¡Actualización!</string>
+    <string name="update_msg">¡Hay una actualización disponible!</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">¡Bienvenido a DatePlan!</string>
+    <string name="welcome_msg1">Para disfrutar todas las funciones de la app, necesitas autorizar que la app cree alarmas en la configuración de tu dispositivo.</string>
+    <string name="welcome_msg2">Pulsa en Redirigir para ir directamente a los ajustes.</string>
+    <string name="welcome_msg3">Luego, permite que DatePlan establezca Alarmas y Recordatorios.</string>
+    <string name="redirect">Redirigir</string>
+
+</resources>

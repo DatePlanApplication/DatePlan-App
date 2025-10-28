@@ -17,13 +17,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.delete_date_msg1
+import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
-import mayckgomes.com.dateplan.domain.models.compromisso.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.utils.TimeFormat
 import mayckgomes.com.dateplan.utils.TimeParse
 import network.chaintech.kmp_date_time_picker.utils.now
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun HomeListItem(
@@ -72,7 +78,7 @@ fun HomeListItem(
                     Column {
 
                         Text(
-                            text = "${compromisso.data} - ${compromisso.hora}",
+                            text = "${DateFormat(date)} - ${TimeFormat(time)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -106,13 +112,13 @@ fun HomeListItem(
                     ) {
 
                         Text(
-                            text = "Finalizar compromisso?",
+                            text = stringResource(Res.string.delete_date_msg1),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Text(
-                            text = "Finalizar",
+                            text = stringResource(Res.string.delete_date_msg2),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.clickable {

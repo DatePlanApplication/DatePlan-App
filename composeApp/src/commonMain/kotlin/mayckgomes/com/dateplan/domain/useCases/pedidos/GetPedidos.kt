@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.pedidos
 
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
-import mayckgomes.com.dateplan.domain.models.pedidos.PedidoListResponse
+import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
 import mayckgomes.com.dateplan.user.UserClass
 
 class GetPedidos(

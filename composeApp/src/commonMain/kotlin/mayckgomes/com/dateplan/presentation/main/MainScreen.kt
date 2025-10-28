@@ -38,10 +38,10 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
-import mayckgomes.com.dateplan.presentation.aceitarPedidos.AceitarPedidosScreen
-import mayckgomes.com.dateplan.presentation.enviarPedidos.EnviarPedidosScreen
+import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesScreen
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
+import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.BackAction
 import org.koin.compose.viewmodel.koinViewModel
@@ -240,7 +240,7 @@ fun MainScreen(
                     viewmodel.showPedidoRequestFalse()
                 }
             ){
-                EnviarPedidosScreen()
+                SendInvitesScreen()
             }
 
         }
@@ -252,7 +252,7 @@ fun MainScreen(
                 onDismissRequest = {viewmodel.showPedidoListFalse()}
             ){
 
-                AceitarPedidosScreen(
+                AcceptInvitesScreen(
                     onDimiss = { viewmodel.showPedidoListFalse() }
                 )
 

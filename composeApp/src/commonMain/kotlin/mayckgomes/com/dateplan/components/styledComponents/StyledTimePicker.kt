@@ -5,8 +5,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalTime
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.is24HourFormat
 import network.chaintech.kmp_date_time_picker.ui.timepicker.WheelTimePickerView
 import network.chaintech.kmp_date_time_picker.utils.DateTimePickerView
+import network.chaintech.kmp_date_time_picker.utils.TimeFormat
 import network.chaintech.kmp_date_time_picker.utils.WheelPickerDefaults
 
 @Composable
@@ -37,7 +39,8 @@ fun StyledTimePicker(
             defaultTextStyle = MaterialTheme.typography.headlineMedium.copy(
                 color = MaterialTheme.colorScheme.onBackground
             ),
-            dateTimePickerView = DateTimePickerView.DIALOG_VIEW
+            dateTimePickerView = DateTimePickerView.DIALOG_VIEW,
+            timeFormat = if (is24HourFormat()) TimeFormat.HOUR_24 else TimeFormat.AM_PM
         )
 
     }

@@ -1,0 +1,213 @@
+package mayckgomes.com.dateplan.presentation.sendInvites
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.error_msg
+import dateplan.composeapp.generated.resources.error_network_msg
+import dateplan.composeapp.generated.resources.inputtext_id
+import dateplan.composeapp.generated.resources.request_conflict
+import dateplan.composeapp.generated.resources.request_empty
+import dateplan.composeapp.generated.resources.request_self
+import dateplan.composeapp.generated.resources.request_sucess
+import dateplan.composeapp.generated.resources.send_request
+import dateplan.composeapp.generated.resources.user_id
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.theme.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun SendInvitesScreen() {
+
+    val viewmodel: SendInvitesViewmodel = koinViewModel()
+
+    val id by viewmodel.id.collectAsStateWithLifecycle()
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
+
+    val showConflitAlert by viewmodel.showConflitAlert.collectAsStateWithLifecycle()
+    val showSucessAlert by viewmodel.showSucessAlert.collectAsStateWithLifecycle()
+    val showFailAlert by viewmodel.showFailAlert.collectAsStateWithLifecycle()
+    val showOfflineAlert by viewmodel.showOfflineAlert.collectAsStateWithLifecycle()
+    val showNameAlert by viewmodel.showNameAlert.collectAsStateWithLifecycle()
+    val showEmptyNameAlert by viewmodel.showEmptyNameAlert.collectAsStateWithLifecycle()
+
+
+    LaunchedEffect(Unit){
+
+        viewmodel.clearAlerts()
+
+    }
+
+    AppTheme{
+
+        if (isLoading){
+
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ){
+                CircularProgressIndicator()
+            }
+
+        } else {
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp)
+            ) {
+
+                Text(
+                    text = stringResource(Res.string.send_request),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(25.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    Text(
+                        text = stringResource(Res.string.user_id),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Spacer(Modifier.size(25.dp))
+
+                    StyledTextfield(
+                        value = id,
+                        onValueChange = {viewmodel.idUpdate(it.uppercase())},
+                        label = stringResource(Res.string.inputtext_id)
+                    )
+
+
+                }
+
+                when{
+
+                    showSucessAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.request_sucess),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                    showFailAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.error_msg),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                    showConflitAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.request_conflict),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                    showOfflineAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.error_network_msg),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                    showNameAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.request_self),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                    showEmptyNameAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.request_empty),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
+
+                }
+
+                Spacer(Modifier.size(12.dp))
+
+                StyledButton(
+                    enable = isConnected,
+                    onClick = {
+                        viewmodel.enviarPedido()
+                    },
+                    conteinerColor = MaterialTheme.colorScheme.primary
+                ){
+                    Text(
+                        text = stringResource(Res.string.send_request),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.background
+                    )
+                }
+
+            }
+
+        }
+
+    }
+
+}

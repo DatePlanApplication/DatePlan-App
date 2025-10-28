@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="notifications_title">Appuntamento!</string>
+    <string name="notifications_text1">L’appuntamento</string>
+
+    <string name="new_date_title">Nuovo appuntamento</string>
+    <string name="new_date_text2">è stato creato!</string>
+
+    <string name="edit_date_title">Appuntamento modificato!</string>
+    <string name="edit_date_text2">è stato modificato!</string>
+
+    <string name="delete_date_title">Appuntamento terminato</string>
+    <string name="delete_date_text2">è stato terminato!</string>
+
+    <string name="new_request_title">Richiesta ricevuta!</string>
+    <string name="new_request_text">Hai ricevuto un nuovo invito di relazione!</string>
+
+    <string name="start_date_msg1">Il tuo appuntamento:</string>
+    <string name="start_date_msg2">inizia ora!</string>
+
+    <string name="reminder_date_msg1">Manca</string>
+    <string name="reminder_date_msg2">all’appuntamento:</string>
+
+    <string name="update_title">Aggiornamento!</string>
+    <string name="update_msg">È disponibile un nuovo aggiornamento!</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">Benvenuto su DatePlan!</string>
+    <string name="welcome_msg1">Per usufruire di tutte le funzionalità dell’app, devi autorizzare l’app a creare allarmi nelle impostazioni del tuo dispositivo.</string>
+    <string name="welcome_msg2">Tocca Reindirizza per andare direttamente alle impostazioni.</string>
+    <string name="welcome_msg3">Poi, consenti a DatePlan di impostare Allarmi e Promemoria.</string>
+    <string name="redirect">Reindirizza</string>
+
+</resources>

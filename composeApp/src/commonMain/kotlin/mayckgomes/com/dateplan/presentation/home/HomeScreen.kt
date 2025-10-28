@@ -26,16 +26,23 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.dates
+import dateplan.composeapp.generated.resources.home_no_date_msg1
+import dateplan.composeapp.generated.resources.home_no_date_msg2
+import dateplan.composeapp.generated.resources.home_no_relationship_msg1
+import dateplan.composeapp.generated.resources.home_no_relationship_msg2
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
-import mayckgomes.com.dateplan.domain.useCases.compromissos.SaveCompromisso
+import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeParse
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -45,7 +52,7 @@ fun HomeScreen(navController: NavController) {
 
     val viewmodel: HomeViewmodel = koinViewModel()
 
-    val saveCompromisso: SaveCompromisso = koinInject()
+    val actualCompromisso: ActualCompromisso = koinInject()
     val syncScreens: SyncScreens = koinInject()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
@@ -117,7 +124,7 @@ fun HomeScreen(navController: NavController) {
                     }
 
                     Text(
-                        text = "Compromissos",
+                        text = stringResource(Res.string.dates),
                         style = MaterialTheme.typography.titleLarge
                     )
 
@@ -131,9 +138,7 @@ fun HomeScreen(navController: NavController) {
 
                             items(6) {
 
-                                ShimmerListItem(
-                                    // modifier = Modifier.fillMaxHeight(0.20f)
-                                )
+                                ShimmerListItem()
 
                                 Spacer(Modifier.size(12.dp))
 
@@ -156,7 +161,7 @@ fun HomeScreen(navController: NavController) {
                                 ) {
 
                                     Text(
-                                        text = "Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!",
+                                        text = stringResource(Res.string.home_no_relationship_msg1),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         textAlign = TextAlign.Center
@@ -165,7 +170,7 @@ fun HomeScreen(navController: NavController) {
                                     Spacer(Modifier.size(15.dp))
 
                                     Text(
-                                        text = "Vá em Perfil, para enviar um convite!",
+                                        text = stringResource(Res.string.home_no_relationship_msg2),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         textAlign = TextAlign.Center
@@ -187,8 +192,8 @@ fun HomeScreen(navController: NavController) {
                                 ) {
 
                                     Text(
-                                        text = "Você ainda não tem compromissos.\n" +
-                                                "Clique em + e crie um!",
+                                        text = "${stringResource(Res.string.home_no_date_msg1)}\n" +
+                                                stringResource(Res.string.home_no_date_msg2),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                         textAlign = TextAlign.Center
@@ -221,7 +226,7 @@ fun HomeScreen(navController: NavController) {
                                         HomeListItem(it,
                                             onClick = {
 
-                                                saveCompromisso.saveCompromisso(it)
+                                                actualCompromisso.setCompromisso(it)
 
                                                 navController.navigate(EditAddRoute(true))
                                             },

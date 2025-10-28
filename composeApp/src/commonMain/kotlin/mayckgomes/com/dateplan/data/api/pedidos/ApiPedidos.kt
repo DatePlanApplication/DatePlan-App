@@ -12,9 +12,9 @@ import io.ktor.http.contentType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
-import mayckgomes.com.dateplan.domain.models.pedidos.PedidoListResponse
-import mayckgomes.com.dateplan.domain.models.pedidos.PedidoRequest
-import mayckgomes.com.dateplan.domain.models.pedidos.PedidoRequestResult
+import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
+import mayckgomes.com.dateplan.domain.models.invite.PedidoRequest
+import mayckgomes.com.dateplan.domain.models.invite.PedidoRequestResult
 
 class ApiPedidos: Api() {
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="notifications_title">デート！</string>
+    <string name="notifications_text1">そのデート</string>
+
+    <string name="new_date_title">新しいデート</string>
+    <string name="new_date_text2">が作成されました！</string>
+
+    <string name="edit_date_title">デート編集済み！</string>
+    <string name="edit_date_text2">が編集されました！</string>
+
+    <string name="delete_date_title">デート終了</string>
+    <string name="delete_date_text2">が終了しました！</string>
+
+    <string name="new_request_title">リクエスト受信！</string>
+    <string name="new_request_text">新しい交際招待を受け取りました！</string>
+
+    <string name="start_date_msg1">あなたのデート：</string>
+    <string name="start_date_msg2">今、始まります！</string>
+
+    <string name="reminder_date_msg1">あと</string>
+    <string name="reminder_date_msg2">デートまで：</string>
+
+    <string name="update_title">アップデート！</string>
+    <string name="update_msg">新しい更新があります！</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">DatePlanへようこそ！</string>
+    <string name="welcome_msg1">アプリの全機能を楽しむには、端末の設定でアラームを許可する必要があります。</string>
+    <string name="welcome_msg2">「リダイレクト」をタップして設定へ直接移動します。</string>
+    <string name="welcome_msg3">その後、DatePlanにアラームとリマインダーの設定を許可してください。</string>
+    <string name="redirect">リダイレクト</string>
+
+</resources>

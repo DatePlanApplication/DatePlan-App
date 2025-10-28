@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="notifications_title">Rendez-vous !</string>
+    <string name="notifications_text1">Le rendez-vous</string>
+
+    <string name="new_date_title">Nouveau rendez-vous</string>
+    <string name="new_date_text2">a été créé !</string>
+
+    <string name="edit_date_title">Rendez-vous modifié !</string>
+    <string name="edit_date_text2">a été modifié !</string>
+
+    <string name="delete_date_title">Rendez-vous terminé</string>
+    <string name="delete_date_text2">a été terminé !</string>
+
+    <string name="new_request_title">Demande reçue !</string>
+    <string name="new_request_text">Vous avez reçu une nouvelle invitation de relation !</string>
+
+    <string name="start_date_msg1">Votre rendez-vous :</string>
+    <string name="start_date_msg2">commence maintenant !</string>
+
+    <string name="reminder_date_msg1">Il reste</string>
+    <string name="reminder_date_msg2">jusqu’au rendez-vous :</string>
+
+    <string name="update_title">Mise à jour !</string>
+    <string name="update_msg">Une nouvelle mise à jour est disponible !</string>
+
+    <!-- welcome -->
+
+    <string name="welcome_title">Bienvenue sur DatePlan !</string>
+    <string name="welcome_msg1">Pour profiter de toutes les fonctionnalités de l’app, vous devez autoriser l’application à créer des alarmes dans les réglages de votre appareil.</string>
+    <string name="welcome_msg2">Appuyez sur Rediriger pour accéder directement aux réglages.</string>
+    <string name="welcome_msg3">Ensuite, autorisez DatePlan à définir des Alarmes et des Rappels.</string>
+    <string name="redirect">Rediriger</string>
+
+</resources>

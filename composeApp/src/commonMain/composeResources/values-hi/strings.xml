@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- months -->
+    <string name="january">जनवरी</string>
+    <string name="february">फ़रवरी</string>
+    <string name="march">मार्च</string>
+    <string name="april">अप्रैल</string>
+    <string name="may">मई</string>
+    <string name="june">जून</string>
+    <string name="july">जुलाई</string>
+    <string name="august">अगस्त</string>
+    <string name="september">सितंबर</string>
+    <string name="october">अक्टूबर</string>
+    <string name="november">नवंबर</string>
+    <string name="december">दिसंबर</string>
+
+    <!-- time -->
+
+    <string name="30-minutes">30 मिनट</string>
+    <string name="1-hour">1 घंटा</string>
+    <string name="2-hour">2 घंटे</string>
+
+    <!-- dialog options -->
+
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+
+    <string name="cancel">रद्द करें</string>
+    <string name="continue">जारी रखें</string>
+
+    <string name="save">सहेजें</string>
+    <string name="delete">हटाएँ</string>
+
+    <string name="back">वापस</string>
+    <string name="exit">बाहर निकलें</string>
+
+    <string name="warning">सावधान</string>
+    <string name="warning-back-title">क्या आप सच में वापस जाना चाहते हैं?</string>
+    <string name="warning-back-main">बिना सहेजी गई विकल्प खो जाएंगे!</string>
+    <string name="warning-date-conflict">इस तारीख पर पहले से एक डेट है, क्या आप जारी रखना चाहते हैं?</string>
+    <string name="warning-date-no-exists">वर्तमान डेट अब मौजूद नहीं है</string>
+    <string name="warning-relationship-no-exists">वर्तमान संबंध अब मौजूद नहीं है</string>
+    <string name="warning-delete">क्या आप वाकई इस डेट को हटाना चाहते हैं?</string>
+
+    <!-- calendar options -->
+
+    <string name="done">संपन्न</string>
+    <string name="select-hour">समय चुनें</string>
+    <string name="select-date">तारीख चुनें</string>
+
+    <!-- inputtext labels -->
+
+    <string name="inputtext-name">अपना नाम दर्ज करें...</string>
+    <string name="inputtext-email">अपना ईमेल दर्ज करें...</string>
+    <string name="inputtext-password">अपना पासवर्ड दर्ज करें...</string>
+    <string name="inputtext-local">स्थान दर्ज करें...</string>
+    <string name="inputtext-title">शीर्षक दर्ज करें...</string>
+    <string name="inputtext-detalls">विवरण दर्ज करें (वैकल्पिक)...</string>
+    <string name="inputtext-id">आईडी दर्ज करें...</string>
+
+    <!-- inputtext titles -->
+
+    <string name="name">नाम</string>
+    <string name="email">ईमेल</string>
+    <string name="password">पासवर्ड</string>
+    <string name="hour">समय</string>
+    <string name="date">तारीख</string>
+    <string name="icon">आइकन</string>
+    <string name="local">स्थान</string>
+    <string name="title">शीर्षक</string>
+    <string name="detalls">विवरण</string>
+
+    <!-- inputtext errors -->
+
+    <string name="name-empty">नाम दर्ज करना आवश्यक है</string>
+    <string name="email-empty">ईमेल दर्ज करना आवश्यक है</string>
+    <string name="password-empty">पासवर्ड दर्ज करना आवश्यक है</string>
+
+    <string name="email-conflited">इस ईमेल के साथ एक खाता पहले से मौजूद है!</string>
+    <string name="email-valid">मान्य ईमेल दर्ज करें</string>
+    <string name="password-valid">मान्य पासवर्ड दर्ज करें</string>
+
+    <string name="password-size">पासवर्ड में 8 अंक होने चाहिए</string>
+    <string name="password-uppercase">पासवर्ड में एक बड़ा अक्षर होना चाहिए</string>
+    <string name="password-number">पासवर्ड में एक अंक होना चाहिए</string>
+    <string name="password-symbol">पासवर्ड में एक विशेष वर्ण होना चाहिए</string>
+
+    <string name="email-or-password-incorrect">ईमेल या पासवर्ड गलत है</string>
+
+    <!-- errors -->
+
+    <string name="error">एक त्रुटि हुई</string>
+    <string name="error-msg">एक त्रुटि हुई, कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="error-network-msg">लॉगिन करने से पहले इंटरनेट से कनेक्ट करें।</string>
+
+    <!-- buttons labels -->
+
+    <string name="login">लॉगिन</string>
+    <string name="signup">साइन अप</string>
+    <string name="select">चुनें</string>
+
+    <!-- welcome -->
+
+    <string name="welcome1">क्या आप अपने प्रियजन के साथ डेट व्यवस्थित करना चाहते हैं?</string>
+    <string name="welcome2">मैं आपकी मदद कर सकता हूँ!</string>
+    <string name="next">शुरू करें</string>
+
+    <!-- login -->
+
+    <string name="login-title">जारी रखने के लिए लॉगिन करें</string>
+    <string name="login-msg">खाता नहीं है?</string>
+    <string name="divider-text">या</string>
+
+    <!-- register -->
+
+    <string name="register-title">साइन अप करें</string>
+    <string name="privacy-policy-txt1">एप्लिकेशन में पंजीकरण जारी रखने के लिए, आपको हमारी पढ़नी और सहमति देनी होगी </string>
+    <string name="privacy-policy-txt2">गोपनीयता नीति</string>
+    <string name="checkbox-txt">मैंने पढ़ा और सहमति दी</string>
+
+    <!-- main -->
+
+    <string name="dates">डेट</string>
+    <string name="profile">प्रोफ़ाइल</string>
+
+    <!-- home -->
+
+    <string name="home-no-relationship-msg1">ऐसा लगता है कि आपने अभी तक कोई रिश्ता शुरू नहीं किया है! जारी रखने के लिए किसी को जोड़ें!</string>
+    <string name="home-no-relationship-msg2">प्रोफ़ाइल में जाएँ और एक आमंत्रण भेजें!</string>
+
+    <string name="home-no-date-msg1">आपके पास अभी तक कोई डेट नहीं है।</string>
+    <string name="home-no-date-msg2">+ पर क्लिक करें और एक बनाएँ।</string>
+
+    <string name="delete-date-msg1">डेट समाप्त करें?</string>
+    <string name="delete-date-msg2">समाप्त करें</string>
+
+    <!-- profile -->
+
+    <string name="hello">नमस्ते,</string>
+    <string name="id">आईडी:</string>
+    <string name="relationship">संबंध</string>
+
+    <string name="profile-no-relationship-msg1">आप अभी तक किसी संबंध में नहीं हैं,</string>
+    <string name="profile-no-relationship-msg2">एक आमंत्रण भेजें!</string>
+
+    <string name="break-relationship">संबंध समाप्त करें</string>
+    <string name="break-relationship-msg">क्या आप संबंध समाप्त करना चाहते हैं?</string>
+
+    <string name="settings">सेटिंग्स</string>
+    <string name="logout">खाता लॉगआउट करें</string>
+
+    <!-- send requests -->
+
+    <string name="send-request">आमंत्रण भेजें</string>
+    <string name="user-id">उपयोगकर्ता आईडी</string>
+    <string name="request-sucess">आमंत्रण भेजा गया!</string>
+    <string name="request-conflict">यह उपयोगकर्ता पहले से किसी संबंध में है।</string>
+    <string name="request-self">आप खुद को आमंत्रण नहीं भेज सकते।</string>
+    <string name="request-empty">आमंत्रण भेजने के लिए आईडी दर्ज करें</string>
+
+    <!-- requests -->
+
+    <string name="requests">प्राप्त आमंत्रण</string>
+    <string name="no-requests">आपके पास अभी तक कोई आमंत्रण नहीं है।</string>
+
+    <!-- dates -->
+
+    <string name="not-defined">परिभाषित नहीं</string>
+    <string name="create-date">डेट बनाएं</string>
+    <string name="edit-date">डेट संपादित करें</string>
+    <string name="last-edit-by">अंतिम बार संपादित किया गया:</string>
+    <string name="date-network-error">डेट को संपादित या हटाने के लिए कनेक्ट करें।</string>
+
+    <!-- settings -->
+
+    <string name="2-hour-before">2 घंटे पहले</string>
+    <string name="1-hour-before">1 घंटा पहले</string>
+    <string name="30-minutes-before">30 मिनट पहले</string>
+
+    <string name="show-notifications-text">सूचनाएँ</string>
+    <string name="show-notifications">सूचना दिखाएँ</string>
+
+</resources>

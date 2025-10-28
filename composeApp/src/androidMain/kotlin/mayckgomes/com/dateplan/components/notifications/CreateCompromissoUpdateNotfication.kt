@@ -22,7 +22,7 @@ fun CreateCompromissoUpdateNotification(context: Context, titulo: String, text: 
 
     val channel = NotificationChannel(
         channelId,
-        "Atualizações dos compromissos",
+        "Dates Updates",
         NotificationManager.IMPORTANCE_HIGH
     )
     val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -43,7 +43,7 @@ fun CreateCompromissoUpdateNotification(context: Context, titulo: String, text: 
         .setSmallIcon(R.drawable.logo_imagem)
         .setContentTitle(titulo)
         .setContentText(text)
-        .setPriority(NotificationCompat.PRIORITY_HIGH)
+        .setPriority(NotificationCompat.PRIORITY_MAX)
         .setContentIntent(pendingIntent)
         .setAutoCancel(true)
         .build()

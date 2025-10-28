@@ -8,8 +8,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
-import mayckgomes.com.dateplan.presentation.compromissos.Compromissos
 import mayckgomes.com.dateplan.presentation.config.ConfigScreen
+import mayckgomes.com.dateplan.presentation.dates.DatesScreen
 import mayckgomes.com.dateplan.presentation.login.LoginScreen
 import mayckgomes.com.dateplan.presentation.main.MainScreen
 import mayckgomes.com.dateplan.presentation.register.RegisterScreen
@@ -32,7 +32,7 @@ object MainRoute
 object SplashRoute
 
 @Serializable
-object ConfigRoute
+object SettingsRoute
 
 @Serializable
 data class EditAddRoute(
@@ -107,14 +107,14 @@ fun Navgation() {
 
         composable<EditAddRoute>{
 
-            Compromissos(
+            DatesScreen(
                 isEdit = it.toRoute<EditAddRoute>().isEdit,
                 navController = navController
             )
 
         }
 
-        composable<ConfigRoute> {
+        composable<SettingsRoute> {
             ConfigScreen(
                 back = {navController.navigateUp()}
             )

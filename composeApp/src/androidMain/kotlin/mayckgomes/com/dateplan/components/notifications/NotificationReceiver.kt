@@ -25,7 +25,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val channel = NotificationChannel(
             channelId,
-            "Alarme dos compromissos",
+            "Date alarm",
             NotificationManager.IMPORTANCE_HIGH
         )
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -34,7 +34,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val notificacao = NotificationCompat.Builder(context.applicationContext, channelId)
             .setSmallIcon(R.drawable.logo_imagem)
-            .setContentTitle("Compromisso!")
+            .setContentTitle(context.getString(R.string.notifications_title))
             .setContentText(message)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

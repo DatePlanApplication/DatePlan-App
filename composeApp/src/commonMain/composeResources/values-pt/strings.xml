@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- months -->
+    <string name="january">Janeiro</string>
+    <string name="february">Fevereiro</string>
+    <string name="march">Março</string>
+    <string name="april">Abril</string>
+    <string name="may">Maio</string>
+    <string name="june">Junho</string>
+    <string name="july">Julho</string>
+    <string name="august">Agosto</string>
+    <string name="september">Setembro</string>
+    <string name="october">Outubro</string>
+    <string name="november">Novembro</string>
+    <string name="december">Dezembro</string>
+
+    <!-- time -->
+
+    <string name="30-minutes">30 minutos</string>
+    <string name="1-hour">1 hora</string>
+    <string name="2-hour">2 horas</string>
+
+    <!-- dialog options -->
+
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+
+    <string name="cancel">Cancelar</string>
+    <string name="continue">Continuar</string>
+
+    <string name="save">Salvar</string>
+    <string name="delete">Excluir</string>
+
+    <string name="back">Voltar</string>
+    <string name="exit">Sair</string>
+
+    <string name="warning">Atenção</string>
+    <string name="warning-back-title">Deseja mesmo voltar?</string>
+    <string name="warning-back-main">Opções não salvas serão perdidas!</string>
+    <string name="warning-date-conflict">Já existe um compromisso nesta data, deseja continuar?</string>
+    <string name="warning-date-no-exists">O compromisso atual não existe mais</string>
+    <string name="warning-relationship-no-exists">O relacionamento atual não existe mais</string>
+    <string name="warning-delete">Tem certeza que quer excluir esse compromisso?</string>
+
+    <!-- calendar options -->
+
+    <string name="done">Pronto</string>
+    <string name="select-hour">Selecione uma hora</string>
+    <string name="select-date">Selecione uma data</string>
+
+    <!-- inputtext labels -->
+
+    <string name="inputtext-name">Digite seu nome...</string>
+    <string name="inputtext-email">Digite seu email...</string>
+    <string name="inputtext-password">Digite sua senha...</string>
+    <string name="inputtext-local">Digite um local...</string>
+    <string name="inputtext-title">Digite um titulo...</string>
+    <string name="inputtext-detalls">Digite uma descrição (opcional)...</string>
+    <string name="inputtext-id">Digite o id...</string>
+
+    <!-- inputtext titles -->
+
+    <string name="name">Nome</string>
+    <string name="email">Email</string>
+    <string name="password">Senha</string>
+    <string name="hour">Hora</string>
+    <string name="date">Data</string>
+    <string name="icon">Icone</string>
+    <string name="local">Local</string>
+    <string name="title">Titulo</string>
+    <string name="detalls">Descrição</string>
+
+    <!-- inputtext errors -->
+
+    <string name="name-empty">Precisa digitar um nome</string>
+    <string name="email-empty">Precisa digitar um email</string>
+    <string name="password-empty">Precisa digitar uma senha</string>
+
+    <string name="email-conflited">Já existe uma conta com esse email!</string>
+    <string name="email-valid">Precisa digitar um email valido</string>
+    <string name="password-valid">Precisa digitar uma senha valida</string>
+
+    <string name="password-size">A senha deve ter 8 digitos</string>
+    <string name="password-uppercase">A senha deve ter uma letra maiuscula</string>
+    <string name="password-number">A senha deve ter um digito</string>
+    <string name="password-symbol">A senha deve ter um caractere especial</string>
+
+    <string name="email-or-password-incorrect">Email ou senha incorreta</string>
+
+    <!-- errors -->
+
+    <string name="error">Ocorreu um erro</string>
+    <string name="error-msg">Ocorreu um erro, tente novamente mais tarde.</string>
+    <string name="error-network-msg">Conecte-se a uma internet antes de logar.</string>
+
+    <!-- buttons labels -->
+
+    <string name="login">Entrar</string>
+    <string name="signup">Cadastrar</string>
+    <string name="select">Selecionar</string>
+
+    <!-- welcome -->
+
+    <string name="welcome1">Deseja organizar os compromissos com quem você ama?</string>
+    <string name="welcome2">Eu posso te ajudar!</string>
+    <string name="next">Começar</string>
+
+    <!-- login -->
+
+    <string name="login-title">Faça login para continuar</string>
+    <string name="login-msg">Não tem conta?</string>
+    <string name="divider-text">Ou</string>
+
+    <!-- register -->
+
+    <string name="register-title">Cadastre-se</string>
+    <string name="privacy-policy-txt1">Para continuar se cadastrando no aplicativo, é necessario ler e concordar com nossa </string>
+    <string name="privacy-policy-txt2">Politica de privacidade</string>
+    <string name="checkbox-txt">Li e aceito</string>
+
+    <!-- main -->
+
+    <string name="dates">Compromissos</string>
+    <string name="profile">Perfil</string>
+
+    <!-- home -->
+
+    <string name="home-no-relationship-msg1">Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!</string>
+    <string name="home-no-relationship-msg2">Vá em Perfil, para enviar um convite!</string>
+
+    <string name="home-no-date-msg1">Você ainda não tem compromissos.</string>
+    <string name="home-no-date-msg2">Aperte em + e crie um!.</string>
+
+    <string name="delete-date-msg1">Finalizar Compromisso?</string>
+    <string name="delete-date-msg2">Finalizar</string>
+
+    <!-- profile -->
+
+    <string name="hello">Olá,</string>
+    <string name="id">ID:</string>
+    <string name="relationship">Relacionamento</string>
+
+    <string name="profile-no-relationship-msg1">Você ainda não esta em um relacionamento,</string>
+    <string name="profile-no-relationship-msg2">Envie um convite!</string>
+
+    <string name="break-relationship">Acabar relacionamento</string>
+    <string name="break-relationship-msg">Deseja acabar o relacionamento?</string>
+
+    <string name="settings">Configurações</string>
+    <string name="logout">Sair da conta</string>
+
+    <!-- send requests -->
+
+    <string name="send-request">Enviar um convite</string>
+    <string name="user-id">ID do usuario</string>
+    <string name="request-sucess">Pedido enviado!</string>>
+    <string name="request-conflict">Este usuario já está em um relacionamento.</string>
+    <string name="request-self">Você não pode enviar um pedido a si mesmo.</string>
+    <string name="request-empty">Precisa digitar um id para enviar um pedido</string>
+
+    <!-- requests -->
+
+    <string name="requests">Pedidos Recebidos</string>
+    <string name="no-requests">Você ainda não tem pedidos.</string>
+
+    <!-- dates -->
+
+    <string name="not-defined">Não definido</string>
+    <string name="create-date">Criar compromisso</string>
+    <string name="edit-date">Editar compromisso</string>
+    <string name="last-edit-by">Última vez editado por:</string>
+    <string name="date-network-error">Conecte-se para editar ou excluir um compromisso.</string>
+
+    <!-- settings -->
+
+    <string name="2-hour-before">2h antes</string>
+    <string name="1-hour-before">1h antes</string>
+    <string name="30-minutes-before">30min antes</string>
+
+    <string name="show-notifications-text">Notificações</string>
+    <string name="show-notifications">Mostrar notificação</string>
+
+</resources>
