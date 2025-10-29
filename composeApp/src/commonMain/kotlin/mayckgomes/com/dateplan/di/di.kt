@@ -11,7 +11,6 @@ import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
-import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
@@ -94,7 +93,7 @@ val commonModules = module {
         get()
     ) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
-    viewModel { MainScreenViewmodel(get(), get(),get(),get()) }
+    viewModel { MainScreenViewmodel(get(), get(),get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
 
@@ -108,7 +107,6 @@ val commonModules = module {
     single { RelacionamentoDataBase(get()) }
     single { ScheduledCompromissosDataBase(get()) }
     single { UserTimeNotification(get()) }
-    single { PendingRequestsRepository() }
 
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }

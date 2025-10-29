@@ -1,3 +1,5 @@
+-dontwarn java.lang.management.ManagementFactory
+-dontwarn java.lang.management.RuntimeMXBean
 # Preserve classes do Ktor, Kotlinx Serialization etc., se você usa
 -keep class io.ktor.** { *; }
 -keep class kotlinx.serialization.** { *; }

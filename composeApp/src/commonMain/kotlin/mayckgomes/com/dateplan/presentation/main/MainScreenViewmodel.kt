@@ -6,22 +6,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
-import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 
 class MainScreenViewmodel(
     userClass: UserClass,
     private val networkScreens: NetworkScreens,
-    private val verifyNetwork: ApiVerifyNetwork,
-    private val verifyRequests: PendingRequestsRepository
+    private val verifyNetwork: ApiVerifyNetwork
 ): ViewModel() {
 
     val user = userClass.actualUser
 
     val network = networkScreens.isConected
-
-    val haveRequests = verifyRequests.pendingRequestsFlow
 
     private val _showPedidoRequest = MutableStateFlow(false)
     val showPedidoRequest = _showPedidoRequest.asStateFlow()
@@ -53,20 +49,6 @@ class MainScreenViewmodel(
     }
 
 
-    fun setHaveRequest(value: Boolean){
-
-        verifyRequests.setPendingRequests(value)
-
-    }
-
-
-
-    fun getHaveRequest(){
-
-        verifyRequests.getPendingRequests()
-
-    }
-
 
 
     fun networkTest(){
@@ -81,13 +63,5 @@ class MainScreenViewmodel(
         }
 
     }
-
-
-    init {
-
-        getHaveRequest()
-
-    }
-
 
 }

@@ -11,7 +11,6 @@ import kotlinx.serialization.json.Json
 import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.components.notifications.CreateCompromissoUpdateNotification
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import org.koin.core.component.KoinComponent
@@ -97,10 +96,6 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     CreateCompromissoUpdateNotification(applicationContext,
                         getString(R.string.new_request_title),
                         getString(R.string.new_request_text))
-
-                    val requestRepository = PendingRequestsRepository()
-
-                    requestRepository.setPendingRequests(true)
 
                 }
 
