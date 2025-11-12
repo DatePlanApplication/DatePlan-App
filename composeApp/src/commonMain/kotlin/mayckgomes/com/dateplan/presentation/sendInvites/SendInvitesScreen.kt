@@ -35,7 +35,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun SendInvitesScreen() {
+fun SendInvitesScreen(
+    onDismiss: () -> Unit
+) {
 
     val viewmodel: SendInvitesViewmodel = koinViewModel()
 
@@ -193,7 +195,9 @@ fun SendInvitesScreen() {
                 StyledButton(
                     enable = isConnected,
                     onClick = {
-                        viewmodel.enviarPedido()
+                        viewmodel.enviarPedido(
+                            onDismiss = onDismiss
+                        )
                     },
                     conteinerColor = MaterialTheme.colorScheme.primary
                 ){

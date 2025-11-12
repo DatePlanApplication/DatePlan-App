@@ -224,7 +224,11 @@ fun MainScreen(
                     viewmodel.showPedidoRequestFalse()
                 }
             ){
-                SendInvitesScreen()
+                SendInvitesScreen(
+                    onDismiss = {
+                        viewmodel.showPedidoRequestFalse()
+                    }
+                )
             }
 
         }

@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.presentation.sendInvites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -111,7 +112,9 @@ class SendInvitesViewmodel(
 
 
 
-    fun enviarPedido(){
+    fun enviarPedido(
+        onDismiss: () -> Unit
+    ){
 
         viewModelScope.launch {
 
@@ -149,6 +152,14 @@ class SendInvitesViewmodel(
 
                                 changeShowSucessAlert(true)
 
+                                viewModelScope.launch {
+
+                                    delay(2000)
+
+                                    onDismiss()
+
+                                }
+
                             }
 
                             PedidoRequestResult.Fail -> {
@@ -157,6 +168,14 @@ class SendInvitesViewmodel(
 
                                 changeShowFailAlert(true)
 
+                                viewModelScope.launch {
+
+                                    delay(2000)
+
+                                    onDismiss()
+
+                                }
+
                             }
 
                             PedidoRequestResult.Conflict -> {
@@ -164,6 +183,14 @@ class SendInvitesViewmodel(
                                 clearId()
 
                                 changeShowConflitAlert(true)
+
+                                viewModelScope.launch {
+
+                                    delay(2000)
+
+                                    onDismiss()
+
+                                }
 
                             }
 
@@ -174,6 +201,14 @@ class SendInvitesViewmodel(
                                 changeShowOfflineAlert(true)
 
                                 networkUseCase.setIsConected(false)
+
+                                viewModelScope.launch {
+
+                                    delay(2000)
+
+                                    onDismiss()
+
+                                }
 
                             }
                         }
@@ -186,6 +221,14 @@ class SendInvitesViewmodel(
                 changeShowOfflineAlert(true)
 
                 networkUseCase.setIsConected(false)
+
+                viewModelScope.launch {
+
+                    delay(2000)
+
+                    onDismiss()
+
+                }
 
             }
 
