@@ -398,7 +398,7 @@ class DatesViewmodel(
 
 
 
-    fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value!!.format(LocalDate.Formats.ISO))
+    fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value!!)
 
 
 

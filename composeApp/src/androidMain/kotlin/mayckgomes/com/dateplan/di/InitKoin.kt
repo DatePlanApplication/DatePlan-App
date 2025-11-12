@@ -9,12 +9,14 @@ class InitKoin: Application() {
     override fun onCreate() {
         super.onCreate()
 
-        startKoin {
-            androidContext(this@InitKoin)
-            modules(
-                platafromModules,
-                commonModules
-            )
+        if (org.koin.core.context.GlobalContext.getOrNull() == null) {
+            startKoin {
+                androidContext(this@InitKoin)
+                modules(
+                    platafromModules,
+                    commonModules
+                )
+            }
         }
 
     }

@@ -1,41 +1,40 @@
 package mayckgomes.com.dateplan.domain.repository
 
+import com.russhwolf.settings.Settings
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources._1_hour
 import dateplan.composeapp.generated.resources._2_hour
 import dateplan.composeapp.generated.resources._30_minutes
-import eu.anifantakis.lib.ksafe.KSafe
-import eu.anifantakis.lib.ksafe.invoke
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.jetbrains.compose.resources.getString
 
 
-class UserTimeNotification(
-    private val repository: KSafe
+class UserTimeNotification (){
 
-){
+    val repository = Settings()
 
-    private val timeNotificationOption by repository(0,"timeNotificationOption",false)
+    private val timeNotificationOption = repository.getInt("timeNotificationOption", 0)
+
 
     private val _timeNotificationOptionFlow = MutableStateFlow(timeNotificationOption)
     val timeNotificationOptionFlow = _timeNotificationOptionFlow.asStateFlow()
 
 
-    suspend fun setTimeNotification(option: Int) {
+     fun setTimeNotification(option: Int) {
 
         when(option){
 
             0 -> {
-                repository.put("timeNotificationOption", option, encrypted = false)
+                repository.putInt("timeNotificationOption", option)
                 _timeNotificationOptionFlow.value = option
             }
             1 -> {
-                repository.put("timeNotificationOption", option, encrypted = false)
+                repository.putInt("timeNotificationOption", option)
                 _timeNotificationOptionFlow.value = option
             }
             2 -> {
-                repository.put("timeNotificationOption", option, encrypted = false)
+                repository.putInt("timeNotificationOption", option)
                 _timeNotificationOptionFlow.value = option
             }
         }

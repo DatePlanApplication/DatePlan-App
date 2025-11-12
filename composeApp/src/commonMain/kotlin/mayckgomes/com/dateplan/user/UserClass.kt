@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.models.user.UserModel
-import mayckgomes.com.dateplan.domain.repository.PendingRequestsRepository
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -33,7 +32,6 @@ open class UserClass: KoinComponent {
     }
 
     val loginRepository by inject<UserLoginRepository>()
-    val requestsRepository by inject<PendingRequestsRepository>()
 
     fun loginOnlineUser(
         user: UserModel,
@@ -55,10 +53,9 @@ open class UserClass: KoinComponent {
         setActualUser(user)
     }
 
-    suspend fun logoutUser(){
+     fun logoutUser(){
 
         loginRepository.clearLoginData()
-        requestsRepository.setPendingRequests(false)
 
         setActualUser(UserModel(
             id = null,

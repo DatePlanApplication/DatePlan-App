@@ -55,7 +55,6 @@ import mayckgomes.com.dateplan.user.UserInfo
 import mayckgomes.com.dateplan.user.UserRelacionamento
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
-import org.koin.dsl.KoinConfiguration
 import org.koin.dsl.module
 
 expect val platafromModules: Module
@@ -101,12 +100,12 @@ val commonModules = module {
     single { UserRelacionamento(get(),get()) }
     single { UserInfo(get()) }
 
-    single { UserLoginRepository(get()) }
+    single { UserLoginRepository() }
     single { CompromissosDataBase(get()) }
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }
     single { ScheduledCompromissosDataBase(get()) }
-    single { UserTimeNotification(get()) }
+    single { UserTimeNotification() }
 
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }
@@ -149,15 +148,5 @@ val commonModules = module {
     single { ApiPasswordUpdate() }
     single { ApiNameUpdate() }
     single { ApiVerifyNetwork() }
-
-}
-
-fun koinConfig(): KoinConfiguration {
-
-    return KoinConfiguration{
-
-        modules(platafromModules, commonModules)
-
-    }
 
 }

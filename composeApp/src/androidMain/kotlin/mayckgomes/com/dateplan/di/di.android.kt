@@ -1,6 +1,5 @@
 package mayckgomes.com.dateplan.di
 
-import eu.anifantakis.lib.ksafe.KSafe
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.domain.compromissos.ScheduleCompromissosAndroid
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
@@ -13,7 +12,6 @@ actual val platafromModules = module {
 
     single { DriverFactory() }
     single<GetVersion> { GetVersionAndroid(androidContext()) }
-    single { KSafe(androidContext().applicationContext) }
     single<ScheduleCompromissosInterface> { ScheduleCompromissosAndroid(get(),get(),androidContext()) }
 
 }

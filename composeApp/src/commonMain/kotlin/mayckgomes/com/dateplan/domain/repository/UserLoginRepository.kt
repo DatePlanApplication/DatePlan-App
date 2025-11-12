@@ -1,15 +1,14 @@
 package mayckgomes.com.dateplan.domain.repository
 
-import eu.anifantakis.lib.ksafe.KSafe
-import eu.anifantakis.lib.ksafe.invoke
+import com.russhwolf.settings.Settings
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 
-class UserLoginRepository(
-    private val repository: KSafe
-){
+class UserLoginRepository(){
 
-    private val email by repository("")
-    private val password by repository("")
+    val repository = Settings()
+
+    private val email = repository.getString("email","")
+    private val password = repository.getString("password","")
 
     fun getLoginData(): UserLoginRequest {
 
@@ -20,17 +19,17 @@ class UserLoginRepository(
 
     }
 
-    suspend fun saveLoginData(email: String, senha: String) {
+     fun saveLoginData(email: String, senha: String) {
 
-        repository.put("email",email)
-        repository.put("password",senha)
+        repository.putString("email",email)
+        repository.putString("password",senha)
 
     }
 
-    suspend fun clearLoginData(){
+     fun clearLoginData(){
 
-        repository.put("email","")
-        repository.put("password","")
+        repository.putString("email","")
+        repository.putString("password","")
 
     }
 

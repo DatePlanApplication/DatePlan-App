@@ -20,5 +20,3 @@ VALUES (?,?,?,?,?,?,?,?,?);
 clear:
 DELETE FROM CompromissosTable;
 
-verify:
-SELECT COUNT(*) FROM CompromissosTable WHERE data = ?;

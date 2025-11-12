@@ -85,9 +85,8 @@ kotlin {
 
             // database
 
-            implementation(libs.ksafe)
-            implementation(libs.ksafe.compose)
-
+            implementation(libs.multiplatform.settings.no.arg)
+            implementation(libs.multiplatform.settings)
             // api client
 
             implementation(libs.ktor.client.core)
@@ -117,8 +116,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 31
-        versionName = "4.6.0-alpha"
+        versionCode = 33
+        versionName = "1.0.1-beta"
     }
     packaging {
         resources {
