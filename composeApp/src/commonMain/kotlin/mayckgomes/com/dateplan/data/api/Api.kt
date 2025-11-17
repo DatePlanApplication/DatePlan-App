@@ -36,6 +36,6 @@ open class Api {
             level = LogLevel.ALL
         }
     }
-    val url = "https://api.example.com/v1"
-//    val url = "http://192.168.0.1:8080/v1"
+//    val url = "https://api.example.com/v1"
+    val url = "http://192.168.0.1:8080/v1"
 }

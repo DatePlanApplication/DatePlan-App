@@ -8,13 +8,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
+import mayckgomes.com.dateplan.data.repository.sqldelight.createCompromissosDatabase
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.utils.DateParse
 
 class CompromissosDataBase(driverFactory: DriverFactory) {
 
-    private val database = createDatabase(driverFactory)
+    private val database = createCompromissosDatabase(driverFactory)
 
     private val _data = MutableStateFlow<List<CompromissoResponse>>(emptyList())
     val data = _data.asStateFlow()
@@ -23,7 +23,7 @@ class CompromissosDataBase(driverFactory: DriverFactory) {
 
      fun getAll() {
 
-        _data.value = database.compromissosQueries.getAll().executeAsList().map {
+        _data.value = database.getAll().executeAsList().map {
             CompromissoResponse(
                 id = it.id.toInt(),
                 data = it.data_,
@@ -42,7 +42,7 @@ class CompromissosDataBase(driverFactory: DriverFactory) {
      fun insert(compromisso: CompromissoResponse){
 
         scope.launch {
-            database.compromissosQueries.insertCompromisso(
+            database.insertCompromisso(
                 id = compromisso.id.toLong(),
                 data_ = compromisso.data,
                 hora = compromisso.hora,
@@ -58,7 +58,7 @@ class CompromissosDataBase(driverFactory: DriverFactory) {
 
      fun clear(){
 
-        database.compromissosQueries.clear()
+        database.clear()
 
     }
 
@@ -80,7 +80,7 @@ class CompromissosDataBase(driverFactory: DriverFactory) {
 
     fun verifyDate(date: LocalDate): Boolean {
 
-        val list = database.compromissosQueries.getAll().executeAsList().map {
+        val list = database.getAll().executeAsList().map {
 
             DateParse(it.data_)
 

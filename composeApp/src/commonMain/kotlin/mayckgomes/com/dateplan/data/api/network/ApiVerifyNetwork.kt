@@ -9,7 +9,7 @@ class ApiVerifyNetwork: Api() {
 
         try {
 
-            val request = client.get("https://api.example.com")
+            val request = client.get("http://192.168.0.1:8080")
 
             return request.status.value == 204
 

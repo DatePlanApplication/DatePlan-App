@@ -44,7 +44,8 @@ class GetRelacionamento(
                         idUser1 = request!!.idUser1,
                         nomeUser1 = request.nomeUser1,
                         nomeUser2 = request.nomeUser2,
-                        idUser2 = request.idUser2
+                        idUser2 = request.idUser2,
+                        dataInicial = request.dataInicial
                     )
 
                 }
@@ -75,7 +76,7 @@ class GetRelacionamento(
     }
 
 
-    suspend fun getRelacionamentoOffline(): RelacionamentoResponse {
+     fun getRelacionamentoOffline(): RelacionamentoResponse {
         return repository.getAll()
     }
 

@@ -6,6 +6,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
 import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
@@ -14,6 +15,7 @@ import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamen
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserRelacionamento
+import mayckgomes.com.dateplan.utils.DateParse
 
 class ProfileViewmodel(
     private val userClass: UserClass,
@@ -29,6 +31,15 @@ class ProfileViewmodel(
     val isConnected = network.isConected
 
     val relacionamentoRequestResult = getRelacionamento.requestResult
+
+
+    private val _initialDate = MutableStateFlow<LocalDate?>(null)
+    val initialDate = _initialDate.asStateFlow()
+
+    fun setDate(date: String){
+
+        _initialDate.value = DateParse(date)
+    }
 
 
     private val _needCopy = MutableStateFlow(false)
@@ -146,6 +157,8 @@ class ProfileViewmodel(
                                     else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
                                 }
 
+                                setDate(relacionamento.dataInicial)
+
                             }
 
                             relacionamentoRequestResult.value.isOffline() -> {
@@ -230,6 +243,8 @@ class ProfileViewmodel(
                             else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
                         }
 
+                        setDate(relacionamento.dataInicial)
+
                     } else {
 
                         val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
@@ -292,16 +307,11 @@ class ProfileViewmodel(
     }
 
 
-
-    suspend fun logout(){
+    fun logout(){
 
         userClass.logoutUser()
 
     }
 
-    init {
-
-        getRelacionamentoName()
-    }
 
 }

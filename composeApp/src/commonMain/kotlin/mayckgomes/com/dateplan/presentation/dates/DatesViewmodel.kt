@@ -288,7 +288,7 @@ class DatesViewmodel(
 
                     onConfirm()
 
-                    syncUseCase.updateHomeTrue()
+                    syncUseCase.updateHome()
 
                 }
 
@@ -340,7 +340,7 @@ class DatesViewmodel(
 
                     onConfirm()
 
-                    syncUseCase.updateHomeTrue()
+                    syncUseCase.updateHome()
 
                 }
 
@@ -378,7 +378,7 @@ class DatesViewmodel(
 
                     onConfirm()
 
-                    syncUseCase.updateHomeTrue()
+                    syncUseCase.updateHome()
 
                 }
 
@@ -406,7 +406,7 @@ class DatesViewmodel(
 
         userRelacionamentoUseCase.changeRelacionamentoState()
 
-        syncUseCase.updateAllTrue()
+        syncUseCase.updateAll()
     }
 
 

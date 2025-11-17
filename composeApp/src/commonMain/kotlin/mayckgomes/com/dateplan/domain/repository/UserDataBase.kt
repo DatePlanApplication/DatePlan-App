@@ -1,16 +1,16 @@
 package mayckgomes.com.dateplan.domain.repository
 
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
+import mayckgomes.com.dateplan.data.repository.sqldelight.createUserDatabase
 import mayckgomes.com.dateplan.domain.models.user.UserModel
 
 class UserDataBase(driverFactory: DriverFactory) {
 
-    private val database = createDatabase(driverFactory)
+    private val database = createUserDatabase(driverFactory)
 
     fun getUser(): UserModel {
 
-        val dbUser = database.userQueries.getUser().executeAsOne()
+        val dbUser = database.getUser().executeAsOne()
 
         return UserModel(
             id = dbUser.id.toInt(),
@@ -26,7 +26,7 @@ class UserDataBase(driverFactory: DriverFactory) {
 
         clearUser()
 
-        database.userQueries.insertUser(
+        database.insertUser(
             id = id.toLong(),
             publicId = publicId,
             nome = nome,
@@ -37,12 +37,12 @@ class UserDataBase(driverFactory: DriverFactory) {
     }
 
     suspend fun clearUser(){
-        database.userQueries.clear()
+        database.clear()
     }
 
     suspend fun updateRelacionamento(value: Int?){
 
-        database.userQueries.updateRelacionamento(value?.toLong())
+        database.updateRelacionamento(value?.toLong())
 
     }
 

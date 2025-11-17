@@ -1,39 +1,39 @@
 package mayckgomes.com.dateplan.domain.useCases.screens
 
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
+import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 
-class SyncScreens {
-
-
-    private val _updateHome = MutableStateFlow(false)
-    val updateHome = _updateHome.asStateFlow()
-
-    fun updateHomeTrue(){
-        _updateHome.value = true
-    }
-
-    fun updateHomeFalse(){
-        _updateHome.value = false
-    }
+class SyncScreens(
+    private val homeViewmodel: HomeViewmodel,
+    private val profileViewmodel: ProfileViewmodel
+) {
 
 
+    fun loadScreens(){
 
-    private val _updateProfile = MutableStateFlow(false)
-    val updateProfile = _updateProfile.asStateFlow()
+        homeViewmodel.getCompromissos()
+        profileViewmodel.getRelacionamentoName()
 
-    fun updateProfileTrue(){
-        _updateProfile.value = true
-    }
-
-    fun updateProfileFalse() {
-        _updateProfile.value = false
     }
 
 
-    fun updateAllTrue(){
-        _updateProfile.value = true
-        _updateHome.value = true
+    fun updateHome(){
+
+        homeViewmodel.updateCompromissos()
+
+    }
+
+    fun updateProfile(){
+
+        profileViewmodel.updateRelacionamentoName()
+
+    }
+
+    fun updateAll(){
+
+        updateHome()
+        updateProfile()
+
     }
 
 

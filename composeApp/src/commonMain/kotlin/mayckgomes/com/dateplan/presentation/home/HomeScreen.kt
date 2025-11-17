@@ -37,7 +37,6 @@ import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
-import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateParse
@@ -53,24 +52,14 @@ fun HomeScreen(navController: NavController) {
     val viewmodel: HomeViewmodel = koinViewModel()
 
     val actualCompromisso: ActualCompromisso = koinInject()
-    val syncScreens: SyncScreens = koinInject()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
-    val needRefresh by syncScreens.updateHome.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
     val compromissosList by viewmodel.compromissosList.collectAsStateWithLifecycle()
 
-
-    if (needRefresh){
-
-        viewmodel.loadCompromissos()
-
-        syncScreens.updateHomeFalse()
-
-    }
 
     AppTheme {
 
@@ -100,12 +89,12 @@ fun HomeScreen(navController: NavController) {
 
             }
 
-        ) { paddingValues ->
+        ) {
 
             PullToRefreshBox(
                 modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
-                onRefresh = {viewmodel.loadCompromissos()},
+                onRefresh = {viewmodel.updateCompromissos()},
 
             ){
 
@@ -251,9 +240,7 @@ fun HomeScreen(navController: NavController) {
                         }
                     }
                 }
-
             }
-
         }
     }
 }

@@ -1,0 +1,2 @@
+ALTER TABLE Relacionamento ADD COLUMN dataInicial TEXT NOT NULL
+DEFAULT '2025-01-01' ;

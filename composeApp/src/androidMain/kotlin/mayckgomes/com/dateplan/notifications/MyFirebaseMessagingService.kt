@@ -101,7 +101,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
                 title?.contains("refresh") == true  -> {
 
-                    syncScreens.updateAllTrue()
+                    syncScreens.updateAll()
 
                 }
 

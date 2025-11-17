@@ -1,16 +1,16 @@
 package mayckgomes.com.dateplan.domain.repository
 
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
+import mayckgomes.com.dateplan.data.repository.sqldelight.createScheduledCompromissosDatabase
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 
 class ScheduledCompromissosDataBase(driverFactory: DriverFactory) {
 
-    private val database = createDatabase(driverFactory)
+    private val database = createScheduledCompromissosDatabase(driverFactory)
 
     fun addScheduledCompromisso(compromissoResponse: CompromissoResponse){
 
-        database.scheduledCompromissosQueries.insert(
+        database.insert(
             compromissoResponse.id.toLong(),
             compromissoResponse.data,
             compromissoResponse.hora
@@ -20,7 +20,7 @@ class ScheduledCompromissosDataBase(driverFactory: DriverFactory) {
 
     fun getScheduledCompromissosHistory(): List<Int> {
 
-        return database.scheduledCompromissosQueries.getAll().executeAsList().map {
+        return database.getAll().executeAsList().map {
             it.idCompromisso!!.toInt()
         }
 

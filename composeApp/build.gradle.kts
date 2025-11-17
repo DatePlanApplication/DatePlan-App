@@ -142,8 +142,11 @@ android {
 
 sqldelight {
     databases {
-        create("Database"){
-            packageName.set("DatePlan")
+        create("Database"){ // database name
+            packageName.set("DatePlan") // lugar onde sera guardado
+            schemaOutputDirectory.set(file("src/commonMain/sqldelight/DatePlan"))
+            migrationOutputDirectory.set(file("src/commonMain/sqldelight/migrations"))
+            // deriveSchemaFromMigrations = true
         }
     }
 }

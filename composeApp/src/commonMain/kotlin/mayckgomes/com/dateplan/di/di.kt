@@ -71,7 +71,8 @@ val commonModules = module {
         get(),
         get(),
         get(),
-        get())
+        get()
+        )
     }
     viewModel { ProfileViewmodel(
         get(),
@@ -92,7 +93,7 @@ val commonModules = module {
         get()
     ) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
-    viewModel { MainScreenViewmodel(get(), get(),get()) }
+    viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
 
@@ -115,7 +116,7 @@ val commonModules = module {
     single { SaveInfoUser(get()) }
     single { GetInfoUser(get(), get()) }
 
-    single { SyncScreens() }
+    single { SyncScreens(get(),get()) }
     single { NetworkScreens() }
 
     single { VerifyNetworkUser(get()) }

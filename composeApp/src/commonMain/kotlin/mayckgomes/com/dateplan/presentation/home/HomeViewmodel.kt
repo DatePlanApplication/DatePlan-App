@@ -24,7 +24,7 @@ class HomeViewmodel(
     private val relacionamentoUseCase: VerifyRelacionamento,
     private val networkUseCase: NetworkScreens,
     private val userRelacionamentoUseCase: UserRelacionamento
-): ViewModel() {
+): ViewModel(){
 
     val isConnected = networkUseCase.isConected
 
@@ -67,7 +67,7 @@ class HomeViewmodel(
 
 
 
-    fun startLoadCompromissos(){
+    fun getCompromissos(){
 
         viewModelScope.launch {
 
@@ -165,7 +165,7 @@ class HomeViewmodel(
 
 
 
-    fun loadCompromissos(){
+    fun updateCompromissos(){
 
         viewModelScope.launch {
 
@@ -317,15 +317,9 @@ class HomeViewmodel(
                 tituloCompromisso = titulo
             )
 
-            loadCompromissos()
+            updateCompromissos()
 
         }
-    }
-
-    init {
-
-        startLoadCompromissos()
-
     }
 
 }

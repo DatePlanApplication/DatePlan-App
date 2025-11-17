@@ -152,7 +152,7 @@ fun AcceptInvitesScreen(
                                     pedido = it,
                                     onConfirm = {
                                         viewmodel.aceitarPedido(it.id){
-                                            syncScreens.updateAllTrue()
+                                            syncScreens.updateAll()
                                             onDimiss()
                                         }
                                     },

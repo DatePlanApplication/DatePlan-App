@@ -7,12 +7,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.UserClass
 
 class MainScreenViewmodel(
     userClass: UserClass,
     private val networkScreens: NetworkScreens,
-    private val verifyNetwork: ApiVerifyNetwork
+    private val verifyNetwork: ApiVerifyNetwork,
+    private val refreshScreens: SyncScreens
 ): ViewModel() {
 
     val user = userClass.actualUser
@@ -61,6 +63,19 @@ class MainScreenViewmodel(
 
             setIsTestingNetwork(false)
         }
+
+    }
+
+    fun loadScreens(){
+
+        refreshScreens.loadScreens()
+
+    }
+
+
+    init {
+
+        loadScreens()
 
     }
 

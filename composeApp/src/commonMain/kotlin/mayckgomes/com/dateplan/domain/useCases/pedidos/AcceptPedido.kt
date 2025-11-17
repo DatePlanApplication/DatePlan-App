@@ -18,7 +18,7 @@ class AcceptPedido(
 
         userRelacionamento.changeRelacionamentoState(idRelacionamento)
 
-        syncScreens.updateProfileTrue()
+        syncScreens.updateProfile()
 
     }
 }

@@ -1,42 +1,44 @@
 package mayckgomes.com.dateplan.domain.repository
 
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createDatabase
+import mayckgomes.com.dateplan.data.repository.sqldelight.createRelacionamentoDatabase
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoResponse
 
 class RelacionamentoDataBase(driverFactory: DriverFactory) {
 
-    private val database = createDatabase(driverFactory)
+    private val database = createRelacionamentoDatabase(driverFactory)
 
-    suspend fun getAll(): RelacionamentoResponse {
+    fun getAll(): RelacionamentoResponse {
 
-        val relacionamento = database.relacionamentoQueries.get().executeAsOne()
+        val relacionamento = database.getAll().executeAsOne()
 
         return RelacionamentoResponse(
             idUser1 = relacionamento.idUser1,
             nomeUser1 = relacionamento.nomeUser1,
             idUser2 = relacionamento.idUser2,
-            nomeUser2 = relacionamento.nomeUser2
+            nomeUser2 = relacionamento.nomeUser2,
+            dataInicial = relacionamento.dataInicial
         )
     }
 
 
-    suspend fun insert(idUser1: String, nomeUser1: String, nomeUser2: String, idUser2: String){
+    fun insert(idUser1: String, nomeUser1: String, nomeUser2: String, idUser2: String, dataInicial: String){
 
         clear()
 
-        database.relacionamentoQueries.insert(
+        database.insert(
             nomeUser1 = nomeUser1,
             idUser1 = idUser1,
             nomeUser2 = nomeUser2,
-            idUser2 = idUser2
+            idUser2 = idUser2,
+            dataInicial = dataInicial
         )
 
     }
 
-    suspend fun clear(){
+    fun clear(){
 
-        database.relacionamentoQueries.clear()
+        database.clear()
 
     }
 

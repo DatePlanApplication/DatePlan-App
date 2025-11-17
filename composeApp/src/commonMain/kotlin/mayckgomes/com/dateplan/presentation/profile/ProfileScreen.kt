@@ -81,15 +81,7 @@ fun ProfileScreen(navController: NavController) {
     val isConnected by viewModel.isConnected.collectAsStateWithLifecycle()
 
     val loadingIndicator by viewModel.loadingIndicator.collectAsStateWithLifecycle()
-    val needSync by syncScreens.updateProfile.collectAsStateWithLifecycle()
     val needCopy by viewModel.needCopy.collectAsStateWithLifecycle()
-
-    if (needSync){
-
-        viewModel.updateRelacionamentoName()
-        syncScreens.updateProfileFalse()
-
-    }
 
     AppTheme {
 
@@ -348,7 +340,7 @@ fun ProfileScreen(navController: NavController) {
                 onConfirmRequest = {
                     viewModel.showDeleteDialogFalse()
                     viewModel.deleteRelacionamento()
-                    syncScreens.updateHomeTrue()
+                    syncScreens.updateHome()
                 }
             )
 
