@@ -61,13 +61,12 @@ import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.CopyFun
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(navController: NavController) {
 
-    val viewModel: ProfileViewmodel = koinViewModel()
+    val viewModel: ProfileViewmodel = koinInject()
     val syncScreens: SyncScreens = koinInject()
 
     val user by viewModel.user.collectAsStateWithLifecycle()

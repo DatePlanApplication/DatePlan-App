@@ -65,7 +65,9 @@ val commonModules = module {
     viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
-    viewModel { HomeViewmodel(
+
+    // home e profile são declarados singletons para a inicialização na main ocorrer na mesma instancia
+    single { HomeViewmodel(
         get(),
         get(),
         get(),
@@ -74,7 +76,7 @@ val commonModules = module {
         get()
         )
     }
-    viewModel { ProfileViewmodel(
+    single { ProfileViewmodel(
         get(),
         get(),
         get(),
@@ -116,7 +118,7 @@ val commonModules = module {
     single { SaveInfoUser(get()) }
     single { GetInfoUser(get(), get()) }
 
-    single { SyncScreens(get(),get()) }
+    factory { SyncScreens(get(),get()) }
     single { NetworkScreens() }
 
     single { VerifyNetworkUser(get()) }

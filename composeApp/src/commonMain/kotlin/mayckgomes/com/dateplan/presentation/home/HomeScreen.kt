@@ -43,13 +43,12 @@ import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeParse
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavController) {
 
-    val viewmodel: HomeViewmodel = koinViewModel()
+    val viewmodel: HomeViewmodel = koinInject()
 
     val actualCompromisso: ActualCompromisso = koinInject()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
@@ -59,6 +58,7 @@ fun HomeScreen(navController: NavController) {
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
     val compromissosList by viewmodel.compromissosList.collectAsStateWithLifecycle()
+
 
 
     AppTheme {
