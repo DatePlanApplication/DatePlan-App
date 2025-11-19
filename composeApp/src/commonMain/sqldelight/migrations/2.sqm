@@ -1,0 +1,9 @@
+CREATE TABLE New_relacionamento (
+    idConjuge TEXT NOT NULL DEFAULT "",
+    nomeConjuge TEXT NOT NULL DEFAULT "",
+    dataInicial TEXT NOT NULL DEFAULT ""
+);
+
+DROP TABLE Relacionamento;
+
+ALTER TABLE New_relacionamento RENAME TO Relacionamento;

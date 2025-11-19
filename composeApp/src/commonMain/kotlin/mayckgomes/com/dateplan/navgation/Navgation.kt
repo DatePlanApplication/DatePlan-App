@@ -85,12 +85,29 @@ fun Navgation() {
         ) }
 
         composable<RegisterRoute>{ RegisterScreen(
-            voltar = {navController.navigateUp()},
-            menu = {navController.navigate(MainRoute)}
+            voltar = { navController.navigateUp() },
+            menu = { navController.navigate(MainRoute) }
         ) }
 
         composable<MainRoute> {
-            MainScreen(navController)
+            MainScreen(
+                logout = {
+
+                    navController.popBackStack(route = WelcomeRoute, inclusive = true)
+                    navController.navigate(WelcomeRoute)
+
+                         },
+                settings = {
+
+                    navController.navigate(SettingsRoute)
+
+                },
+                editOrAdd = {
+
+                    navController.navigate(EditAddRoute(it))
+
+                }
+            )
         }
 
         composable<SplashRoute>{

@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     kotlin("plugin.serialization") version "2.1.20"
-    id("app.cash.sqldelight") version "2.1.0"
+    id("app.cash.sqldelight") version "2.2.1"
     id("com.google.gms.google-services")
 }
 
@@ -116,8 +116,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 33
-        versionName = "1.0.1-beta"
+        versionCode = 34
+        versionName = "1.1.0-beta"
     }
     packaging {
         resources {
@@ -146,7 +146,6 @@ sqldelight {
             packageName.set("DatePlan") // lugar onde sera guardado
             schemaOutputDirectory.set(file("src/commonMain/sqldelight/DatePlan"))
             migrationOutputDirectory.set(file("src/commonMain/sqldelight/migrations"))
-            // deriveSchemaFromMigrations = true
         }
     }
 }

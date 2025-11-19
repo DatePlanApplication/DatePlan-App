@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.dates
 import dateplan.composeapp.generated.resources.profile
+import dateplan.composeapp.generated.resources.relationship
 import mayckgomes.com.dateplan.components.icons.Icons
 import org.jetbrains.compose.resources.stringResource
 
@@ -18,6 +19,10 @@ fun navBarItens() = listOf(
     NavBarList(
         icon = Icons.Heart,
         text = stringResource(Res.string.dates)
+    ),
+    NavBarList(
+        icon = Icons.Heart,
+        text = stringResource(Res.string.relationship)
     ),
     NavBarList(
         icon = Icons.Person,

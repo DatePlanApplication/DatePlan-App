@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.dates
 import dateplan.composeapp.generated.resources.home_no_date_msg1
@@ -37,7 +36,6 @@ import mayckgomes.com.dateplan.components.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
-import mayckgomes.com.dateplan.navgation.EditAddRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeParse
@@ -46,7 +44,9 @@ import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(
+    editOrAdd: (Boolean) -> Unit
+) {
 
     val viewmodel: HomeViewmodel = koinInject()
 
@@ -71,7 +71,7 @@ fun HomeScreen(navController: NavController) {
                 if (user.idRelacionamento != null && isConnected){
                     FloatingActionButton(
                         onClick = {
-                            navController.navigate(EditAddRoute(false))
+                            editOrAdd(false)
                         },
                         containerColor = MaterialTheme.colorScheme.background,
                         modifier = Modifier
@@ -217,7 +217,7 @@ fun HomeScreen(navController: NavController) {
 
                                                 actualCompromisso.setCompromisso(it)
 
-                                                navController.navigate(EditAddRoute(true))
+                                                editOrAdd(true)
                                             },
 
                                             onDeleteCompromisso = {

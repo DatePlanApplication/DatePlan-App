@@ -148,16 +148,7 @@ class ProfileViewmodel(
 
                                 network.setIsConected(true)
 
-                                when {
-
-                                    relacionamento!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                                        relacionamento.nomeUser2
-                                    )
-
-                                    else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
-                                }
-
-                                setDate(relacionamento.dataInicial)
+                                nomeRelacionamentoUpdate(relacionamento!!.nomeConjuge)
 
                             }
 
@@ -167,14 +158,7 @@ class ProfileViewmodel(
 
                                 val relacionamentoOffline = getRelacionamento.getRelacionamento()
 
-                                when {
-
-                                    relacionamentoOffline!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                                        relacionamentoOffline.nomeUser2
-                                    )
-
-                                    else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
-                                }
+                                nomeRelacionamentoUpdate(relacionamentoOffline!!.nomeConjuge)
                             }
                         }
                     }
@@ -184,14 +168,7 @@ class ProfileViewmodel(
 
                     val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
-                    when {
-
-                        relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                            relacionamentoOffline.nomeUser2
-                        )
-
-                        else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
-                    }
+                    nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
 
                 }
 
@@ -201,14 +178,7 @@ class ProfileViewmodel(
 
                 val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
-                when {
-
-                    relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                        relacionamentoOffline.nomeUser2
-                    )
-
-                    else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
-                }
+                nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
 
             }
 
@@ -234,30 +204,13 @@ class ProfileViewmodel(
 
                     if (relacionamentoRequestResult.value.isSucess()) {
 
-                        when {
-
-                            relacionamento!!.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                                relacionamento.nomeUser2
-                            )
-
-                            else -> nomeRelacionamentoUpdate(relacionamento.nomeUser1)
-                        }
-
-                        setDate(relacionamento.dataInicial)
+                        nomeRelacionamentoUpdate(relacionamento!!.nomeConjuge)
 
                     } else {
 
                         val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
-                        when {
-
-
-                            relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                                relacionamentoOffline.nomeUser2
-                            )
-
-                            else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
-                        }
+                        nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
                     }
                 }
 
@@ -268,14 +221,7 @@ class ProfileViewmodel(
 
                     val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
 
-                    when {
-
-                        relacionamentoOffline.idUser1 == user.value.publicId -> nomeRelacionamentoUpdate(
-                            relacionamentoOffline.nomeUser2
-                        )
-
-                        else -> nomeRelacionamentoUpdate(relacionamentoOffline.nomeUser1)
-                    }
+                    nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
 
                 }
 

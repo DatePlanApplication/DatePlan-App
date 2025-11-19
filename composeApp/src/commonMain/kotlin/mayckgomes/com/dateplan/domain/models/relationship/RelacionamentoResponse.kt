@@ -8,5 +8,5 @@ data class RelacionamentoResponse(
     val nomeUser1: String,
     val idUser2: String,
     val nomeUser2: String,
-    val dataInicial: String,
+    val dataInicial: String
 )

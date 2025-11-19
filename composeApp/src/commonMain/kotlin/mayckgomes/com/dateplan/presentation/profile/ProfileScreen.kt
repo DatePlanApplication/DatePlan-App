@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.break_relationship
 import dateplan.composeapp.generated.resources.break_relationship_msg
@@ -55,8 +54,6 @@ import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.navgation.SettingsRoute
-import mayckgomes.com.dateplan.navgation.WelcomeRoute
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.CopyFun
 import org.jetbrains.compose.resources.stringResource
@@ -64,7 +61,10 @@ import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen(navController: NavController) {
+fun ProfileScreen(
+    logout: ()-> Unit,
+    settings: ()-> Unit,
+) {
 
     val viewModel: ProfileViewmodel = koinInject()
     val syncScreens: SyncScreens = koinInject()
@@ -267,7 +267,7 @@ fun ProfileScreen(navController: NavController) {
                 if(isConnected){
 
                     StyledButton(
-                        onClick = { navController.navigate(SettingsRoute) },
+                        onClick = { settings() },
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         text = {
                             Row(
@@ -294,8 +294,7 @@ fun ProfileScreen(navController: NavController) {
                 StyledOutlinedButton(
                     onClick = {
 
-                        navController.popBackStack(route = WelcomeRoute, inclusive = true)
-                        navController.navigate(WelcomeRoute)
+                        logout()
 
                         CoroutineScope(Dispatchers.IO).launch{
 

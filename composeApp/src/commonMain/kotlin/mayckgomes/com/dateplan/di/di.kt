@@ -48,6 +48,7 @@ import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
+import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
@@ -98,6 +99,7 @@ val commonModules = module {
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
+    viewModel { RelationshipViewmodel(get(), get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }
@@ -118,7 +120,7 @@ val commonModules = module {
     single { SaveInfoUser(get()) }
     single { GetInfoUser(get(), get()) }
 
-    factory { SyncScreens(get(),get()) }
+    single { SyncScreens(get(),get()) }
     single { NetworkScreens() }
 
     single { VerifyNetworkUser(get()) }
