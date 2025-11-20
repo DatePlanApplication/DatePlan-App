@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,6 +29,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -62,7 +65,6 @@ import dateplan.composeapp.generated.resources.local
 import dateplan.composeapp.generated.resources.not_defined
 import dateplan.composeapp.generated.resources.save
 import dateplan.composeapp.generated.resources.select
-import dateplan.composeapp.generated.resources.select_date
 import dateplan.composeapp.generated.resources.select_hour
 import dateplan.composeapp.generated.resources.title
 import dateplan.composeapp.generated.resources.warning_back_main
@@ -71,6 +73,8 @@ import dateplan.composeapp.generated.resources.warning_date_conflict
 import dateplan.composeapp.generated.resources.warning_date_no_exists
 import dateplan.composeapp.generated.resources.warning_delete
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
@@ -78,7 +82,6 @@ import mayckgomes.com.dateplan.components.dialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
@@ -93,8 +96,10 @@ import mayckgomes.com.dateplan.utils.TimeParse
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
 @Composable
 fun DatesScreen(
     navController: NavController,
@@ -103,6 +108,8 @@ fun DatesScreen(
 
     val viewmodel: DatesViewmodel = koinViewModel()
     val saveCompromisso: ActualCompromisso = koinInject()
+
+    val datePickerState = rememberDatePickerState()
 
     val actualCompromisso = saveCompromisso.compromisso.value
 
@@ -623,18 +630,43 @@ fun DatesScreen(
 
         }
 
-        StyledDatePicker(
-            show = showDatePicker,
-            title = stringResource(Res.string.select_date),
-            doneText = stringResource(Res.string.done),
-            onDimiss = {
-                viewmodel.showDatePickerFalse()
-            },
-            onConfirm = {
-                viewmodel.setData(it)
-                viewmodel.showDatePickerFalse()
+        if (showDatePicker){
+            DatePickerDialog(
+                onDismissRequest = {viewmodel.showDatePickerFalse()},
+                confirmButton = {
+
+                    Button(
+                        enabled = datePickerState.selectedDateMillis != null,
+                        onClick = {
+
+                            if (datePickerState.selectedDateMillis != null){
+
+                                val instant =
+                                    Instant.fromEpochMilliseconds(datePickerState.selectedDateMillis!!)
+
+                                viewmodel.setData(instant.toLocalDateTime(TimeZone.currentSystemDefault()).date)
+
+
+                                viewmodel.showDatePickerFalse()
+                            }
+
+                        },
+                        shape = RoundedCornerShape(12.dp)
+                    ){
+
+                        Text(
+                            text = stringResource(Res.string.select),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.background
+                        )
+
+                    }
+
+                },
+            ){
+                DatePicker(datePickerState)
             }
-        )
+        }
 
         StyledTimePicker(
             show = showTimePicker,

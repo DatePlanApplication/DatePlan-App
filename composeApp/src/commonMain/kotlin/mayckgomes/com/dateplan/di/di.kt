@@ -32,6 +32,7 @@ import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
 import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
@@ -99,7 +100,7 @@ val commonModules = module {
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
-    viewModel { RelationshipViewmodel(get(), get()) }
+    viewModel { RelationshipViewmodel(get(), get(), get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }
@@ -136,6 +137,7 @@ val commonModules = module {
     single { DeleteRelacionamento(get(), get(), get()) }
     single { VerifyRelacionamento(get()) }
     single { GetRelacionamento(get(),get(), get()) }
+    single { EditInitialDayRelacionamento(get(), get(), get(),get()) }
 
     single { RequestPedido(get(), get()) }
     single { GetPedidos(get(),get()) }

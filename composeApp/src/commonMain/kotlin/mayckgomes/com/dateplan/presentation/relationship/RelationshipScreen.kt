@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.presentation.relationship
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,9 +14,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -26,23 +32,37 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.relationship
+import dateplan.composeapp.generated.resources.select
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import mayckgomes.com.dateplan.components.ads.AdsBanner
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.DateFormat
+import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 
+@OptIn(ExperimentalTime::class)
 @Preview(showBackground = true)
 @Composable
 fun RelationshipScreen() {
 
     val viewmodel: RelationshipViewmodel = koinViewModel()
 
+    val datePickerState = rememberDatePickerState()
+
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
+    val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
 
-    val daysTogether = viewmodel.daysTogether
-    val dayOne = viewmodel.dayOne
+    val daysTogether by viewmodel.daysTogether.collectAsStateWithLifecycle()
+    val dayOne by viewmodel.dayInitial.collectAsStateWithLifecycle()
+
 
 
     AppTheme {
@@ -113,23 +133,26 @@ fun RelationshipScreen() {
                         color = MaterialTheme.colorScheme.background
                     ){
 
-                        Box(
+                        Column(
                             modifier = Modifier
                                 .fillMaxSize(1f)
-                                .padding(12.dp),
+                                .padding(12.dp)
+                                .clickable{
+
+                                    viewmodel.setShowDatePicker(true)
+
+                                },
+                            verticalArrangement = Arrangement.SpaceBetween
                         ) {
 
-                            Column(
-                                modifier = Modifier.fillMaxSize(1f),
-                            ) {
+                            Text(
+                                text = "Dias Juntos",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
 
-                                Text("Dias juntos")
-
-                                Spacer(Modifier.size(10.dp))
-
-                                Text(daysTogether.toString())
-
-                            }
+                            Text(
+                                text = daysTogether.toString()
+                            )
 
                         }
 
@@ -147,24 +170,38 @@ fun RelationshipScreen() {
                         color = MaterialTheme.colorScheme.background
                     ){
 
-                        Box(
+                        Column(
                             modifier = Modifier
                                 .fillMaxSize(1f)
-                                .padding(12.dp),
-                            contentAlignment = Alignment.BottomStart,
+                                .padding(12.dp)
+                                .clickable{
+
+                                    viewmodel.setShowDatePicker(true)
+
+                                },
+                            verticalArrangement = Arrangement.SpaceBetween
                         ) {
 
-                            Column(
-                                modifier = Modifier.fillMaxSize(1f),
-                            ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(1f),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ){
+                                Text(
+                                    text = "Dia inicial",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
 
-                                Text("Dia inicial")
-
-                                Spacer(Modifier.size(10.dp))
-
-                                Text(dayOne)
-
+                                Icon(
+                                    imageVector = Icons.Edit,
+                                    contentDescription = "edit date",
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
                             }
+
+                            Text(
+                                text = DateFormat(dayOne)
+                            )
 
                         }
 
@@ -198,6 +235,44 @@ fun RelationshipScreen() {
             }
 
         }
+
+        if (showDatePicker){
+            DatePickerDialog(
+                onDismissRequest = {viewmodel.setShowDatePicker(false)},
+                confirmButton = {
+
+                    Button(
+                        enabled = datePickerState.selectedDateMillis != null,
+                        onClick = {
+
+                            val instant =
+                                Instant.fromEpochMilliseconds(datePickerState.selectedDateMillis!!).toLocalDateTime(TimeZone.currentSystemDefault()).date
+
+                            if (instant <= LocalDate.now()){
+
+                                viewmodel.setDayInitial(instant)
+
+                                viewmodel.setShowDatePicker(false)
+                            }
+
+                        },
+                        shape = RoundedCornerShape(12.dp)
+                    ){
+
+                        Text(
+                            text = stringResource(Res.string.select),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.background
+                        )
+
+                    }
+
+                },
+            ){
+                DatePicker(datePickerState)
+            }
+        }
+
 
     }
 

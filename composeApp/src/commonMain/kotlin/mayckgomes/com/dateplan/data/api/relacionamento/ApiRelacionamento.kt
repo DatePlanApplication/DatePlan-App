@@ -4,11 +4,16 @@ import io.ktor.client.call.body
 import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
+import io.ktor.client.request.patch
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.contentType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
+import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoEditInitialDay
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoResponse
 
 class ApiRelacionamento: Api() {
@@ -137,6 +142,34 @@ class ApiRelacionamento: Api() {
             resultadoOffline()
 
             return "null"
+
+        }
+
+    }
+
+    suspend fun editInitialDayRelacionamento(token: String,relacionamentoEditInitialDay: RelacionamentoEditInitialDay){
+
+        resultadoNone()
+
+        try{
+
+            client.patch(url + "/relacionamento") {
+                headers {
+
+                    append(HttpHeaders.Authorization, "Bearer $token")
+
+                }
+                contentType(ContentType.Application.Json)
+                setBody(relacionamentoEditInitialDay)
+
+            }
+
+            resultadoSucess()
+
+
+        } catch (_: Exception){
+
+            resultadoOffline()
 
         }
 

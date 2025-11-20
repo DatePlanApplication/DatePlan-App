@@ -10,6 +10,9 @@ SELECT * FROM Relacionamento;
 getName:
 SELECT nomeConjuge FROM Relacionamento;
 
+updateInitialDate:
+UPDATE Relacionamento SET dataInicial = :data;
+
 insert:
 INSERT INTO Relacionamento (idConjuge, nomeConjuge, dataInicial) VALUES (?, ?,?);
 

@@ -37,6 +37,12 @@ class RelacionamentoDataBase(driverFactory: DriverFactory) {
 
     }
 
+    fun updateInitialDay(date: String){
+
+        database.updateInitialDate(date)
+
+    }
+
     fun clear(){
 
         database.clear()

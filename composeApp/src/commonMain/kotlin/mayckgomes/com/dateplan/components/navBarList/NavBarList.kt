@@ -17,7 +17,7 @@ data class NavBarList(
 @Composable
 fun navBarItens() = listOf(
     NavBarList(
-        icon = Icons.Heart,
+        icon = Icons.Logo,
         text = stringResource(Res.string.dates)
     ),
     NavBarList(

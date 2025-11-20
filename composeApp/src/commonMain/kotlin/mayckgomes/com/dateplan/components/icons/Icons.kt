@@ -15,6 +15,7 @@ import dateplan.composeapp.generated.resources.cine
 import dateplan.composeapp.generated.resources.connection
 import dateplan.composeapp.generated.resources.copy
 import dateplan.composeapp.generated.resources.decline
+import dateplan.composeapp.generated.resources.edit
 import dateplan.composeapp.generated.resources.eye
 import dateplan.composeapp.generated.resources.fitness
 import dateplan.composeapp.generated.resources.flight
@@ -23,6 +24,8 @@ import dateplan.composeapp.generated.resources.health
 import dateplan.composeapp.generated.resources.heart_icon
 import dateplan.composeapp.generated.resources.house
 import dateplan.composeapp.generated.resources.job
+import dateplan.composeapp.generated.resources.list
+import dateplan.composeapp.generated.resources.logo_main
 import dateplan.composeapp.generated.resources.logout
 import dateplan.composeapp.generated.resources.mail
 import dateplan.composeapp.generated.resources.party
@@ -36,6 +39,12 @@ import dateplan.composeapp.generated.resources.warning
 import org.jetbrains.compose.resources.vectorResource
 
 object Icons {
+
+    val list: ImageVector
+        @Composable get() = vectorResource(Res.drawable.list)
+
+    val Logo: ImageVector
+        @Composable get() = vectorResource(Res.drawable.logo_main)
 
     val BackArrow: ImageVector
         @Composable get() = vectorResource(Res.drawable.arrow_left)
@@ -57,6 +66,9 @@ object Icons {
 
     val Add: ImageVector
         @Composable get() = vectorResource(Res.drawable.add)
+
+    val Edit: ImageVector
+        @Composable get() = vectorResource(Res.drawable.edit)
 
     val Send: ImageVector
         @Composable get() = vectorResource(Res.drawable.send)
