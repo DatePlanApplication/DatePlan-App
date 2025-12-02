@@ -1,6 +1,8 @@
 package mayckgomes.com.dateplan.domain.useCases.compromissos
 
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
+import mayckgomes.com.dateplan.data.api.compromisso.DateApiResults
+import mayckgomes.com.dateplan.data.api.compromisso.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
 import org.koin.core.component.KoinComponent
@@ -13,23 +15,32 @@ class GetCompromissos(
 
     val scheduleCompromissos = inject<ScheduleCompromissosInterface>().value
 
-    val data = db.data
+    val repository = db.data
 
-    val resultado = api.resultado
+    suspend fun getCompromissos(idRelacionamento: Int, token:String): DateResults<List<CompromissoResponse>> {
 
-    suspend fun getCompromissos(idRelacionamento: Int, token:String): List<CompromissoResponse> {
+        val list = api.getCompromissos(idRelacionamento, token)
 
-        val list = api.getCompromissos(idRelacionamento,token)
+        return when(list){
 
-        db.update(list)
+            is DateApiResults.Success -> {
 
-        scheduleCompromissos.setCompromissoAlarm(list)
+                db.update(list.data)
 
-        return db.data.value
+                scheduleCompromissos.setCompromissoAlarm(list.data)
+
+                DateResults.Success(db.data.value)
+            }
+            else -> {
+
+                DateResults.Offline
+
+            }
+        }
 
     }
 
-    suspend fun getCompromissosOffline():List<CompromissoResponse>{
+    fun getCompromissosOffline():List<CompromissoResponse>{
 
         db.getAll()
 

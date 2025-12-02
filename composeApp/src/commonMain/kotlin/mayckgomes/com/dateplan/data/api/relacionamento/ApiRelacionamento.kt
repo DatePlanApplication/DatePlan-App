@@ -10,26 +10,13 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoEditInitialDay
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoResponse
 
 class ApiRelacionamento: Api() {
 
-    private val _result = MutableStateFlow(RelacionamentoResult.None)
-    val result = _result.asStateFlow()
-
-    private fun resultadoNone(){ _result.value = RelacionamentoResult.None }
-    private fun resultadoSucess(){ _result.value = RelacionamentoResult.Sucess }
-    private fun resultadoOffline(){ _result.value = RelacionamentoResult.Offline }
-    private fun resultadoFail(){ _result.value = RelacionamentoResult.Fail }
-
-
-    suspend fun getRelacionamento(idRelacionamento:Int, token:String): RelacionamentoResponse? {
-
-        resultadoNone()
+    suspend fun getRelacionamento(idRelacionamento:Int, token:String): RelationshipApiResult<RelacionamentoResponse> {
 
         try {
 
@@ -51,44 +38,34 @@ class ApiRelacionamento: Api() {
 
                 request.status == HttpStatusCode.OK -> {
 
-                    resultadoSucess()
-
-                    request.body<RelacionamentoResponse>()
+                    RelationshipApiResult.Success(request.body<RelacionamentoResponse>())
 
                 }
 
                 request.status == HttpStatusCode.NotFound -> {
 
-                    resultadoFail()
-
-                    null
+                    RelationshipApiResult.NotFound
 
                 }
 
                 else -> {
 
-                    resultadoFail()
-
-                    null
+                    RelationshipApiResult.Error
 
                 }
             }
 
         } catch (_: Exception){
 
-            resultadoOffline()
-
-            return null
+            return RelationshipApiResult.Offline
 
         }
 
     }
 
-    suspend fun deleteRelacionamento(idRelacionamento: Int, token: String){
+    suspend fun deleteRelacionamento(idRelacionamento: Int, token: String): RelationshipApiResult<Unit> {
 
         try {
-
-            resultadoNone()
 
             client.delete(url + "/relacionamento") {
                 headers {
@@ -103,19 +80,17 @@ class ApiRelacionamento: Api() {
 
             }
 
-            resultadoSucess()
+            return RelationshipApiResult.Success(Unit)
 
         } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
 
-            resultadoOffline()
+            return RelationshipApiResult.Offline
 
         }
 
     }
 
-    suspend fun verifyRelacionamento(idUser: Int, token: String): String {
-
-        resultadoNone()
+    suspend fun verifyRelacionamento(idUser: Int, token: String): RelationshipApiResult<String> {
 
         try{
 
@@ -132,24 +107,18 @@ class ApiRelacionamento: Api() {
 
             }
 
-            resultadoSucess()
-
-            return request.body<String>()
+            return RelationshipApiResult.Success(request.body<String>())
 
 
         } catch (_: Exception){
 
-            resultadoOffline()
-
-            return "null"
+            return RelationshipApiResult.Offline
 
         }
 
     }
 
-    suspend fun editInitialDayRelacionamento(token: String,relacionamentoEditInitialDay: RelacionamentoEditInitialDay){
-
-        resultadoNone()
+    suspend fun editInitialDayRelacionamento(token: String,relacionamentoEditInitialDay: RelacionamentoEditInitialDay): RelationshipApiResult<Unit> {
 
         try{
 
@@ -164,12 +133,11 @@ class ApiRelacionamento: Api() {
 
             }
 
-            resultadoSucess()
-
+            return RelationshipApiResult.Success(Unit)
 
         } catch (_: Exception){
 
-            resultadoOffline()
+            return RelationshipApiResult.Offline
 
         }
 

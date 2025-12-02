@@ -1,34 +1,34 @@
 package mayckgomes.com.dateplan.domain.useCases.relacionamento
 
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
-import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipApiResult.Success
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
 
 class VerifyRelacionamento(
     private val api: ApiRelacionamento
 ) {
 
-    val requestResult = api.result
+    suspend fun verifyRelacionamento(idUser: Int, token: String): RelationshipResult<Int> {
 
-    suspend fun verifyRelacionamento(idUser: Int, token: String): Int? {
+        val request = api.verifyRelacionamento(idUser, token)
 
-        val resultado = api.verifyRelacionamento(idUser,token)
+        return when(request){
 
-        val requestResult = api.result
+            is Success -> {
 
-        if (requestResult.value.isSucess()){
+                if (request.data == "null"){
 
-            if (resultado == "null") {
+                    RelationshipResult.DontHave
 
-                return null
+                } else {
 
-            } else {
+                    RelationshipResult.Have(request.data.toInt())
 
-                return resultado.toInt()
+                }
 
             }
-        } else {
 
-            return null
+            else -> RelationshipResult.Offline
 
         }
 

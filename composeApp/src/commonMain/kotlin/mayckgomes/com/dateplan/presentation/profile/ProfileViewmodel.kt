@@ -6,16 +6,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
-import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserRelacionamento
-import mayckgomes.com.dateplan.utils.DateParse
 
 class ProfileViewmodel(
     private val userClass: UserClass,
@@ -28,19 +25,7 @@ class ProfileViewmodel(
 
     val user = userClass.actualUser
 
-    val isConnected = network.isConected
-
-    val relacionamentoRequestResult = getRelacionamento.requestResult
-
-
-    private val _initialDate = MutableStateFlow<LocalDate?>(null)
-    val initialDate = _initialDate.asStateFlow()
-
-    fun setDate(date: String){
-
-        _initialDate.value = DateParse(date)
-    }
-
+    val isConnected = network.isConected.value
 
     private val _needCopy = MutableStateFlow(false)
     val needCopy = _needCopy.asStateFlow()
@@ -125,44 +110,12 @@ class ProfileViewmodel(
 
             isLoadingTrue()
 
-            try {
-                val verifyRelacionamento =
-                    verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
+            val verifyRelacionamento =
+                verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
 
-                if (relacionamentoRequestResult.value.isSucess()) {
+            when(verifyRelacionamento){
 
-                    if (verifyRelacionamento == null) {
-
-                        userRelacionamentoUseCase.changeRelacionamentoState()
-
-                    } else {
-
-                        userRelacionamentoUseCase.changeRelacionamentoState(verifyRelacionamento)
-
-                        val relacionamento =
-                            getRelacionamento.getRelacionamento()
-
-                        when {
-
-                            relacionamentoRequestResult.value.isSucess() -> {
-
-                                network.setIsConected(true)
-
-                                nomeRelacionamentoUpdate(relacionamento!!.nomeConjuge)
-
-                            }
-
-                            relacionamentoRequestResult.value.isOffline() -> {
-
-                                network.setIsConected(false)
-
-                                val relacionamentoOffline = getRelacionamento.getRelacionamento()
-
-                                nomeRelacionamentoUpdate(relacionamentoOffline!!.nomeConjuge)
-                            }
-                        }
-                    }
-                } else {
+                is RelationshipResult.Offline -> {
 
                     network.setIsConected(false)
 
@@ -172,13 +125,44 @@ class ProfileViewmodel(
 
                 }
 
-            } catch (_: Exception){
+                is RelationshipResult.DontHave -> {
 
-                network.setIsConected(false)
+                    userRelacionamentoUseCase.changeRelacionamentoState()
 
-                val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
+                }
 
-                nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
+                is RelationshipResult.Have -> {
+
+                    network.setIsConected(true)
+
+                    val relacionamento =
+                        getRelacionamento.getRelacionamento()
+
+                    when(relacionamento) {
+
+                        is RelationshipResult.Have-> {
+
+                            nomeRelacionamentoUpdate(relacionamento.data.nomeConjuge)
+
+                        }
+
+                        is RelationshipResult.Offline -> {
+
+                            network.setIsConected(false)
+
+                            val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
+
+                            nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
+                        }
+
+                        is RelationshipResult.DontHave -> {
+
+                            userRelacionamentoUseCase.changeRelacionamentoState()
+
+                        }
+                    }
+
+                }
 
             }
 
@@ -195,22 +179,35 @@ class ProfileViewmodel(
 
             isLoadingTrue()
 
-            if (isConnected.value){
+            if (isConnected){
 
                 if (user.value.idRelacionamento != null) {
 
                     val relacionamento =
                         getRelacionamento.getRelacionamento()
 
-                    if (relacionamentoRequestResult.value.isSucess()) {
+                    when(relacionamento){
 
-                        nomeRelacionamentoUpdate(relacionamento!!.nomeConjuge)
+                        is RelationshipResult.DontHave -> {
 
-                    } else {
+                            userRelacionamentoUseCase.changeRelacionamentoState()
 
-                        val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
+                        }
+                        is RelationshipResult.Have -> {
 
-                        nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
+                            nomeRelacionamentoUpdate(relacionamento.data.nomeConjuge)
+
+                        }
+
+                        is RelationshipResult.Offline -> {
+
+                            network.setIsConected(false)
+
+                            val relacionamentoOffline = getRelacionamento.getRelacionamentoOffline()
+
+                            nomeRelacionamentoUpdate(relacionamentoOffline.nomeConjuge)
+
+                        }
                     }
                 }
 

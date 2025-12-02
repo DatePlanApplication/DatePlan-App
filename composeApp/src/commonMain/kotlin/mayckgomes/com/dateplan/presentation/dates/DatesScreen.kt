@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -30,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -51,7 +53,6 @@ import dateplan.composeapp.generated.resources.date
 import dateplan.composeapp.generated.resources.date_network_error
 import dateplan.composeapp.generated.resources.delete
 import dateplan.composeapp.generated.resources.detalls
-import dateplan.composeapp.generated.resources.done
 import dateplan.composeapp.generated.resources.edit_date
 import dateplan.composeapp.generated.resources.error
 import dateplan.composeapp.generated.resources.error_network_msg
@@ -65,7 +66,6 @@ import dateplan.composeapp.generated.resources.local
 import dateplan.composeapp.generated.resources.not_defined
 import dateplan.composeapp.generated.resources.save
 import dateplan.composeapp.generated.resources.select
-import dateplan.composeapp.generated.resources.select_hour
 import dateplan.composeapp.generated.resources.title
 import dateplan.composeapp.generated.resources.warning_back_main
 import dateplan.composeapp.generated.resources.warning_back_title
@@ -93,6 +93,7 @@ import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeFormat
 import mayckgomes.com.dateplan.utils.TimeParse
+import mayckgomes.com.dateplan.utils.is24HourFormat
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -110,6 +111,7 @@ fun DatesScreen(
     val saveCompromisso: ActualCompromisso = koinInject()
 
     val datePickerState = rememberDatePickerState()
+    val timePickerState = rememberTimePickerState(is24Hour = is24HourFormat())
 
     val actualCompromisso = saveCompromisso.compromisso.value
 
@@ -663,23 +665,39 @@ fun DatesScreen(
                     }
 
                 },
+                colors = DatePickerDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    selectedDayContainerColor = MaterialTheme.colorScheme.primary,
+                    selectedDayContentColor = MaterialTheme.colorScheme.background,
+                    dayContentColor = MaterialTheme.colorScheme.onBackground,
+                    dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
+                )
             ){
-                DatePicker(datePickerState)
+                DatePicker(
+                    state = datePickerState,
+                    colors = DatePickerDefaults.colors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                        selectedDayContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedDayContentColor = MaterialTheme.colorScheme.background,
+                        dayContentColor = MaterialTheme.colorScheme.onBackground,
+                        dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
+                    )
+                )
             }
         }
 
-        StyledTimePicker(
-            show = showTimePicker,
-            title = stringResource(Res.string.select_hour),
-            doneText = stringResource(Res.string.done),
-            onDimiss = {
-                viewmodel.showTimePickerFalse()
-            },
-            onConfirm = {
-                viewmodel.setHora(it)
-                viewmodel.showTimePickerFalse()
-            }
-        )
+        if (showTimePicker){
+            StyledTimePicker(
+                state = timePickerState,
+                onDismiss = {
+                    viewmodel.showTimePickerFalse()
+                },
+                onConfirm = {
+                    viewmodel.setHora(it)
+                    viewmodel.showTimePickerFalse()
+                }
+            )
+        }
 
         if (showDeleteDialog){
 

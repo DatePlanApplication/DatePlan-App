@@ -319,7 +319,7 @@ class DatesViewmodel(
         viewModelScope.launch{
             isLoadingTrue()
 
-            editUseCase.EditCompromisso(
+            editUseCase.editCompromisso(
                 compromissos = CompromissoEditRequest(
                     id = id,
                     token = user.actualUser.value.token!!,

@@ -2,7 +2,7 @@ package mayckgomes.com.dateplan.domain.useCases.relacionamento
 
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
-import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipApiResult
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoEditInitialDay
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
@@ -15,11 +15,9 @@ class EditInitialDayRelacionamento(
     private val network: NetworkScreens
 ) {
 
-    val requestResult = api.result.value
-
     suspend fun editInitialDay(date: LocalDate){
 
-        api.editInitialDayRelacionamento(
+        val request = api.editInitialDayRelacionamento(
             token = userClass.actualUser.value.token!!,
             relacionamentoEditInitialDay = RelacionamentoEditInitialDay(
                 idRelacionamento = userClass.actualUser.value.idRelacionamento!!,
@@ -27,9 +25,9 @@ class EditInitialDayRelacionamento(
             )
         )
 
-        when{
+        when(request){
 
-            requestResult.isSucess() -> {
+            is RelationshipApiResult.Success -> {
 
                 network.setIsConected(true)
 

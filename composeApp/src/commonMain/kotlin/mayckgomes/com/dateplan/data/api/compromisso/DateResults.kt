@@ -1,0 +1,10 @@
+package mayckgomes.com.dateplan.data.api.compromisso
+
+sealed class DateResults<out T> {
+
+    data class Success<T>(val data: T) : DateResults<T>()
+    object Conflit: DateResults<Nothing>()
+    object NotFound: DateResults<Nothing>()
+    object Offline: DateResults<Nothing>()
+
+}

@@ -8,26 +8,48 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.utils.DateParse
-import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipViewmodel(
     private val userClass: UserClass,
     private val relacionamentoRepository: GetRelacionamento,
-    private val editInitialDay: EditInitialDayRelacionamento
+    private val editInitialDay: EditInitialDayRelacionamento,
+    private val networkScreens: NetworkScreens
 ): ViewModel() {
 
     val user = userClass.actualUser
-    val isConnected = MutableStateFlow(true)
 
-    val relacionamento = relacionamentoRepository.getRelacionamentoOffline()
+    val isConnected = networkScreens.isConected
 
-    val nomePar = relacionamento.nomeConjuge
+    val relacionamento = MutableStateFlow(relacionamentoRepository.getRelacionamentoOffline())
+
+    fun updateRelacionamento(){
+
+        setIsLoading(true)
+
+        relacionamento.value = relacionamentoRepository.getRelacionamentoOffline()
+
+        setIsLoading(false)
+    }
+
+    val nomePar = relacionamento.value.nomeConjuge
 
     val titulo = "${user.value.nome}&${nomePar}"
 
-    private val _dayInitial = MutableStateFlow(DateParse(relacionamento.dataInicial))
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading = _isLoading.asStateFlow()
+
+    fun setIsLoading(value: Boolean){
+
+        _isLoading.value = value
+
+    }
+
+
+    private val _dayInitial = MutableStateFlow(DateParse(relacionamento.value.dataInicial))
     val dayInitial = _dayInitial.asStateFlow()
 
     fun setDayInitial(date: LocalDate){
@@ -41,9 +63,6 @@ class RelationshipViewmodel(
         }
 
     }
-
-    private val _daysTogether = MutableStateFlow(LocalDate.now().toEpochDays() - dayInitial.value.toEpochDays())
-    val daysTogether = _daysTogether.asStateFlow()
 
 
     private val _showDatePicker = MutableStateFlow(false)

@@ -59,8 +59,6 @@ fun HomeScreen(
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
     val compromissosList by viewmodel.compromissosList.collectAsStateWithLifecycle()
 
-
-
     AppTheme {
 
         Scaffold(

@@ -6,6 +6,6 @@ class VerifyNetworkUser(
     val api: ApiVerifyNetwork
 ) {
 
-    suspend fun verifyNetwork() = api.verifyNetwork()
+    suspend fun verifyNetwork() = api.verifyNetwork().isSucess
 
 }

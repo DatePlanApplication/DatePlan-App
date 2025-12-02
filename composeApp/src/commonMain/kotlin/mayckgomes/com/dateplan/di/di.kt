@@ -100,7 +100,7 @@ val commonModules = module {
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
-    viewModel { RelationshipViewmodel(get(), get(), get()) }
+    viewModel { RelationshipViewmodel(get(), get(), get(),get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }

@@ -11,31 +11,15 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
 import mayckgomes.com.dateplan.domain.models.date.compromissoDeleteRequest
 
 class ApiCompromissos: Api() {
 
-    private val _resultado = MutableStateFlow(CompromissoResult.None)
-    val resultado = _resultado.asStateFlow()
-
-    private fun resultadoNone(){ _resultado.value = CompromissoResult.None }
-    private fun resultadoFail(){ _resultado.value = CompromissoResult.Fail }
-    private fun resultadoSucess(){ _resultado.value = CompromissoResult.Sucess }
-    private fun resultadoNotFound(){ _resultado.value = CompromissoResult.NotFound }
-    private fun resultadoConflict(){ _resultado.value = CompromissoResult.Conflict }
-    private fun resultadoOffline(){ _resultado.value = CompromissoResult.Offline }
-
-
-    suspend fun getCompromissos(idRelacionamento: Int,token: String): List<CompromissoResponse> {
-
-        resultadoNone()
+    suspend fun getCompromissos(idRelacionamento: Int,token: String): DateApiResults<List<CompromissoResponse>> {
 
         try {
 
@@ -56,50 +40,36 @@ class ApiCompromissos: Api() {
 
                 request.status == HttpStatusCode.OK -> {
 
-                    resultadoSucess()
-
-                    request.body<List<CompromissoResponse>>()
+                    DateApiResults.Success(request.body<List<CompromissoResponse>>())
                 }
 
                 request.status == HttpStatusCode.NotFound -> {
 
-                    resultadoNotFound()
-
-                    emptyList()
+                    DateApiResults.NotFound
 
                 }
 
 
                 else -> {
 
-                    resultadoFail()
+                    DateApiResults.Offline
 
-                    emptyList()
                 }
             }
 
 
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
-
-            resultadoOffline()
-
-            return emptyList()
-
         } catch (_: Exception){
 
-            resultadoFail()
-
-            return emptyList()
+            return DateApiResults.Offline
         }
 
     }
 
 
 
-    suspend fun createCompromisso(compromissos: comprimissosCreateRequest): String? {
+    suspend fun createCompromisso(compromissos: comprimissosCreateRequest): DateApiResults<Unit> {
 
         try {
-            resultadoNone()
 
             val request = client.post(url + "/compromissos") {
                 contentType(ContentType.Application.Json)
@@ -112,49 +82,35 @@ class ApiCompromissos: Api() {
 
                 request.status == HttpStatusCode.Created -> {
 
-                    resultadoSucess()
+                    DateApiResults.Success(Unit)
 
-                    request.body<String>()
                 }
 
                 request.status == HttpStatusCode.NotFound -> {
 
-                    resultadoNotFound()
-
-                    null
-
-                }
-
-                request.status == HttpStatusCode.Conflict -> {
-
-                    resultadoConflict()
-
-                    null
+                    DateApiResults.NotFound
 
                 }
 
                 else -> {
 
-                    resultadoFail()
-
-                    null
+                    DateApiResults.Offline
                 }
             }
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException) {
 
-            resultadoOffline()
 
-            return null
+        } catch (_: Exception) {
+
+            return DateApiResults.Offline
 
         }
     }
 
 
 
-    suspend fun editCompromisso(compromisso: CompromissoEditRequest) {
+    suspend fun editCompromisso(compromisso: CompromissoEditRequest): DateApiResults<Unit> {
 
         try {
-            resultadoNone()
 
             val request = client.patch(url + "/compromissos") {
                 contentType(ContentType.Application.Json)
@@ -163,29 +119,36 @@ class ApiCompromissos: Api() {
             }
 
 
-            when {
+            return when {
 
                 request.status == HttpStatusCode.OK -> {
 
-                    resultadoSucess()
+                    DateApiResults.Success(Unit)
+
 
                 }
 
                 request.status == HttpStatusCode.NotFound -> {
 
-                    resultadoNotFound()
+                    DateApiResults.NotFound
+
+                }
+
+                request.status == HttpStatusCode.Conflict -> {
+
+                    DateApiResults.Conflit
 
                 }
 
                 else -> {
 
-                    resultadoFail()
+                    DateApiResults.Offline
 
                 }
             }
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: Exception){
 
-            resultadoOffline()
+            return DateApiResults.Offline
 
         }
 
@@ -193,9 +156,7 @@ class ApiCompromissos: Api() {
 
 
 
-    suspend fun deleteCompromisso(compromisso: compromissoDeleteRequest) {
-
-        resultadoNone()
+    suspend fun deleteCompromisso(compromisso: compromissoDeleteRequest): DateApiResults<Unit> {
 
         try {
 
@@ -204,34 +165,26 @@ class ApiCompromissos: Api() {
                 setBody(compromisso)
             }
 
-            when{
+            return when{
 
                 request.status == HttpStatusCode.OK -> {
 
-                    resultadoSucess()
+                    DateApiResults.Success(Unit)
 
                 }
 
-                request.status == HttpStatusCode.Unauthorized -> {
+                else -> {
 
-                    resultadoFail()
-
-                }
-
-                request.status == HttpStatusCode.BadRequest -> {
-
-                    resultadoFail()
+                    DateApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: Exception){
 
-            resultadoOffline()
+            return DateApiResults.Offline
 
         }
-
-
     }
 }

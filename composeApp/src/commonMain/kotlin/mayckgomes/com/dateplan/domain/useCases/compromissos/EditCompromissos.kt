@@ -7,12 +7,6 @@ class EditCompromissos(
     private val api: ApiCompromissos
 ) {
 
-    val resultado = api.resultado
-
-    suspend fun EditCompromisso(compromissos: CompromissoEditRequest){
-
-        api.editCompromisso(compromissos)
-
-    }
+    suspend fun editCompromisso(compromissos: CompromissoEditRequest) = api.editCompromisso(compromissos)
 
 }

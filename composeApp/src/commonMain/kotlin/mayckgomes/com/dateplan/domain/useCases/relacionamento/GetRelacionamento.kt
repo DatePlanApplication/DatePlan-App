@@ -6,9 +6,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
-import mayckgomes.com.dateplan.data.api.relacionamento.isFail
-import mayckgomes.com.dateplan.data.api.relacionamento.isOffline
-import mayckgomes.com.dateplan.data.api.relacionamento.isSucess
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipApiResult
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.user.UserClass
 
@@ -18,30 +17,25 @@ class GetRelacionamento(
     private val repository: RelacionamentoDataBase
 ) {
 
-    val requestResult = apiRelacionamento.result
-
     val scope = CoroutineScope(Dispatchers.IO)
 
-    suspend fun getRelacionamento(): Relacionamento? {
+    suspend fun getRelacionamento(): RelationshipResult<Relacionamento> {
 
         val request = apiRelacionamento.getRelacionamento(
             idRelacionamento = userClass.actualUser.value.idRelacionamento!!,
             token = userClass.actualUser.value.token!!
         )
 
-        val requestResult = apiRelacionamento.result
+        return when (request) {
 
-
-        return when{
-
-            requestResult.value.isSucess() -> {
+            is RelationshipApiResult.Success -> {
 
                 val user = userClass.actualUser.value
 
                 val relacionamento = Relacionamento(
-                    dataInicial = request!!.dataInicial,
-                    idConjuge = if (user.publicId == request.idUser1) request.idUser2 else request.idUser1,
-                    nomeConjuge = if (user.nome == request.nomeUser1) request.nomeUser2 else request.nomeUser1
+                    dataInicial = request.data.dataInicial,
+                    idConjuge = if (user.publicId == request.data.idUser1) request.data.idUser2 else request.data.idUser1,
+                    nomeConjuge = if (user.nome == request.data.nomeUser1) request.data.nomeUser2 else request.data.nomeUser1
 
                 )
 
@@ -57,25 +51,20 @@ class GetRelacionamento(
 
                 }
 
-                relacionamento
+                RelationshipResult.Have(relacionamento)
 
             }
 
-            requestResult.value.isFail() -> {
+            is RelationshipApiResult.NotFound -> {
 
-                null
+                 RelationshipResult.DontHave
 
-            }
-
-            requestResult.value.isOffline() -> {
-
-                repository.getAll()
 
             }
 
             else -> {
 
-                null
+                 RelationshipResult.Offline
 
             }
 
@@ -85,11 +74,6 @@ class GetRelacionamento(
 
      fun getRelacionamentoOffline(): Relacionamento {
         return repository.getAll()
-    }
-
-    fun getName(): String {
-
-        return repository.getName()
-    }
+     }
 
 }

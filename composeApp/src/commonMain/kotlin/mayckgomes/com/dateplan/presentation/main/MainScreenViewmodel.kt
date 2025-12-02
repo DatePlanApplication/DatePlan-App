@@ -59,7 +59,7 @@ class MainScreenViewmodel(
 
             setIsTestingNetwork(true)
 
-            networkScreens.setIsConected(verifyNetwork.verifyNetwork())
+            networkScreens.setIsConected(verifyNetwork.verifyNetwork().isSucess)
 
             setIsTestingNetwork(false)
         }
