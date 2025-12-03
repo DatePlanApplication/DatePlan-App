@@ -126,7 +126,7 @@ fun Navgation() {
 
             DatesScreen(
                 isEdit = it.toRoute<EditAddRoute>().isEdit,
-                navController = navController
+                back = { navController.navigateUp() }
             )
 
         }

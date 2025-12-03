@@ -14,11 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDefaults
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -39,12 +35,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.relationship
-import dateplan.composeapp.generated.resources.select
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.icons.Icons
+import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
 import network.chaintech.kmp_date_time_picker.utils.now
@@ -52,7 +47,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.ExperimentalTime
-import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 @Preview(showBackground = true)
@@ -271,56 +265,19 @@ fun RelationshipScreen() {
         }
 
         if (showDatePicker){
-            DatePickerDialog(
-                onDismissRequest = {viewmodel.setShowDatePicker(false)},
-                confirmButton = {
 
-                    Button(
-                        enabled = datePickerState.selectedDateMillis != null,
-                        onClick = {
+            StyledDatePicker(
+                state = datePickerState,
+                onDismiss = { viewmodel.setShowDatePicker(false)},
+                time = StyledDatePickerTime.Past,
+                onConfirm = {
 
-                            val instant =
-                                Instant.fromEpochMilliseconds(datePickerState.selectedDateMillis!!).toLocalDateTime(TimeZone.currentSystemDefault()).date
+                    viewmodel.setDayInitial(it)
 
-                            if (instant <= LocalDate.now()){
-
-                                viewmodel.setDayInitial(instant)
-
-                                viewmodel.setShowDatePicker(false)
-                            }
-
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                    ){
-
-                        Text(
-                            text = stringResource(Res.string.select),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.background
-                        )
-
-                    }
+                    viewmodel.setShowDatePicker(false)
 
                 },
-                colors = DatePickerDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    selectedDayContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedDayContentColor = MaterialTheme.colorScheme.background,
-                    dayContentColor = MaterialTheme.colorScheme.onBackground,
-                    dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
-                )
-            ){
-                DatePicker(
-                    state = datePickerState,
-                    colors = DatePickerDefaults.colors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        selectedDayContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedDayContentColor = MaterialTheme.colorScheme.background,
-                        dayContentColor = MaterialTheme.colorScheme.onBackground,
-                        dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
-                    )
-                )
-            }
+            )
 
         }
     }

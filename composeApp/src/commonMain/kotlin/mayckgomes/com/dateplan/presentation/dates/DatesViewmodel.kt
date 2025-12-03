@@ -8,11 +8,11 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
+import mayckgomes.com.dateplan.data.api.compromisso.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
-import mayckgomes.com.dateplan.domain.models.date.isOffline
-import mayckgomes.com.dateplan.domain.models.date.isSucess
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
@@ -180,6 +180,22 @@ class DatesViewmodel(
     }
 
 
+    private val _resultCreate = MutableStateFlow<CompromissoResult>(CompromissoResult.None)
+    val resultCreate = _resultCreate.asStateFlow()
+
+
+    fun setResultCreate(value: CompromissoResult){
+        _resultCreate.value = value
+    }
+
+
+    private val _resultEdit = MutableStateFlow<CompromissoResult>(CompromissoResult.None)
+    val resultEdit = _resultEdit.asStateFlow()
+
+    fun setResultEdit(value: CompromissoResult){
+        _resultEdit.value = value
+    }
+
 
     private val _showDeleteDialog = MutableStateFlow(false)
     val showDeleteDialog = _showDeleteDialog.asStateFlow()
@@ -257,9 +273,6 @@ class DatesViewmodel(
     }
 
 
-
-    val createRequestResult = createUseCase.resultado
-
     fun createCompromissos(
         onConfirm: () -> Unit
     ){
@@ -268,35 +281,59 @@ class DatesViewmodel(
 
             isLoadingTrue()
 
-            createUseCase.createCompromisso(
-                compromissos = comprimissosCreateRequest(
-                    token = user.actualUser.value.token!!,
-                    data = data.value!!.format(LocalDate.Formats.ISO),
-                    hora = hora.value!!.format(LocalTime.Formats.ISO),
-                    lugar = local.value,
-                    titulo = titulo.value,
-                    descricao = descricao.value,
-                    idAutor = user.actualUser.value.id!!,
-                    idIcone = idIcon.value,
-                    idRelacionamento = user.actualUser.value.idRelacionamento!!
+            // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
+            // o relacionamento, o app ja trata na hora e atualiza o estado.
+            // com isso, deve-se verificar antes, para caso isso aconteça
+            if (user.actualUser.value.idRelacionamento == null){
+
+                setResultCreate(CompromissoResult.NotFound)
+
+            } else {
+
+                val result = createUseCase.createCompromisso(
+                    compromissos = comprimissosCreateRequest(
+                        token = user.actualUser.value.token!!,
+                        data = data.value!!.format(LocalDate.Formats.ISO),
+                        hora = hora.value!!.format(LocalTime.Formats.ISO),
+                        lugar = local.value,
+                        titulo = titulo.value,
+                        descricao = descricao.value,
+                        idAutor = user.actualUser.value.id!!,
+                        idIcone = idIcon.value,
+                        idRelacionamento = user.actualUser.value.idRelacionamento!!
+                    )
                 )
-            )
 
-            when{
+                when(result){
 
-                createRequestResult.value.isSucess() -> {
+                    is DateResults.Success -> {
 
-                    onConfirm()
+                        onConfirm()
 
-                    syncUseCase.updateHome()
+                        setResultCreate(CompromissoResult.Sucess)
 
-                }
+                        syncUseCase.updateHome()
 
-                createRequestResult.value.isOffline() -> {
+                    }
 
-                    networkUseCase.setIsConected(false)
+                    is DateResults.NotFound -> {
 
-                    showOfflineDialogTrue()
+                        setResultCreate(CompromissoResult.NotFound)
+
+                        setCreateConflitDialog(true)
+
+                    }
+
+
+                    else -> {
+
+                        networkUseCase.setIsConected(false)
+
+                        setResultCreate(CompromissoResult.Offline)
+
+                        showOfflineDialogTrue()
+
+                    }
 
                 }
 
@@ -308,8 +345,6 @@ class DatesViewmodel(
 
 
     }
-
-    val editRequestResult = editUseCase.resultado
 
     fun editCompromissos(
         id: Int,
@@ -317,38 +352,72 @@ class DatesViewmodel(
     ){
 
         viewModelScope.launch{
+
             isLoadingTrue()
 
-            editUseCase.editCompromisso(
-                compromissos = CompromissoEditRequest(
-                    id = id,
-                    token = user.actualUser.value.token!!,
-                    data = data.value!!.format(LocalDate.Formats.ISO),
-                    hora = hora.value!!.format(LocalTime.Formats.ISO),
-                    lugar = local.value,
-                    titulo = titulo.value,
-                    descricao = descricao.value,
-                    idAutor = user.actualUser.value.id!!,
-                    idIcone = idIcon.value,
-                    idRelacionamento = user.actualUser.value.idRelacionamento!!
+            // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
+            // o relacionamento, o app ja trata na hora e atualiza o estado.
+            // com isso, deve-se verificar antes, para caso isso aconteça
+            if (user.actualUser.value.idRelacionamento == null){
+
+                setResultEdit(CompromissoResult.NotFound)
+
+            } else {
+
+                val result = editUseCase.editCompromisso(
+                    compromissos = CompromissoEditRequest(
+                        id = id,
+                        token = user.actualUser.value.token!!,
+                        data = data.value!!.format(LocalDate.Formats.ISO),
+                        hora = hora.value!!.format(LocalTime.Formats.ISO),
+                        lugar = local.value,
+                        titulo = titulo.value,
+                        descricao = descricao.value,
+                        idAutor = user.actualUser.value.id!!,
+                        idIcone = idIcon.value,
+                        idRelacionamento = user.actualUser.value.idRelacionamento!!
+                    )
                 )
-            )
 
-            when{
+                when(result){
 
-                editRequestResult.value.isSucess() -> {
+                    is DateResults.Success -> {
 
-                    onConfirm()
+                        onConfirm()
 
-                    syncUseCase.updateHome()
+                        networkUseCase.setIsConected(true)
 
-                }
+                        setResultEdit(CompromissoResult.Sucess)
 
-                editRequestResult.value.isOffline() -> {
+                        syncUseCase.updateHome()
 
-                    networkUseCase.setIsConected(false)
+                    }
 
-                    showOfflineDialogTrue()
+                    is DateResults.Conflit -> {
+
+                        networkUseCase.setIsConected(true)
+
+                        setResultEdit(CompromissoResult.Conflict)
+
+                    }
+
+                    is DateResults.NotFound -> {
+
+                        networkUseCase.setIsConected(true)
+
+                        setResultEdit(CompromissoResult.NotFound)
+
+                    }
+
+                    else -> {
+
+                        networkUseCase.setIsConected(false)
+
+                        setResultEdit(CompromissoResult.Offline)
+
+                        showOfflineDialogTrue()
+
+                    }
 
                 }
 
@@ -358,8 +427,6 @@ class DatesViewmodel(
         }
 
     }
-
-    val deleteRequestResult = deleteCompromissoUseCase.result
 
     fun deleteCompromisso(
         idCompromisso: Int,
@@ -370,11 +437,11 @@ class DatesViewmodel(
 
             isLoadingTrue()
 
-            deleteCompromissoUseCase.deleteCompromisso(idCompromisso, titulo.value)
+            val request = deleteCompromissoUseCase.deleteCompromisso(idCompromisso, titulo.value)
 
-            when{
+            when(request){
 
-                deleteRequestResult.value.isSucess() -> {
+                is DateResults.Success -> {
 
                     onConfirm()
 
@@ -382,7 +449,7 @@ class DatesViewmodel(
 
                 }
 
-                deleteRequestResult.value.isOffline() -> {
+                else -> {
 
                     showOfflineDialogTrue()
 

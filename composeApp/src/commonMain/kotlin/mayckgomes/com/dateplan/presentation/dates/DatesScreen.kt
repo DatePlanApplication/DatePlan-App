@@ -16,9 +16,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDefaults
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,7 +40,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.back
 import dateplan.composeapp.generated.resources.cancel
@@ -54,7 +50,6 @@ import dateplan.composeapp.generated.resources.date_network_error
 import dateplan.composeapp.generated.resources.delete
 import dateplan.composeapp.generated.resources.detalls
 import dateplan.composeapp.generated.resources.edit_date
-import dateplan.composeapp.generated.resources.error
 import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.hour
 import dateplan.composeapp.generated.resources.icon
@@ -73,8 +68,6 @@ import dateplan.composeapp.generated.resources.warning_date_conflict
 import dateplan.composeapp.generated.resources.warning_date_no_exists
 import dateplan.composeapp.generated.resources.warning_delete
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.Dialog
@@ -82,6 +75,8 @@ import mayckgomes.com.dateplan.components.dialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
@@ -98,12 +93,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.ExperimentalTime
-import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
 @Composable
 fun DatesScreen(
-    navController: NavController,
+    back: () -> Unit,
     isEdit: Boolean
 ) {
 
@@ -133,8 +127,8 @@ fun DatesScreen(
     val showEditConflitDialog by viewmodel.showEditConflitDialog.collectAsStateWithLifecycle()
     val showBackDialog by viewmodel.showBackDialog.collectAsStateWithLifecycle()
 
-    val resultadoCreate by viewmodel.createRequestResult.collectAsStateWithLifecycle()
-    val resultadoEdit by viewmodel.editRequestResult.collectAsStateWithLifecycle()
+    val resultadoCreate by viewmodel.resultCreate.collectAsStateWithLifecycle()
+    val resultadoEdit by viewmodel.resultEdit.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
@@ -245,7 +239,7 @@ fun DatesScreen(
                                                 viewmodel.editCompromissos(
                                                     actualCompromisso!!.id
                                                 ) {
-                                                    navController.navigateUp()
+                                                    back()
                                                 }
 
                                             }
@@ -253,7 +247,7 @@ fun DatesScreen(
 
                                         } else {
 
-                                            navController.navigateUp()
+                                            back()
 
                                         }
 
@@ -309,7 +303,7 @@ fun DatesScreen(
                                 } else {
 
                                     viewmodel.createCompromissos {
-                                        navController.navigateUp()
+                                        back()
                                     }
 
                                 }
@@ -633,57 +627,20 @@ fun DatesScreen(
         }
 
         if (showDatePicker){
-            DatePickerDialog(
-                onDismissRequest = {viewmodel.showDatePickerFalse()},
-                confirmButton = {
 
-                    Button(
-                        enabled = datePickerState.selectedDateMillis != null,
-                        onClick = {
+            StyledDatePicker(
+                state = datePickerState,
+                time = StyledDatePickerTime.Future,
+                onDismiss = { viewmodel.showTimePickerFalse() },
+                onConfirm = {
 
-                            if (datePickerState.selectedDateMillis != null){
+                    viewmodel.setData(it)
 
-                                val instant =
-                                    Instant.fromEpochMilliseconds(datePickerState.selectedDateMillis!!)
+                    viewmodel.showDatePickerFalse()
 
-                                viewmodel.setData(instant.toLocalDateTime(TimeZone.currentSystemDefault()).date)
+                }
+            )
 
-
-                                viewmodel.showDatePickerFalse()
-                            }
-
-                        },
-                        shape = RoundedCornerShape(12.dp)
-                    ){
-
-                        Text(
-                            text = stringResource(Res.string.select),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.background
-                        )
-
-                    }
-
-                },
-                colors = DatePickerDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    selectedDayContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedDayContentColor = MaterialTheme.colorScheme.background,
-                    dayContentColor = MaterialTheme.colorScheme.onBackground,
-                    dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
-                )
-            ){
-                DatePicker(
-                    state = datePickerState,
-                    colors = DatePickerDefaults.colors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        selectedDayContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedDayContentColor = MaterialTheme.colorScheme.background,
-                        dayContentColor = MaterialTheme.colorScheme.onBackground,
-                        dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
-                    )
-                )
-            }
         }
 
         if (showTimePicker){
@@ -713,7 +670,7 @@ fun DatesScreen(
                     viewmodel.deleteCompromisso(
                         idCompromisso = actualCompromisso!!.id
                     ){
-                        navController.navigateUp()
+                        back()
                     }
 
                 }
@@ -738,7 +695,7 @@ fun DatesScreen(
 
                     viewmodel.showOfflineDialogFalse()
 
-                    navController.navigateUp()
+                    back()
 
                 }
             )
@@ -761,7 +718,7 @@ fun DatesScreen(
                     viewmodel.setCreateConflitDialog(false)
 
                     viewmodel.createCompromissos{
-                        navController.navigateUp()
+                        back()
                     }
 
                 }
@@ -787,7 +744,7 @@ fun DatesScreen(
                     viewmodel.editCompromissos(
                         actualCompromisso!!.id
                     ) {
-                        navController.navigateUp()
+                        back()
                     }
 
                 }
@@ -806,7 +763,7 @@ fun DatesScreen(
                 onDimissRequest = {viewmodel.setBackDialog(false)},
                 onConfirmRequest = {
 
-                    navController.navigateUp()
+                    back()
                     viewmodel.setBackDialog(false)
 
                 }
@@ -822,39 +779,25 @@ fun DatesScreen(
             resultadoCreate == CompromissoResult.NotFound -> {
 
                 SimpleDialog(
-                    textMain = stringResource(Res.string.warning_date_no_exists),
+                    textMain = stringResource(Res.string.warning_relationship_no_exists),
                     onConfirmRequest = {
 
                         viewmodel.changeUserRelacionamento()
 
-                        navController.navigateUp()
+                        back()
 
                     }
                 )
 
             }
 
-            resultadoCreate == CompromissoResult.Conflict -> {
+            resultadoCreate == CompromissoResult.Offline  -> {
 
                 SimpleDialog(
-                    textMain = stringResource(Res.string.warning_relationship_no_exists),
+                    textMain = stringResource(Res.string.date_network_error),
                     onConfirmRequest = {
 
-
-                        navController.navigateUp()
-
-                    }
-                )
-
-            }
-
-            resultadoCreate == CompromissoResult.Fail  -> {
-
-                SimpleDialog(
-                    textMain = stringResource(Res.string.error),
-                    onConfirmRequest = {
-
-                        navController.navigateUp()
+                        back()
 
                     }
                 )
@@ -869,40 +812,40 @@ fun DatesScreen(
             resultadoEdit == CompromissoResult.Conflict -> {
 
                 SimpleDialog(
-                    textMain = stringResource(Res.string.warning_relationship_no_exists),
-                    onConfirmRequest = {
-
-                        viewmodel.changeUserRelacionamento()
-
-                        navController.navigateUp()
-
-                    }
-                )
-
-            }
-
-            resultadoEdit ==CompromissoResult.NotFound -> {
-
-                SimpleDialog(
                     textMain = stringResource(Res.string.warning_date_no_exists),
                     onConfirmRequest = {
 
                         viewmodel.changeUserRelacionamento()
 
-                        navController.navigateUp()
+                        back()
 
                     }
                 )
 
             }
 
-            resultadoEdit == CompromissoResult.Fail -> {
+            resultadoEdit == CompromissoResult.NotFound -> {
 
                 SimpleDialog(
-                    textMain = stringResource(Res.string.error),
+                    textMain = stringResource(Res.string.warning_relationship_no_exists),
                     onConfirmRequest = {
 
-                        navController.navigateUp()
+                        viewmodel.changeUserRelacionamento()
+
+                        back()
+
+                    }
+                )
+
+            }
+
+            resultadoEdit == CompromissoResult.Offline -> {
+
+                SimpleDialog(
+                    textMain = stringResource(Res.string.date_network_error),
+                    onConfirmRequest = {
+
+                        back()
 
                     }
                 )

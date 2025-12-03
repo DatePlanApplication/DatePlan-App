@@ -135,7 +135,7 @@ val commonModules = module {
     single { VerifyCompromisso(get()) }
 
     single { DeleteRelacionamento(get(), get(), get()) }
-    single { VerifyRelacionamento(get()) }
+    single { VerifyRelacionamento(get(), get()) }
     single { GetRelacionamento(get(),get(), get()) }
     single { EditInitialDayRelacionamento(get(), get(), get(),get()) }
 

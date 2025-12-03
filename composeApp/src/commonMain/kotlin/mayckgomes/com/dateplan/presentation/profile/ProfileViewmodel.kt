@@ -25,7 +25,7 @@ class ProfileViewmodel(
 
     val user = userClass.actualUser
 
-    val isConnected = network.isConected.value
+    val isConnected = network.isConected
 
     private val _needCopy = MutableStateFlow(false)
     val needCopy = _needCopy.asStateFlow()
@@ -179,7 +179,7 @@ class ProfileViewmodel(
 
             isLoadingTrue()
 
-            if (isConnected){
+            if (isConnected.value){
 
                 if (user.value.idRelacionamento != null) {
 
