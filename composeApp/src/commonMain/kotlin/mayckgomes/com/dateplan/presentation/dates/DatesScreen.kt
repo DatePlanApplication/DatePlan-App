@@ -631,7 +631,7 @@ fun DatesScreen(
             StyledDatePicker(
                 state = datePickerState,
                 time = StyledDatePickerTime.Future,
-                onDismiss = { viewmodel.showTimePickerFalse() },
+                onDismiss = { viewmodel.showDatePickerFalse() },
                 onConfirm = {
 
                     viewmodel.setData(it)

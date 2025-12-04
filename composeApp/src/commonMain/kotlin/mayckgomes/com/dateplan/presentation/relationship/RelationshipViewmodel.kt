@@ -2,19 +2,25 @@ package mayckgomes.com.dateplan.presentation.relationship
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.UserRelacionamento
 import mayckgomes.com.dateplan.utils.DateParse
 
 class RelationshipViewmodel(
     private val userClass: UserClass,
+    private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoRepository: GetRelacionamento,
+    private val userRelacionamento: UserRelacionamento,
     private val editInitialDay: EditInitialDayRelacionamento,
     private val networkScreens: NetworkScreens
 ): ViewModel() {
@@ -25,21 +31,157 @@ class RelationshipViewmodel(
 
     val relacionamento = MutableStateFlow(relacionamentoRepository.getRelacionamentoOffline())
 
-    fun updateRelacionamento(){
+    fun updatePartnerName(){
 
-        setIsLoading(true)
+        viewModelScope.launch {
 
-        relacionamento.value = relacionamentoRepository.getRelacionamentoOffline()
+            loadingIndicatorTrue()
 
-        setIsLoading(false)
+            setIsLoading(true)
+
+            val verifyRelacionamento =
+                verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
+
+            when(verifyRelacionamento){
+
+                is RelationshipResult.Offline -> {
+
+                    networkScreens.setIsConected(false)
+
+                    val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+
+                    setNomePar(relacionamentoOffline.nomeConjuge)
+
+                }
+
+                is RelationshipResult.DontHave -> {
+
+                    userRelacionamento.changeRelacionamentoState()
+
+                }
+
+                is RelationshipResult.Have -> {
+
+                    networkScreens.setIsConected(true)
+
+                    val relacionamento =
+                        relacionamentoRepository.getRelacionamento()
+
+                    when(relacionamento) {
+
+                        is RelationshipResult.Have -> {
+
+                            setNomePar(relacionamento.data.nomeConjuge)
+
+                        }
+
+                        is RelationshipResult.Offline -> {
+
+                            networkScreens.setIsConected(false)
+
+                            val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+
+                            setNomePar(relacionamentoOffline.nomeConjuge)
+                        }
+
+                        is RelationshipResult.DontHave -> {
+
+                            userRelacionamento.changeRelacionamentoState()
+
+                        }
+                    }
+
+                }
+
+            }
+
+            setIsLoading(false)
+        }
+
     }
 
-    val nomePar = relacionamento.value.nomeConjuge
+    fun getPartnerName(){
 
-    val titulo = "${user.value.nome}&${nomePar}"
+        viewModelScope.launch {
+
+            loadingIndicatorTrue()
+
+            setIsLoading(true)
+
+            if (isConnected.value){
+
+                if (user.value.idRelacionamento != null) {
+
+                    val relacionamento =
+                        relacionamentoRepository.getRelacionamento()
+
+                    when(relacionamento){
+
+                        is RelationshipResult.DontHave -> {
+
+                            userRelacionamento.changeRelacionamentoState()
+
+                        }
+                        is RelationshipResult.Have -> {
+
+                            setNomePar(relacionamento.data.nomeConjuge)
+
+                        }
+
+                        is RelationshipResult.Offline -> {
+
+                            networkScreens.setIsConected(false)
+
+                            val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+
+                            setNomePar(relacionamentoOffline.nomeConjuge)
+
+                        }
+                    }
+                }
 
 
-    private val _isLoading = MutableStateFlow(false)
+            } else {
+
+                if (user.value.idRelacionamento != null){
+
+                    val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+
+                    setNomePar(relacionamentoOffline.nomeConjuge)
+
+                }
+
+            }
+
+            setIsLoading(false)
+
+        }
+
+    }
+
+    private val _loadingIndicator = MutableStateFlow(false)
+    val loadingIndicator = _loadingIndicator.asStateFlow()
+
+    suspend fun loadingIndicatorTrue(){
+        _loadingIndicator.value = true
+
+        delay(100)
+
+        _loadingIndicator.value = false
+
+    }
+
+
+    private val _partnerName = MutableStateFlow("")
+    val partnerName = _partnerName.asStateFlow()
+
+    fun setNomePar(text: String){
+
+        _partnerName.value = text
+
+    }
+
+    private val _isLoading = MutableStateFlow(true)
     val isLoading = _isLoading.asStateFlow()
 
     fun setIsLoading(value: Boolean){
@@ -73,5 +215,11 @@ class RelationshipViewmodel(
         _showDatePicker.value = value
 
     }
+
+//    init {
+//
+//        getPartnerName()
+//
+//    }
 
 }

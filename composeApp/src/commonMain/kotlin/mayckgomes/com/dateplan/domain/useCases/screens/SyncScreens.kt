@@ -1,18 +1,18 @@
 package mayckgomes.com.dateplan.domain.useCases.screens
 
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
-import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
+import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
 
 class SyncScreens(
     private val homeViewmodel: HomeViewmodel,
-    private val profileViewmodel: ProfileViewmodel
+    private val relationshipViewmodel: RelationshipViewmodel
 ) {
 
 
     fun loadScreens(){
 
         homeViewmodel.getCompromissos()
-        profileViewmodel.getRelacionamentoName()
+        relationshipViewmodel.getPartnerName()
 
     }
 
@@ -25,7 +25,7 @@ class SyncScreens(
 
     fun updateProfile(){
 
-        profileViewmodel.updateRelacionamentoName()
+        relationshipViewmodel.updatePartnerName()
 
     }
 

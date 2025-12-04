@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -17,6 +18,7 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.TimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -38,21 +40,25 @@ fun StyledTimePicker(
 
     AppTheme {
 
-        Dialog(onDismissRequest = onDismiss) {
+        Dialog(
+            onDismissRequest = onDismiss
+        ) {
 
             Surface(
-                color = MaterialTheme.colorScheme.background,
+                color = MaterialTheme.colorScheme.surface,
                 shape = RoundedCornerShape(16.dp),
                 tonalElevation = 0.dp
             ) {
                 Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.padding(20.dp)
                 ) {
 
                     Text(
                         text = stringResource(Res.string.select_hour),
                         color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.titleMedium
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.align(Alignment.Start)
                     )
 
                     Spacer(Modifier.height(12.dp))
@@ -60,8 +66,8 @@ fun StyledTimePicker(
                     TimePicker(
                         state = state,
                         colors = TimePickerDefaults.colors(
-                            containerColor = MaterialTheme.colorScheme.background,
-                            clockDialColor = MaterialTheme.colorScheme.surface,
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            clockDialColor = MaterialTheme.colorScheme.background,
                             selectorColor = MaterialTheme.colorScheme.primary,
                             clockDialSelectedContentColor = MaterialTheme.colorScheme.background,
                             clockDialUnselectedContentColor = MaterialTheme.colorScheme.onBackground,
@@ -77,7 +83,7 @@ fun StyledTimePicker(
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
+                        horizontalArrangement = Arrangement.End,
                     ) {
                         Button(
                             onClick = onDismiss,
@@ -85,6 +91,8 @@ fun StyledTimePicker(
                         ) {
                             Text(stringResource(Res.string.cancel), color = MaterialTheme.colorScheme.background)
                         }
+
+                        Spacer(Modifier.width(5.dp))
 
                         Button(
                             onClick = { onConfirm(LocalTime(state.hour, state.minute)) },

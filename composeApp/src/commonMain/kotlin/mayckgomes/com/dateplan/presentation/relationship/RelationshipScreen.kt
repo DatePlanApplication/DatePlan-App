@@ -7,14 +7,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,6 +38,7 @@ import dateplan.composeapp.generated.resources.relationship
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.icons.Icons
+import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -60,9 +61,11 @@ fun RelationshipScreen() {
     val user by viewmodel.user.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
 
     val dayOne by viewmodel.dayInitial.collectAsStateWithLifecycle()
+    val nomePar by viewmodel.partnerName.collectAsStateWithLifecycle()
 
     var daysTogether by rememberSaveable{
         mutableStateOf(LocalDate.now().toEpochDays() - dayOne.toEpochDays())
@@ -76,187 +79,224 @@ fun RelationshipScreen() {
 
     AppTheme {
 
-        if (user.idRelacionamento != null){
+        PullToRefreshBox(
+            isRefreshing = loadingIndicator,
+            onRefresh = { viewmodel.updatePartnerName() }
+        ) {
 
-            PullToRefreshBox(
-                isRefreshing = isLoading,
-                onRefresh = { viewmodel.updateRelacionamento() }
-            ) {
+            if (user.idRelacionamento == null){
 
-                if (isLoading){
-
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ){
-                        CircularProgressIndicator()
-                    }
-
-                } else {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ){
 
                     Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 24.dp)
-                            .padding(top = if (user.plano == "gratis") 0.dp else 40.dp)
-                    ) {
-
-                        if (user.plano == "gratis" && isConnected) {
-                            AdsBanner(
-                                idAndroid = "ca-app-pub-3940256099942544/6300978111",
-                                idIos = null
-                            )
-                            Spacer(Modifier.height(10.dp))
-                        }
+                        Modifier.fillMaxWidth()
+                    ){
 
                         Text(
-                            text = stringResource(Res.string.relationship),
-                            style = MaterialTheme.typography.titleLarge
+                            text = stringResource(Res.string.home_no_relationship_msg1),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center
                         )
-
-                        Spacer(Modifier.size(20.dp))
-
-                        // box com foto e titulo
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .fillMaxHeight(0.3f),
-                            shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
-                            color = MaterialTheme.colorScheme.background
-                        ) {
-
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize(1f)
-                                    .padding(12.dp),
-                                contentAlignment = Alignment.BottomStart,
-                            ) {
-
-                                Text(viewmodel.titulo)
-
-                            }
-
-                        }
-
-                        // row de dias juntos e data inicial
-
-                        Spacer(Modifier.size(20.dp))
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .fillMaxHeight(0.3f),
-                            horizontalArrangement = Arrangement.spacedBy(1.dp)
-                        ) {
-
-                            Surface(
-                                modifier = Modifier
-                                    .weight(1f),
-                                shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-                                color = MaterialTheme.colorScheme.background
-                            ) {
-
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxSize(1f)
-                                        .padding(12.dp),
-                                    verticalArrangement = Arrangement.SpaceBetween
-                                ) {
-
-                                    Text(
-                                        text = "Dias Juntos",
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-
-                                    Text(
-                                        text = daysTogether.toString()
-                                    )
-
-                                }
-
-                            }
-
-
-                            Spacer(Modifier.size(20.dp))
-
-
-                            Surface(
-                                modifier = Modifier
-                                    .weight(1f),
-                                shape = RoundedCornerShape(12.dp),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-                                color = MaterialTheme.colorScheme.background
-                            ) {
-
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxSize(1f)
-                                        .padding(12.dp)
-                                        .clickable {
-
-                                            if (isConnected) {
-                                                viewmodel.setShowDatePicker(true)
-                                            }
-
-                                        },
-                                    verticalArrangement = Arrangement.SpaceBetween
-                                ) {
-
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(1f),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween
-                                    ) {
-                                        Text(
-                                            text = "Dia inicial",
-                                            style = MaterialTheme.typography.bodyMedium
-                                        )
-
-                                        if (isConnected) {
-                                            Icon(
-                                                imageVector = Icons.Edit,
-                                                contentDescription = "edit date",
-                                                tint = MaterialTheme.colorScheme.onSurface
-                                            )
-                                        }
-                                    }
-
-                                    Text(
-                                        text = DateFormat(dayOne)
-                                    )
-
-                                }
-
-                            }
-
-                        }
-
 
                     }
 
                 }
 
-            }
-
-        } else {
-
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ){
+            } else {
 
                 Column(
-                    Modifier.fillMaxWidth()
-                ){
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp)
+                        .padding(top = if (user.plano == "gratis") 0.dp else 40.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+
+                    if (user.plano == "gratis" && isConnected) {
+                        AdsBanner(
+                            idAndroid = "ca-app-pub-3940256099942544/6300978111",
+                            idIos = null
+                        )
+                        Spacer(Modifier.height(10.dp))
+                    }
 
                     Text(
-                        text = stringResource(Res.string.home_no_relationship_msg1),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
+                        text = stringResource(Res.string.relationship),
+                        style = MaterialTheme.typography.titleLarge
                     )
+
+                    Spacer(Modifier.size(20.dp))
+
+                    // box com foto e titulo
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(225.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize(1f)
+                                .padding(12.dp)
+                        ) {
+
+                            if (isLoading){
+
+                                Text(
+                                    text = "                              ",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier
+                                        .align(Alignment.BottomStart)
+                                        .shimmerEffect()
+                                )
+
+                            } else {
+
+                                Text(
+                                    text = "${user.nome}&${nomePar}",
+                                    modifier = Modifier.align(Alignment.BottomStart)
+                                )
+
+                                Icon(
+                                    imageVector = Icons.Edit,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    contentDescription = "edit",
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .clickable {
+
+                                        }
+
+                                )
+
+                            }
+
+                        }
+                    }
+
+                    Spacer(Modifier.size(20.dp))
+
+                    // row de dias juntos e data inicial
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(125.dp),
+                        horizontalArrangement = Arrangement.spacedBy(1.dp)
+                    ) {
+
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                            color = MaterialTheme.colorScheme.background
+                        ) {
+
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize(1f)
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.SpaceBetween
+                            ) {
+
+                                Text(
+                                    text = "Dias Juntos",
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+
+                                if (isLoading){
+
+                                    Text(
+                                        text = "                              ",
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        modifier = Modifier.shimmerEffect()
+                                    )
+
+                                } else {
+
+                                    Text(
+                                        text = daysTogether.toString(),
+                                        style = MaterialTheme.typography.bodyLarge
+                                    )
+                                }
+                            }
+
+                        }
+
+
+                        Spacer(Modifier.size(20.dp))
+
+
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                            color = MaterialTheme.colorScheme.background
+                        ) {
+
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize(1f)
+                                    .padding(12.dp)
+                                    .clickable {
+
+                                        if (isConnected) {
+                                            viewmodel.setShowDatePicker(true)
+                                        }
+
+                                    },
+                                verticalArrangement = Arrangement.SpaceBetween
+                            ) {
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(1f),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = "Dia inicial",
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+
+                                    if (isConnected) {
+                                        Icon(
+                                            imageVector = Icons.Edit,
+                                            contentDescription = "edit date",
+                                            tint = MaterialTheme.colorScheme.onSurface
+                                        )
+                                    }
+                                }
+
+                                if (isLoading){
+
+                                    Text(
+                                        text = "                              ",
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        modifier = Modifier.shimmerEffect()
+                                    )
+
+                                } else {
+
+                                    Text(
+                                        text = DateFormat(dayOne),
+                                        style = MaterialTheme.typography.bodyLarge
+                                    )
+
+                                }
+                            }
+
+                        }
+
+                    }
 
                 }
 
@@ -278,7 +318,6 @@ fun RelationshipScreen() {
 
                 },
             )
-
         }
     }
 }

@@ -78,13 +78,14 @@ val commonModules = module {
         get()
         )
     }
-    single { ProfileViewmodel(
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get())
+    single {
+        RelationshipViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get())
     }
     viewModel { DatesViewmodel(
         get(),
@@ -96,11 +97,11 @@ val commonModules = module {
         get(),
         get()
     ) }
+    viewModel { ProfileViewmodel(get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ConfigViewmodel(get(), get(), get()) }
-    viewModel { RelationshipViewmodel(get(), get(), get(),get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }

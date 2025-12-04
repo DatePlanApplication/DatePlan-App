@@ -92,7 +92,7 @@ fun StyledDatePicker(
 
             },
             colors = DatePickerDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = MaterialTheme.colorScheme.surface,
                 selectedDayContainerColor = MaterialTheme.colorScheme.primary,
                 selectedDayContentColor = MaterialTheme.colorScheme.background,
                 dayContentColor = MaterialTheme.colorScheme.onBackground,
@@ -102,7 +102,7 @@ fun StyledDatePicker(
             DatePicker(
                 state = state,
                 colors = DatePickerDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.background,
+                    containerColor = MaterialTheme.colorScheme.surface,
                     selectedDayContainerColor = MaterialTheme.colorScheme.primary,
                     selectedDayContentColor = MaterialTheme.colorScheme.background,
                     dayContentColor = MaterialTheme.colorScheme.onBackground,
