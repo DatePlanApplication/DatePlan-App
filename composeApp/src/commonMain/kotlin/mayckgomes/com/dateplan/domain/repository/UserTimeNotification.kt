@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.jetbrains.compose.resources.getString
 
-
 class UserTimeNotification (){
 
     val repository = Settings()
@@ -20,6 +19,11 @@ class UserTimeNotification (){
     private val _timeNotificationOptionFlow = MutableStateFlow(timeNotificationOption)
     val timeNotificationOptionFlow = _timeNotificationOptionFlow.asStateFlow()
 
+    /*
+    * - opção 0 = 2 horas
+    * - opção 1 = 1 hora
+    * - opção 2 = 30 minutos
+    */
 
      fun setTimeNotification(option: Int) {
 

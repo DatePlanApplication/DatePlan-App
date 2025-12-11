@@ -1,10 +1,8 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
+import mayckgomes.com.dateplan.data.api.user.UserApiResults
+import mayckgomes.com.dateplan.data.api.user.UserResults
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserInfo
 
@@ -14,23 +12,32 @@ class NameUpdateUser(
     private val user: UserClass
 ) {
 
-    fun updateName(newName: String){
+    suspend fun updateName(newName: String): UserResults<Unit> {
 
-        CoroutineScope(Dispatchers.IO).launch{
+        val request = api.updateName(
+            id = user.actualUser.value.id!!,
+            newName = newName,
+            token = user.actualUser.value.token!!
+        )
 
-            api.updateName(
-                id = user.actualUser.value.id!!,
-                newName = newName,
-                token = user.actualUser.value.token!!
-            )
 
-            updateNameUser.changeName(newName)
+        return when(request){
+
+            is UserApiResults.Success -> {
+
+                updateNameUser.changeName(newName)
+
+                UserResults.Success(Unit)
+
+            }
+
+            else -> {
+
+                UserResults.Offline
+
+            }
 
         }
-
-
-
-
     }
 
 }

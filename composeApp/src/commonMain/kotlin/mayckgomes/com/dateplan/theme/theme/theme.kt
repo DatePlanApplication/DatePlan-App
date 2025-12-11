@@ -6,10 +6,18 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import mayckgomes.com.dateplan.domain.repository.ThemeRepository
+import mayckgomes.com.dateplan.presentation.settings.theme.ThemeType
 import mayckgomes.com.dateplan.theme.typography.typography
+import org.koin.compose.koinInject
 
 @Composable
 fun AppTheme(content: @Composable () -> Unit){
+
+    val themeRepository: ThemeRepository = koinInject()
+
+    val actualTheme = themeRepository.getActualTheme().collectAsStateWithLifecycle()
 
     val lightColors = lightColorScheme(
         background = Color(0xFFF0F0F0),
@@ -27,9 +35,13 @@ fun AppTheme(content: @Composable () -> Unit){
         onSurface = Color(0xFF848484)
     )
 
-
     MaterialTheme(
-        colorScheme = if (isSystemInDarkTheme()) darkColors else lightColors,
+        colorScheme = when(actualTheme.value){
+
+            ThemeType.Light -> lightColors
+            ThemeType.Dark -> darkColors
+            ThemeType.System -> if(isSystemInDarkTheme()) darkColors else lightColors
+        },
         typography = typography,
         content = content
     )

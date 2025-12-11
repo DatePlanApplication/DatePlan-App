@@ -52,8 +52,10 @@
     <!-- inputtext labels -->
 
     <string name="inputtext-name">Entrez votre nom...</string>
+    <string name="inputtext-new-name">Entrez votre nouveau nom...</string>
     <string name="inputtext-email">Entrez votre e-mail...</string>
     <string name="inputtext-password">Entrez votre mot de passe...</string>
+    <string name="inputtext-new-password">Entrez votre nouveau mot de passe...</string>
     <string name="inputtext-local">Entrez un lieu...</string>
     <string name="inputtext-title">Entrez un titre...</string>
     <string name="inputtext-detalls">Entrez une description (facultatif)...</string>
@@ -150,6 +152,21 @@
     <string name="settings">Paramètres</string>
     <string name="logout">Se déconnecter</string>
 
+    <string name="2-hour-before">2h avant</string>
+    <string name="1-hour-before">1h avant</string>
+    <string name="30-minutes-before">30min avant</string>
+
+    <string name="show-notifications-text">Notifications</string>
+    <string name="show-notifications">Afficher la notification</string>
+
+    <!-- change password -->
+
+    <string name="password_changed">Mot de passe modifié !</string>
+
+    <!-- edit name -->
+
+    <string name="name_edited">Nom modifié !</string>
+
     <!-- send requests -->
 
     <string name="send-request">Envoyer une invitation</string>
@@ -171,14 +188,5 @@
     <string name="edit-date">Modifier un rendez-vous</string>
     <string name="last-edit-by">Dernière modification par :</string>
     <string name="date-network-error">Connectez-vous pour modifier ou supprimer un rendez-vous.</string>
-
-    <!-- settings -->
-
-    <string name="2-hour-before">2h avant</string>
-    <string name="1-hour-before">1h avant</string>
-    <string name="30-minutes-before">30min avant</string>
-
-    <string name="show-notifications-text">Notifications</string>
-    <string name="show-notifications">Afficher la notification</string>
 
 </resources>

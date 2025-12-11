@@ -1,0 +1,82 @@
+package mayckgomes.com.dateplan.presentation.settings.changePassword
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.user.UserResults
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
+
+class ChangePasswordViewmodel(
+    private val changePasswordUseCase: PasswordUpdateUser,
+    private val networkScreens: NetworkScreens
+): ViewModel() {
+
+    private val _password = MutableStateFlow("")
+    val password = _password.asStateFlow()
+
+    fun changePassword(value: String){
+        _password.value = value
+    }
+
+    private val _showPassword = MutableStateFlow(false)
+    val showPassword = _showPassword.asStateFlow()
+
+    fun setShowPassword(value: Boolean){
+        _showPassword.value = value
+    }
+
+    private val _showErrorMessage = MutableStateFlow(false)
+    val showErrorMessage = _showErrorMessage.asStateFlow()
+
+    fun setShowErrorMessage(value: Boolean){
+        _showErrorMessage.value = value
+    }
+
+    private val _showSucessMessage = MutableStateFlow(false)
+    val showSucessMessage = _showSucessMessage.asStateFlow()
+
+    fun setShowSucessMessage(value: Boolean){
+        _showSucessMessage.value = value
+    }
+
+    fun setNewPassword(){
+
+        setShowErrorMessage(false)
+        setShowSucessMessage(false)
+
+
+        viewModelScope.launch{
+
+            val request = changePasswordUseCase.updatePassword(password.value)
+
+            when(request){
+
+                is UserResults.Success -> {
+
+                    networkScreens.setIsConected(true)
+
+                    setShowErrorMessage(false)
+
+                    setShowSucessMessage(true)
+
+                }
+
+                else -> {
+
+                    networkScreens.setIsConected(false)
+
+                    setShowSucessMessage(false)
+
+                    setShowErrorMessage(true)
+
+                }
+            }
+
+        }
+
+    }
+
+}

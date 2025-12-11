@@ -52,8 +52,10 @@
     <!-- inputtext labels -->
 
     <string name="inputtext-name">Inserisci il tuo nome...</string>
+    <string name="inputtext-new-name">Inserisci il tuo nuovo nome...</string>
     <string name="inputtext-email">Inserisci la tua email...</string>
     <string name="inputtext-password">Inserisci la tua password...</string>
+    <string name="inputtext-new-password">Inserisci la tua nuova password...</string>
     <string name="inputtext-local">Inserisci un luogo...</string>
     <string name="inputtext-title">Inserisci un titolo...</string>
     <string name="inputtext-detalls">Inserisci una descrizione (opzionale)...</string>
@@ -150,6 +152,33 @@
     <string name="settings">Impostazioni</string>
     <string name="logout">Esci dall'account</string>
 
+    <string name="2-hour-before">2h prima</string>
+    <string name="1-hour-before">1h prima</string>
+    <string name="30-minutes-before">30min prima</string>
+
+    <string name="show-notifications-text">Notifiche</string>
+    <string name="show-notifications">Mostra notifica</string>
+
+    <string name="edit_name">Modifica nome</string>
+    <string name="change_password">Cambia password</string>
+    <string name="app_preferences">Preferenze dell'app</string>
+    <string name="theme">Tema</string>
+    <string name="dark">Scuro</string>
+    <string name="light">Chiaro</string>
+    <string name="system">Sistema</string>
+    <string name="privacy_security">Privacy e sicurezza</string>
+    <string name="delete_account">Elimina account</string>
+    <string name="delete_account_question">Vuoi davvero eliminare il tuo account?</string>
+    <string name="are_you_sure">Sei sicuro? Questa azione è irreversibile!</string>
+
+    <!-- change password -->
+
+    <string name="password_changed">Password modificata!</string>
+
+    <!-- edit name -->
+
+    <string name="name_edited">Nome aggiornato!</string>
+
     <!-- send requests -->
 
     <string name="send-request">Invia un invito</string>
@@ -171,14 +200,5 @@
     <string name="edit-date">Modifica appuntamento</string>
     <string name="last-edit-by">Ultima modifica da:</string>
     <string name="date-network-error">Connettiti per modificare o eliminare un appuntamento.</string>
-
-    <!-- settings -->
-
-    <string name="2-hour-before">2h prima</string>
-    <string name="1-hour-before">1h prima</string>
-    <string name="30-minutes-before">30min prima</string>
-
-    <string name="show-notifications-text">Notifiche</string>
-    <string name="show-notifications">Mostra notifica</string>
 
 </resources>

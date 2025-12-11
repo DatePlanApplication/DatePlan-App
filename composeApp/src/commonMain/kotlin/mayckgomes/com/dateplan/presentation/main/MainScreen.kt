@@ -48,7 +48,6 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun MainScreen(
     logout: () -> Unit,
-    settings: () -> Unit,
     editOrAdd: (Boolean) -> Unit
 
 ){
@@ -213,8 +212,7 @@ fun MainScreen(
 
 
                     2 -> ProfileScreen(
-                        logout = { logout() },
-                        settings = { settings() }
+                        logout = { logout() }
                     )
                 }
 

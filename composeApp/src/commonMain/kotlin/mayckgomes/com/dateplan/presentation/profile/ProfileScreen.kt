@@ -14,7 +14,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -22,38 +24,67 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources._1_hour_before
+import dateplan.composeapp.generated.resources._2_hour_before
+import dateplan.composeapp.generated.resources._30_minutes_before
+import dateplan.composeapp.generated.resources.app_preferences
+import dateplan.composeapp.generated.resources.change_password
+import dateplan.composeapp.generated.resources.dark
+import dateplan.composeapp.generated.resources.delete_account
+import dateplan.composeapp.generated.resources.edit_name
 import dateplan.composeapp.generated.resources.hello
 import dateplan.composeapp.generated.resources.id
+import dateplan.composeapp.generated.resources.light
 import dateplan.composeapp.generated.resources.logout
+import dateplan.composeapp.generated.resources.privacy_policy_txt2
+import dateplan.composeapp.generated.resources.privacy_security
 import dateplan.composeapp.generated.resources.profile
-import dateplan.composeapp.generated.resources.settings
+import dateplan.composeapp.generated.resources.show_notifications
+import dateplan.composeapp.generated.resources.show_notifications_text
+import dateplan.composeapp.generated.resources.system
+import dateplan.composeapp.generated.resources.theme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.components.settingsItem.SettingsItem
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.presentation.settings.changePassword.ChangePasswordScreen
+import mayckgomes.com.dateplan.presentation.settings.editName.EditNameScreen
+import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsScreen
+import mayckgomes.com.dateplan.presentation.settings.theme.ThemeScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.CopyFun
+import mayckgomes.com.dateplan.utils.OpenUrl
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
+import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Preview()
 @Composable
 fun ProfileScreen(
-    logout: ()-> Unit,
-    settings: ()-> Unit,
+    logout: ()-> Unit
 ) {
 
-    val viewModel: ProfileViewmodel = koinInject()
+    val viewModel: ProfileViewmodel = koinViewModel()
 
     val user by viewModel.user.collectAsStateWithLifecycle()
 
     val isConnected by viewModel.isConnected.collectAsStateWithLifecycle()
 
     val needCopy by viewModel.needCopy.collectAsStateWithLifecycle()
+
+    val actualTheme by viewModel.actualTheme.collectAsStateWithLifecycle()
+    val actualTime by viewModel.actualTime.collectAsStateWithLifecycle()
+
+    val showEditNameBottomSheet by viewModel.showEditNameBottomSheet.collectAsStateWithLifecycle()
+    val showChangePasswordBottomSheet by viewModel.showChangePasswordBottomSheet.collectAsStateWithLifecycle()
+    val showNotificationsBottomSheet by viewModel.showNotificationsBottomSheet.collectAsStateWithLifecycle()
+    val showThemeBottomSheet by viewModel.showThemeBottomSheet.collectAsStateWithLifecycle()
+    val showPolicyPrivacy by viewModel.showPolicyPrivacy.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -118,35 +149,167 @@ fun ProfileScreen(
 
             }
 
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(30.dp))
 
+            SettingsItem(
+                enabled = isConnected,
+                onClick = {
+                    viewModel.setShowEditNameBottomSheet(true)
+                },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Person,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.edit_name),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            )
 
-            if(isConnected){
+            Spacer(Modifier.height(12.dp))
 
-                StyledButton(
-                    onClick = { settings() },
-                    conteinerColor = MaterialTheme.colorScheme.primary,
-                    text = {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(15.dp)
-                        ){
+            SettingsItem(
+                enabled = isConnected,
+                onClick = {
+                    viewModel.setShowChangePasswordBottomSheet(true)
+                },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Password,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.change_password),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            )
 
-                            Icon(
-                                imageVector = Icons.Settings,
-                                contentDescription = "settings",
-                                tint = MaterialTheme.colorScheme.background
-                            )
+            Spacer(Modifier.height(30.dp))
 
-                            Text(
-                                text = stringResource(Res.string.settings),
-                                color = MaterialTheme.colorScheme.background
-                            )
-                        }
-                    }
-                )
-            }
+            Text(
+                text = stringResource(Res.string.show_notifications_text),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
 
-            Spacer(Modifier.height(15.dp))
+            Spacer(Modifier.height(12.dp))
+
+            SettingsItem(
+                enabled = isConnected,
+                onClick = {viewModel.setShowNotificationsBottomSheet(true)},
+                icon = {
+                    Icon(
+                        imageVector = Icons.Notifications,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.show_notifications),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                },
+                optionText = {
+
+                    Text(
+                        text = when(actualTime){
+
+                            0 -> stringResource(Res.string._2_hour_before)
+                            1 -> stringResource(Res.string._1_hour_before)
+                            2 -> stringResource(Res.string._30_minutes_before)
+
+                            else -> stringResource(Res.string._2_hour_before)
+
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                }
+            )
+
+            Spacer(Modifier.height(30.dp))
+
+            Text(
+                text = stringResource(Res.string.app_preferences),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            SettingsItem(
+                enabled = isConnected,
+                onClick = {viewModel.setShowThemeBottomSheet(true)},
+                icon = {
+                    Icon(
+                        imageVector = Icons.Theme,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.theme),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                },
+                optionText = {
+                    Text(
+                        text = when(actualTheme.name){
+
+                            "Light" -> stringResource(Res.string.light)
+                            "Dark" -> stringResource(Res.string.dark)
+                            "System" -> stringResource(Res.string.system)
+
+                            else -> stringResource(Res.string.system)
+
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            )
+
+            Spacer(Modifier.height(30.dp))
+
+            Text(
+                text = stringResource(Res.string.privacy_security),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            SettingsItem(
+                enabled = isConnected,
+                onClick = { viewModel.setShowPolicyPrivacy(true) },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Policy,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.privacy_policy_txt2),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            )
+
+            Spacer(Modifier.height(30.dp))
 
             StyledOutlinedButton(
                 onClick = {
@@ -181,6 +344,21 @@ fun ProfileScreen(
                 }
             )
 
+            Spacer(Modifier.height(30.dp))
+
+            TextButton(
+                onClick = {},
+                modifier = Modifier
+                    .fillMaxWidth()
+            ){
+
+                Text(
+                    text = stringResource(Res.string.delete_account),
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+            }
+
         }
 
         if (needCopy){
@@ -189,6 +367,65 @@ fun ProfileScreen(
 
             viewModel.needCopyFalse()
 
+        }
+
+        if (showEditNameBottomSheet){
+
+            ModalBottomSheet(
+                onDismissRequest = {viewModel.setShowEditNameBottomSheet(false)},
+                containerColor = MaterialTheme.colorScheme.background,
+            ){
+
+                EditNameScreen()
+
+            }
+
+        }
+
+        if (showChangePasswordBottomSheet){
+
+            ModalBottomSheet(
+                onDismissRequest = {viewModel.setShowChangePasswordBottomSheet(false)},
+                containerColor = MaterialTheme.colorScheme.background,
+            ){
+
+                ChangePasswordScreen()
+
+            }
+
+        }
+
+        if (showNotificationsBottomSheet){
+
+            ModalBottomSheet(
+                onDismissRequest = {viewModel.setShowNotificationsBottomSheet(false)},
+                containerColor = MaterialTheme.colorScheme.background
+            ){
+
+                NotificationsScreen()
+
+            }
+
+        }
+
+        if (showThemeBottomSheet){
+
+            ModalBottomSheet(
+                onDismissRequest = {viewModel.setShowThemeBottomSheet(false)},
+                containerColor = MaterialTheme.colorScheme.background,
+            ){
+
+                ThemeScreen()
+
+            }
+
+        }
+
+        if (showPolicyPrivacy){
+
+            viewModel.setShowPolicyPrivacy(false)
+
+            OpenUrl("https://mayckgomes.github.io/Politica-de-privacidade-DatePlan/Política%20de%20Privacidade%20–%20DatePlan.pdf")
         }
 
     }

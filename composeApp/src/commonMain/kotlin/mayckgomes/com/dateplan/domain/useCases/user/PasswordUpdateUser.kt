@@ -1,10 +1,8 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
+import mayckgomes.com.dateplan.data.api.user.UserApiResults
+import mayckgomes.com.dateplan.data.api.user.UserResults
 import mayckgomes.com.dateplan.user.UserClass
 
 class PasswordUpdateUser(
@@ -12,15 +10,28 @@ class PasswordUpdateUser(
     private val user: UserClass
 ) {
 
-    fun updatePassword(newPassword: String){
+    suspend fun updatePassword(newPassword: String): UserResults<Unit> {
 
-        CoroutineScope(Dispatchers.IO).launch {
+        val request = api.updatePassword(
+            id = user.actualUser.value.id!!,
+            newPassword = newPassword,
+            token = user.actualUser.value.token!!
+        )
 
-            api.updatePassword(
-                id = user.actualUser.value.id!!,
-                newPassword = newPassword,
-                token = user.actualUser.value.token!!
-            )
+        return when(request){
+
+            is UserApiResults.Success -> {
+
+                UserResults.Success(Unit)
+
+            }
+
+            else -> {
+
+                UserResults.Offline
+
+            }
+
         }
 
     }

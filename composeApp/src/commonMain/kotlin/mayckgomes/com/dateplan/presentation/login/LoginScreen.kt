@@ -116,6 +116,12 @@ fun LoginScreen(
                 onValueChange = {viewmodel.emailChange(it)},
                 label = stringResource(Res.string.inputtext_email),
                 isError = isEmailEmpty,
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Email,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary)
+                },
                 errorText = if (isEmailEmpty) stringResource(Res.string.email_empty) else ""
             )
 
@@ -134,6 +140,12 @@ fun LoginScreen(
                 value = senha,
                 onValueChange = {viewmodel.senhaChange(it)},
                 label = stringResource(Res.string.inputtext_password),
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Password,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary)
+                },
                 trailingIcon = {
 
                     IconButton(onClick = {viewmodel.showChange()}){

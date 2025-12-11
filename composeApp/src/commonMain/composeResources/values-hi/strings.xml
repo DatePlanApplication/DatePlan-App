@@ -52,8 +52,10 @@
     <!-- inputtext labels -->
 
     <string name="inputtext-name">अपना नाम दर्ज करें...</string>
+    <string name="inputtext-new-name">अपना नया नाम दर्ज करें...</string>
     <string name="inputtext-email">अपना ईमेल दर्ज करें...</string>
     <string name="inputtext-password">अपना पासवर्ड दर्ज करें...</string>
+    <string name="inputtext-new-password">अपना नया पासवर्ड दर्ज करें...</string>
     <string name="inputtext-local">स्थान दर्ज करें...</string>
     <string name="inputtext-title">शीर्षक दर्ज करें...</string>
     <string name="inputtext-detalls">विवरण दर्ज करें (वैकल्पिक)...</string>
@@ -150,6 +152,34 @@
     <string name="settings">सेटिंग्स</string>
     <string name="logout">खाता लॉगआउट करें</string>
 
+    <string name="2-hour-before">2 घंटे पहले</string>
+    <string name="1-hour-before">1 घंटा पहले</string>
+    <string name="30-minutes-before">30 मिनट पहले</string>
+
+    <string name="show-notifications-text">सूचनाएँ</string>
+    <string name="show-notifications">सूचना दिखाएँ</string>
+
+    <string name="edit_name">नाम संपादित करें</string>
+    <string name="change_password">पासवर्ड बदलें</string>
+    <string name="app_preferences">ऐप प्राथमिकताएँ</string>
+    <string name="theme">थीम</string>
+    <string name="dark">डार्क</string>
+    <string name="light">लाइट</string>
+    <string name="system">सिस्टम</string>
+    <string name="privacy_security">गोपनीयता और सुरक्षा</string>
+    <string name="delete_account">खाता हटाएँ</string>
+    <string name="delete_account_question">क्या आप वाकई अपना खाता हटाना चाहते हैं?</string>
+    <string name="are_you_sure">क्या आपको यकीन है? यह कार्रवाई अपरिवर्तनीय है!</string>
+
+    <!-- change password -->
+
+    <string name="password_changed">पासवर्ड बदल दिया गया!</string>
+
+
+    <!-- edit name -->
+
+    <string name="name_edited">नाम अपडेट कर दिया गया!</string>
+
     <!-- send requests -->
 
     <string name="send-request">आमंत्रण भेजें</string>
@@ -171,14 +201,5 @@
     <string name="edit-date">डेट संपादित करें</string>
     <string name="last-edit-by">अंतिम बार संपादित किया गया:</string>
     <string name="date-network-error">डेट को संपादित या हटाने के लिए कनेक्ट करें।</string>
-
-    <!-- settings -->
-
-    <string name="2-hour-before">2 घंटे पहले</string>
-    <string name="1-hour-before">1 घंटा पहले</string>
-    <string name="30-minutes-before">30 मिनट पहले</string>
-
-    <string name="show-notifications-text">सूचनाएँ</string>
-    <string name="show-notifications">सूचना दिखाएँ</string>
 
 </resources>

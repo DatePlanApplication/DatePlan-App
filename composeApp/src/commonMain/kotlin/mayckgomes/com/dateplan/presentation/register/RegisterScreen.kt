@@ -183,6 +183,12 @@ fun RegisterScreen(
                         }
 
                     },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Person,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary)
+                    },
                     label = stringResource(Res.string.inputtext_name),
                     isError = isNameEmpty,
                     errorText = stringResource(Res.string.name_empty)
@@ -207,6 +213,12 @@ fun RegisterScreen(
                             viewmodel.emailChange(it)
                         }
 
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Email,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary)
                     },
                     label = stringResource(Res.string.inputtext_email),
                     isError = isEmailEmpty || isEmailInvalid || isEmailConflited,
@@ -236,6 +248,12 @@ fun RegisterScreen(
                     value = senha,
                     onValueChange = { viewmodel.senhaChange(it) },
                     label = stringResource(Res.string.inputtext_password),
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Password,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary)
+                    },
                     trailingIcon = {
 
                         IconButton(onClick = {
@@ -372,7 +390,17 @@ fun RegisterScreen(
                         isPasswordInvalidNumber = !senha.trim().any { it.isDigit() }
                         isPasswordInvalidSymbol = !senha.trim().any { !it.isLetterOrDigit() }
 
-                        if (!isNameEmpty && !isEmailEmpty && !isEmailInvalid && !isPasswordEmpty && !isPasswordInvalidSize && !isPasswordInvalidUppercase && !isPasswordInvalidNumber && !isPasswordInvalidSymbol){
+                        if (
+                            !isNameEmpty &&
+                            !isEmailEmpty &&
+                            !isEmailInvalid &&
+                            !isPasswordEmpty &&
+                            !isPasswordInvalidSize &&
+                            !isPasswordInvalidUppercase &&
+                            !isPasswordInvalidNumber &&
+                            !isPasswordInvalidSymbol
+                            ){
+
                             viewmodel.register()
                         }
                     }

@@ -13,6 +13,7 @@ import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
@@ -42,7 +43,6 @@ import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
-import mayckgomes.com.dateplan.presentation.config.ConfigViewmodel
 import mayckgomes.com.dateplan.presentation.dates.DatesViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
@@ -51,6 +51,10 @@ import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesViewmodel
+import mayckgomes.com.dateplan.presentation.settings.changePassword.ChangePasswordViewmodel
+import mayckgomes.com.dateplan.presentation.settings.editName.EditNameViewmodel
+import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsViewmodel
+import mayckgomes.com.dateplan.presentation.settings.theme.ThemeViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.UserClass
 import mayckgomes.com.dateplan.user.UserInfo
@@ -87,6 +91,8 @@ val commonModules = module {
             get(),
             get())
     }
+    // é singleton pq é inicializado antes que a tela seja carregada
+    single { ThemeViewmodel(get()) }
     viewModel { DatesViewmodel(
         get(),
         get(),
@@ -97,17 +103,20 @@ val commonModules = module {
         get(),
         get()
     ) }
-    viewModel { ProfileViewmodel(get(), get()) }
+    viewModel { ProfileViewmodel(get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
-    viewModel { ConfigViewmodel(get(), get(), get()) }
+    viewModel { ChangePasswordViewmodel(get(),get()) }
+    viewModel { EditNameViewmodel(get(), get()) }
+    viewModel { NotificationsViewmodel(get()) }
 
     single { UserClass() }
     single { UserRelacionamento(get(),get()) }
     single { UserInfo(get()) }
 
     single { UserLoginRepository() }
+    single { ThemeRepository() }
     single { CompromissosDataBase(get()) }
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }

@@ -52,8 +52,10 @@
     <!-- inputtext labels -->
 
     <string name="inputtext-name">名前を入力...</string>
+    <string name="inputtext-new-name">新しい名前を入力してください...</string>
     <string name="inputtext-email">メールを入力...</string>
     <string name="inputtext-password">パスワードを入力...</string>
+    <string name="inputtext-new-password">新しいパスワードを入力してください...</string>
     <string name="inputtext-local">場所を入力...</string>
     <string name="inputtext-title">タイトルを入力...</string>
     <string name="inputtext-detalls">説明を入力（任意）...</string>
@@ -150,6 +152,33 @@
     <string name="settings">設定</string>
     <string name="logout">アカウントからログアウト</string>
 
+    <string name="2-hour-before">2時間前</string>
+    <string name="1-hour-before">1時間前</string>
+    <string name="30-minutes-before">30分前</string>
+
+    <string name="show-notifications-text">通知</string>
+    <string name="show-notifications">通知を表示</string>
+
+    <string name="edit_name">名前を編集</string>
+    <string name="change_password">パスワードを変更</string>
+    <string name="app_preferences">アプリの設定</string>
+    <string name="theme">テーマ</string>
+    <string name="dark">ダーク</string>
+    <string name="light">ライト</string>
+    <string name="system">システム</string>
+    <string name="privacy_security">プライバシーとセキュリティ</string>
+    <string name="delete_account">アカウントを削除</string>
+    <string name="delete_account_question">本当にアカウントを削除しますか？</string>
+    <string name="are_you_sure">本当によろしいですか？この操作は元に戻せません！</string>
+
+    <!-- change password -->
+
+    <string name="password_changed">パスワードが変更されました！</string>
+
+    <!-- edit name -->
+
+    <string name="name_edited">名前が更新されました！</string>
+
     <!-- send requests -->
 
     <string name="send-request">招待を送信</string>
@@ -171,14 +200,5 @@
     <string name="edit-date">デートを編集</string>
     <string name="last-edit-by">最終編集者：</string>
     <string name="date-network-error">デートを編集または削除するには接続してください。</string>
-
-    <!-- settings -->
-
-    <string name="2-hour-before">2時間前</string>
-    <string name="1-hour-before">1時間前</string>
-    <string name="30-minutes-before">30分前</string>
-
-    <string name="show-notifications-text">通知</string>
-    <string name="show-notifications">通知を表示</string>
 
 </resources>

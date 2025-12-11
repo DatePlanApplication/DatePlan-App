@@ -16,6 +16,7 @@ import dateplan.composeapp.generated.resources.connection
 import dateplan.composeapp.generated.resources.copy
 import dateplan.composeapp.generated.resources.decline
 import dateplan.composeapp.generated.resources.edit
+import dateplan.composeapp.generated.resources.email
 import dateplan.composeapp.generated.resources.eye
 import dateplan.composeapp.generated.resources.fitness
 import dateplan.composeapp.generated.resources.flight
@@ -28,13 +29,17 @@ import dateplan.composeapp.generated.resources.list
 import dateplan.composeapp.generated.resources.logo_main
 import dateplan.composeapp.generated.resources.logout
 import dateplan.composeapp.generated.resources.mail
+import dateplan.composeapp.generated.resources.notifications
 import dateplan.composeapp.generated.resources.party
+import dateplan.composeapp.generated.resources.password
 import dateplan.composeapp.generated.resources.person
+import dateplan.composeapp.generated.resources.policy
 import dateplan.composeapp.generated.resources.refresh
 import dateplan.composeapp.generated.resources.restaurant
 import dateplan.composeapp.generated.resources.send
 import dateplan.composeapp.generated.resources.settings
 import dateplan.composeapp.generated.resources.shopping
+import dateplan.composeapp.generated.resources.theme
 import dateplan.composeapp.generated.resources.warning
 import org.jetbrains.compose.resources.vectorResource
 
@@ -78,6 +83,21 @@ object Icons {
 
     val Settings: ImageVector
         @Composable get() = vectorResource(Res.drawable.settings)
+
+    val Password: ImageVector
+        @Composable get() = vectorResource(Res.drawable.password)
+
+    val Email: ImageVector
+        @Composable get() = vectorResource(Res.drawable.email)
+
+    val Theme: ImageVector
+        @Composable get() = vectorResource(Res.drawable.theme)
+
+    val Notifications: ImageVector
+        @Composable get() = vectorResource(Res.drawable.notifications)
+
+    val Policy: ImageVector
+        @Composable get() = vectorResource(Res.drawable.policy)
 
     val Menu: ImageVector
         @Composable get() = vectorResource(Res.drawable.mail)

@@ -87,6 +87,11 @@ kotlin {
 
             implementation(libs.multiplatform.settings.no.arg)
             implementation(libs.multiplatform.settings)
+
+            // commonMain or Android-only build.gradle(.kts)
+            implementation(libs.ksafe)
+            implementation(libs.ksafe.compose) // ← Compose state (optional)
+
             // api client
 
             implementation(libs.ktor.client.core)
@@ -117,7 +122,7 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 38
-        versionName = "1.1.0-beta"
+        versionName = "2.0.0-beta"
     }
     packaging {
         resources {

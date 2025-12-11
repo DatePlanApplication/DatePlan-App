@@ -25,6 +25,7 @@ fun StyledTextfield(
     label: String = "",
     singleLine: Boolean = true,
     trailingIcon: (@Composable () -> Unit)? = null,
+    leadingIcon: (@Composable () -> Unit)? = null,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     isError: Boolean = false,
     errorText: String = "",
@@ -49,6 +50,7 @@ fun StyledTextfield(
                 },
                 shape = RoundedCornerShape(12.dp),
                 trailingIcon = trailingIcon,
+                leadingIcon = leadingIcon,
                 visualTransformation = visualTransformation,
                 textStyle = MaterialTheme.typography.bodySmall,
                 colors = OutlinedTextFieldDefaults.colors(

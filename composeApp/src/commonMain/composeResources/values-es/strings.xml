@@ -52,8 +52,10 @@
     <!-- inputtext labels -->
 
     <string name="inputtext-name">Escriba su nombre...</string>
+    <string name="inputtext-new-name">Escribe tu nuevo nombre...</string>
     <string name="inputtext-email">Escriba su correo electrónico...</string>
     <string name="inputtext-password">Escriba su contraseña...</string>
+    <string name="inputtext-new-password">Escribe tu nueva contraseña...</string>
     <string name="inputtext-local">Escriba un lugar...</string>
     <string name="inputtext-title">Escriba un título...</string>
     <string name="inputtext-detalls">Escriba una descripción (opcional)...</string>
@@ -150,6 +152,33 @@
     <string name="settings">Configuraciones</string>
     <string name="logout">Cerrar sesión</string>
 
+    <string name="2-hour-before">2h antes</string>
+    <string name="1-hour-before">1h antes</string>
+    <string name="30-minutes-before">30min antes</string>
+
+    <string name="show-notifications-text">Notificaciones</string>
+    <string name="show-notifications">Mostrar notificación</string>
+
+    <string name="edit_name">Editar nombre</string>
+    <string name="change_password">Cambiar contraseña</string>
+    <string name="app_preferences">Preferencias de la aplicación</string>
+    <string name="theme">Tema</string>
+    <string name="dark">Oscuro</string>
+    <string name="light">Claro</string>
+    <string name="system">Sistema</string>
+    <string name="privacy_security">Privacidad y seguridad</string>
+    <string name="delete_account">Eliminar cuenta</string>
+    <string name="delete_account_question">¿Realmente deseas eliminar tu cuenta?</string>
+    <string name="are_you_sure">¿Estás seguro? ¡Esta acción es irreversible!</string>
+
+    <!-- change password -->
+
+    <string name="password_changed">¡Contraseña cambiada!</string>
+
+    <!-- edit name -->
+
+    <string name="name_edited">¡Nombre editado!</string>
+
     <!-- send requests -->
 
     <string name="send-request">Enviar una invitación</string>
@@ -171,14 +200,5 @@
     <string name="edit-date">Editar cita</string>
     <string name="last-edit-by">Última edición por:</string>
     <string name="date-network-error">Conéctese para editar o eliminar una cita.</string>
-
-    <!-- settings -->
-
-    <string name="2-hour-before">2h antes</string>
-    <string name="1-hour-before">1h antes</string>
-    <string name="30-minutes-before">30min antes</string>
-
-    <string name="show-notifications-text">Notificaciones</string>
-    <string name="show-notifications">Mostrar notificación</string>
 
 </resources>
