@@ -1,9 +1,9 @@
 name: Build Debug APK (KMP)
 
 on:
+  workflow_dispatch:
   push:
     branches: ["main"]
-  pull_request:
 
 jobs:
   build:
@@ -11,18 +11,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout do código
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Instalar JDK 17 (requerido pelo Android/Gradle atual)
       - name: Setup JDK
         uses: actions/setup-java@v4
         with:
           java-version: "17"
           distribution: "temurin"
 
-      # Cache do Gradle
       - name: Cache Gradle
         uses: actions/cache@v4
         with:
@@ -33,17 +30,19 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # Dar permissão ao gradle
       - name: Make gradlew executable
-        run: chmod +x ./gradlew
+        run: chmod +x gradlew
 
-      # Build do APK Debug
       - name: Build Debug APK
-        run: ./gradlew :androidApp:assembleDebug
+        run: ./gradlew :composeApp:assembleDebug --stacktrace
 
-      # Fazer upload do APK como artifact
+      - name: Show APK path
+        run: |
+          echo "APKs encontrados:"
+          find composeApp -name "*.apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: androidApp/build/outputs/apk/debug/*.apk
+          path: composeApp/build/outputs/apk/debug/*.apk
