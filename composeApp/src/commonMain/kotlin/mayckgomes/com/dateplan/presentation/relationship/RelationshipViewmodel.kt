@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.relationship
 
+import DatePlan.Relacionamento
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
@@ -29,7 +30,7 @@ class RelationshipViewmodel(
 
     val isConnected = networkScreens.isConected
 
-    val relacionamento = MutableStateFlow(relacionamentoRepository.getRelacionamentoOffline())
+    val relacionamento = MutableStateFlow<Relacionamento?>(null)
 
     fun updatePartnerName(){
 
@@ -51,6 +52,7 @@ class RelationshipViewmodel(
                     val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
 
                     setNomePar(relacionamentoOffline.nomeConjuge)
+                    setDayInitial(DateParse(relacionamentoOffline.dataInicial))
 
                 }
 
@@ -72,6 +74,7 @@ class RelationshipViewmodel(
                         is RelationshipResult.Have -> {
 
                             setNomePar(relacionamento.data.nomeConjuge)
+                            setDayInitial(DateParse(relacionamento.data.dataInicial))
 
                         }
 
@@ -82,6 +85,7 @@ class RelationshipViewmodel(
                             val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
 
                             setNomePar(relacionamentoOffline.nomeConjuge)
+                            setDayInitial(DateParse(relacionamentoOffline.dataInicial))
                         }
 
                         is RelationshipResult.DontHave -> {
@@ -125,6 +129,7 @@ class RelationshipViewmodel(
                         is RelationshipResult.Have -> {
 
                             setNomePar(relacionamento.data.nomeConjuge)
+                            setDayInitial(DateParse(relacionamento.data.dataInicial))
 
                         }
 
@@ -135,6 +140,7 @@ class RelationshipViewmodel(
                             val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
 
                             setNomePar(relacionamentoOffline.nomeConjuge)
+                            setDayInitial(DateParse(relacionamentoOffline.dataInicial))
 
                         }
                     }
@@ -148,6 +154,7 @@ class RelationshipViewmodel(
                     val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
 
                     setNomePar(relacionamentoOffline.nomeConjuge)
+                    setDayInitial(DateParse(relacionamentoOffline.dataInicial))
 
                 }
 
@@ -191,7 +198,7 @@ class RelationshipViewmodel(
     }
 
 
-    private val _dayInitial = MutableStateFlow(DateParse(relacionamento.value.dataInicial))
+    private val _dayInitial = MutableStateFlow<LocalDate?>(null)
     val dayInitial = _dayInitial.asStateFlow()
 
     fun setDayInitial(date: LocalDate){
@@ -215,11 +222,5 @@ class RelationshipViewmodel(
         _showDatePicker.value = value
 
     }
-
-//    init {
-//
-//        getPartnerName()
-//
-//    }
 
 }

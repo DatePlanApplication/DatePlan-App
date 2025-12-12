@@ -68,12 +68,12 @@ fun RelationshipScreen() {
     val nomePar by viewmodel.partnerName.collectAsStateWithLifecycle()
 
     var daysTogether by rememberSaveable{
-        mutableStateOf(LocalDate.now().toEpochDays() - dayOne.toEpochDays())
+        mutableStateOf(if(dayOne != null ) LocalDate.now().toEpochDays() - dayOne!!.toEpochDays() else 0)
     }
 
     LaunchedEffect(dayOne){
 
-        daysTogether = LocalDate.now().toEpochDays() - dayOne.toEpochDays()
+        daysTogether = if(dayOne != null ) LocalDate.now().toEpochDays() - dayOne!!.toEpochDays() else 0
 
     }
 
@@ -287,7 +287,7 @@ fun RelationshipScreen() {
                                 } else {
 
                                     Text(
-                                        text = DateFormat(dayOne),
+                                        text = DateFormat(dayOne!!),
                                         style = MaterialTheme.typography.bodyLarge
                                     )
 
