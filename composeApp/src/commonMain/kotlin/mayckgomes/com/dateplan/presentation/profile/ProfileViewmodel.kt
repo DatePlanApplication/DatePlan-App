@@ -1,11 +1,15 @@
 package mayckgomes.com.dateplan.presentation.profile
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.user.UserResults
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
 import mayckgomes.com.dateplan.user.UserClass
 
 class ProfileViewmodel(
@@ -13,6 +17,7 @@ class ProfileViewmodel(
     private val network : NetworkScreens,
     private val ThemeRepository: ThemeRepository,
     private val notifiationsRepository: UserTimeNotification,
+    private val deleteUser: DeleteUser
 ): ViewModel() {
 
     val user = userClass.actualUser
@@ -69,9 +74,54 @@ class ProfileViewmodel(
         _showPolicyPrivacy.value = value
     }
 
+    private val _showDeleteError = MutableStateFlow(false)
+    val showDeleteError = _showDeleteError.asStateFlow()
+
+    fun setShowDeleteError(value: Boolean){
+        _showDeleteError.value = value
+    }
+
+    private val _showDeleteMsg1 = MutableStateFlow(false)
+    val showDeleteMsg1 = _showDeleteMsg1.asStateFlow()
+
+    fun setShowDeleteMsg1(value: Boolean){
+        _showDeleteMsg1.value = value
+    }
+
+    private val _showDeleteMsg2 = MutableStateFlow(false)
+    val showDeleteMsg2 = _showDeleteMsg2.asStateFlow()
+
+    fun setShowDeleteMsg2(value: Boolean){
+        _showDeleteMsg2.value = value
+    }
+
     fun logout(){
 
         userClass.logoutUser()
+
+    }
+
+    fun deleteUser(
+        back: () -> Unit
+    ){
+
+        viewModelScope.launch{
+
+            val request = deleteUser.deleteUser()
+
+            when(request){
+
+                is UserResults.Success -> back()
+
+                else -> {
+
+                    setShowDeleteError(true)
+
+                }
+
+            }
+
+        }
 
     }
 

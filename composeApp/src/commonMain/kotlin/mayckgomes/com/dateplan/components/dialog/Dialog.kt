@@ -142,7 +142,7 @@ fun SimpleDialog(
                     Spacer(Modifier.size(20.dp))
 
                     Text(
-                        text = "Atenção!",
+                        text = stringResource(Res.string.warning),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

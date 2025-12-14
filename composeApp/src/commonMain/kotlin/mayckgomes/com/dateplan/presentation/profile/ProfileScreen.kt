@@ -28,10 +28,14 @@ import dateplan.composeapp.generated.resources._1_hour_before
 import dateplan.composeapp.generated.resources._2_hour_before
 import dateplan.composeapp.generated.resources._30_minutes_before
 import dateplan.composeapp.generated.resources.app_preferences
+import dateplan.composeapp.generated.resources.are_you_sure
+import dateplan.composeapp.generated.resources.cancel
 import dateplan.composeapp.generated.resources.change_password
 import dateplan.composeapp.generated.resources.dark
 import dateplan.composeapp.generated.resources.delete_account
+import dateplan.composeapp.generated.resources.delete_account_question
 import dateplan.composeapp.generated.resources.edit_name
+import dateplan.composeapp.generated.resources.error
 import dateplan.composeapp.generated.resources.hello
 import dateplan.composeapp.generated.resources.id
 import dateplan.composeapp.generated.resources.light
@@ -48,6 +52,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.ads.AdsBanner
+import mayckgomes.com.dateplan.components.dialog.Dialog
+import mayckgomes.com.dateplan.components.dialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.settingsItem.SettingsItem
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
@@ -85,6 +91,10 @@ fun ProfileScreen(
     val showNotificationsBottomSheet by viewModel.showNotificationsBottomSheet.collectAsStateWithLifecycle()
     val showThemeBottomSheet by viewModel.showThemeBottomSheet.collectAsStateWithLifecycle()
     val showPolicyPrivacy by viewModel.showPolicyPrivacy.collectAsStateWithLifecycle()
+
+    val showDeleteMsg1 by viewModel.showDeleteMsg1.collectAsStateWithLifecycle()
+    val showDeleteMsg2 by viewModel.showDeleteMsg2.collectAsStateWithLifecycle()
+    val showErrorMsg by viewModel.showDeleteError.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -347,7 +357,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(30.dp))
 
             TextButton(
-                onClick = {},
+                onClick = { viewModel.setShowDeleteMsg1(true) },
                 modifier = Modifier
                     .fillMaxWidth()
             ){
@@ -426,6 +436,53 @@ fun ProfileScreen(
             viewModel.setShowPolicyPrivacy(false)
 
             OpenUrl("https://mayckgomes.github.io/Politica-de-privacidade-DatePlan/Política%20de%20Privacidade%20–%20DatePlan.pdf")
+        }
+
+        if (showDeleteMsg1){
+
+            Dialog(
+                textTitle = stringResource(Res.string.delete_account),
+                textMain = stringResource(Res.string.delete_account_question),
+                textDimiss = stringResource(Res.string.cancel),
+                textConfirm = stringResource(Res.string.delete_account),
+                onDimissRequest = {viewModel.setShowDeleteMsg1(false)},
+                onConfirmRequest = {
+
+                    viewModel.setShowDeleteMsg1(false)
+
+                    viewModel.setShowDeleteMsg2(true)
+
+                }
+            )
+
+        }
+
+        if (showDeleteMsg2){
+
+            Dialog(
+                textTitle = stringResource(Res.string.delete_account),
+                textMain = stringResource(Res.string.are_you_sure),
+                textDimiss = stringResource(Res.string.cancel),
+                textConfirm = stringResource(Res.string.delete_account),
+                onDimissRequest = {viewModel.setShowDeleteMsg1(false)},
+                onConfirmRequest = {
+
+                    viewModel.setShowDeleteMsg2(false)
+
+                    viewModel.deleteUser { logout() }
+
+                }
+            )
+
+        }
+
+        if (showErrorMsg){
+
+            SimpleDialog(
+                textMain = stringResource(Res.string.error),
+                onConfirmRequest = {viewModel.setShowDeleteError(false)}
+            )
+
         }
 
     }

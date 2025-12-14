@@ -7,6 +7,7 @@ import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.data.api.user.ApiDeleteUser
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
@@ -38,6 +39,7 @@ import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
+import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
 import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
@@ -103,7 +105,7 @@ val commonModules = module {
         get(),
         get()
     ) }
-    viewModel { ProfileViewmodel(get(), get(), get(), get()) }
+    viewModel { ProfileViewmodel(get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
@@ -130,6 +132,7 @@ val commonModules = module {
     single { PasswordUpdateUser(get(), get()) }
     single { SaveInfoUser(get()) }
     single { GetInfoUser(get(), get()) }
+    single { DeleteUser(get(), get()) }
 
     single { SyncScreens(get(),get()) }
     single { NetworkScreens() }
@@ -165,5 +168,6 @@ val commonModules = module {
     single { ApiPasswordUpdate() }
     single { ApiNameUpdate() }
     single { ApiVerifyNetwork() }
+    single { ApiDeleteUser() }
 
 }
