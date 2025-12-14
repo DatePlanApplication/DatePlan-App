@@ -33,8 +33,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.days_together
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.relationship
+import dateplan.composeapp.generated.resources.start_day
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.icons.Icons
@@ -208,7 +210,7 @@ fun RelationshipScreen() {
                             ) {
 
                                 Text(
-                                    text = "Dias Juntos",
+                                    text = stringResource(Res.string.days_together),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
 
@@ -263,7 +265,7 @@ fun RelationshipScreen() {
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(
-                                        text = "Dia inicial",
+                                        text = stringResource(Res.string.start_day),
                                         style = MaterialTheme.typography.bodyMedium
                                     )
 

@@ -201,4 +201,10 @@
     <string name="last-edit-by">Última vez editado por:</string>
     <string name="date-network-error">Conecte-se para editar ou excluir um compromisso.</string>
 
+    <!-- relationship -->
+
+    <string name="start_day">Dia inicial</string>
+    <string name="days_together">Dias juntos</string>
+
+
 </resources>

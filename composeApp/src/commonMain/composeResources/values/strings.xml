@@ -159,7 +159,6 @@
     <string name="show-notifications-text">Notifications</string>
     <string name="show-notifications">Show notification</string>
 
-
     <string name="edit_name">Edit name</string>
     <string name="change_password">Change password</string>
     <string name="app_preferences">App preferences</string>
@@ -201,5 +200,11 @@
     <string name="edit-date">Edit date</string>
     <string name="last-edit-by">Last edited by:</string>
     <string name="date-network-error">Connect to edit or delete a date.</string>
+
+    <!-- relationship -->
+
+    <string name="start_day">Start day</string>
+    <string name="days_together">Days together</string>
+
 
 </resources>

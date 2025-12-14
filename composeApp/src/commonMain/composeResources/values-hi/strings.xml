@@ -202,4 +202,10 @@
     <string name="last-edit-by">अंतिम बार संपादित किया गया:</string>
     <string name="date-network-error">डेट को संपादित या हटाने के लिए कनेक्ट करें।</string>
 
+    <!-- relationship -->
+
+    <string name="start_day">प्रारंभ दिन</string>
+    <string name="days_together">एक साथ बिताए गए दिन</string>
+
+
 </resources>

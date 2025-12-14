@@ -189,4 +189,10 @@
     <string name="last-edit-by">Dernière modification par :</string>
     <string name="date-network-error">Connectez-vous pour modifier ou supprimer un rendez-vous.</string>
 
+    <!-- relationship -->
+
+    <string name="start_day">Jour de début</string>
+    <string name="days_together">Jours ensemble</string>
+
+
 </resources>

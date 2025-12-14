@@ -201,4 +201,10 @@
     <string name="last-edit-by">最終編集者：</string>
     <string name="date-network-error">デートを編集または削除するには接続してください。</string>
 
+    <!-- relationship -->
+
+    <string name="start_day">開始日</string>
+    <string name="days_together">一緒に過ごした日数</string>
+
+
 </resources>

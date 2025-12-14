@@ -201,4 +201,10 @@
     <string name="last-edit-by">Última edición por:</string>
     <string name="date-network-error">Conéctese para editar o eliminar una cita.</string>
 
+    <!-- relationship -->
+
+    <string name="start_day">Día inicial</string>
+    <string name="days_together">Días juntos</string>
+
+
 </resources>

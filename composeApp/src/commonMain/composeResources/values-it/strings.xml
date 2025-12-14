@@ -201,4 +201,10 @@
     <string name="last-edit-by">Ultima modifica da:</string>
     <string name="date-network-error">Connettiti per modificare o eliminare un appuntamento.</string>
 
+    <!-- relationship -->
+
+    <string name="start_day">Giorno iniziale</string>
+    <string name="days_together">Giorni insieme</string>
+
+
 </resources>
