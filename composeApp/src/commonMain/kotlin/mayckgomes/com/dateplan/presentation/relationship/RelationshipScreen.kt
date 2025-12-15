@@ -166,17 +166,17 @@ fun RelationshipScreen() {
                                     modifier = Modifier.align(Alignment.BottomStart)
                                 )
 
-                                Icon(
-                                    imageVector = Icons.Edit,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    contentDescription = "edit",
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .clickable {
-
-                                        }
-
-                                )
+//                                Icon(
+//                                    imageVector = Icons.Edit,
+//                                    tint = MaterialTheme.colorScheme.primary,
+//                                    contentDescription = "edit",
+//                                    modifier = Modifier
+//                                        .align(Alignment.TopEnd)
+//                                        .clickable {
+//
+//                                        }
+//
+//                                )
 
                             }
 
