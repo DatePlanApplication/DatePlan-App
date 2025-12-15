@@ -54,7 +54,9 @@ fun ThemeScreen() {
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable{ viewmodel.setTheme(ThemeType.Light) }
+                modifier = Modifier
+                   .fillMaxWidth()
+                   .clickable{ viewmodel.setTheme(ThemeType.Light) }
             ) {
 
                 RadioButton(
@@ -77,7 +79,9 @@ fun ThemeScreen() {
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable{ viewmodel.setTheme(ThemeType.Dark) }
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable{ viewmodel.setTheme(ThemeType.Dark) }
             ) {
 
                 RadioButton(
@@ -100,7 +104,9 @@ fun ThemeScreen() {
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable{ viewmodel.setTheme(ThemeType.System) }
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable{ viewmodel.setTheme(ThemeType.System) }
             ) {
 
                 RadioButton(
