@@ -54,7 +54,9 @@ fun NotificationsScreen() {
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable{ viewmodel.setTime(0) }
+                modifier = Modifier
+                               .fillMaxWidth()
+                               .clickable{ viewmodel.setTime(0) }
             ) {
 
                 RadioButton(
@@ -77,7 +79,9 @@ fun NotificationsScreen() {
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable{ viewmodel.setTime(1) }
+                modifier = Modifier
+                               .fillMaxWidth()
+                               .clickable{ viewmodel.setTime(1) }
             ) {
 
                 RadioButton(
@@ -100,7 +104,9 @@ fun NotificationsScreen() {
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable{ viewmodel.setTime(2) }
+                modifier = Modifier
+                               .fillMaxWidth()
+                               .clickable{ viewmodel.setTime(2) }
             ) {
 
                 RadioButton(
