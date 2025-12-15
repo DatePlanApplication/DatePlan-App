@@ -464,7 +464,7 @@ fun ProfileScreen(
                 textMain = stringResource(Res.string.are_you_sure),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete_account),
-                onDimissRequest = {viewModel.setShowDeleteMsg1(false)},
+                onDimissRequest = {viewModel.setShowDeleteMsg2(false)},
                 onConfirmRequest = {
 
                     viewModel.setShowDeleteMsg2(false)
