@@ -207,5 +207,12 @@
     <string name="start_day">प्रारंभ दिन</string>
     <string name="days_together">एक साथ बिताए गए दिन</string>
 
+    <!-- memories -->
+
+    <string name="memories">यादें</string>
+    <string name="important_couple_moments">जोड़े के महत्वपूर्ण पल</string>
+    <string name="add_memory">याद जोड़ें</string>
+    <string name="memories_description">यह एक ऐसा स्थान है जहाँ आप इस रिश्ते के महत्वपूर्ण पलों को सुरक्षित रख सकते हैं।</string>
+
 
 </resources>

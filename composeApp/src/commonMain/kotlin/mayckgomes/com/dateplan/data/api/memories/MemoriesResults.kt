@@ -1,0 +1,7 @@
+package mayckgomes.com.dateplan.data.api.memories
+
+sealed class MemoriesResults<out T> {
+    data class Success<T>(val data: T) : MemoriesResults<T>()
+    object NotFound: MemoriesResults<Nothing>()
+    object Offline: MemoriesResults<Nothing>()
+}

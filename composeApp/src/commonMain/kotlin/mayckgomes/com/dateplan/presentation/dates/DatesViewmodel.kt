@@ -11,7 +11,6 @@ import kotlinx.datetime.format
 import mayckgomes.com.dateplan.data.api.compromisso.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResult
 import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
@@ -180,23 +179,6 @@ class DatesViewmodel(
     }
 
 
-    private val _resultCreate = MutableStateFlow<CompromissoResult>(CompromissoResult.None)
-    val resultCreate = _resultCreate.asStateFlow()
-
-
-    fun setResultCreate(value: CompromissoResult){
-        _resultCreate.value = value
-    }
-
-
-    private val _resultEdit = MutableStateFlow<CompromissoResult>(CompromissoResult.None)
-    val resultEdit = _resultEdit.asStateFlow()
-
-    fun setResultEdit(value: CompromissoResult){
-        _resultEdit.value = value
-    }
-
-
     private val _showDeleteDialog = MutableStateFlow(false)
     val showDeleteDialog = _showDeleteDialog.asStateFlow()
 
@@ -210,41 +192,6 @@ class DatesViewmodel(
 
 
 
-    private val _showOfflineDialog = MutableStateFlow(false)
-    val showOfflineDialog = _showOfflineDialog.asStateFlow()
-
-    fun showOfflineDialogTrue(){
-        _showOfflineDialog.value = true
-    }
-
-    fun showOfflineDialogFalse(){
-        _showOfflineDialog.value = false
-    }
-
-
-
-    private val _showCreateConflitDialog = MutableStateFlow(false)
-    val showCreateConflitDialog = _showCreateConflitDialog.asStateFlow()
-
-    fun setCreateConflitDialog(value: Boolean){
-
-        _showCreateConflitDialog.value = value
-
-    }
-
-
-
-    private val _showEditConflitDialog = MutableStateFlow(false)
-    val showEditConflitDialog = _showEditConflitDialog.asStateFlow()
-
-    fun setEditConflitDialog(value: Boolean){
-
-        _showEditConflitDialog.value = value
-
-    }
-
-
-
     private val _showBackDialog = MutableStateFlow(false)
     val showBackDialog = _showBackDialog.asStateFlow()
 
@@ -253,7 +200,6 @@ class DatesViewmodel(
         _showBackDialog.value = value
 
     }
-
 
 
     private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
@@ -273,6 +219,39 @@ class DatesViewmodel(
     }
 
 
+    private val _showNoRelationshipError = MutableStateFlow(false)
+    val showNoRelationshipError = _showNoRelationshipError.asStateFlow()
+
+    fun setShowNoRelationshipError(value: Boolean){
+        _showNoRelationshipError.value = value
+    }
+
+
+    private val _showOfflineError = MutableStateFlow(false)
+    val showOfflineError = _showOfflineError.asStateFlow()
+
+    fun setShowOfflineError(value: Boolean){
+        _showOfflineError.value = value
+    }
+
+
+    private val _showDateNotExistsError = MutableStateFlow(false)
+    val showDateNotExistsError = _showDateNotExistsError.asStateFlow()
+
+    fun setShowDateNotExistsError(value: Boolean){
+        _showDateNotExistsError.value = value
+    }
+
+
+    private val _showDuplicateDateAlert = MutableStateFlow(false)
+    val showDuplicateDateAlert = _showDuplicateDateAlert.asStateFlow()
+
+
+    fun setShowDuplicateDateAlert(value: Boolean){
+        _showDuplicateDateAlert.value = value
+    }
+
+
     fun createCompromissos(
         onConfirm: () -> Unit
     ){
@@ -286,7 +265,7 @@ class DatesViewmodel(
             // com isso, deve-se verificar antes, para caso isso aconteça
             if (user.actualUser.value.idRelacionamento == null){
 
-                setResultCreate(CompromissoResult.NotFound)
+                setShowNoRelationshipError(true)
 
             } else {
 
@@ -310,17 +289,13 @@ class DatesViewmodel(
 
                         onConfirm()
 
-                        setResultCreate(CompromissoResult.Sucess)
-
                         syncUseCase.updateHome()
 
                     }
 
                     is DateResults.NotFound -> {
 
-                        setResultCreate(CompromissoResult.NotFound)
-
-                        setCreateConflitDialog(true)
+                        setShowNoRelationshipError(true)
 
                     }
 
@@ -329,9 +304,7 @@ class DatesViewmodel(
 
                         networkUseCase.setIsConected(false)
 
-                        setResultCreate(CompromissoResult.Offline)
-
-                        showOfflineDialogTrue()
+                        setShowOfflineError(true)
 
                     }
 
@@ -360,7 +333,7 @@ class DatesViewmodel(
             // com isso, deve-se verificar antes, para caso isso aconteça
             if (user.actualUser.value.idRelacionamento == null){
 
-                setResultEdit(CompromissoResult.NotFound)
+                setShowNoRelationshipError(true)
 
             } else {
 
@@ -387,8 +360,6 @@ class DatesViewmodel(
 
                         networkUseCase.setIsConected(true)
 
-                        setResultEdit(CompromissoResult.Sucess)
-
                         syncUseCase.updateHome()
 
                     }
@@ -397,7 +368,7 @@ class DatesViewmodel(
 
                         networkUseCase.setIsConected(true)
 
-                        setResultEdit(CompromissoResult.Conflict)
+                        setShowDateNotExistsError(true)
 
                     }
 
@@ -405,7 +376,7 @@ class DatesViewmodel(
 
                         networkUseCase.setIsConected(true)
 
-                        setResultEdit(CompromissoResult.NotFound)
+                        setShowNoRelationshipError(true)
 
                     }
 
@@ -413,9 +384,7 @@ class DatesViewmodel(
 
                         networkUseCase.setIsConected(false)
 
-                        setResultEdit(CompromissoResult.Offline)
-
-                        showOfflineDialogTrue()
+                        setShowOfflineError(true)
 
                     }
 
@@ -451,7 +420,7 @@ class DatesViewmodel(
 
                 else -> {
 
-                    showOfflineDialogTrue()
+                    setShowOfflineError(true)
 
                 }
 
@@ -467,6 +436,12 @@ class DatesViewmodel(
 
     fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value!!)
 
+
+    fun updateMainScreen(){
+
+        syncUseCase.updateAll()
+
+    }
 
 
     fun changeUserRelacionamento(){

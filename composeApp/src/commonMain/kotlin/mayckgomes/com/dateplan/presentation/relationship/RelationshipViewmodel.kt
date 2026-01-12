@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
+import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
@@ -21,6 +22,7 @@ class RelationshipViewmodel(
     private val userClass: UserClass,
     private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoRepository: GetRelacionamento,
+    private val deleteRelacionamento: DeleteRelacionamento,
     private val userRelacionamento: UserRelacionamento,
     private val editInitialDay: EditInitialDayRelacionamento,
     private val networkScreens: NetworkScreens
@@ -166,6 +168,17 @@ class RelationshipViewmodel(
 
     }
 
+    fun breakRelationship(){
+
+        viewModelScope.launch {
+
+            deleteRelacionamento.deleteRelacionamento()
+
+        }
+
+    }
+
+
     private val _loadingIndicator = MutableStateFlow(false)
     val loadingIndicator = _loadingIndicator.asStateFlow()
 
@@ -222,5 +235,24 @@ class RelationshipViewmodel(
         _showDatePicker.value = value
 
     }
+
+    private val _showBreakRelationshipMenu = MutableStateFlow(false)
+    val showBreakRelationshipMenu = _showBreakRelationshipMenu.asStateFlow()
+
+    fun setShowBreakRelationshipMenu(value: Boolean){
+
+        _showBreakRelationshipMenu.value = value
+
+    }
+
+    private val _showBreakRelationshipAlert = MutableStateFlow(false)
+    val showBreakRelationshipAlert = _showBreakRelationshipAlert.asStateFlow()
+
+    fun setShowBreakRelationshipAlert(value: Boolean){
+
+        _showBreakRelationshipAlert.value = value
+
+    }
+
 
 }

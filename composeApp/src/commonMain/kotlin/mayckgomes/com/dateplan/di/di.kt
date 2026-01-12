@@ -3,6 +3,7 @@ package mayckgomes.com.dateplan.di
 import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
 import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.memories.ApiMemories
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
@@ -27,6 +28,10 @@ import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
+import mayckgomes.com.dateplan.domain.useCases.memories.AddMemories
+import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
+import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
+import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
 import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
@@ -91,6 +96,7 @@ val commonModules = module {
             get(),
             get(),
             get(),
+            get(),
             get())
     }
     // é singleton pq é inicializado antes que a tela seja carregada
@@ -105,6 +111,17 @@ val commonModules = module {
         get(),
         get()
     ) }
+//    viewModel { MemoriesViewmodel(
+//            get(),
+//            get(),
+//            get(),
+//            get(),
+//            get(),
+//            get(),
+//            get(),
+//            get()
+//        )
+//    }
     viewModel { ProfileViewmodel(get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
@@ -157,6 +174,10 @@ val commonModules = module {
     single { AcceptPedido(get(),get(),get(), get()) }
     single { DeclinePedido(get(),get()) }
 
+    single { GetMemories(get()) }
+    single { AddMemories(get(), get()) }
+    single { EditMemories(get(), get()) }
+    single { DeleteMemories(get(), get()) }
 
     single { ApiLoginUser() }
     single { ApiRegisterUser() }
@@ -169,5 +190,6 @@ val commonModules = module {
     single { ApiNameUpdate() }
     single { ApiVerifyNetwork() }
     single { ApiDeleteUser() }
+    single { ApiMemories() }
 
 }

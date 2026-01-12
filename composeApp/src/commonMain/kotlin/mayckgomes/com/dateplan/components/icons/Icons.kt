@@ -23,6 +23,7 @@ import dateplan.composeapp.generated.resources.flight
 import dateplan.composeapp.generated.resources.games
 import dateplan.composeapp.generated.resources.health
 import dateplan.composeapp.generated.resources.heart_icon
+import dateplan.composeapp.generated.resources.help
 import dateplan.composeapp.generated.resources.house
 import dateplan.composeapp.generated.resources.job
 import dateplan.composeapp.generated.resources.list
@@ -65,6 +66,9 @@ object Icons {
 
     val Heart: ImageVector
         @Composable get() = vectorResource(Res.drawable.heart_icon)
+
+    val Help: ImageVector
+        @Composable get() = vectorResource(Res.drawable.help)
 
     val Person: ImageVector
         @Composable get() = vectorResource(Res.drawable.person)

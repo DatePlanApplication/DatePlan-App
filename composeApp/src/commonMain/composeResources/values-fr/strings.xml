@@ -194,5 +194,12 @@
     <string name="start_day">Jour de début</string>
     <string name="days_together">Jours ensemble</string>
 
+    <!-- memories -->
+
+    <string name="memories">Souvenirs</string>
+    <string name="important_couple_moments">Moments importants du couple</string>
+    <string name="add_memory">Ajouter un souvenir</string>
+    <string name="memories_description">Un endroit où vous pouvez conserver les moments importants de cette relation.</string>
+
 
 </resources>

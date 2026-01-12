@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,12 +36,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.break_relationship
+import dateplan.composeapp.generated.resources.break_relationship_msg
+import dateplan.composeapp.generated.resources.cancel
+import dateplan.composeapp.generated.resources.`continue`
 import dateplan.composeapp.generated.resources.days_together
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.relationship
 import dateplan.composeapp.generated.resources.start_day
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.components.ads.AdsBanner
+import mayckgomes.com.dateplan.components.dialog.Dialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
@@ -65,6 +73,9 @@ fun RelationshipScreen() {
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
+
+    val showBreakRelationshipMenu by viewmodel.showBreakRelationshipMenu.collectAsStateWithLifecycle()
+    val showBreakRelationshipAlert by viewmodel.showBreakRelationshipAlert.collectAsStateWithLifecycle()
 
     val dayOne by viewmodel.dayInitial.collectAsStateWithLifecycle()
     val nomePar by viewmodel.partnerName.collectAsStateWithLifecycle()
@@ -166,18 +177,57 @@ fun RelationshipScreen() {
                                     modifier = Modifier.align(Alignment.BottomStart)
                                 )
 
-//                                Icon(
-//                                    imageVector = Icons.Edit,
-//                                    tint = MaterialTheme.colorScheme.primary,
-//                                    contentDescription = "edit",
-//                                    modifier = Modifier
-//                                        .align(Alignment.TopEnd)
-//                                        .clickable {
-//
-//                                        }
-//
-//                                )
+                                Column(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd),
+                                    ){
 
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+//                                        Icon(
+//                                            imageVector = Icons.Edit,
+//                                            tint = MaterialTheme.colorScheme.primary,
+//                                            contentDescription = "edit",
+//                                            modifier = Modifier
+//                                                .clickable {
+//
+//                                                }
+//
+//                                        )
+
+                                        Text(
+                                            text = "...",
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.clickable {
+
+                                                viewmodel.setShowBreakRelationshipMenu(true)
+
+                                            }
+                                        )
+                                    }
+
+                                    DropdownMenu(
+                                        expanded = showBreakRelationshipMenu,
+                                        onDismissRequest = {viewmodel.setShowBreakRelationshipMenu(false)}
+                                    ){
+
+                                        DropdownMenuItem(
+                                            onClick = {
+                                                viewmodel.setShowBreakRelationshipMenu(false)
+                                                viewmodel.setShowBreakRelationshipAlert(true)
+                                            },
+                                            text = {
+                                                Text(
+                                                    text = stringResource(Res.string.break_relationship),
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                )
+                                            }
+                                        )
+
+                                    }
+
+                                }
                             }
 
                         }
@@ -321,5 +371,25 @@ fun RelationshipScreen() {
                 },
             )
         }
+
+        if (showBreakRelationshipAlert){
+
+            Dialog(
+                textTitle = stringResource(Res.string.break_relationship),
+                textMain = stringResource(Res.string.break_relationship_msg),
+                textDimiss = stringResource(Res.string.cancel),
+                textConfirm = stringResource(Res.string.`continue`),
+                onDimissRequest = { viewmodel.setShowBreakRelationshipAlert(false) },
+                onConfirmRequest = {
+
+                    viewmodel.setShowBreakRelationshipAlert(false)
+
+                    viewmodel.breakRelationship()
+
+                }
+            )
+
+        }
+
     }
 }

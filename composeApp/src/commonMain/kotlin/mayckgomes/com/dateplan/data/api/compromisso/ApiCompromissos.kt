@@ -74,9 +74,7 @@ class ApiCompromissos: Api() {
             val request = client.post(url + "/compromissos") {
                 contentType(ContentType.Application.Json)
                 setBody(compromissos)
-
             }
-
 
             return when {
 

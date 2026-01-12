@@ -206,5 +206,12 @@
     <string name="start_day">開始日</string>
     <string name="days_together">一緒に過ごした日数</string>
 
+    <!-- memories -->
+
+    <string name="memories">思い出</string>
+    <string name="important_couple_moments">カップルの大切な思い出</string>
+    <string name="add_memory">思い出を追加</string>
+    <string name="memories_description">この関係における大切な思い出を保存できる場所です。</string>
+
 
 </resources>

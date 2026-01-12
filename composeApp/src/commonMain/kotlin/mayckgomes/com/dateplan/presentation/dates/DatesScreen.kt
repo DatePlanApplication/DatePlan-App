@@ -50,7 +50,6 @@ import dateplan.composeapp.generated.resources.date_network_error
 import dateplan.composeapp.generated.resources.delete
 import dateplan.composeapp.generated.resources.detalls
 import dateplan.composeapp.generated.resources.edit_date
-import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.hour
 import dateplan.composeapp.generated.resources.icon
 import dateplan.composeapp.generated.resources.inputtext_detalls
@@ -80,7 +79,6 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResult
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.BackAction
@@ -121,14 +119,12 @@ fun DatesScreen(
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
     val showTimePicker by viewmodel.showTimePicker.collectAsStateWithLifecycle()
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
-    val showDeleteDialog by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
-    val showOfflineDialog by viewmodel.showOfflineDialog.collectAsStateWithLifecycle()
-    val showCreateConflitDialog by viewmodel.showCreateConflitDialog.collectAsStateWithLifecycle()
-    val showEditConflitDialog by viewmodel.showEditConflitDialog.collectAsStateWithLifecycle()
-    val showBackDialog by viewmodel.showBackDialog.collectAsStateWithLifecycle()
-
-    val resultadoCreate by viewmodel.resultCreate.collectAsStateWithLifecycle()
-    val resultadoEdit by viewmodel.resultEdit.collectAsStateWithLifecycle()
+    val showOfflineError by viewmodel.showOfflineError.collectAsStateWithLifecycle()
+    val showNoRelationshipError by viewmodel.showNoRelationshipError.collectAsStateWithLifecycle()
+    val showDateNotExistsError by viewmodel.showDateNotExistsError.collectAsStateWithLifecycle()
+    val showDeleteAlert by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
+    val showBackAlert by viewmodel.showBackDialog.collectAsStateWithLifecycle()
+    val showDuplicateDateAlert by viewmodel.showDuplicateDateAlert.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
@@ -232,7 +228,7 @@ fun DatesScreen(
 
                                             if (existsCompromisso){
 
-                                                viewmodel.setEditConflitDialog(true)
+                                                viewmodel.setShowDuplicateDateAlert(true)
 
                                             } else {
 
@@ -298,7 +294,7 @@ fun DatesScreen(
 
                                 if (existsCompromisso) {
 
-                                    viewmodel.setCreateConflitDialog(true)
+                                    viewmodel.setShowDuplicateDateAlert(true)
 
                                 } else {
 
@@ -331,6 +327,7 @@ fun DatesScreen(
                     !isConnected -> {
 
                         Text(
+                            modifier = Modifier.fillMaxWidth(),
                             text = stringResource(Res.string.date_network_error),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
@@ -656,7 +653,7 @@ fun DatesScreen(
             )
         }
 
-        if (showDeleteDialog){
+        if (showDeleteAlert){
 
             Dialog(
                 textMain = stringResource(Res.string.warning_delete),
@@ -678,31 +675,7 @@ fun DatesScreen(
 
         }
 
-        if (showOfflineDialog){
-
-            Dialog(
-                textMain = stringResource(Res.string.error_network_msg),
-                textDimiss = stringResource(Res.string.cancel),
-                textConfirm = stringResource(Res.string.delete),
-                onDimissRequest = {
-
-                    viewmodel.showOfflineDialogFalse()
-
-                },
-                onConfirmRequest = {
-
-
-
-                    viewmodel.showOfflineDialogFalse()
-
-                    back()
-
-                }
-            )
-
-        }
-
-        if (showCreateConflitDialog){
+        if (showDuplicateDateAlert){
 
             Dialog(
                 textMain = stringResource(Res.string.warning_date_conflict),
@@ -710,50 +683,35 @@ fun DatesScreen(
                 textConfirm = stringResource(Res.string.`continue`),
                 onDimissRequest = {
 
-                    viewmodel.setCreateConflitDialog(false)
+                    viewmodel.setShowDuplicateDateAlert(false)
 
                 },
                 onConfirmRequest = {
 
-                    viewmodel.setCreateConflitDialog(false)
+                    viewmodel.setShowDuplicateDateAlert(false)
 
-                    viewmodel.createCompromissos{
-                        back()
+                    if (isEdit){
+
+                        viewmodel.editCompromissos(
+                            actualCompromisso!!.id
+                        ) {
+                            back()
+                        }
+
+                    } else {
+
+                        viewmodel.createCompromissos{
+                            back()
+                        }
+
                     }
-
-                }
-            )
-
-        }
-
-        if (showEditConflitDialog){
-
-            Dialog(
-                textMain = stringResource(Res.string.warning_date_conflict),
-                textDimiss = stringResource(Res.string.cancel),
-                textConfirm = stringResource(Res.string.`continue`),
-                onDimissRequest = {
-
-                    viewmodel.setEditConflitDialog(false)
-
-                },
-                onConfirmRequest = {
-
-                    viewmodel.setEditConflitDialog(false)
-
-                    viewmodel.editCompromissos(
-                        actualCompromisso!!.id
-                    ) {
-                        back()
-                    }
-
                 }
             )
 
         }
 
 
-        if (showBackDialog){
+        if (showBackAlert){
 
             Dialog(
                 textTitle = stringResource(Res.string.warning_back_title),
@@ -764,6 +722,7 @@ fun DatesScreen(
                 onConfirmRequest = {
 
                     back()
+
                     viewmodel.setBackDialog(false)
 
                 }
@@ -771,86 +730,46 @@ fun DatesScreen(
 
         }
 
+        if (showNoRelationshipError){
 
-        when{
+            SimpleDialog(
+                textMain = stringResource(Res.string.warning_relationship_no_exists),
+                onConfirmRequest = {
 
-            resultadoCreate == CompromissoResult.None -> {}
+                    viewmodel.changeUserRelacionamento()
 
-            resultadoCreate == CompromissoResult.NotFound -> {
+                    back()
 
-                SimpleDialog(
-                    textMain = stringResource(Res.string.warning_relationship_no_exists),
-                    onConfirmRequest = {
+                }
+            )
 
-                        viewmodel.changeUserRelacionamento()
-
-                        back()
-
-                    }
-                )
-
-            }
-
-            resultadoCreate == CompromissoResult.Offline  -> {
-
-                SimpleDialog(
-                    textMain = stringResource(Res.string.date_network_error),
-                    onConfirmRequest = {
-
-                        back()
-
-                    }
-                )
-
-            }
         }
 
-        when{
+        if (showDateNotExistsError){
 
-            resultadoEdit == CompromissoResult.None -> {}
+            SimpleDialog(
+                textMain = stringResource(Res.string.warning_date_no_exists),
+                onConfirmRequest = {
 
-            resultadoEdit == CompromissoResult.Conflict -> {
+                    viewmodel.updateMainScreen()
 
-                SimpleDialog(
-                    textMain = stringResource(Res.string.warning_date_no_exists),
-                    onConfirmRequest = {
+                    back()
 
-                        viewmodel.changeUserRelacionamento()
+                }
+            )
 
-                        back()
+        }
 
-                    }
-                )
+        if (showOfflineError){
 
-            }
+            SimpleDialog(
+                textMain = stringResource(Res.string.date_network_error),
+                onConfirmRequest = {
 
-            resultadoEdit == CompromissoResult.NotFound -> {
+                    back()
 
-                SimpleDialog(
-                    textMain = stringResource(Res.string.warning_relationship_no_exists),
-                    onConfirmRequest = {
-
-                        viewmodel.changeUserRelacionamento()
-
-                        back()
-
-                    }
-                )
-
-            }
-
-            resultadoEdit == CompromissoResult.Offline -> {
-
-                SimpleDialog(
-                    textMain = stringResource(Res.string.date_network_error),
-                    onConfirmRequest = {
-
-                        back()
-
-                    }
-                )
-
-            }
+                }
+            )
 
         }
 
