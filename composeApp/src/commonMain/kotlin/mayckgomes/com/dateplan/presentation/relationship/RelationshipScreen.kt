@@ -12,14 +12,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -36,35 +40,46 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.add_memory
 import dateplan.composeapp.generated.resources.break_relationship
 import dateplan.composeapp.generated.resources.break_relationship_msg
 import dateplan.composeapp.generated.resources.cancel
 import dateplan.composeapp.generated.resources.`continue`
 import dateplan.composeapp.generated.resources.days_together
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
+import dateplan.composeapp.generated.resources.memories
+import dateplan.composeapp.generated.resources.memories_description
 import dateplan.composeapp.generated.resources.relationship
 import dateplan.composeapp.generated.resources.start_day
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.dialog.Dialog
+import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogTypes
 import mayckgomes.com.dateplan.components.icons.Icons
+import mayckgomes.com.dateplan.components.listItems.memoriesListItem.MemoriesListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
+import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
+import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
+import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
+@OptIn(ExperimentalTime::class, ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
 fun RelationshipScreen() {
 
     val viewmodel: RelationshipViewmodel = koinViewModel()
+    val actualMemory: ActualMemory = koinInject()
 
     val datePickerState = rememberDatePickerState()
 
@@ -75,10 +90,16 @@ fun RelationshipScreen() {
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
 
     val showBreakRelationshipMenu by viewmodel.showBreakRelationshipMenu.collectAsStateWithLifecycle()
-    val showBreakRelationshipAlert by viewmodel.showBreakRelationshipAlert.collectAsStateWithLifecycle()
+    val showBreakRelationshipDialog by viewmodel.showBreakRelationshipDialog.collectAsStateWithLifecycle()
+
+    val showHelpDialog by viewmodel.showHelpDialog.collectAsStateWithLifecycle()
+
+    val showMemoryBottomSheet by viewmodel.showMemoryBottomSheet.collectAsStateWithLifecycle()
 
     val dayOne by viewmodel.dayInitial.collectAsStateWithLifecycle()
     val nomePar by viewmodel.partnerName.collectAsStateWithLifecycle()
+
+    val memoriesList by viewmodel.memories.collectAsStateWithLifecycle()
 
     var daysTogether by rememberSaveable{
         mutableStateOf(if(dayOne != null ) LocalDate.now().toEpochDays() - dayOne!!.toEpochDays() else 0)
@@ -215,7 +236,7 @@ fun RelationshipScreen() {
                                         DropdownMenuItem(
                                             onClick = {
                                                 viewmodel.setShowBreakRelationshipMenu(false)
-                                                viewmodel.setShowBreakRelationshipAlert(true)
+                                                viewmodel.setShowBreakRelationshipDialog(true)
                                             },
                                             text = {
                                                 Text(
@@ -350,6 +371,67 @@ fun RelationshipScreen() {
 
                     }
 
+                    Spacer(Modifier.size(20.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ){
+                        Text(
+                            text = stringResource(Res.string.memories),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+
+                        Icon(
+                            imageVector = Icons.Help,
+                            contentDescription = "Description of screen",
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.clickable{
+                                viewmodel.setShowHelpDialog(true)
+                            }
+                        )
+
+                    }
+
+                    Spacer(Modifier.size(20.dp))
+
+                    StyledButton(
+                        onClick = {
+
+                            actualMemory.setMemory(null)
+
+                            viewmodel.setShowMemoryBottomSheet(true)
+                        },
+                        conteinerColor = MaterialTheme.colorScheme.primary,
+                        text = { Text(stringResource(Res.string.add_memory)) }
+                    )
+
+                    Spacer(Modifier.size(10.dp))
+
+                    LazyColumn(
+                        modifier = Modifier
+                            .width(500.dp)
+                            .height(1000.dp)
+                    ) {
+
+                        items(memoriesList){
+
+                            MemoriesListItem(
+                                memory = it,
+                                onClick = {
+
+                                    actualMemory.setMemory(it)
+
+                                    viewmodel.setShowMemoryBottomSheet(true)
+
+                                }
+                            )
+
+                        }
+
+                    }
+
                 }
 
             }
@@ -365,6 +447,7 @@ fun RelationshipScreen() {
                 onConfirm = {
 
                     viewmodel.setDayInitial(it)
+                    viewmodel.editDayInitial(it)
 
                     viewmodel.setShowDatePicker(false)
 
@@ -372,22 +455,48 @@ fun RelationshipScreen() {
             )
         }
 
-        if (showBreakRelationshipAlert){
+        if (showBreakRelationshipDialog){
 
             Dialog(
                 textTitle = stringResource(Res.string.break_relationship),
                 textMain = stringResource(Res.string.break_relationship_msg),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.`continue`),
-                onDimissRequest = { viewmodel.setShowBreakRelationshipAlert(false) },
+                onDimissRequest = { viewmodel.setShowBreakRelationshipDialog(false) },
                 onConfirmRequest = {
 
-                    viewmodel.setShowBreakRelationshipAlert(false)
+                    viewmodel.setShowBreakRelationshipDialog(false)
 
                     viewmodel.breakRelationship()
 
                 }
             )
+
+        }
+
+        if (showHelpDialog){
+
+            SimpleDialog(
+                type = SimpleDialogTypes.Help,
+                textMain = stringResource(Res.string.memories_description),
+                onConfirmRequest = {viewmodel.setShowHelpDialog(false)}
+            )
+
+        }
+
+        if(showMemoryBottomSheet){
+
+            ModalBottomSheet(
+                modifier = Modifier.fillMaxSize(),
+                onDismissRequest = { viewmodel.setShowMemoryBottomSheet(false) },
+            ){
+
+                MemoriesScreen(
+                    back = { viewmodel.setShowMemoryBottomSheet(false) },
+                    isEdit = actualMemory.getMemory() != null
+                )
+
+            }
 
         }
 

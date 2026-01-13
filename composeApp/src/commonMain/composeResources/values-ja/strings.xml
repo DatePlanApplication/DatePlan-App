@@ -42,6 +42,7 @@
     <string name="warning-date-no-exists">現在のデートは存在しません</string>
     <string name="warning-relationship-no-exists">現在の関係は存在しません</string>
     <string name="warning-delete">このデートを削除してもよろしいですか？</string>
+    <string name="help">ヘルプ</string>
 
     <!-- calendar options -->
 

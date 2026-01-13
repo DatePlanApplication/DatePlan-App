@@ -42,6 +42,7 @@
     <string name="warning-date-no-exists">La cita actual ya no existe</string>
     <string name="warning-relationship-no-exists">La relación actual ya no existe</string>
     <string name="warning-delete">¿Está seguro de que desea eliminar esta cita?</string>
+    <string name="help">Ayuda</string>
 
     <!-- calendar options -->
 

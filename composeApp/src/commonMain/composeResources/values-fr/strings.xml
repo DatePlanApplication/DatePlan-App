@@ -42,6 +42,7 @@
     <string name="warning-date-no-exists">Le rendez-vous actuel n'existe plus</string>
     <string name="warning-relationship-no-exists">La relation actuelle n'existe plus</string>
     <string name="warning-delete">Êtes-vous sûr de vouloir supprimer ce rendez-vous ?</string>
+    <string name="help">Aide</string>
 
     <!-- calendar options -->
 

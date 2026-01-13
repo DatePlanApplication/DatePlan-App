@@ -42,6 +42,7 @@
     <string name="warning-date-no-exists">The current date no longer exists</string>
     <string name="warning-relationship-no-exists">The current relationship no longer exists</string>
     <string name="warning-delete">Are you sure you want to delete this date?</string>
+    <string name="help">Help</string>
 
     <!-- calendar options -->
 

@@ -52,8 +52,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.dialog.Dialog
-import mayckgomes.com.dateplan.components.dialog.SimpleDialog
+import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.settingsItem.SettingsItem
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton

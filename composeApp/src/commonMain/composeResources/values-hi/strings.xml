@@ -42,6 +42,7 @@
     <string name="warning-date-no-exists">वर्तमान डेट अब मौजूद नहीं है</string>
     <string name="warning-relationship-no-exists">वर्तमान संबंध अब मौजूद नहीं है</string>
     <string name="warning-delete">क्या आप वाकई इस डेट को हटाना चाहते हैं?</string>
+    <string name="help">सहायता</string>
 
     <!-- calendar options -->
 

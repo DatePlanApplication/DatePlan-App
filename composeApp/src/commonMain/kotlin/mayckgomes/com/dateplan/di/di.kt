@@ -28,6 +28,7 @@ import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
+import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.domain.useCases.memories.AddMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
@@ -54,6 +55,7 @@ import mayckgomes.com.dateplan.presentation.dates.DatesViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
+import mayckgomes.com.dateplan.presentation.memories.MemoriesViewmodel
 import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
@@ -97,6 +99,7 @@ val commonModules = module {
             get(),
             get(),
             get(),
+            get(),
             get())
     }
     // é singleton pq é inicializado antes que a tela seja carregada
@@ -111,17 +114,18 @@ val commonModules = module {
         get(),
         get()
     ) }
-//    viewModel { MemoriesViewmodel(
-//            get(),
-//            get(),
-//            get(),
-//            get(),
-//            get(),
-//            get(),
-//            get(),
-//            get()
-//        )
-//    }
+    viewModel {
+        MemoriesViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
     viewModel { ProfileViewmodel(get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
@@ -174,7 +178,8 @@ val commonModules = module {
     single { AcceptPedido(get(),get(),get(), get()) }
     single { DeclinePedido(get(),get()) }
 
-    single { GetMemories(get()) }
+    single { ActualMemory() }
+    single { GetMemories(get(), get()) }
     single { AddMemories(get(), get()) }
     single { EditMemories(get(), get()) }
     single { DeleteMemories(get(), get()) }

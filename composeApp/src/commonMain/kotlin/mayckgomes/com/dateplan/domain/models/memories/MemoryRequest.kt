@@ -1,5 +1,8 @@
 package mayckgomes.com.dateplan.domain.models.memories
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class MemoryRequest(
     val id: Int,
     val data: String,

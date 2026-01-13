@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.dialog
+package mayckgomes.com.dateplan.components.dialog.dialog
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -113,74 +113,7 @@ fun Dialog(
 
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun SimpleDialog(
-    textMain: String,
-    onConfirmRequest: () -> Unit,
-){
 
-    AppTheme{
-        BasicAlertDialog(onDismissRequest = {}) {
-
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.padding(12.dp)
-            ) {
-
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-
-                    Spacer(Modifier.size(20.dp))
-
-                    Icon(
-                        imageVector = Icons.Warning,
-                        contentDescription = "Warning",
-                        tint = MaterialTheme.colorScheme.primary
-
-                    )
-
-                    Spacer(Modifier.size(20.dp))
-
-                    Text(
-                        text = stringResource(Res.string.warning),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-
-                    Spacer(Modifier.size(20.dp))
-
-                    Text(
-                        text = textMain,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
-                    Spacer(Modifier.size(20.dp))
-
-                    Row {
-
-                        StyledButton(
-                            modifier = Modifier.fillMaxWidth(1f),
-                            onClick = onConfirmRequest,
-                            conteinerColor = MaterialTheme.colorScheme.primary
-                        ) {
-                            Text(
-                                text = "Ok",
-                                color = MaterialTheme.colorScheme.background
-                            )
-
-                        }
-
-                    }
-                }
-
-            }
-
-        }
-    }
-
-}
 
 @Preview
 @Composable

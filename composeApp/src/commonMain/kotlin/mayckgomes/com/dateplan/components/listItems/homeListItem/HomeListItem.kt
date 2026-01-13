@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.homeListItem
+package mayckgomes.com.dateplan.components.listItems.homeListItem
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

@@ -42,6 +42,8 @@
     <string name="warning-date-no-exists">O compromisso atual não existe mais</string>
     <string name="warning-relationship-no-exists">O relacionamento atual não existe mais</string>
     <string name="warning-delete">Tem certeza que quer excluir esse compromisso?</string>
+    <string name="help">Ajuda</string>
+
 
     <!-- calendar options -->
 

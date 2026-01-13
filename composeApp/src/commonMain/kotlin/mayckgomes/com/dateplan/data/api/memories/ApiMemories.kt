@@ -25,8 +25,8 @@ class ApiMemories: Api() {
                 headers {
                     append(HttpHeaders.Authorization, "Bearer $token")
                 }
-                parameters{
-                    append("idRelacionamento", idRelacionamento.toString())
+                url{
+                    parameters.append("idRelacionamento", idRelacionamento.toString())
                 }
             }
 

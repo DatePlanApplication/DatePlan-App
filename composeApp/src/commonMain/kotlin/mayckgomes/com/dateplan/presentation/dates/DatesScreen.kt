@@ -69,8 +69,8 @@ import dateplan.composeapp.generated.resources.warning_delete
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.dialog.Dialog
-import mayckgomes.com.dateplan.components.dialog.SimpleDialog
+import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton

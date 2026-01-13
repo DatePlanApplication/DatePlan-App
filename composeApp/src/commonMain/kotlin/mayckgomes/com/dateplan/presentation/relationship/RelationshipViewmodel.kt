@@ -8,7 +8,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
 import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
+import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
+import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
@@ -25,6 +28,7 @@ class RelationshipViewmodel(
     private val deleteRelacionamento: DeleteRelacionamento,
     private val userRelacionamento: UserRelacionamento,
     private val editInitialDay: EditInitialDayRelacionamento,
+    private val getMemories: GetMemories,
     private val networkScreens: NetworkScreens
 ): ViewModel() {
 
@@ -178,7 +182,6 @@ class RelationshipViewmodel(
 
     }
 
-
     private val _loadingIndicator = MutableStateFlow(false)
     val loadingIndicator = _loadingIndicator.asStateFlow()
 
@@ -218,6 +221,13 @@ class RelationshipViewmodel(
 
         _dayInitial.value = date
 
+
+    }
+
+    fun editDayInitial(date: LocalDate){
+
+        _dayInitial.value = date
+
         viewModelScope.launch{
 
             editInitialDay.editInitialDay(date)
@@ -245,12 +255,67 @@ class RelationshipViewmodel(
 
     }
 
-    private val _showBreakRelationshipAlert = MutableStateFlow(false)
-    val showBreakRelationshipAlert = _showBreakRelationshipAlert.asStateFlow()
+    private val _showBreakRelationshipDialog = MutableStateFlow(false)
+    val showBreakRelationshipDialog = _showBreakRelationshipDialog.asStateFlow()
 
-    fun setShowBreakRelationshipAlert(value: Boolean){
+    fun setShowBreakRelationshipDialog(value: Boolean){
 
-        _showBreakRelationshipAlert.value = value
+        _showBreakRelationshipDialog.value = value
+
+    }
+
+
+    private val _showHelpDialog = MutableStateFlow(false)
+    val showHelpDialog = _showHelpDialog.asStateFlow()
+
+    fun setShowHelpDialog(value: Boolean) {
+
+        _showHelpDialog.value = value
+    }
+
+    private val _showMemoryBottomSheet = MutableStateFlow(false)
+    val showMemoryBottomSheet = _showMemoryBottomSheet.asStateFlow()
+
+    fun setShowMemoryBottomSheet(value: Boolean){
+
+        _showMemoryBottomSheet.value = value
+
+    }
+
+    private val _memories = MutableStateFlow<List<MemoryRequest>>(emptyList())
+    val memories = _memories.asStateFlow()
+
+    fun getMemories(){
+
+        viewModelScope.launch{
+
+            val list = getMemories.getMemories()
+
+            when(list){
+
+                is MemoriesResults.Success ->{
+
+                    networkScreens.setIsConected(true)
+
+                    _memories.value = list.data
+
+                }
+
+                else -> {
+
+                    networkScreens.setIsConected(false)
+
+                }
+
+            }
+
+        }
+
+    }
+
+    init {
+
+        getMemories()
 
     }
 
