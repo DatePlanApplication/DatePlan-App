@@ -40,8 +40,10 @@
     <string name="warning-back-main">Les options non enregistrées seront perdues !</string>
     <string name="warning-date-conflict">Un rendez-vous existe déjà à cette date, souhaitez-vous continuer ?</string>
     <string name="warning-date-no-exists">Le rendez-vous actuel n'existe plus</string>
+    <string name="warning-memory-no-exists">La mémoire actuelle n’existe plus</string>
     <string name="warning-relationship-no-exists">La relation actuelle n'existe plus</string>
-    <string name="warning-delete">Êtes-vous sûr de vouloir supprimer ce rendez-vous ?</string>
+    <string name="warning-date-delete">Êtes-vous sûr de vouloir supprimer ce rendez-vous ?</string>
+    <string name="warning-memory-delete">Êtes-vous sûr de vouloir supprimer ce souvenir ?</string>
     <string name="help">Aide</string>
 
     <!-- calendar options -->
@@ -201,6 +203,6 @@
     <string name="important_couple_moments">Moments importants du couple</string>
     <string name="add_memory">Ajouter un souvenir</string>
     <string name="memories_description">Un endroit où vous pouvez conserver les moments importants de cette relation.</string>
-
+    <string name="no-memories">Vous n’avez pas encore de souvenirs.</string>
 
 </resources>

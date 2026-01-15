@@ -1,0 +1,18 @@
+CREATE TABLE Memories (
+    id INTEGER NOT NULL,
+    data TEXT NOT NULL,
+    lugar TEXT NOT NULL,
+    titulo TEXT NOT NULL,
+    descricao TEXT NOT NULL,
+    idIcone INTEGER NOT NULL,
+    idRelacionamento INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM Memories;
+
+insert:
+INSERT INTO Memories (id,data,lugar,titulo,descricao,idIcone,idRelacionamento) VALUES (?,?,?,?,?,?,?);
+
+clear:
+DELETE FROM Memories;

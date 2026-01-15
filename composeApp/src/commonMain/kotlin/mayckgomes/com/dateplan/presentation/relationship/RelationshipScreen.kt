@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -49,6 +48,7 @@ import dateplan.composeapp.generated.resources.days_together
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.memories
 import dateplan.composeapp.generated.resources.memories_description
+import dateplan.composeapp.generated.resources.no_memories
 import dateplan.composeapp.generated.resources.relationship
 import dateplan.composeapp.generated.resources.start_day
 import kotlinx.datetime.LocalDate
@@ -58,6 +58,7 @@ import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogTypes
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.listItems.memoriesListItem.MemoriesListItem
+import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
@@ -66,6 +67,7 @@ import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
+import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -115,7 +117,7 @@ fun RelationshipScreen() {
 
         PullToRefreshBox(
             isRefreshing = loadingIndicator,
-            onRefresh = { viewmodel.updatePartnerName() }
+            onRefresh = { viewmodel.updateScreen() }
         ) {
 
             if (user.idRelacionamento == null){
@@ -396,40 +398,87 @@ fun RelationshipScreen() {
 
                     Spacer(Modifier.size(20.dp))
 
-                    StyledButton(
-                        onClick = {
+                    if (isConnected){
+                        StyledButton(
+                            onClick = {
 
-                            actualMemory.setMemory(null)
+                                actualMemory.setMemory(null)
 
-                            viewmodel.setShowMemoryBottomSheet(true)
-                        },
-                        conteinerColor = MaterialTheme.colorScheme.primary,
-                        text = { Text(stringResource(Res.string.add_memory)) }
-                    )
+                                viewmodel.setShowMemoryBottomSheet(true)
+                            },
+                            conteinerColor = MaterialTheme.colorScheme.primary,
+                            text = { Text(
+                                text = stringResource(Res.string.add_memory),
+                                color = MaterialTheme.colorScheme.background
+                            ) }
+                        )
 
-                    Spacer(Modifier.size(10.dp))
+                        Spacer(Modifier.size(10.dp))
+                    }
 
-                    LazyColumn(
-                        modifier = Modifier
-                            .width(500.dp)
-                            .height(1000.dp)
-                    ) {
+                    if (isLoading) {
 
-                        items(memoriesList){
+                        LazyColumn(
+                            modifier = Modifier
+                                .size(500.dp)
+                        ) {
 
-                            MemoriesListItem(
-                                memory = it,
-                                onClick = {
+                            items(4) {
 
-                                    actualMemory.setMemory(it)
+                                ShimmerListItem()
 
-                                    viewmodel.setShowMemoryBottomSheet(true)
+                                Spacer(Modifier.size(12.dp))
 
-                                }
-                            )
-
+                            }
                         }
 
+                    } else {
+
+                        if (memoriesList.isNotEmpty()) {
+
+                            LazyColumn(
+                                modifier = Modifier
+                                    .size(500.dp)
+                            ) {
+
+                                items(memoriesList.sortedBy {
+                                    DateParse(it.data)
+                                }) {
+
+                                    MemoriesListItem(
+                                        memory = it,
+                                        onClick = {
+
+                                            actualMemory.setMemory(it)
+
+                                            viewmodel.setShowMemoryBottomSheet(true)
+
+                                        }
+                                    )
+
+                                    Spacer(Modifier.size(12.dp))
+
+                                }
+
+                            }
+                        } else {
+
+                            Box(
+                                modifier = Modifier.size(500.dp),
+                                contentAlignment = Alignment.Center
+
+                            ) {
+
+                                Text(
+                                    text = stringResource(Res.string.no_memories),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textAlign = TextAlign.Center
+                                )
+
+                            }
+
+                        }
                     }
 
                 }
@@ -489,10 +538,17 @@ fun RelationshipScreen() {
             ModalBottomSheet(
                 modifier = Modifier.fillMaxSize(),
                 onDismissRequest = { viewmodel.setShowMemoryBottomSheet(false) },
+                containerColor = MaterialTheme.colorScheme.background
             ){
 
                 MemoriesScreen(
                     back = { viewmodel.setShowMemoryBottomSheet(false) },
+                    backAndUpdate = {
+
+                        viewmodel.getMemories()
+
+                        viewmodel.setShowMemoryBottomSheet(false)
+                    },
                     isEdit = actualMemory.getMemory() != null
                 )
 

@@ -40,8 +40,10 @@
     <string name="warning-back-main">¡Las opciones no guardadas se perderán!</string>
     <string name="warning-date-conflict">Ya existe una cita en esta fecha, ¿desea continuar?</string>
     <string name="warning-date-no-exists">La cita actual ya no existe</string>
+    <string name="warning-memory-no-exists">La memoria actual ya no existe</string>
     <string name="warning-relationship-no-exists">La relación actual ya no existe</string>
-    <string name="warning-delete">¿Está seguro de que desea eliminar esta cita?</string>
+    <string name="warning-date-delete">¿Está seguro de que desea eliminar esta cita?</string>
+    <string name="warning-memory-delete">¿Estás seguro de que quieres eliminar este recuerdo?</string>
     <string name="help">Ayuda</string>
 
     <!-- calendar options -->
@@ -213,6 +215,6 @@
     <string name="important_couple_moments">Momentos importantes de la pareja</string>
     <string name="add_memory">Agregar recuerdo</string>
     <string name="memories_description">Un lugar donde puedes guardar momentos importantes de esta relación.</string>
-
+    <string name="no-memories">Aún no tienes recuerdos.</string>
 
 </resources>

@@ -40,8 +40,10 @@
     <string name="warning-back-main">Unsaved changes will be lost!</string>
     <string name="warning-date-conflict">There is already a date on this day. Do you want to continue?</string>
     <string name="warning-date-no-exists">The current date no longer exists</string>
+    <string name="warning-memory-no-exists">The current memory no longer exists</string>
     <string name="warning-relationship-no-exists">The current relationship no longer exists</string>
-    <string name="warning-delete">Are you sure you want to delete this date?</string>
+    <string name="warning-date-delete">Are you sure you want to delete this date?</string>
+    <string name="warning-memory-delete">Are you sure you want to delete this memory?</string>
     <string name="help">Help</string>
 
     <!-- calendar options -->
@@ -213,6 +215,6 @@
     <string name="important_couple_moments">Important moments of the couple</string>
     <string name="add_memory">Add memory</string>
     <string name="memories_description">A place where you can store important moments of this relationship.</string>
-
+    <string name="no-memories">You don’t have any memories yet.</string>
 
 </resources>

@@ -16,7 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.icons.getListIcons
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
@@ -29,7 +29,7 @@ fun MemoriesListItem(
     onClick: () -> Unit
 ){
 
-    val iconsList = getCompromissosListIcons()
+    val iconsList = getListIcons()
 
     AppTheme{
 

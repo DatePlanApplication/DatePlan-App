@@ -51,6 +51,10 @@ kotlin {
             // database
 
             implementation(libs.android.driver)
+
+            // CoroutineWorker
+            implementation("androidx.work:work-runtime-ktx:2.11.0")
+
         }
         commonMain.dependencies {
 
@@ -148,6 +152,9 @@ android {
 sqldelight {
     databases {
         create("Database"){ // database name
+
+            version = 2
+
             packageName.set("DatePlan") // lugar onde sera guardado
             schemaOutputDirectory.set(file("src/commonMain/sqldelight/DatePlan"))
             migrationOutputDirectory.set(file("src/commonMain/sqldelight/migrations"))

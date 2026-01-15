@@ -27,6 +27,11 @@ class EditMemories(
 
                 MemoriesResults.NotFound
 
+            }
+
+            is MemoriesApiResults.Conflit -> {
+
+                MemoriesResults.Conflit
 
             }
 

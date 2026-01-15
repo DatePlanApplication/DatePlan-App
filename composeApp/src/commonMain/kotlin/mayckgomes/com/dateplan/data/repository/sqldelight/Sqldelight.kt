@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.data.repository.sqldelight
 
 import DatePlan.CompromissosQueries
 import DatePlan.Database
+import DatePlan.MemoriesQueries
 import DatePlan.RelacionamentoQueries
 import DatePlan.ScheduledCompromissosQueries
 import DatePlan.UserQueries
@@ -36,4 +37,10 @@ fun createUserDatabase(driverFactory: DriverFactory): UserQueries {
     val database = Database(driver)
 
     return database.userQueries
+}
+fun createMemoriesDatabase(driverFactory: DriverFactory): MemoriesQueries {
+    val driver = driverFactory.createDriver()
+    val database = Database(driver)
+
+    return database.memoriesQueries
 }

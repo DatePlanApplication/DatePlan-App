@@ -1,11 +1,8 @@
 package mayckgomes.com.dateplan.domain.compromissos
 
 import android.content.Context
-import androidx.work.Worker
+import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import org.koin.core.component.KoinComponent
@@ -14,26 +11,25 @@ import org.koin.core.component.inject
 class ScheduleCompromissosWorker(
     context: Context,
     params: WorkerParameters
-): Worker(context, params), KoinComponent {
+) : CoroutineWorker(context, params), KoinComponent {
 
-    override fun doWork(): Result {
+    private val getCompromissos by inject<GetCompromissos>()
+    private val userDb by inject<UserDataBase>()
 
-        val getCompromissos by inject<GetCompromissos>()
+    override suspend fun doWork(): Result {
+        return try {
+            val user = userDb.getUser()
 
-        val userDb by inject<UserDataBase>()
-
-        val user = userDb.getUser()
-
-        if (user.idRelacionamento != null){
-
-            CoroutineScope(Dispatchers.IO).launch {
-
-                getCompromissos.getCompromissos(user.idRelacionamento,user.token!!)
-
+            if (user.idRelacionamento != null && user.token != null) {
+                getCompromissos.getCompromissos(
+                    user.idRelacionamento,
+                    user.token
+                )
             }
+
+            Result.success()
+        } catch (e: Exception) {
+            Result.retry()
         }
-
-        return Result.success()
     }
-
 }

@@ -21,7 +21,7 @@ import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.delete_date_msg1
 import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
-import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.icons.getListIcons
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -40,7 +40,7 @@ fun HomeListItem(
     onDeleteCompromisso: () -> Unit
 ){
 
-    val iconsList = getCompromissosListIcons()
+    val iconsList = getListIcons()
     val network: NetworkScreens = koinInject()
     
     AppTheme{

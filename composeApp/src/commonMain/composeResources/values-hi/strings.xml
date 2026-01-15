@@ -40,8 +40,10 @@
     <string name="warning-back-main">बिना सहेजी गई विकल्प खो जाएंगे!</string>
     <string name="warning-date-conflict">इस तारीख पर पहले से एक डेट है, क्या आप जारी रखना चाहते हैं?</string>
     <string name="warning-date-no-exists">वर्तमान डेट अब मौजूद नहीं है</string>
+    <string name="warning-memory-no-exists">वर्तमान याद अब मौजूद नहीं है</string>
     <string name="warning-relationship-no-exists">वर्तमान संबंध अब मौजूद नहीं है</string>
-    <string name="warning-delete">क्या आप वाकई इस डेट को हटाना चाहते हैं?</string>
+    <string name="warning-date-delete">क्या आप वाकई इस डेट को हटाना चाहते हैं?</string>
+    <string name="warning-memory-delete">क्या आप वाकई इस याद को हटाना चाहते हैं?</string>
     <string name="help">सहायता</string>
 
     <!-- calendar options -->
@@ -214,6 +216,6 @@
     <string name="important_couple_moments">जोड़े के महत्वपूर्ण पल</string>
     <string name="add_memory">याद जोड़ें</string>
     <string name="memories_description">यह एक ऐसा स्थान है जहाँ आप इस रिश्ते के महत्वपूर्ण पलों को सुरक्षित रख सकते हैं।</string>
-
+    <string name="no-memories">आपके पास अभी कोई यादें नहीं हैं।</string>
 
 </resources>

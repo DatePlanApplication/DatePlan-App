@@ -42,10 +42,6 @@ class RelationshipViewmodel(
 
         viewModelScope.launch {
 
-            loadingIndicatorTrue()
-
-            setIsLoading(true)
-
             val verifyRelacionamento =
                 verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
 
@@ -104,8 +100,6 @@ class RelationshipViewmodel(
                 }
 
             }
-
-            setIsLoading(false)
         }
 
     }
@@ -305,9 +299,28 @@ class RelationshipViewmodel(
 
                     networkScreens.setIsConected(false)
 
+                    _memories.value = getMemories.getMemoriesOffline()
+
                 }
 
             }
+
+        }
+
+    }
+
+    fun updateScreen(){
+
+        viewModelScope.launch {
+
+            loadingIndicatorTrue()
+
+            setIsLoading(true)
+
+            updatePartnerName()
+            getMemories()
+
+            setIsLoading(false)
 
         }
 

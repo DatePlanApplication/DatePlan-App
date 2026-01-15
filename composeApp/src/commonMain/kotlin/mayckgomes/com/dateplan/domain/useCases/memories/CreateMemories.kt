@@ -6,7 +6,7 @@ import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.user.UserClass
 
-class AddMemories(
+class CreateMemories(
     private val api: ApiMemories,
     private val user: UserClass
 ) {

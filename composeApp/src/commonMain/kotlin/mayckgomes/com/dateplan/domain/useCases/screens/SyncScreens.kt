@@ -13,6 +13,7 @@ class SyncScreens(
 
         homeViewmodel.getCompromissos()
         relationshipViewmodel.getPartnerName()
+        relationshipViewmodel.getMemories()
 
     }
 
@@ -26,6 +27,7 @@ class SyncScreens(
     fun updateProfile(){
 
         relationshipViewmodel.updatePartnerName()
+        relationshipViewmodel.getMemories()
 
     }
 

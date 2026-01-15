@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -43,11 +44,10 @@ import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.add_memory
 import dateplan.composeapp.generated.resources.back
 import dateplan.composeapp.generated.resources.cancel
-import dateplan.composeapp.generated.resources.`continue`
 import dateplan.composeapp.generated.resources.date
-import dateplan.composeapp.generated.resources.date_network_error
 import dateplan.composeapp.generated.resources.delete
 import dateplan.composeapp.generated.resources.detalls
+import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.icon
 import dateplan.composeapp.generated.resources.inputtext_detalls
 import dateplan.composeapp.generated.resources.inputtext_local
@@ -59,16 +59,15 @@ import dateplan.composeapp.generated.resources.select
 import dateplan.composeapp.generated.resources.title
 import dateplan.composeapp.generated.resources.warning_back_main
 import dateplan.composeapp.generated.resources.warning_back_title
-import dateplan.composeapp.generated.resources.warning_date_conflict
-import dateplan.composeapp.generated.resources.warning_date_no_exists
-import dateplan.composeapp.generated.resources.warning_delete
+import dateplan.composeapp.generated.resources.warning_memory_delete
+import dateplan.composeapp.generated.resources.warning_memory_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.icons.getListIcons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
@@ -88,7 +87,8 @@ import kotlin.time.ExperimentalTime
 @Composable
 fun MemoriesScreen(
     back: () -> Unit,
-    isEdit: Boolean
+    isEdit: Boolean,
+    backAndUpdate: () -> Unit
 ) {
 
     val viewmodel: MemoriesViewmodel = koinViewModel()
@@ -110,10 +110,9 @@ fun MemoriesScreen(
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
     val showOfflineError by viewmodel.showOfflineError.collectAsStateWithLifecycle()
     val showNoRelationshipError by viewmodel.showNoRelationshipError.collectAsStateWithLifecycle()
-    val showDateNotExistsError by viewmodel.showDateNotExistsError.collectAsStateWithLifecycle()
+    val showMemoryNotExistsError by viewmodel.showMemoryNotExistsError.collectAsStateWithLifecycle()
     val showDeleteAlert by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
     val showBackAlert by viewmodel.showBackDialog.collectAsStateWithLifecycle()
-    val showDuplicateDateAlert by viewmodel.showDuplicateDateAlert.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
@@ -153,7 +152,7 @@ fun MemoriesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(bottom = 62.dp),
+                .systemBarsPadding(),
 
             topBar = {
 
@@ -211,6 +210,12 @@ fun MemoriesScreen(
 
                                         if (isChange){
 
+                                            viewmodel.editMemory(
+                                                id = actualMemory!!.id
+                                            ) {
+                                                backAndUpdate()
+                                            }
+
 
 
                                         } else {
@@ -262,17 +267,9 @@ fun MemoriesScreen(
                             modifier = Modifier.padding(horizontal = 12.dp),
                             onClick = {
 
-                                val existsCompromisso = viewmodel.verifyCompromisso()
+                                viewmodel.createMemory {
 
-                                if (existsCompromisso) {
-
-                                    viewmodel.setShowDuplicateDateAlert(true)
-
-                                } else {
-
-                                    viewmodel.createCompromissos {
-                                        back()
-                                    }
+                                    backAndUpdate()
 
                                 }
 
@@ -300,7 +297,7 @@ fun MemoriesScreen(
 
                         Text(
                             modifier = Modifier.fillMaxWidth(),
-                            text = stringResource(Res.string.date_network_error),
+                            text = stringResource(Res.string.error_msg),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center
@@ -369,7 +366,7 @@ fun MemoriesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getCompromissosListIcons()[idIcone],
+                                imageVector = getListIcons()[idIcone],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -393,7 +390,7 @@ fun MemoriesScreen(
                                 onDismissRequest = {viewmodel.showMenuFalse()}
                             ){
 
-                                getCompromissosListIcons().forEachIndexed { index, icon ->
+                                getListIcons().forEachIndexed { index, icon ->
 
                                     DropdownMenuItem(
                                         text = {
@@ -543,7 +540,7 @@ fun MemoriesScreen(
 
             StyledDatePicker(
                 state = datePickerState,
-                time = StyledDatePickerTime.Future,
+                time = StyledDatePickerTime.Past,
                 onDismiss = { viewmodel.showDatePickerFalse() },
                 onConfirm = {
 
@@ -559,7 +556,7 @@ fun MemoriesScreen(
         if (showDeleteAlert){
 
             Dialog(
-                textMain = stringResource(Res.string.warning_delete),
+                textMain = stringResource(Res.string.warning_memory_delete),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete),
                 onDimissRequest = { viewmodel.showDeleteDialogFalse() },
@@ -567,47 +564,12 @@ fun MemoriesScreen(
 
                     viewmodel.showDeleteDialogFalse()
 
-                    viewmodel.deleteCompromisso(
-                        idCompromisso = actualMemory!!.id
+                    viewmodel.deleteMemory(
+                        idMemory = actualMemory!!.id
                     ){
-                        back()
+                        backAndUpdate()
                     }
 
-                }
-            )
-
-        }
-
-        if (showDuplicateDateAlert){
-
-            Dialog(
-                textMain = stringResource(Res.string.warning_date_conflict),
-                textDimiss = stringResource(Res.string.cancel),
-                textConfirm = stringResource(Res.string.`continue`),
-                onDimissRequest = {
-
-                    viewmodel.setShowDuplicateDateAlert(false)
-
-                },
-                onConfirmRequest = {
-
-                    viewmodel.setShowDuplicateDateAlert(false)
-
-                    if (isEdit){
-
-                        viewmodel.editCompromissos(
-                            actualMemory!!.id
-                        ) {
-                            back()
-                        }
-
-                    } else {
-
-                        viewmodel.createCompromissos{
-                            back()
-                        }
-
-                    }
                 }
             )
 
@@ -648,13 +610,11 @@ fun MemoriesScreen(
 
         }
 
-        if (showDateNotExistsError){
+        if (showMemoryNotExistsError){
 
             SimpleDialog(
-                textMain = stringResource(Res.string.warning_date_no_exists),
+                textMain = stringResource(Res.string.warning_memory_no_exists),
                 onConfirmRequest = {
-
-                    viewmodel.updateMainScreen()
 
                     back()
 
@@ -666,7 +626,7 @@ fun MemoriesScreen(
         if (showOfflineError){
 
             SimpleDialog(
-                textMain = stringResource(Res.string.date_network_error),
+                textMain = stringResource(Res.string.error_msg),
                 onConfirmRequest = {
 
                     back()

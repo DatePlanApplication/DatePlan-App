@@ -64,15 +64,15 @@ import dateplan.composeapp.generated.resources.title
 import dateplan.composeapp.generated.resources.warning_back_main
 import dateplan.composeapp.generated.resources.warning_back_title
 import dateplan.composeapp.generated.resources.warning_date_conflict
+import dateplan.composeapp.generated.resources.warning_date_delete
 import dateplan.composeapp.generated.resources.warning_date_no_exists
-import dateplan.composeapp.generated.resources.warning_delete
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.icons.getCompromissosListIcons
+import mayckgomes.com.dateplan.components.icons.getListIcons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
@@ -408,7 +408,7 @@ fun DatesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getCompromissosListIcons()[idIcone],
+                                imageVector = getListIcons()[idIcone],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -432,7 +432,7 @@ fun DatesScreen(
                                 onDismissRequest = {viewmodel.showMenuFalse()}
                             ){
 
-                                getCompromissosListIcons().forEachIndexed { index, icon ->
+                                getListIcons().forEachIndexed { index, icon ->
 
                                     DropdownMenuItem(
                                         text = {
@@ -656,7 +656,7 @@ fun DatesScreen(
         if (showDeleteAlert){
 
             Dialog(
-                textMain = stringResource(Res.string.warning_delete),
+                textMain = stringResource(Res.string.warning_date_delete),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete),
                 onDimissRequest = { viewmodel.showDeleteDialogFalse() },

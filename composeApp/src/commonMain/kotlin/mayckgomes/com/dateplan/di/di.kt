@@ -13,6 +13,7 @@ import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
@@ -29,7 +30,7 @@ import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
-import mayckgomes.com.dateplan.domain.useCases.memories.AddMemories
+import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
@@ -122,7 +123,6 @@ val commonModules = module {
             get(),
             get(),
             get(),
-            get(),
             get()
         )
     }
@@ -143,6 +143,7 @@ val commonModules = module {
     single { CompromissosDataBase(get()) }
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }
+    single { MemoriesDatabase(get()) }
     single { ScheduledCompromissosDataBase(get()) }
     single { UserTimeNotification() }
 
@@ -179,8 +180,8 @@ val commonModules = module {
     single { DeclinePedido(get(),get()) }
 
     single { ActualMemory() }
-    single { GetMemories(get(), get()) }
-    single { AddMemories(get(), get()) }
+    single { GetMemories(get(), get(), get()) }
+    single { CreateMemories(get(), get()) }
     single { EditMemories(get(), get()) }
     single { DeleteMemories(get(), get()) }
 

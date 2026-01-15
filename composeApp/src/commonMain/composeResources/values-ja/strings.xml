@@ -40,8 +40,10 @@
     <string name="warning-back-main">保存されていないオプションは失われます！</string>
     <string name="warning-date-conflict">この日にデートがすでにあります。続行しますか？</string>
     <string name="warning-date-no-exists">現在のデートは存在しません</string>
+    <string name="warning-memory-no-exists">現在の思い出はもう存在しません</string>
     <string name="warning-relationship-no-exists">現在の関係は存在しません</string>
-    <string name="warning-delete">このデートを削除してもよろしいですか？</string>
+    <string name="warning-date-delete">このデートを削除してもよろしいですか？</string>
+    <string name="warning-memory-delete">この思い出を削除してもよろしいですか？</string>
     <string name="help">ヘルプ</string>
 
     <!-- calendar options -->
@@ -213,6 +215,6 @@
     <string name="important_couple_moments">カップルの大切な思い出</string>
     <string name="add_memory">思い出を追加</string>
     <string name="memories_description">この関係における大切な思い出を保存できる場所です。</string>
-
+    <string name="no-memories">まだ思い出がありません。</string>
 
 </resources>

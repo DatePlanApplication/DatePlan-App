@@ -6,16 +6,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalTime
-import kotlinx.datetime.format
-import mayckgomes.com.dateplan.data.api.compromisso.DateResults
-import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
-import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
+import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
+import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
+import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
+import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
+import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
+import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.UserClass
@@ -24,10 +20,9 @@ import mayckgomes.com.dateplan.user.UserRelacionamento
 class MemoriesViewmodel(
     private val user: UserClass,
     private val userRelacionamentoUseCase: UserRelacionamento,
-    private val createUseCase: CreateCompromissos,
-    private val editUseCase: EditCompromissos,
-    private val deleteCompromissoUseCase: DeleteCompromissos,
-    private val verifyUseCase: VerifyCompromisso,
+    private val createUseCase: CreateMemories,
+    private val editUseCase: EditMemories,
+    private val deleteUseCase: DeleteMemories,
     private val syncUseCase: SyncScreens,
     private val networkUseCase: NetworkScreens
 ): ViewModel() {
@@ -70,24 +65,6 @@ class MemoriesViewmodel(
     fun setData(date: LocalDate){
         _data.value = date
     }
-
-
-
-    private val _horaInicialValue = MutableStateFlow<LocalTime?>(null)
-    val horaInicialValue = _horaInicialValue.asStateFlow()
-
-    fun setHoraInicialValue(value: LocalTime){
-        _horaInicialValue.value = value
-        _hora.value = value
-    }
-
-    private val _hora = MutableStateFlow<LocalTime?>(null)
-    val hora = _hora.asStateFlow()
-
-    fun setHora(value: LocalTime){
-        _hora.value = value
-    }
-
 
 
     private val _localInicialValue = MutableStateFlow("")
@@ -140,20 +117,6 @@ class MemoriesViewmodel(
     }
 
 
-
-    private val _showTimePicker = MutableStateFlow(false)
-    val showTimePicker = _showTimePicker.asStateFlow()
-
-    fun showTimePickerTrue(){
-        _showTimePicker.value = true
-    }
-
-    fun showTimePickerFalse(){
-        _showTimePicker.value = false
-    }
-
-
-
     private val _showDatePicker = MutableStateFlow(false)
     val showDatePicker = _showDatePicker.asStateFlow()
 
@@ -202,11 +165,6 @@ class MemoriesViewmodel(
     }
 
 
-    private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
-    val compromisso = _compromisso.asStateFlow()
-
-
-
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
@@ -235,25 +193,15 @@ class MemoriesViewmodel(
     }
 
 
-    private val _showDateNotExistsError = MutableStateFlow(false)
-    val showDateNotExistsError = _showDateNotExistsError.asStateFlow()
+    private val _showMemoryNotExistsError = MutableStateFlow(false)
+    val showMemoryNotExistsError = _showMemoryNotExistsError.asStateFlow()
 
-    fun setShowDateNotExistsError(value: Boolean){
-        _showDateNotExistsError.value = value
+    fun setShowMemoryNotExistsError(value: Boolean){
+        _showMemoryNotExistsError.value = value
     }
 
-
-    private val _showDuplicateDateAlert = MutableStateFlow(false)
-    val showDuplicateDateAlert = _showDuplicateDateAlert.asStateFlow()
-
-
-    fun setShowDuplicateDateAlert(value: Boolean){
-        _showDuplicateDateAlert.value = value
-    }
-
-
-    fun createCompromissos(
-        onConfirm: () -> Unit
+    fun createMemory(
+        update: () -> Unit
     ){
 
         viewModelScope.launch {
@@ -269,31 +217,26 @@ class MemoriesViewmodel(
 
             } else {
 
-                val result = createUseCase.createCompromisso(
-                    compromissos = comprimissosCreateRequest(
-                        token = user.actualUser.value.token!!,
-                        data = data.value!!.format(LocalDate.Formats.ISO),
-                        hora = hora.value!!.format(LocalTime.Formats.ISO),
-                        lugar = local.value,
-                        titulo = titulo.value,
-                        descricao = descricao.value,
-                        idAutor = user.actualUser.value.id!!,
-                        idIcone = idIcon.value,
+                val result = createUseCase.addMemories(
+                    MemoryCreateRequest(
+                        data = _data.value.toString().trim(),
+                        lugar = _local.value.trim(),
+                        titulo = _titulo.value.trim(),
+                        descricao = _descricao.value.trim(),
+                        idIcone = _idIcon.value,
                         idRelacionamento = user.actualUser.value.idRelacionamento!!
                     )
                 )
 
                 when(result){
 
-                    is DateResults.Success -> {
+                    is MemoriesResults.Success -> {
 
-                        onConfirm()
-
-                        syncUseCase.updateHome()
+                        update()
 
                     }
 
-                    is DateResults.NotFound -> {
+                    is MemoriesResults.NotFound -> {
 
                         setShowNoRelationshipError(true)
 
@@ -319,9 +262,9 @@ class MemoriesViewmodel(
 
     }
 
-    fun editCompromissos(
+    fun editMemory(
         id: Int,
-        onConfirm: () -> Unit
+        update: () -> Unit
     ){
 
         viewModelScope.launch{
@@ -337,52 +280,41 @@ class MemoriesViewmodel(
 
             } else {
 
-                val result = editUseCase.editCompromisso(
-                    compromissos = CompromissoEditRequest(
+                val result = editUseCase.editMemory(
+                    memory = MemoryEditRequest(
                         id = id,
-                        token = user.actualUser.value.token!!,
-                        data = data.value!!.format(LocalDate.Formats.ISO),
-                        hora = hora.value!!.format(LocalTime.Formats.ISO),
-                        lugar = local.value,
-                        titulo = titulo.value,
-                        descricao = descricao.value,
-                        idAutor = user.actualUser.value.id!!,
-                        idIcone = idIcon.value,
+                        data = _data.value.toString().trim(),
+                        lugar = _local.value.trim(),
+                        titulo = _titulo.value.trim(),
+                        descricao = _descricao.value.trim(),
+                        idIcone = _idIcon.value,
                         idRelacionamento = user.actualUser.value.idRelacionamento!!
                     )
                 )
 
                 when(result){
 
-                    is DateResults.Success -> {
+                    is MemoriesResults.Success -> {
 
-                        onConfirm()
-
-                        networkUseCase.setIsConected(true)
-
-                        syncUseCase.updateHome()
+                        update()
 
                     }
 
-                    is DateResults.Conflit -> {
+                    is MemoriesResults.Conflit -> {
 
-                        networkUseCase.setIsConected(true)
-
-                        setShowDateNotExistsError(true)
+                        setShowMemoryNotExistsError(true)
 
                     }
 
-                    is DateResults.NotFound -> {
-
-                        networkUseCase.setIsConected(true)
+                    is MemoriesResults.NotFound -> {
 
                         setShowNoRelationshipError(true)
+
+                        changeUserRelacionamento()
 
                     }
 
                     else -> {
-
-                        networkUseCase.setIsConected(false)
 
                         setShowOfflineError(true)
 
@@ -397,28 +329,28 @@ class MemoriesViewmodel(
 
     }
 
-    fun deleteCompromisso(
-        idCompromisso: Int,
-        onConfirm: () -> Unit
+    fun deleteMemory(
+        idMemory: Int,
+        update: () -> Unit
     ){
 
         viewModelScope.launch {
 
             isLoadingTrue()
 
-            val request = deleteCompromissoUseCase.deleteCompromisso(idCompromisso, titulo.value)
+            val request = deleteUseCase.deleteMemory(idMemory)
 
             when(request){
 
-                is DateResults.Success -> {
+                is MemoriesResults.Success -> {
 
-                    onConfirm()
-
-                    syncUseCase.updateHome()
+                    update()
 
                 }
 
                 else -> {
+
+                    networkUseCase.setIsConected(false)
 
                     setShowOfflineError(true)
 
@@ -431,18 +363,6 @@ class MemoriesViewmodel(
         }
 
     }
-
-
-
-    fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value!!)
-
-
-    fun updateMainScreen(){
-
-        syncUseCase.updateAll()
-
-    }
-
 
     fun changeUserRelacionamento(){
 
