@@ -79,8 +79,10 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.BackAction
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
@@ -101,13 +103,14 @@ fun DatesScreen(
 
     val viewmodel: DatesViewmodel = koinViewModel()
     val saveCompromisso: ActualCompromisso = koinInject()
+    val userClass: SessionManager = koinInject()
+
+    val user = userClass.actualUser.value as UserSession.Authenticated
 
     val datePickerState = rememberDatePickerState()
     val timePickerState = rememberTimePickerState(is24Hour = is24HourFormat())
 
     val actualCompromisso = saveCompromisso.compromisso.value
-
-    val user by viewmodel.userClass.collectAsStateWithLifecycle()
 
     val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
     val data by viewmodel.data.collectAsStateWithLifecycle()
@@ -350,7 +353,7 @@ fun DatesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.plano == "gratis"){
+                if (user.user.plano == "gratis"){
                     AdsBanner(
                         idAndroid = "ca-app-pub-3940256099942544/6300978111",
                         idIos = null

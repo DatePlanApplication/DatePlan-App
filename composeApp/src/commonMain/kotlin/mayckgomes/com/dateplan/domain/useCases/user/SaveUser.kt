@@ -5,7 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
-class SaveInfoUser(
+
+class SaveUser(
     private val repository: UserDataBase
 ) {
 

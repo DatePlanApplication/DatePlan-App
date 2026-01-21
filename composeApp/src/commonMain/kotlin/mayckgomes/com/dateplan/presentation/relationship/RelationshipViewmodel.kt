@@ -11,18 +11,19 @@ import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
 import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
 import mayckgomes.com.dateplan.utils.DateParse
 
 class RelationshipViewmodel(
-    private val userClass: UserClass,
+    userClass: SessionManager,
     private val verifyRelacionamento: VerifyRelacionamento,
     private val relacionamentoRepository: GetRelacionamento,
     private val deleteRelacionamento: DeleteRelacionamento,
@@ -32,7 +33,7 @@ class RelationshipViewmodel(
     private val networkScreens: NetworkScreens
 ): ViewModel() {
 
-    val user = userClass.actualUser
+    val user = userClass.actualUser.value as UserSession.Authenticated
 
     val isConnected = networkScreens.isConected
 
@@ -42,8 +43,12 @@ class RelationshipViewmodel(
 
         viewModelScope.launch {
 
+            loadingIndicatorTrue()
+
+            setIsLoadingRelationship(true)
+
             val verifyRelacionamento =
-                verifyRelacionamento.verifyRelacionamento(user.value.id!!, user.value.token!!)
+                verifyRelacionamento.verifyRelacionamento(user.user.id, user.user.token)
 
             when(verifyRelacionamento){
 
@@ -100,6 +105,9 @@ class RelationshipViewmodel(
                 }
 
             }
+
+            setIsLoadingRelationship(false)
+
         }
 
     }
@@ -110,11 +118,11 @@ class RelationshipViewmodel(
 
             loadingIndicatorTrue()
 
-            setIsLoading(true)
+            setIsLoadingRelationship(true)
 
             if (isConnected.value){
 
-                if (user.value.idRelacionamento != null) {
+                if (user.user.idRelacionamento != null) {
 
                     val relacionamento =
                         relacionamentoRepository.getRelacionamento()
@@ -149,7 +157,7 @@ class RelationshipViewmodel(
 
             } else {
 
-                if (user.value.idRelacionamento != null){
+                if (user.user.idRelacionamento != null){
 
                     val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
 
@@ -160,7 +168,7 @@ class RelationshipViewmodel(
 
             }
 
-            setIsLoading(false)
+            setIsLoadingRelationship(false)
 
         }
 
@@ -198,12 +206,22 @@ class RelationshipViewmodel(
 
     }
 
-    private val _isLoading = MutableStateFlow(true)
-    val isLoading = _isLoading.asStateFlow()
+    private val _isLoadingRelationship = MutableStateFlow(true)
+    val isLoadingRelationship = _isLoadingRelationship.asStateFlow()
 
-    fun setIsLoading(value: Boolean){
+    fun setIsLoadingRelationship(value: Boolean){
 
-        _isLoading.value = value
+        _isLoadingRelationship.value = value
+
+    }
+
+
+    private val _isLoadingMemories = MutableStateFlow(true)
+    val isLoadingMemories = _isLoadingMemories.asStateFlow()
+
+    fun setIsLoadingMemories(value: Boolean){
+
+        _isLoadingMemories.value = value
 
     }
 
@@ -283,6 +301,8 @@ class RelationshipViewmodel(
 
         viewModelScope.launch{
 
+            setIsLoadingMemories(true)
+
             val list = getMemories.getMemories()
 
             when(list){
@@ -305,6 +325,8 @@ class RelationshipViewmodel(
 
             }
 
+            setIsLoadingMemories(false)
+
         }
 
     }
@@ -315,22 +337,11 @@ class RelationshipViewmodel(
 
             loadingIndicatorTrue()
 
-            setIsLoading(true)
-
-            updatePartnerName()
-            getMemories()
-
-            setIsLoading(false)
+            launch{ updatePartnerName() }
+            launch{ getMemories() }
 
         }
 
     }
-
-    init {
-
-        getMemories()
-
-    }
-
 
 }

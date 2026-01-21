@@ -47,16 +47,13 @@ import dateplan.composeapp.generated.resources.show_notifications
 import dateplan.composeapp.generated.resources.show_notifications_text
 import dateplan.composeapp.generated.resources.system
 import dateplan.composeapp.generated.resources.theme
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.settingsItem.SettingsItem
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.presentation.settings.changePassword.ChangePasswordScreen
 import mayckgomes.com.dateplan.presentation.settings.editName.EditNameScreen
 import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsScreen
@@ -77,7 +74,7 @@ fun ProfileScreen(
 
     val viewModel: ProfileViewmodel = koinViewModel()
 
-    val user by viewModel.user.collectAsStateWithLifecycle()
+    val user = viewModel.user.value as UserSession.Authenticated
 
     val isConnected by viewModel.isConnected.collectAsStateWithLifecycle()
 
@@ -101,11 +98,11 @@ fun ProfileScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 24.dp, end = 24.dp, top = if (user.plano == "gratis") 0.dp else 40.dp  )
+                .padding(start = 24.dp, end = 24.dp, top = if (user.user.plano == "gratis") 0.dp else 40.dp  )
                 .verticalScroll(rememberScrollState())
         ) {
 
-            if (user.plano == "gratis" && isConnected){
+            if (user.user.plano == "gratis" && isConnected){
                 AdsBanner(
                     idAndroid = "ca-app-pub-3940256099942544/6300978111",
                     idIos = null
@@ -121,7 +118,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "${stringResource(Res.string.hello)} ${user.nome!!} 👋" ,
+                text = "${stringResource(Res.string.hello)} ${user.user.nome} 👋" ,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier
@@ -137,7 +134,7 @@ fun ProfileScreen(
                 horizontalArrangement = Arrangement.Center
             ){
                 Text(
-                    text = "${stringResource(Res.string.id)} ${user.publicId}",
+                    text = "${stringResource(Res.string.id)} ${user.user.publicId}",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -324,12 +321,9 @@ fun ProfileScreen(
             StyledOutlinedButton(
                 onClick = {
 
+                    viewModel.logout()
+
                     logout()
-
-                    CoroutineScope(Dispatchers.IO).launch{
-
-                        viewModel.logout()
-                    }
 
                 },
                 conteinerColor = MaterialTheme.colorScheme.background,
@@ -373,7 +367,7 @@ fun ProfileScreen(
 
         if (needCopy){
 
-            CopyFun(user.publicId!!)
+            CopyFun(user.user.publicId)
 
             viewModel.needCopyFalse()
 

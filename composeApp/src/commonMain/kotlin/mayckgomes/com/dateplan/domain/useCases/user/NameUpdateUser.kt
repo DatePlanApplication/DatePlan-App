@@ -3,21 +3,24 @@ package mayckgomes.com.dateplan.domain.useCases.user
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.UserApiResults
 import mayckgomes.com.dateplan.data.api.user.UserResults
-import mayckgomes.com.dateplan.user.UserClass
-import mayckgomes.com.dateplan.user.UserInfo
+import mayckgomes.com.dateplan.domain.models.user.UserSession
+import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.user.UserName
 
 class NameUpdateUser(
     private val api: ApiNameUpdate,
-    private val updateNameUser: UserInfo,
-    private val user: UserClass
+    private val updateNameUser: UserName,
+    private val user: SessionManager
 ) {
 
     suspend fun updateName(newName: String): UserResults<Unit> {
 
+        val user = user.actualUser.value as UserSession.Authenticated
+
         val request = api.updateName(
-            id = user.actualUser.value.id!!,
+            id = user.user.id,
             newName = newName,
-            token = user.actualUser.value.token!!
+            token = user.user.token
         )
 
 

@@ -35,6 +35,7 @@ import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
+import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
 import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
 import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
@@ -47,10 +48,9 @@ import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamen
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
-import mayckgomes.com.dateplan.domain.useCases.user.GetInfoUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
-import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
+import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.dates.DatesViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
@@ -66,8 +66,8 @@ import mayckgomes.com.dateplan.presentation.settings.editName.EditNameViewmodel
 import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsViewmodel
 import mayckgomes.com.dateplan.presentation.settings.theme.ThemeViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
-import mayckgomes.com.dateplan.user.UserClass
-import mayckgomes.com.dateplan.user.UserInfo
+import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.user.UserName
 import mayckgomes.com.dateplan.user.UserRelacionamento
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -132,11 +132,11 @@ val commonModules = module {
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
     viewModel { ChangePasswordViewmodel(get(),get()) }
     viewModel { EditNameViewmodel(get(), get()) }
-    viewModel { NotificationsViewmodel(get()) }
+    viewModel { NotificationsViewmodel(get(),get(),get()) }
 
-    single { UserClass() }
+    single { SessionManager() }
     single { UserRelacionamento(get(),get()) }
-    single { UserInfo(get()) }
+    single { UserName(get()) }
 
     single { UserLoginRepository() }
     single { ThemeRepository() }
@@ -152,8 +152,7 @@ val commonModules = module {
     single { AutoLoginUser(get(),get(), get()) }
     single { NameUpdateUser(get(),get(), get()) }
     single { PasswordUpdateUser(get(), get()) }
-    single { SaveInfoUser(get()) }
-    single { GetInfoUser(get(), get()) }
+    single { SaveUser(get()) }
     single { DeleteUser(get(), get()) }
 
     single { SyncScreens(get(),get()) }
@@ -197,5 +196,7 @@ val commonModules = module {
     single { ApiVerifyNetwork() }
     single { ApiDeleteUser() }
     single { ApiMemories() }
+
+    single { NotificationsManager(get()) }
 
 }

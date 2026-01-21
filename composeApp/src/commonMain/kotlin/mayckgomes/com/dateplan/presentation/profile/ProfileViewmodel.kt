@@ -10,13 +10,13 @@ import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 
 class ProfileViewmodel(
-    private val userClass: UserClass,
-    private val network : NetworkScreens,
-    private val ThemeRepository: ThemeRepository,
-    private val notifiationsRepository: UserTimeNotification,
+    private val userClass: SessionManager,
+    network : NetworkScreens,
+    ThemeRepository: ThemeRepository,
+    notifiationsRepository: UserTimeNotification,
     private val deleteUser: DeleteUser
 ): ViewModel() {
 

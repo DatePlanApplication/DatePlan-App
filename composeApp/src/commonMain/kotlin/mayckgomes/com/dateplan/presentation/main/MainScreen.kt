@@ -35,13 +35,16 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.navBarList.navBarItens
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesScreen
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipScreen
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.BackAction
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,7 +63,9 @@ fun MainScreen(
     val isConected by viewmodel.network.collectAsStateWithLifecycle()
     val isTestingNetwork by viewmodel.isTestingNetwork.collectAsStateWithLifecycle()
 
-    val user by viewmodel.user.collectAsStateWithLifecycle()
+    val userClass: SessionManager = koinInject()
+
+    val user = userClass.actualUser.value as UserSession.Authenticated
     val pages = rememberPagerState(initialPage = 0, pageCount = {3})
 
     AppTheme {
@@ -114,7 +119,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage >= 1 && isConected && user.idRelacionamento == null){
+                        if (pages.currentPage >= 1 && isConected && user.user.idRelacionamento == null){
 
                             IconButton(
                                 onClick = {viewmodel.showPedidoRequestTrue()}

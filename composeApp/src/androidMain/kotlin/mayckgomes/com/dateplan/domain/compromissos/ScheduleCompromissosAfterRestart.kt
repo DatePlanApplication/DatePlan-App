@@ -17,7 +17,7 @@ class ScheduleCompromissosAfterRestart: BroadcastReceiver() {
 
             WorkManager.getInstance(p0!!).enqueueUniqueWork(
                 "schedule_compromissos_after_boot",
-                ExistingWorkPolicy.REPLACE,
+                ExistingWorkPolicy.KEEP,
                 workRequest
             )
         }

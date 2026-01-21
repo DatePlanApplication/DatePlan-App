@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.login.LoginResults
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 
 class LoginViewmodel(
@@ -39,8 +40,8 @@ class LoginViewmodel(
     fun isLoadingFalse(){ _isLoading.value = false }
 
 
-    val resultadoRequest = loginUser.resultado
-
+    private val _loginState = MutableStateFlow<LoginResults<Unit>?>(null)
+    val loginState = _loginState.asStateFlow()
 
 
     fun login(){
@@ -48,15 +49,24 @@ class LoginViewmodel(
         viewModelScope.launch {
             isLoadingTrue()
 
-            loginUser.login(email.value, senha.value)
+            val request = loginUser.login(email.value, senha.value)
+
+            when(request){
+                is LoginResults.Sucess -> {
+                    _loginState.value = LoginResults.Sucess(Unit)
+                }
+                is LoginResults.NotFound -> {
+                    _loginState.value = LoginResults.NotFound
+                }
+                is LoginResults.Offline -> {
+                    _loginState.value = LoginResults.Offline
+
+                }
+            }
 
             isLoadingFalse()
         }
 
-    }
-
-    fun clearResults(){
-        loginUser.clearResult()
     }
 
 }

@@ -28,8 +28,7 @@ class UserLoginRepository(){
 
      fun clearLoginData(){
 
-        repository.putString("email","")
-        repository.putString("password","")
+        repository.clear()
 
     }
 

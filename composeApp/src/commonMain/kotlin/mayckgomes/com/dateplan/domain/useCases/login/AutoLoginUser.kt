@@ -5,53 +5,70 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
+import mayckgomes.com.dateplan.data.api.login.LoginApiResults
+import mayckgomes.com.dateplan.data.api.login.LoginResults
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
-import mayckgomes.com.dateplan.domain.models.login.isSucess
-import mayckgomes.com.dateplan.domain.models.user.UserModel
-import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
+import mayckgomes.com.dateplan.domain.models.user.User
+import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
+import mayckgomes.com.dateplan.user.SessionManager
 
 class AutoLoginUser(
     private val apiLogin: ApiAutoLogin,
-    private val userRepository: SaveInfoUser,
-    private val userClass: UserClass
+    private val userRepository: SaveUser,
+    private val userClass: SessionManager
 ){
 
-    val resultado = apiLogin.resultado
-
-    suspend fun login(email: String, senha: String){
+    suspend fun login(email: String, senha: String): LoginResults<UserLoginResponse> {
 
         val request = apiLogin.login(UserLoginRequest(email,senha))
 
-        if (resultado.value.isSucess()){
+        return when(request){
 
-            CoroutineScope(Dispatchers.IO).launch {
+            is LoginApiResults.Sucess -> {
 
-                userRepository.saveUser(
-                    id = request!!.id,
-                    publicId = request.publicId,
-                    nome = request.nome,
-                    token = request.token,
-                    idRelacionamento = request.idRelacionamento,
-                    plano = request.plano
+                CoroutineScope(Dispatchers.IO).launch {
+
+                    userRepository.saveUser(
+                        id = request.data.id,
+                        publicId = request.data.publicId,
+                        nome = request.data.nome,
+                        token = request.data.token,
+                        idRelacionamento = request.data.idRelacionamento,
+                        plano = request.data.plano
+                    )
+                }
+
+                userClass.loginOnlineUser(
+
+                    user = User(
+                        id = request.data.id,
+                        publicId = request.data.publicId,
+                        nome = request.data.nome,
+                        token = request.data.token,
+                        idRelacionamento = request.data.idRelacionamento,
+                        plano = request.data.plano
+                    ),
+                    email = email,
+                    senha = senha
                 )
+
+                LoginResults.Sucess(request.data)
+
             }
 
+            is LoginApiResults.NotFound -> {
 
+                LoginResults.NotFound
 
-            userClass.loginOnlineUser(
+            }
 
-                user = UserModel(
-                    id = request!!.id,
-                    publicId = request.publicId,
-                    nome = request.nome,
-                    token = request.token,
-                    idRelacionamento = request.idRelacionamento,
-                    plano = request.plano
-                ),
-                email = email,
-                senha = senha
-            )
+            is LoginApiResults.Offline -> {
+
+                LoginResults.Offline
+
+            }
+
         }
     }
 

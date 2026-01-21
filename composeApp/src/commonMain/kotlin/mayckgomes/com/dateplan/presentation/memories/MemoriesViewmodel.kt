@@ -9,16 +9,17 @@ import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class MemoriesViewmodel(
-    private val user: UserClass,
+    userClass: SessionManager,
     private val userRelacionamentoUseCase: UserRelacionamento,
     private val createUseCase: CreateMemories,
     private val editUseCase: EditMemories,
@@ -28,7 +29,7 @@ class MemoriesViewmodel(
 ): ViewModel() {
 
 
-    val userClass = user.actualUser
+    val user = userClass.actualUser.value as UserSession.Authenticated
 
     val isConnected = networkUseCase.isConected
 
@@ -211,7 +212,7 @@ class MemoriesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.actualUser.value.idRelacionamento == null){
+            if (user.user.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -224,7 +225,7 @@ class MemoriesViewmodel(
                         titulo = _titulo.value.trim(),
                         descricao = _descricao.value.trim(),
                         idIcone = _idIcon.value,
-                        idRelacionamento = user.actualUser.value.idRelacionamento!!
+                        idRelacionamento = user.user.idRelacionamento
                     )
                 )
 
@@ -274,7 +275,7 @@ class MemoriesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.actualUser.value.idRelacionamento == null){
+            if (user.user.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -288,7 +289,7 @@ class MemoriesViewmodel(
                         titulo = _titulo.value.trim(),
                         descricao = _descricao.value.trim(),
                         idIcone = _idIcon.value,
-                        idRelacionamento = user.actualUser.value.idRelacionamento!!
+                        idRelacionamento = user.user.idRelacionamento
                     )
                 )
 

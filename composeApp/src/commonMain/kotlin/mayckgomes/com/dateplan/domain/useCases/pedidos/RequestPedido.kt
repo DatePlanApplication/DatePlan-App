@@ -2,11 +2,12 @@ package mayckgomes.com.dateplan.domain.useCases.pedidos
 
 import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
 import mayckgomes.com.dateplan.domain.models.invite.PedidoRequest
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.domain.models.user.UserSession
+import mayckgomes.com.dateplan.user.SessionManager
 
 class RequestPedido(
     private val api: ApiPedidos,
-    private val userClass: UserClass
+    private val userClass: SessionManager
 ) {
 
     val resultado = api.resultado
@@ -15,18 +16,14 @@ class RequestPedido(
         idDestino: String
     ): String? {
 
+        val user = userClass.actualUser.value as UserSession.Authenticated
+
         return api.enviarPedido(
             pedido = PedidoRequest(
-                idRemetente = userClass.actualUser.value.publicId!!,
-                nomeRemetente = userClass.actualUser.value.nome!!,
+                idRemetente = user.user.publicId,
+                nomeRemetente = user.user.nome,
                 idDestino = idDestino
             ))
-
-    }
-
-    fun clearResults(){
-
-        api.resultNone()
 
     }
 

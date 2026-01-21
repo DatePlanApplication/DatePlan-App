@@ -52,9 +52,7 @@ import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.login.isFail
-import mayckgomes.com.dateplan.domain.models.login.isNotFound
-import mayckgomes.com.dateplan.domain.models.login.isSucess
+import mayckgomes.com.dateplan.data.api.login.LoginResults
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -70,8 +68,7 @@ fun LoginScreen(
     val email by viewmodel.email.collectAsStateWithLifecycle()
     val senha by viewmodel.senha.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-
-    val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
+    val loginState by viewmodel.loginState.collectAsStateWithLifecycle()
 
     //neste caso usa-se remember pois, se usado o stateFlow, haverá problemas de sincronização
     var isEmailEmpty by remember { mutableStateOf(false) }
@@ -169,9 +166,20 @@ fun LoginScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            when{
+            when(loginState){
 
-                resultadoRequest.isNotFound() -> {
+                is LoginResults.Sucess -> {
+
+                    login()
+
+                    CoroutineScope(Dispatchers.IO).launch {
+                        viewmodel.emailChange("")
+                        viewmodel.senhaChange("")
+                    }
+
+                }
+
+                is LoginResults.NotFound -> {
 
                     Text(
                         text = stringResource(Res.string.email_or_password_incorrect),
@@ -183,7 +191,7 @@ fun LoginScreen(
 
                 }
 
-                resultadoRequest.isFail() -> {
+                is LoginResults.Offline -> {
 
                     Text(
                         text = stringResource(Res.string.error_msg),
@@ -194,19 +202,8 @@ fun LoginScreen(
                     Spacer(Modifier.height(20.dp))
                 }
 
-                resultadoRequest.isSucess() -> {
+                null -> {}
 
-                    login()
-
-                    CoroutineScope(Dispatchers.IO).launch {
-
-                        viewmodel.clearResults()
-
-                        viewmodel.emailChange("")
-                        viewmodel.senhaChange("")
-                    }
-
-                }
 
             }
 

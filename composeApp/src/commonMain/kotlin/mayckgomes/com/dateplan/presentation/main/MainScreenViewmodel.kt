@@ -6,18 +6,19 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 
 class MainScreenViewmodel(
-    userClass: UserClass,
+    userClass: SessionManager,
     private val networkScreens: NetworkScreens,
     private val verifyNetwork: ApiVerifyNetwork,
     private val refreshScreens: SyncScreens
 ): ViewModel() {
 
-    val user = userClass.actualUser
+    val user = userClass.actualUser.value as UserSession.Authenticated
 
     val network = networkScreens.isConected
 

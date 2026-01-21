@@ -35,8 +35,10 @@ import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.listItems.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeParse
 import org.jetbrains.compose.resources.stringResource
@@ -51,9 +53,12 @@ fun HomeScreen(
     val viewmodel: HomeViewmodel = koinInject()
 
     val actualCompromisso: ActualCompromisso = koinInject()
+    val userClass: SessionManager = koinInject()
+
+    val user = userClass.actualUser.value as UserSession.Authenticated
+
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
-    val user by viewmodel.user.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
@@ -66,7 +71,7 @@ fun HomeScreen(
 
             floatingActionButton = {
 
-                if (user.idRelacionamento != null && isConnected){
+                if (user.user.idRelacionamento != null && isConnected){
                     FloatingActionButton(
                         onClick = {
                             editOrAdd(false)
@@ -90,7 +95,7 @@ fun HomeScreen(
         ) {
 
             PullToRefreshBox(
-                modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
+                modifier = Modifier.padding(top = if (user.user.plano == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
                 onRefresh = {viewmodel.updateCompromissos()},
 
@@ -102,7 +107,7 @@ fun HomeScreen(
                         .padding(horizontal = 24.dp)
                 ){
 
-                    if (user.plano == "gratis" && isConnected){
+                    if (user.user.plano == "gratis" && isConnected){
                         AdsBanner(
                             idAndroid = "ca-app-pub-3940256099942544/6300978111",
                             idIos = null

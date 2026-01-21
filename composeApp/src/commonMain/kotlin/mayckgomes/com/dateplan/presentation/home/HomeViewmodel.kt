@@ -9,15 +9,16 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.compromisso.DateResults
 import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
 import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class HomeViewmodel(
-    private val userClass: UserClass,
+    userClass: SessionManager,
     private val getCompromissosUseCase: GetCompromissos,
     private val deleteCompromissosUseCase: DeleteCompromissos,
     private val relacionamentoUseCase: VerifyRelacionamento,
@@ -25,10 +26,9 @@ class HomeViewmodel(
     private val userRelacionamentoUseCase: UserRelacionamento
 ): ViewModel(){
 
+    val user = userClass.actualUser.value as UserSession.Authenticated
+
     val isConnected = networkUseCase.isConected
-
-    val user = userClass.actualUser
-
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
@@ -85,15 +85,15 @@ class HomeViewmodel(
 
             if (isConnected.value){
 
-                if (user.value.idRelacionamento == null) {
+                if (user.user.idRelacionamento == null) {
 
                     setResultNoRelacionamento()
 
                 } else {
 
                     val result = getCompromissosUseCase.getCompromissos(
-                        userClass.actualUser.value.idRelacionamento!!,
-                        userClass.actualUser.value.token!!
+                        user.user.idRelacionamento,
+                        user.user.token
                     )
 
                     when(result) {
@@ -141,7 +141,7 @@ class HomeViewmodel(
 
             } else {
 
-                if (user.value.idRelacionamento == null){
+                if (user.user.idRelacionamento == null){
 
                     setResultNoRelacionamento()
 
@@ -184,8 +184,8 @@ class HomeViewmodel(
             isLoadingTrue()
 
             val relacionamento = relacionamentoUseCase.verifyRelacionamento(
-                userClass.actualUser.value.id!!,
-                userClass.actualUser.value.token!!
+                user.user.id,
+                user.user.token
             )
 
             when (relacionamento){
@@ -194,7 +194,7 @@ class HomeViewmodel(
 
                     networkUseCase.setIsConected(false)
 
-                    if (user.value.idRelacionamento == null) {
+                    if (user.user.idRelacionamento == null) {
 
                         setResultNoRelacionamento()
 
@@ -234,8 +234,8 @@ class HomeViewmodel(
                     userRelacionamentoUseCase.changeRelacionamentoState(relacionamento.data)
 
                     val result = getCompromissosUseCase.getCompromissos(
-                        userClass.actualUser.value.idRelacionamento!!,
-                        userClass.actualUser.value.token!!
+                        user.user.idRelacionamento!!,
+                        user.user.token
                     )
 
                     when(result) {

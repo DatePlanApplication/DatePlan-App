@@ -7,17 +7,19 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.models.invite.PedidoRequestResult
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 
 class SendInvitesViewmodel(
     private val requestuseCase: RequestPedido,
     private val networkUseCase: NetworkScreens,
-    private val userClass: UserClass
+    userClass: SessionManager
 
 ): ViewModel() {
 
+    val user = userClass.actualUser.value as UserSession.Authenticated
 
     val isConnected = networkUseCase.isConected
 
@@ -124,7 +126,7 @@ class SendInvitesViewmodel(
 
                 clearAlerts()
 
-                if (id.value == userClass.actualUser.value.publicId) {
+                if (id.value == user.user.publicId) {
 
                     changeShowNameAlert(true)
 

@@ -63,9 +63,11 @@ import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
@@ -85,9 +87,13 @@ fun RelationshipScreen() {
 
     val datePickerState = rememberDatePickerState()
 
-    val user by viewmodel.user.collectAsStateWithLifecycle()
+    val userClass: SessionManager = koinInject()
+
+    val user = userClass.actualUser.value as UserSession.Authenticated
+
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
-    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val isLoadingRelationship by viewmodel.isLoadingRelationship.collectAsStateWithLifecycle()
+    val isLoadingMemories by viewmodel.isLoadingMemories.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
 
@@ -120,7 +126,7 @@ fun RelationshipScreen() {
             onRefresh = { viewmodel.updateScreen() }
         ) {
 
-            if (user.idRelacionamento == null){
+            if (user.user.idRelacionamento == null){
 
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -148,11 +154,11 @@ fun RelationshipScreen() {
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 24.dp)
-                        .padding(top = if (user.plano == "gratis") 0.dp else 40.dp)
+                        .padding(top = if (user.user.plano == "gratis") 0.dp else 40.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
 
-                    if (user.plano == "gratis" && isConnected) {
+                    if (user.user.plano == "gratis" && isConnected) {
                         AdsBanner(
                             idAndroid = "ca-app-pub-3940256099942544/6300978111",
                             idIos = null
@@ -183,7 +189,7 @@ fun RelationshipScreen() {
                                 .padding(12.dp)
                         ) {
 
-                            if (isLoading){
+                            if (isLoadingRelationship){
 
                                 Text(
                                     text = "                              ",
@@ -196,7 +202,7 @@ fun RelationshipScreen() {
                             } else {
 
                                 Text(
-                                    text = "${user.nome}&${nomePar}",
+                                    text = "${user.user.nome}&${nomePar}",
                                     modifier = Modifier.align(Alignment.BottomStart)
                                 )
 
@@ -287,7 +293,7 @@ fun RelationshipScreen() {
                                     style = MaterialTheme.typography.bodyMedium
                                 )
 
-                                if (isLoading){
+                                if (isLoadingRelationship){
 
                                     Text(
                                         text = "                              ",
@@ -351,7 +357,7 @@ fun RelationshipScreen() {
                                     }
                                 }
 
-                                if (isLoading){
+                                if (isLoadingRelationship){
 
                                     Text(
                                         text = "                              ",
@@ -416,7 +422,7 @@ fun RelationshipScreen() {
                         Spacer(Modifier.size(10.dp))
                     }
 
-                    if (isLoading) {
+                    if (isLoadingMemories) {
 
                         LazyColumn(
                             modifier = Modifier

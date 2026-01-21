@@ -4,12 +4,13 @@ import mayckgomes.com.dateplan.data.api.memories.ApiMemories
 import mayckgomes.com.dateplan.data.api.memories.MemoriesApiResults
 import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 
 class GetMemories(
     private val api: ApiMemories,
-    private val user: UserClass,
+    private val user: SessionManager,
     private val db: MemoriesDatabase
 ) {
 
@@ -17,8 +18,10 @@ class GetMemories(
 
     suspend fun getMemories(): MemoriesResults<List<MemoryRequest>> {
 
-        val token = user.actualUser.value.token!!
-        val idRelacionamento = user.actualUser.value.idRelacionamento!!
+        val user = user.actualUser.value as UserSession.Authenticated
+
+        val token = user.user.token
+        val idRelacionamento = user.user.idRelacionamento!!
 
         val request = api.getMemories(token, idRelacionamento)
 

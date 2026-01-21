@@ -4,25 +4,20 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.domain.models.user.UserModel
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 
 class UserRelacionamento(
     private val userRelacionamento: UserDataBase,
-    private val userClass: UserClass
+    private val userClass: SessionManager
 ) {
 
     fun changeRelacionamentoState(state: Int? = null){
 
-        userClass.setActualUser(
-            UserModel(
-                id = userClass._actualUser.value.id,
-                publicId = userClass._actualUser.value.publicId,
-                nome = userClass._actualUser.value.nome,
-                token = userClass._actualUser.value.token,
-                idRelacionamento = state,
-                plano = userClass._actualUser.value.plano
-            )
+        val user = userClass._actualUser.value as UserSession.Authenticated
+
+        userClass._actualUser.value = UserSession.Authenticated(
+            user.user.copy(idRelacionamento = state)
         )
 
         CoroutineScope(Dispatchers.IO).launch {

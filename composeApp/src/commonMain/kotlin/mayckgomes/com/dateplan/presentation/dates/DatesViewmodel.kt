@@ -12,17 +12,18 @@ import mayckgomes.com.dateplan.data.api.compromisso.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
 import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class DatesViewmodel(
-    private val user: UserClass,
+    userClass: SessionManager,
     private val userRelacionamentoUseCase: UserRelacionamento,
     private val createUseCase: CreateCompromissos,
     private val editUseCase: EditCompromissos,
@@ -32,8 +33,7 @@ class DatesViewmodel(
     private val networkUseCase: NetworkScreens
 ): ViewModel() {
 
-
-    val userClass = user.actualUser
+    val user = userClass.actualUser.value as UserSession.Authenticated
 
     val isConnected = networkUseCase.isConected
 
@@ -263,7 +263,7 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.actualUser.value.idRelacionamento == null){
+            if (user.user.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -271,15 +271,15 @@ class DatesViewmodel(
 
                 val result = createUseCase.createCompromisso(
                     compromissos = comprimissosCreateRequest(
-                        token = user.actualUser.value.token!!,
+                        token = user.user.token,
                         data = data.value!!.format(LocalDate.Formats.ISO),
                         hora = hora.value!!.format(LocalTime.Formats.ISO),
                         lugar = local.value,
                         titulo = titulo.value,
                         descricao = descricao.value,
-                        idAutor = user.actualUser.value.id!!,
+                        idAutor = user.user.id,
                         idIcone = idIcon.value,
-                        idRelacionamento = user.actualUser.value.idRelacionamento!!
+                        idRelacionamento = user.user.idRelacionamento
                     )
                 )
 
@@ -331,7 +331,7 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.actualUser.value.idRelacionamento == null){
+            if (user.user.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -340,15 +340,15 @@ class DatesViewmodel(
                 val result = editUseCase.editCompromisso(
                     compromissos = CompromissoEditRequest(
                         id = id,
-                        token = user.actualUser.value.token!!,
+                        token = user.user.token,
                         data = data.value!!.format(LocalDate.Formats.ISO),
                         hora = hora.value!!.format(LocalTime.Formats.ISO),
                         lugar = local.value,
                         titulo = titulo.value,
                         descricao = descricao.value,
-                        idAutor = user.actualUser.value.id!!,
+                        idAutor = user.user.id,
                         idIcone = idIcon.value,
-                        idRelacionamento = user.actualUser.value.idRelacionamento!!
+                        idRelacionamento = user.user.idRelacionamento
                     )
                 )
 

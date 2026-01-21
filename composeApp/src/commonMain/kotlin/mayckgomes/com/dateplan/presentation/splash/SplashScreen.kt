@@ -15,9 +15,6 @@ import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.error_network_msg
 import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.domain.models.login.isFail
-import mayckgomes.com.dateplan.domain.models.login.isNotFound
-import mayckgomes.com.dateplan.domain.models.login.isSucess
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -30,12 +27,9 @@ fun SplashScreen(
 
     val viewmodel: SplashViewmodel = koinViewModel()
 
-    val haveData by viewmodel.haveData.collectAsStateWithLifecycle()
-    val haveNetwork by viewmodel.network.collectAsStateWithLifecycle()
+    val splashState by viewmodel.splashState.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-
-    val resultado by viewmodel.resultado.collectAsStateWithLifecycle()
 
     AppTheme{
         Box(
@@ -50,12 +44,32 @@ fun SplashScreen(
 
             if (!isLoading){
 
+                when(splashState){
 
-                when{
+                    SplashManager.Welcome -> welcome()
 
-                    haveNetwork && haveData && resultado.isSucess() -> main()
-                    haveNetwork && haveData && resultado.isNotFound() -> welcome()
-                    haveNetwork && haveData && resultado.isFail() -> {
+
+                    SplashManager.Main -> {
+
+                        viewmodel.autoLogin(
+                            main = main,
+                            welcome = welcome
+                        )
+
+                    }
+
+
+                    SplashManager.LoginOffline -> {
+
+                        viewmodel.setNetworkFalse()
+
+                        viewmodel.loginOffline(
+                            main
+                        )
+                    }
+
+
+                    SplashManager.NetworkError -> {
 
                         Text(
                             text = stringResource(Res.string.error_msg),
@@ -66,27 +80,16 @@ fun SplashScreen(
 
                     }
 
-                    haveNetwork && !haveData -> welcome()
+                    else -> {
 
-                    !haveNetwork && haveData -> {
-
-                        viewmodel.setNetworkFalse()
-
-                        viewmodel.loginOffline()
-
-                        main()
-
-                    }
-
-                    !haveNetwork && !haveData -> {
                         Text(
                             text = stringResource(Res.string.error_network_msg),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.align(Alignment.BottomCenter)
                         )
-                    }
 
+                    }
                 }
             }
 

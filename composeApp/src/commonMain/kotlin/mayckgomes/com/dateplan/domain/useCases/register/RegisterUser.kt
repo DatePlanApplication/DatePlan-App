@@ -7,15 +7,15 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
 import mayckgomes.com.dateplan.domain.models.register.UserRegisterRequest
 import mayckgomes.com.dateplan.domain.models.register.isSucess
-import mayckgomes.com.dateplan.domain.models.user.UserModel
-import mayckgomes.com.dateplan.domain.useCases.user.SaveInfoUser
+import mayckgomes.com.dateplan.domain.models.user.User
+import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
-import mayckgomes.com.dateplan.user.UserClass
+import mayckgomes.com.dateplan.user.SessionManager
 
 class RegisterUser(
     private val api: ApiRegisterUser,
-    private val userClass: UserClass,
-    private val userRepository: SaveInfoUser,
+    private val userClass: SessionManager,
+    private val userRepository: SaveUser,
 ) {
 
     val resultado = api.resultado
@@ -27,7 +27,7 @@ class RegisterUser(
         if (resultado.value.isSucess()){
 
             userClass.loginOnlineUser(
-                user = UserModel(
+                user = User(
                     id = request!!.id,
                     publicId = request.publicId,
                     nome = request.nome,

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+
+    <!-- Backup no Google Drive -->
+    <cloud-backup>
+        <!-- NÃO salvar SharedPreferences -->
+        <exclude domain="sharedpref" path="." />
+
+        <!-- NÃO salvar bancos de dados -->
+        <exclude domain="database" path="." />
+
+        <!-- NÃO salvar arquivos internos -->
+        <exclude domain="files" path="." />
+    </cloud-backup>
+
+    <!-- Transferência entre celulares -->
+    <device-transfer>
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="files" path="." />
+    </device-transfer>
+
+</data-extraction-rules>
