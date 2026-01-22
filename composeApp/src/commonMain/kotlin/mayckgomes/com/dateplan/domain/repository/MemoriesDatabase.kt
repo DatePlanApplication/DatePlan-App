@@ -6,13 +6,9 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createCompromissosDatabase
 import mayckgomes.com.dateplan.data.repository.sqldelight.createMemoriesDatabase
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
-import mayckgomes.com.dateplan.utils.DateParse
 
 class MemoriesDatabase(driverFactory: DriverFactory) {
 

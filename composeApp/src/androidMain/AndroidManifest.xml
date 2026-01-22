@@ -56,7 +56,7 @@
         </receiver>
 
         <receiver
-            android:name="mayckgomes.com.dateplan.domain.compromissos.ScheduleCompromissosAfterRestart"
+            android:name="mayckgomes.com.dateplan.domain.compromissos.ScheduleDatesAfterRestart"
             android:enabled="true"
             android:exported="false">
             <intent-filter>

@@ -80,7 +80,7 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
+import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.BackAction
@@ -102,7 +102,7 @@ fun DatesScreen(
 ) {
 
     val viewmodel: DatesViewmodel = koinViewModel()
-    val saveCompromisso: ActualCompromisso = koinInject()
+    val saveCompromisso: ActualDate = koinInject()
     val userClass: SessionManager = koinInject()
 
     val user = userClass.actualUser.value as UserSession.Authenticated

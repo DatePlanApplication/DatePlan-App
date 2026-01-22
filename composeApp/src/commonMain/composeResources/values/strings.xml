@@ -182,19 +182,19 @@
 
     <string name="name_edited">Name edited!</string>
 
-    <!-- send requests -->
+    <!-- send invite -->
 
-    <string name="send-request">Send an invite</string>
+    <string name="send-invite">Send an invite</string>
     <string name="user-id">User ID</string>
-    <string name="request-sucess">Request sent!</string>
-    <string name="request-conflict">This user is already in a relationship.</string>
-    <string name="request-self">You can’t send a request to yourself.</string>
-    <string name="request-empty">You need to enter an ID to send a request</string>
+    <string name="invite-sucess">Invite sent!</string>
+    <string name="invite-conflict">This user is already in a relationship.</string>
+    <string name="invite-self">You can’t send a invite to yourself.</string>
+    <string name="invite-empty">You need to enter an ID to send a invite</string>
 
-    <!-- requests -->
+    <!-- invite -->
 
-    <string name="requests">Received Requests</string>
-    <string name="no-requests">You don’t have any requests yet.</string>
+    <string name="invites">Received invites</string>
+    <string name="no-invites">You don’t have any invites yet.</string>
 
     <!-- dates -->
 

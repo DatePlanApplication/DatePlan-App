@@ -8,6 +8,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
+import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.domain.models.user.UserNameUpdate
 
 class ApiNameUpdate: Api(){

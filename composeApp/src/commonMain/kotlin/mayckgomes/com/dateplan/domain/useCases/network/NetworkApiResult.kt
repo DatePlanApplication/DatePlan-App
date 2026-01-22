@@ -1,3 +1,6 @@
 package mayckgomes.com.dateplan.domain.useCases.network
 
-class NetworkApiResult(val isSucess: Boolean)
+sealed class NetworkApiResult{
+    object Sucess: NetworkApiResult()
+    object Fail: NetworkApiResult()
+}

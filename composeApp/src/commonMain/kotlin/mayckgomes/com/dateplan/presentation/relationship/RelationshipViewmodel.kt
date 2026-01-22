@@ -8,34 +8,34 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
-import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
+import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
+import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
+import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
+import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
+import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
 import mayckgomes.com.dateplan.utils.DateParse
 
 class RelationshipViewmodel(
     userClass: SessionManager,
-    private val verifyRelacionamento: VerifyRelacionamento,
-    private val relacionamentoRepository: GetRelacionamento,
-    private val deleteRelacionamento: DeleteRelacionamento,
+    private val verifyRelationship: VerifyRelationship,
+    private val relacionamentoRepository: GetRelationship,
+    private val deleteRelationship: DeleteRelationship,
     private val userRelacionamento: UserRelacionamento,
-    private val editInitialDay: EditInitialDayRelacionamento,
+    private val editInitialDay: EditRelationshipInitialDay,
     private val getMemories: GetMemories,
-    private val networkScreens: NetworkScreens
+    private val networkStatusState: NetworkStatusState
 ): ViewModel() {
 
     val user = userClass.actualUser.value as UserSession.Authenticated
 
-    val isConnected = networkScreens.isConected
+    val isConnected = networkStatusState.isConected
 
     val relacionamento = MutableStateFlow<Relacionamento?>(null)
 
@@ -48,15 +48,15 @@ class RelationshipViewmodel(
             setIsLoadingRelationship(true)
 
             val verifyRelacionamento =
-                verifyRelacionamento.verifyRelacionamento(user.user.id, user.user.token)
+                verifyRelationship.verifyRelacionamento(user.user.id, user.user.token)
 
             when(verifyRelacionamento){
 
                 is RelationshipResult.Offline -> {
 
-                    networkScreens.setIsConected(false)
+                    networkStatusState.setIsConected(false)
 
-                    val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+                    val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
                     setNomePar(relacionamentoOffline.nomeConjuge)
                     setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -71,10 +71,10 @@ class RelationshipViewmodel(
 
                 is RelationshipResult.Have -> {
 
-                    networkScreens.setIsConected(true)
+                    networkStatusState.setIsConected(true)
 
                     val relacionamento =
-                        relacionamentoRepository.getRelacionamento()
+                        relacionamentoRepository.getRelationship()
 
                     when(relacionamento) {
 
@@ -87,9 +87,9 @@ class RelationshipViewmodel(
 
                         is RelationshipResult.Offline -> {
 
-                            networkScreens.setIsConected(false)
+                            networkStatusState.setIsConected(false)
 
-                            val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+                            val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
                             setNomePar(relacionamentoOffline.nomeConjuge)
                             setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -125,7 +125,7 @@ class RelationshipViewmodel(
                 if (user.user.idRelacionamento != null) {
 
                     val relacionamento =
-                        relacionamentoRepository.getRelacionamento()
+                        relacionamentoRepository.getRelationship()
 
                     when(relacionamento){
 
@@ -143,9 +143,9 @@ class RelationshipViewmodel(
 
                         is RelationshipResult.Offline -> {
 
-                            networkScreens.setIsConected(false)
+                            networkStatusState.setIsConected(false)
 
-                            val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+                            val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
                             setNomePar(relacionamentoOffline.nomeConjuge)
                             setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -159,7 +159,7 @@ class RelationshipViewmodel(
 
                 if (user.user.idRelacionamento != null){
 
-                    val relacionamentoOffline = relacionamentoRepository.getRelacionamentoOffline()
+                    val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
                     setNomePar(relacionamentoOffline.nomeConjuge)
                     setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -178,7 +178,7 @@ class RelationshipViewmodel(
 
         viewModelScope.launch {
 
-            deleteRelacionamento.deleteRelacionamento()
+            deleteRelationship.deleteRelacionamento()
 
         }
 
@@ -309,7 +309,7 @@ class RelationshipViewmodel(
 
                 is MemoriesResults.Success ->{
 
-                    networkScreens.setIsConected(true)
+                    networkStatusState.setIsConected(true)
 
                     _memories.value = list.data
 
@@ -317,7 +317,7 @@ class RelationshipViewmodel(
 
                 else -> {
 
-                    networkScreens.setIsConected(false)
+                    networkStatusState.setIsConected(false)
 
                     _memories.value = getMemories.getMemoriesOffline()
 

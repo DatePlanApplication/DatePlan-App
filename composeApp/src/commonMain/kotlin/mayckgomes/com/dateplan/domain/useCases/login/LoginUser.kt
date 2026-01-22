@@ -5,8 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.api.login.LoginApiResults
-import mayckgomes.com.dateplan.data.api.login.LoginResults
+import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginApiResults
+import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User

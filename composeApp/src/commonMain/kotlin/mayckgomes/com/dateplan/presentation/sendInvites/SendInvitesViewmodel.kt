@@ -6,15 +6,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.domain.models.invite.PedidoRequestResult
+import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 
 class SendInvitesViewmodel(
-    private val requestuseCase: RequestPedido,
-    private val networkUseCase: NetworkScreens,
+    private val requestuseCase: SendInvite,
+    private val networkUseCase: NetworkStatusState,
     userClass: SessionManager
 
 ): ViewModel() {
@@ -24,15 +24,15 @@ class SendInvitesViewmodel(
     val isConnected = networkUseCase.isConected
 
 
-    private val _id = MutableStateFlow("")
-    val id = _id.asStateFlow()
+    private val _publicId = MutableStateFlow("")
+    val publicId = _publicId.asStateFlow()
 
-    fun idUpdate(text: String){
-        _id.value = text
+    fun publicIdUpdate(text: String){
+        _publicId.value = text
     }
 
     fun clearId(){
-        _id.value = ""
+        _publicId.value = ""
     }
 
 
@@ -114,7 +114,7 @@ class SendInvitesViewmodel(
 
 
 
-    fun enviarPedido(
+    fun sendInvite(
         onDismiss: () -> Unit
     ){
 
@@ -126,13 +126,13 @@ class SendInvitesViewmodel(
 
                 clearAlerts()
 
-                if (id.value == user.user.publicId) {
+                if (publicId.value == user.user.publicId) {
 
                     changeShowNameAlert(true)
 
                 } else {
 
-                    if (_id.value == ""){
+                    if (publicId.value == ""){
 
                         changeShowEmptyNameAlert(true)
 
@@ -140,15 +140,11 @@ class SendInvitesViewmodel(
 
                         changeShowConflitAlert(false)
 
-                        requestuseCase.enviarPedido(id.value)
+                        val request = requestuseCase.enviarPedido(publicId.value)
 
-                        val requestResult = requestuseCase.resultado
+                        when(request){
 
-                        when(requestResult.value){
-
-                            PedidoRequestResult.None -> {}
-
-                            PedidoRequestResult.Sucess -> {
+                            is InvitesResults.Success -> {
 
                                 clearId()
 
@@ -164,23 +160,7 @@ class SendInvitesViewmodel(
 
                             }
 
-                            PedidoRequestResult.Fail -> {
-
-                                clearId()
-
-                                changeShowFailAlert(true)
-
-                                viewModelScope.launch {
-
-                                    delay(2000)
-
-                                    onDismiss()
-
-                                }
-
-                            }
-
-                            PedidoRequestResult.Conflict -> {
+                            is InvitesResults.Conflict -> {
 
                                 clearId()
 
@@ -196,7 +176,7 @@ class SendInvitesViewmodel(
 
                             }
 
-                            PedidoRequestResult.Offline -> {
+                            else -> {
 
                                 clearId()
 

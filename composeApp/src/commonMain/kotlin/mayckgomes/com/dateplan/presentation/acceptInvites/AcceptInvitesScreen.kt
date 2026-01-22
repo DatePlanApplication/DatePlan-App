@@ -23,8 +23,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_network_msg
-import dateplan.composeapp.generated.resources.no_requests
-import dateplan.composeapp.generated.resources.requests
+import dateplan.composeapp.generated.resources.invite_conflict
+import dateplan.composeapp.generated.resources.invites
+import dateplan.composeapp.generated.resources.no_invites
+import mayckgomes.com.dateplan.components.dialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.pedidoListItem.PedidoListItem
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
@@ -43,6 +45,7 @@ fun AcceptInvitesScreen(
     val viewmodel: AcceptInvitesViewmodel = koinViewModel()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val showConflitDialog by viewmodel.showConflitDialog.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
     val list by viewmodel.list.collectAsStateWithLifecycle()
@@ -73,7 +76,7 @@ fun AcceptInvitesScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ){
                     Text(
-                        text = stringResource(Res.string.requests),
+                        text = stringResource(Res.string.invites),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -129,7 +132,7 @@ fun AcceptInvitesScreen(
                             ) {
 
                                 Text(
-                                    text = stringResource(Res.string.no_requests),
+                                    text = stringResource(Res.string.no_invites),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -151,13 +154,13 @@ fun AcceptInvitesScreen(
                                 PedidoListItem(
                                     pedido = it,
                                     onConfirm = {
-                                        viewmodel.aceitarPedido(it.id){
+                                        viewmodel.acceptInvite(it.id){
                                             syncScreens.updateAll()
                                             onDimiss()
                                         }
                                     },
                                     onDecline = {
-                                        viewmodel.recusarPedido(it.id)
+                                        viewmodel.denyInvite(it.id)
                                     }
                                 )
 
@@ -170,5 +173,15 @@ fun AcceptInvitesScreen(
                 }
             }
         }
+
+        if (showConflitDialog){
+
+            SimpleDialog(
+                textMain = stringResource(Res.string.invite_conflict),
+                onConfirmRequest = { viewmodel.setShowConflitDialog(false) }
+            )
+
+        }
+
     }
 }

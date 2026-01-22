@@ -21,7 +21,6 @@ import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun MemoriesListItem(
@@ -92,24 +91,5 @@ fun MemoriesListItem(
 
         }
     }
-
-}
-
-@Preview(showBackground = true)
-@Composable
-fun MemoriesListItemPreview(){
-
-    MemoriesListItem(
-        memory = MemoryRequest(
-            id = 0,
-            data = "2023-08-12",
-            lugar = "Casa",
-            titulo = "data de namoro",
-            descricao = "me Pediu em namoro",
-            idIcone = 0,
-            idRelacionamento = 0
-        ),
-        onClick = { }
-    )
 
 }

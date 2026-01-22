@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
@@ -21,7 +21,7 @@ open class SessionManager: KoinComponent {
     private val loginRepository by inject<UserLoginRepository>()
     private val userRepository by inject<UserDataBase>()
     private val relationshipRepository by inject<RelacionamentoDataBase>()
-    private val datesRepository by inject<CompromissosDataBase>()
+    private val datesRepository by inject<DatesDataBase>()
     private val memoriesRepository by inject<MemoriesDatabase>()
 
     val _actualUser = MutableStateFlow<UserSession>(UserSession.Unauthenticated)

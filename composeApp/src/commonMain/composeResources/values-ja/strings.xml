@@ -182,19 +182,19 @@
 
     <string name="name_edited">名前が更新されました！</string>
 
-    <!-- send requests -->
+    <!-- send invites -->
 
-    <string name="send-request">招待を送信</string>
+    <string name="send-invite">招待を送信</string>
     <string name="user-id">ユーザーID</string>
-    <string name="request-sucess">招待送信完了！</string>
-    <string name="request-conflict">このユーザーはすでに関係にあります。</string>
-    <string name="request-self">自分自身に招待を送信できません。</string>
-    <string name="request-empty">招待を送信するにはIDを入力してください</string>
+    <string name="invite-sucess">招待送信完了！</string>
+    <string name="invite-conflict">このユーザーはすでに関係にあります。</string>
+    <string name="invite-self">自分自身に招待を送信できません。</string>
+    <string name="invite-empty">招待を送信するにはIDを入力してください</string>
 
-    <!-- requests -->
+    <!-- invites -->
 
-    <string name="requests">受信した招待</string>
-    <string name="no-requests">まだ招待はありません。</string>
+    <string name="invites">受信した招待</string>
+    <string name="no-invites">まだ招待はありません。</string>
 
     <!-- dates -->
 

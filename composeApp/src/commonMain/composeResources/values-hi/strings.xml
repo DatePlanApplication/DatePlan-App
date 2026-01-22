@@ -183,19 +183,19 @@
 
     <string name="name_edited">नाम अपडेट कर दिया गया!</string>
 
-    <!-- send requests -->
+    <!-- send invites -->
 
-    <string name="send-request">आमंत्रण भेजें</string>
+    <string name="send-invite">आमंत्रण भेजें</string>
     <string name="user-id">उपयोगकर्ता आईडी</string>
-    <string name="request-sucess">आमंत्रण भेजा गया!</string>
-    <string name="request-conflict">यह उपयोगकर्ता पहले से किसी संबंध में है।</string>
-    <string name="request-self">आप खुद को आमंत्रण नहीं भेज सकते।</string>
-    <string name="request-empty">आमंत्रण भेजने के लिए आईडी दर्ज करें</string>
+    <string name="invite-sucess">आमंत्रण भेजा गया!</string>
+    <string name="invite-conflict">यह उपयोगकर्ता पहले से किसी संबंध में है।</string>
+    <string name="invite-self">आप खुद को आमंत्रण नहीं भेज सकते।</string>
+    <string name="invite-empty">आमंत्रण भेजने के लिए आईडी दर्ज करें</string>
 
-    <!-- requests -->
+    <!-- invites -->
 
-    <string name="requests">प्राप्त आमंत्रण</string>
-    <string name="no-requests">आपके पास अभी तक कोई आमंत्रण नहीं है।</string>
+    <string name="invites">प्राप्त आमंत्रण</string>
+    <string name="no-invites">आपके पास अभी तक कोई आमंत्रण नहीं है।</string>
 
     <!-- dates -->
 

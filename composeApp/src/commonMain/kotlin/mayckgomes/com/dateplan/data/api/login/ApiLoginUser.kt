@@ -7,6 +7,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
+import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginApiResults
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 

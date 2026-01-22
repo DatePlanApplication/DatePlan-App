@@ -6,23 +6,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.compromisso.DateResults
-import mayckgomes.com.dateplan.data.api.relacionamento.RelationshipResult
+import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
+import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
+import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
+import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class HomeViewmodel(
     userClass: SessionManager,
-    private val getCompromissosUseCase: GetCompromissos,
-    private val deleteCompromissosUseCase: DeleteCompromissos,
-    private val relacionamentoUseCase: VerifyRelacionamento,
-    private val networkUseCase: NetworkScreens,
+    private val getDatesUseCase: GetDates,
+    private val deleteDateUseCase: DeleteDate,
+    private val relacionamentoUseCase: VerifyRelationship,
+    private val networkUseCase: NetworkStatusState,
     private val userRelacionamentoUseCase: UserRelacionamento
 ): ViewModel(){
 
@@ -91,7 +91,7 @@ class HomeViewmodel(
 
                 } else {
 
-                    val result = getCompromissosUseCase.getCompromissos(
+                    val result = getDatesUseCase.getDates(
                         user.user.idRelacionamento,
                         user.user.token
                     )
@@ -118,7 +118,7 @@ class HomeViewmodel(
 
                             networkUseCase.setIsConected(false)
 
-                            val listOffline = getCompromissosUseCase.getCompromissosOffline()
+                            val listOffline = getDatesUseCase.getCompromissosOffline()
 
                             if (listOffline.isEmpty()) {
 
@@ -147,7 +147,7 @@ class HomeViewmodel(
 
                 } else {
 
-                    val listOffline = getCompromissosUseCase.getCompromissosOffline()
+                    val listOffline = getDatesUseCase.getCompromissosOffline()
 
                     if (listOffline.isEmpty()) {
 
@@ -200,7 +200,7 @@ class HomeViewmodel(
 
                     } else {
 
-                        val listOffline = getCompromissosUseCase.getCompromissosOffline()
+                        val listOffline = getDatesUseCase.getCompromissosOffline()
 
                         if (listOffline.isEmpty()) {
 
@@ -233,7 +233,7 @@ class HomeViewmodel(
 
                     userRelacionamentoUseCase.changeRelacionamentoState(relacionamento.data)
 
-                    val result = getCompromissosUseCase.getCompromissos(
+                    val result = getDatesUseCase.getDates(
                         user.user.idRelacionamento!!,
                         user.user.token
                     )
@@ -262,7 +262,7 @@ class HomeViewmodel(
 
                             networkUseCase.setIsConected(false)
 
-                            val listOffline = getCompromissosUseCase.getCompromissosOffline()
+                            val listOffline = getDatesUseCase.getCompromissosOffline()
 
                             if (listOffline.isEmpty()) {
 
@@ -294,7 +294,7 @@ class HomeViewmodel(
 
             isLoadingTrue()
 
-            deleteCompromissosUseCase.deleteCompromisso(
+            deleteDateUseCase.deleteCompromisso(
                 idCompromisso = id,
                 tituloCompromisso = titulo
             )

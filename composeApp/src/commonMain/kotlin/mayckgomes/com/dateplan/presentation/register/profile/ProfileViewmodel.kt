@@ -1,0 +1,129 @@
+package mayckgomes.com.dateplan.presentation.register.profile
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
+import mayckgomes.com.dateplan.domain.repository.ThemeRepository
+import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
+import mayckgomes.com.dateplan.user.SessionManager
+
+class ProfileViewmodel(
+    private val userClass: SessionManager,
+    network : NetworkStatusState,
+    themeRepository: ThemeRepository,
+    notifiationsRepository: UserTimeNotificationRepository,
+    private val deleteUser: DeleteUser
+): ViewModel() {
+
+    val user = userClass.actualUser
+
+    val isConnected = network.isConected
+
+    val actualTheme = themeRepository.actualThemeFlow
+
+    val actualTime = notifiationsRepository.timeNotificationOptionFlow
+
+    private val _needCopy = MutableStateFlow(false)
+    val needCopy = _needCopy.asStateFlow()
+
+    fun needCopyTrue(){
+        _needCopy.value = true
+    }
+
+    fun needCopyFalse(){
+        _needCopy.value = false
+    }
+
+    private val _showEditNameBottomSheet = MutableStateFlow(false)
+    val showEditNameBottomSheet = _showEditNameBottomSheet.asStateFlow()
+
+    fun setShowEditNameBottomSheet(value: Boolean){
+        _showEditNameBottomSheet.value = value
+    }
+
+    private val _showChangePasswordBottomSheet = MutableStateFlow(false)
+    val showChangePasswordBottomSheet = _showChangePasswordBottomSheet.asStateFlow()
+
+    fun setShowChangePasswordBottomSheet(value: Boolean){
+        _showChangePasswordBottomSheet.value = value
+    }
+
+    private val _showNotificationsBottomSheet = MutableStateFlow(false)
+    val showNotificationsBottomSheet = _showNotificationsBottomSheet.asStateFlow()
+
+    fun setShowNotificationsBottomSheet(value: Boolean){
+        _showNotificationsBottomSheet.value = value
+    }
+
+    private val _showThemeBottomSheet = MutableStateFlow(false)
+    val showThemeBottomSheet = _showThemeBottomSheet.asStateFlow()
+
+    fun setShowThemeBottomSheet(value: Boolean){
+        _showThemeBottomSheet.value = value
+    }
+
+    private val _showPolicyPrivacy = MutableStateFlow(false)
+    val showPolicyPrivacy = _showPolicyPrivacy.asStateFlow()
+
+    fun setShowPolicyPrivacy(value: Boolean){
+        _showPolicyPrivacy.value = value
+    }
+
+    private val _showDeleteError = MutableStateFlow(false)
+    val showDeleteError = _showDeleteError.asStateFlow()
+
+    fun setShowDeleteError(value: Boolean){
+        _showDeleteError.value = value
+    }
+
+    private val _showDeleteMsg1 = MutableStateFlow(false)
+    val showDeleteMsg1 = _showDeleteMsg1.asStateFlow()
+
+    fun setShowDeleteMsg1(value: Boolean){
+        _showDeleteMsg1.value = value
+    }
+
+    private val _showDeleteMsg2 = MutableStateFlow(false)
+    val showDeleteMsg2 = _showDeleteMsg2.asStateFlow()
+
+    fun setShowDeleteMsg2(value: Boolean){
+        _showDeleteMsg2.value = value
+    }
+
+    fun logout(){
+
+        userClass.logoutUser()
+
+    }
+
+    fun deleteUser(
+        back: () -> Unit
+    ){
+
+        viewModelScope.launch{
+
+            val request = deleteUser.deleteUser()
+
+            when(request){
+
+                is UserResults.Success -> back()
+
+                else -> {
+
+                    setShowDeleteError(true)
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+}

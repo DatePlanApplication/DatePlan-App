@@ -2,11 +2,11 @@ package mayckgomes.com.dateplan.domain.repository
 
 import DatePlan.Relacionamento
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createRelacionamentoDatabase
+import mayckgomes.com.dateplan.data.repository.sqldelight.createRelationshipDatabase
 
 class RelacionamentoDataBase(driverFactory: DriverFactory) {
 
-    private val database = createRelacionamentoDatabase(driverFactory)
+    private val database = createRelationshipDatabase(driverFactory)
 
     fun getAll(): Relacionamento {
 
@@ -17,12 +17,6 @@ class RelacionamentoDataBase(driverFactory: DriverFactory) {
             nomeConjuge = relacionamento.nomeConjuge,
             dataInicial = relacionamento.dataInicial
         )
-    }
-
-    fun getName(): String{
-
-        return database.getName().executeAsOne()
-
     }
 
     fun insert(idConjuge: String, nomeConjuge: String, dataInicial: String){

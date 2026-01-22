@@ -1,13 +1,13 @@
 package mayckgomes.com.dateplan.domain.useCases.notifications
 
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleCompromissosInterface
+import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
 
 class NotificationsManager(
-    val notificationsInterface: ScheduleCompromissosInterface
+    val notificationsInterface: ScheduleDatesInterface
 ) {
 
-    fun scheduleNotification(dateList: List<CompromissoResponse>){
+    fun scheduleNotifications(dateList: List<CompromissoResponse>){
 
         notificationsInterface.deleteAllCompromissoAlarm()
 

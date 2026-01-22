@@ -72,13 +72,11 @@ import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class, ExperimentalMaterial3Api::class)
-@Preview(showBackground = true)
 @Composable
 fun RelationshipScreen() {
 
@@ -264,7 +262,7 @@ fun RelationshipScreen() {
 
                     Spacer(Modifier.size(20.dp))
 
-                    // row de dias juntos e data inicial
+                    // row de dias juntos e value inicial
 
                     Row(
                         modifier = Modifier

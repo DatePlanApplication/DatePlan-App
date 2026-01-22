@@ -1,32 +1,44 @@
 package mayckgomes.com.dateplan.di
 
-import mayckgomes.com.dateplan.data.api.compromisso.ApiCompromissos
+import mayckgomes.com.dateplan.data.api.dates.ApiCreateDate
+import mayckgomes.com.dateplan.data.api.dates.ApiDeleteDate
+import mayckgomes.com.dateplan.data.api.dates.ApiEditDate
+import mayckgomes.com.dateplan.data.api.dates.ApiGetDates
+import mayckgomes.com.dateplan.data.api.invites.ApiAcceptInvite
 import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
 import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.api.memories.ApiMemories
-import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetwork
-import mayckgomes.com.dateplan.data.api.pedidos.ApiPedidos
+import mayckgomes.com.dateplan.data.api.memories.ApiCreateMemories
+import mayckgomes.com.dateplan.data.api.memories.ApiEditMemories
+import mayckgomes.com.dateplan.data.api.memories.ApiGetMemories
+import mayckgomes.com.dateplan.data.api.memories.ApiDeleteMemories
+import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetworkStatus
+import mayckgomes.com.dateplan.data.api.invites.ApiGetInvites
+import mayckgomes.com.dateplan.data.api.invites.ApiSendInvite
+import mayckgomes.com.dateplan.data.api.invites.ApiDenyInvite
 import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
-import mayckgomes.com.dateplan.data.api.relacionamento.ApiRelacionamento
+import mayckgomes.com.dateplan.data.api.relationship.ApiDeleteRelationship
+import mayckgomes.com.dateplan.data.api.relationship.ApiEditRelationshipInitialDay
+import mayckgomes.com.dateplan.data.api.relationship.ApiGetRelationship
+import mayckgomes.com.dateplan.data.api.relationship.ApiVerifyRelationship
 import mayckgomes.com.dateplan.data.api.user.ApiDeleteUser
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
-import mayckgomes.com.dateplan.domain.repository.CompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
-import mayckgomes.com.dateplan.domain.repository.UserTimeNotification
-import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
-import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteAlarmCompromisso
-import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.GetCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
+import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
+import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
+import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
+import mayckgomes.com.dateplan.domain.useCases.dates.DeleteAlarmDate
+import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
+import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
+import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
+import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
@@ -34,18 +46,18 @@ import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
-import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
+import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
-import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
-import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
-import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
-import mayckgomes.com.dateplan.domain.useCases.pedidos.RequestPedido
+import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
+import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.DeleteRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.EditInitialDayRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.GetRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.relacionamento.VerifyRelacionamento
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
+import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
+import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
+import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
@@ -57,7 +69,7 @@ import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.memories.MemoriesViewmodel
-import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
+import mayckgomes.com.dateplan.presentation.register.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesViewmodel
@@ -75,8 +87,24 @@ import org.koin.dsl.module
 
 expect val platafromModules: Module
 
-val commonModules = module {
 
+
+val notificationManagerModules = module {
+
+    single { NotificationsManager(get()) }
+
+}
+
+
+
+val screenManagerModules = module {
+
+    single { SyncScreens(get(),get()) }
+}
+
+
+
+val viewmodelModules = module{
 
     viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
     viewModel { RegisterViewmodel(get()) }
@@ -90,7 +118,7 @@ val commonModules = module {
         get(),
         get(),
         get()
-        )
+    )
     }
     single {
         RelationshipViewmodel(
@@ -134,18 +162,38 @@ val commonModules = module {
     viewModel { EditNameViewmodel(get(), get()) }
     viewModel { NotificationsViewmodel(get(),get(),get()) }
 
-    single { SessionManager() }
-    single { UserRelacionamento(get(),get()) }
-    single { UserName(get()) }
+
+}
+
+
+
+val dataBaseModules = module{
 
     single { UserLoginRepository() }
+    single { UserTimeNotificationRepository() }
     single { ThemeRepository() }
-    single { CompromissosDataBase(get()) }
+
+    single { DatesDataBase(get()) }
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }
     single { MemoriesDatabase(get()) }
     single { ScheduledCompromissosDataBase(get()) }
-    single { UserTimeNotification() }
+
+}
+
+
+
+val userSessionModules = module{
+
+    single { SessionManager() }
+    single { UserRelacionamento(get(),get()) }
+    single { UserName(get()) }
+
+}
+
+
+
+val userUseCasesModules = module{
 
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }
@@ -155,28 +203,48 @@ val commonModules = module {
     single { SaveUser(get()) }
     single { DeleteUser(get(), get()) }
 
-    single { SyncScreens(get(),get()) }
-    single { NetworkScreens() }
+}
 
-    single { VerifyNetworkUser(get()) }
 
-    single { ActualCompromisso() }
-    single { GetCompromissos(get(), get()) }
-    single { CreateCompromissos(get()) }
-    single { EditCompromissos(get()) }
-    single { DeleteCompromissos(get(),get(),get()) }
-    single { DeleteAlarmCompromisso(get()) }
-    single { VerifyCompromisso(get()) }
 
-    single { DeleteRelacionamento(get(), get(), get()) }
-    single { VerifyRelacionamento(get(), get()) }
-    single { GetRelacionamento(get(),get(), get()) }
-    single { EditInitialDayRelacionamento(get(), get(), get(),get()) }
+val dateUseCasesModules = module{
 
-    single { RequestPedido(get(), get()) }
-    single { GetPedidos(get(),get()) }
-    single { AcceptPedido(get(),get(),get(), get()) }
-    single { DeclinePedido(get(),get()) }
+    single { ActualDate() }
+    single { GetDates(get(), get(), get()) }
+    single { CreateDates(get()) }
+    single { EditDates(get()) }
+    single { DeleteDate(get(),get(),get()) }
+    single { DeleteAlarmDate(get()) }
+    single { VerifyDate(get()) }
+
+}
+
+
+
+val relationshipUseCasesModules = module{
+
+    single { DeleteRelationship(get(), get(), get()) }
+    single { VerifyRelationship(get(), get()) }
+    single { GetRelationship(get(),get(), get()) }
+    single { EditRelationshipInitialDay(get(), get(), get(),get()) }
+
+
+}
+
+
+
+val inviteUseCasesModules = module{
+
+    single { SendInvite(get(), get()) }
+    single { GetInvites(get(),get()) }
+    single { AcceptInvite(get(),get(),get(),get(), get()) }
+    single { DenyInvite(get(),get()) }
+
+}
+
+
+
+val memoriesUseCasesModules = module{
 
     single { ActualMemory() }
     single { GetMemories(get(), get(), get()) }
@@ -184,19 +252,107 @@ val commonModules = module {
     single { EditMemories(get(), get()) }
     single { DeleteMemories(get(), get()) }
 
-    single { ApiLoginUser() }
-    single { ApiRegisterUser() }
-    single { ApiAutoLogin() }
-    single { ApiCompromissos() }
-    single { ApiRelacionamento() }
-    single { ApiPedidos() }
+}
+
+
+
+val apiModules = module {
+
+    val dateApiModule = module {
+
+        single { ApiGetDates() }
+        single { ApiCreateDate() }
+        single { ApiEditDate() }
+        single { ApiDeleteDate() }
+
+    }
+
+    val loginApiModule = module {
+
+        single { ApiLoginUser() }
+        single { ApiAutoLogin() }
+
+    }
+
+    val registerApiModule = module {
+
+        single { ApiRegisterUser() }
+
+
+    }
+
+    val memoriesApiModule = module {
+
+         single { ApiDeleteMemories() }
+         single { ApiGetMemories() }
+         single { ApiCreateMemories() }
+         single { ApiEditMemories() }
+
+    }
+
+    val relationshipApiModule = module {
+
+        single { ApiGetRelationship() }
+        single { ApiEditRelationshipInitialDay() }
+        single { ApiDeleteRelationship() }
+        single { ApiVerifyRelationship() }
+
+    }
+
+    val inviteApiModule = module {
+
+        single { ApiGetInvites() }
+        single { ApiSendInvite() }
+        single { ApiAcceptInvite() }
+        single { ApiDenyInvite() }
+
+    }
+
+
     single { ApiNotificationToken() }
     single { ApiPasswordUpdate() }
     single { ApiNameUpdate() }
-    single { ApiVerifyNetwork() }
     single { ApiDeleteUser() }
-    single { ApiMemories() }
+    single { ApiVerifyNetworkStatus() }
 
-    single { NotificationsManager(get()) }
+    includes(
+        dateApiModule,
+        loginApiModule,
+        registerApiModule,
+        memoriesApiModule,
+        relationshipApiModule,
+        inviteApiModule
+    )
+
+}
+
+
+
+val networkStatusModules = module{
+
+    single { NetworkStatusState() }
+
+    single { VerifyNetworkStatus(get()) }
+
+}
+
+
+
+val commonModules = module {
+
+    includes(
+        notificationManagerModules,
+        screenManagerModules,
+        viewmodelModules,
+        dataBaseModules,
+        userSessionModules,
+        userUseCasesModules,
+        dateUseCasesModules,
+        relationshipUseCasesModules,
+        inviteUseCasesModules,
+        memoriesUseCasesModules,
+        apiModules,
+        networkStatusModules
+    )
 
 }

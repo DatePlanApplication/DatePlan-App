@@ -7,18 +7,19 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.login.LoginResults
+import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
-import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkUser
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
+import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 
 class SplashViewmodel(
     private val loginRepository: UserLoginRepository,
     private val autoLoginUseCase: AutoLoginUser,
-    private val verifyNetworkUseCase: VerifyNetworkUser,
-    private val networkScreens: NetworkScreens,
+    private val verifyNetworkUseCase: VerifyNetworkStatus,
+    private val networkStatusState: NetworkStatusState,
     private val userSession: SessionManager
 ): ViewModel() {
 
@@ -29,42 +30,42 @@ class SplashViewmodel(
         _isLoading.value = value
     }
 
-    val network = networkScreens.isConected
+    val network = networkStatusState.isConected
 
 
-    private val _splashState = MutableStateFlow<SplashManager?>(null)
+    private val _splashState = MutableStateFlow<SplashNavgationManager?>(null)
     val splashState = _splashState.asStateFlow()
 
-
+    // how this fun have a coroutine, cant have a return, use splashState
     fun loadData() {
         viewModelScope.launch(Dispatchers.IO) {
 
             setIsLoading(true)
 
             val user = loginRepository.getLoginData()
-            val haveNetwork = verifyNetworkUseCase.verifyNetwork()
+            val haveNetwork = verifyNetworkUseCase.verifyNetwork() == NetworkApiResult.Sucess
             val haveData = user.email.isNotEmpty() && user.senha.isNotEmpty()
 
             _splashState.value = when {
 
                 haveNetwork && !haveData ->
-                    SplashManager.Welcome
+                    SplashNavgationManager.Welcome
 
                 haveNetwork && haveData ->
-                    SplashManager.Main
+                    SplashNavgationManager.Main
 
                 !haveNetwork && haveData -> {
 
                     setNetworkFalse()
 
-                    SplashManager.LoginOffline
+                    SplashNavgationManager.LoginOffline
                 }
 
                 else -> {
 
                     setNetworkFalse()
 
-                    SplashManager.NetworkError
+                    SplashNavgationManager.NetworkError
                 }
             }
 
@@ -112,7 +113,7 @@ class SplashViewmodel(
 
                 is LoginResults.Offline -> {
 
-                    _splashState.value = SplashManager.LoginOffline
+                    _splashState.value = SplashNavgationManager.LoginOffline
 
                 }
 
@@ -121,7 +122,7 @@ class SplashViewmodel(
     }
 
     fun setNetworkFalse(){
-        networkScreens.setIsConected(false)
+        networkStatusState.setIsConected(false)
     }
 
     init {

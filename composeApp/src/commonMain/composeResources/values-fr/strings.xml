@@ -170,19 +170,19 @@
 
     <string name="name_edited">Nom modifié !</string>
 
-    <!-- send requests -->
+    <!-- send Solicituds -->
 
-    <string name="send-request">Envoyer une invitation</string>
+    <string name="send-Solicitud">Envoyer une invitation</string>
     <string name="user-id">ID de l'utilisateur</string>
-    <string name="request-sucess">Invitation envoyée !</string>
-    <string name="request-conflict">Cet utilisateur est déjà en couple.</string>
-    <string name="request-self">Vous ne pouvez pas vous envoyer une invitation.</string>
-    <string name="request-empty">Vous devez saisir un ID pour envoyer une invitation</string>
+    <string name="Solicitud-sucess">Invitation envoyée !</string>
+    <string name="Solicitud-conflict">Cet utilisateur est déjà en couple.</string>
+    <string name="Solicitud-self">Vous ne pouvez pas vous envoyer une invitation.</string>
+    <string name="Solicitud-empty">Vous devez saisir un ID pour envoyer une invitation</string>
 
-    <!-- requests -->
+    <!-- Solicituds -->
 
-    <string name="requests">Invitations reçues</string>
-    <string name="no-requests">Vous n'avez encore aucune invitation.</string>
+    <string name="Solicituds">Invitations reçues</string>
+    <string name="no-Solicituds">Vous n'avez encore aucune invitation.</string>
 
     <!-- dates -->
 

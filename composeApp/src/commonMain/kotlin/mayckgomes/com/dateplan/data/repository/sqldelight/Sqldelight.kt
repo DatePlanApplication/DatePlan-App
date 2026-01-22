@@ -14,19 +14,20 @@ expect class DriverFactory(){
 
 }
 
-fun createCompromissosDatabase(driverFactory: DriverFactory): CompromissosQueries {
+fun createDatesDatabase(driverFactory: DriverFactory): CompromissosQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)
 
     return database.compromissosQueries
 }
-fun createRelacionamentoDatabase(driverFactory: DriverFactory): RelacionamentoQueries {
+
+fun createRelationshipDatabase(driverFactory: DriverFactory): RelacionamentoQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)
 
     return database.relacionamentoQueries
 }
-fun createScheduledCompromissosDatabase(driverFactory: DriverFactory): ScheduledCompromissosQueries {
+fun createScheduledDatesDatabase(driverFactory: DriverFactory): ScheduledCompromissosQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)
 

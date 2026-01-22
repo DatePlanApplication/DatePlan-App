@@ -183,19 +183,19 @@
 
     <string name="name_edited">Nome editado!</string>
 
-    <!-- send requests -->
+    <!-- send invites -->
 
-    <string name="send-request">Enviar um convite</string>
+    <string name="send-invite">Enviar um convite</string>
     <string name="user-id">ID do usuario</string>
-    <string name="request-sucess">Pedido enviado!</string>>
-    <string name="request-conflict">Este usuario já está em um relacionamento.</string>
-    <string name="request-self">Você não pode enviar um pedido a si mesmo.</string>
-    <string name="request-empty">Precisa digitar um id para enviar um pedido</string>
+    <string name="invite-sucess">Convite enviado!</string>>
+    <string name="invite-conflict">Este usuario já está em um relacionamento.</string>
+    <string name="invite-self">Você não pode enviar um convite a si mesmo.</string>
+    <string name="invite-empty">Precisa digitar um id para enviar um convite</string>
 
-    <!-- requests -->
+    <!-- invites -->
 
-    <string name="requests">Pedidos Recebidos</string>
-    <string name="no-requests">Você ainda não tem pedidos.</string>
+    <string name="invites">Convites Recebidos</string>
+    <string name="no-invites">Você ainda não tem convites.</string>
 
     <!-- dates -->
 

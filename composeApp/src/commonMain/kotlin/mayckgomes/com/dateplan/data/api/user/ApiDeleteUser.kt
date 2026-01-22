@@ -6,6 +6,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
+import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.domain.models.user.UserDeleteRequest
 
 class ApiDeleteUser: Api() {
@@ -17,7 +18,7 @@ class ApiDeleteUser: Api() {
             val response = client.delete(url + "/user"){
 
                 contentType(ContentType.Application.Json)
-                setBody(UserDeleteRequest(id.toInt(), token))
+                setBody(UserDeleteRequest(id, token))
 
             }
 

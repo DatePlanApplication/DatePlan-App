@@ -5,32 +5,36 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
-import mayckgomes.com.dateplan.domain.useCases.pedidos.AcceptPedido
-import mayckgomes.com.dateplan.domain.useCases.pedidos.DeclinePedido
-import mayckgomes.com.dateplan.domain.useCases.pedidos.GetPedidos
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 
 class AcceptInvitesViewmodel(
-    private val networkUseCase: NetworkScreens,
-    private val pegarPedidos: GetPedidos,
-    private val aceitarPedidos: AcceptPedido,
-    private val negarPedidos: DeclinePedido,
+    private val networkUseCase: NetworkStatusState,
+    private val getInvites: GetInvites,
+    private val acceptInvite: AcceptInvite,
+    private val denyInvites: DenyInvite,
 ): ViewModel() {
 
     val isConnected = networkUseCase.isConected
 
 
-
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun isLoadingTrue(){
-        _isLoading.value = true
+    fun setIsLoading(value: Boolean){
+        _isLoading.value = value
     }
 
-    fun isLoadingFalse(){
-        _isLoading.value = false
+
+    private val _showConflitDialog = MutableStateFlow(false)
+    val showConflitDialog = _showConflitDialog.asStateFlow()
+
+    fun setShowConflitDialog(value: Boolean){
+        _showConflitDialog.value = value
     }
 
 
@@ -42,55 +46,68 @@ class AcceptInvitesViewmodel(
     }
 
 
-    fun aceitarPedido(
-        idPedido: Int,
+    fun acceptInvite(
+        idInvite: Int,
         onSucess: () -> Unit
     ){
 
         viewModelScope.launch {
 
-            isLoadingTrue()
+            setIsLoading(true)
 
-            try {
+            val request = acceptInvite.acceptInvite(idInvite)
 
-                aceitarPedidos.aceitarPedido(idPedido)
+            when(request){
 
-                networkUseCase.setIsConected(true)
+                is InvitesResults.Success -> {
 
-                onSucess()
+                    onSucess()
 
-            } catch (_: Exception){
+                }
 
-                networkUseCase.setIsConected(false)
+                is InvitesResults.Conflict -> {
+
+                    setShowConflitDialog(true)
+
+                }
+
+                else -> {
+
+                    networkUseCase.setIsConected(false)
+
+                }
 
             }
 
-            isLoadingFalse()
+            setIsLoading(false)
         }
 
     }
 
-    fun recusarPedido(idPedido: Int){
+    fun denyInvite(idPedido: Int){
 
         viewModelScope.launch {
 
-            isLoadingTrue()
+            setIsLoading(true)
 
-            try {
+            val request = denyInvites.rejeitarPedido(idPedido)
 
-                negarPedidos.rejeitarPedido(idPedido)
+            when(request){
 
-                pegarPedidos()
+                is InvitesResults.Success -> {
+                    pegarPedidos()
 
-                networkUseCase.setIsConected(true)
+                }
 
-            }catch (_: Exception){
+                else -> {
 
-                networkUseCase.setIsConected(false)
+                    networkUseCase.setIsConected(false)
+                }
 
             }
 
-            isLoadingFalse()
+
+            setIsLoading(false)
 
         }
     }
@@ -99,27 +116,26 @@ class AcceptInvitesViewmodel(
 
         viewModelScope.launch {
 
-            isLoadingTrue()
+            setIsLoading(true)
 
-            try {
+            val invitesList = getInvites.getInvites()
 
-                val pedidosList = pegarPedidos.pegarPedidos()
+            when(invitesList){
 
-                if (pedidosList != null) {
+                is InvitesResults.Success -> {
 
-                    setList(pedidosList)
+                    setList(invitesList.data)
 
                 }
 
-                networkUseCase.setIsConected(true)
+                else -> {
 
-            } catch (_: Exception){
+                    networkUseCase.setIsConected(false)
 
-                networkUseCase.setIsConected(false)
-
+                }
             }
 
-            isLoadingFalse()
+            setIsLoading(false)
 
         }
 

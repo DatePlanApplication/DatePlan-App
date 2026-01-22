@@ -1,0 +1,6 @@
+package mayckgomes.com.dateplan.data.api.user.resultsTypes
+
+sealed class UserResults<out T> {
+    data class Success<T>(val data: T) : UserResults<T>()
+    object Offline: UserResults<Nothing>()
+}

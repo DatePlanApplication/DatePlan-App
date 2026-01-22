@@ -38,7 +38,7 @@ import mayckgomes.com.dateplan.components.navBarList.navBarItens
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesScreen
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
-import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
+import mayckgomes.com.dateplan.presentation.register.profile.ProfileScreen
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipScreen
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesScreen
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -57,11 +57,11 @@ fun MainScreen(
 
     val viewmodel: MainScreenViewmodel = koinViewModel()
 
-    val showPedidoRequest by viewmodel.showPedidoRequest.collectAsStateWithLifecycle()
-    val showPedidoList by viewmodel.showPedidoList.collectAsStateWithLifecycle()
+    val showInviteRequest by viewmodel.showInviteRequest.collectAsStateWithLifecycle()
+    val showInviteList by viewmodel.showInviteList.collectAsStateWithLifecycle()
 
     val isConected by viewmodel.network.collectAsStateWithLifecycle()
-    val isTestingNetwork by viewmodel.isTestingNetwork.collectAsStateWithLifecycle()
+    val isTestingNetwork by viewmodel.isLoadingNetwork.collectAsStateWithLifecycle()
 
     val userClass: SessionManager = koinInject()
 
@@ -108,7 +108,7 @@ fun MainScreen(
                                         tint = Color.Yellow,
                                         modifier = Modifier.clickable {
 
-                                            viewmodel.networkTest()
+                                            viewmodel.updateNetworkState()
 
                                         }
                                     )
@@ -122,7 +122,7 @@ fun MainScreen(
                         if (pages.currentPage >= 1 && isConected && user.user.idRelacionamento == null){
 
                             IconButton(
-                                onClick = {viewmodel.showPedidoRequestTrue()}
+                                onClick = {viewmodel.setShowInviteRequest(true)}
                             ) {
 
                                 Icon(
@@ -135,7 +135,7 @@ fun MainScreen(
 
                             IconButton(
                                 onClick = {
-                                    viewmodel.showPedidoListTrue()
+                                    viewmodel.setShowInviteList(true)
                                 }
                             ) {
 
@@ -226,32 +226,32 @@ fun MainScreen(
         }
 
 
-        if (showPedidoRequest){
+        if (showInviteRequest){
 
             ModalBottomSheet(
                 containerColor = MaterialTheme.colorScheme.background,
                 onDismissRequest = {
-                    viewmodel.showPedidoRequestFalse()
+                    viewmodel.setShowInviteRequest(false)
                 }
             ){
                 SendInvitesScreen(
                     onDismiss = {
-                        viewmodel.showPedidoRequestFalse()
+                        viewmodel.setShowInviteRequest(false)
                     }
                 )
             }
 
         }
 
-        if (showPedidoList){
+        if (showInviteList){
 
             ModalBottomSheet(
                 containerColor = MaterialTheme.colorScheme.background,
-                onDismissRequest = {viewmodel.showPedidoListFalse()}
+                onDismissRequest = {viewmodel.setShowInviteList(false)}
             ){
 
                 AcceptInvitesScreen(
-                    onDimiss = { viewmodel.showPedidoListFalse() }
+                    onDimiss = { viewmodel.setShowInviteList(false) }
                 )
 
             }

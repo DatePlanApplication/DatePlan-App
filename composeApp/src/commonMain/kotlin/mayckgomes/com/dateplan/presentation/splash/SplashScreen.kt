@@ -46,10 +46,10 @@ fun SplashScreen(
 
                 when(splashState){
 
-                    SplashManager.Welcome -> welcome()
+                    SplashNavgationManager.Welcome -> welcome()
 
 
-                    SplashManager.Main -> {
+                    SplashNavgationManager.Main -> {
 
                         viewmodel.autoLogin(
                             main = main,
@@ -59,7 +59,7 @@ fun SplashScreen(
                     }
 
 
-                    SplashManager.LoginOffline -> {
+                    SplashNavgationManager.LoginOffline -> {
 
                         viewmodel.setNetworkFalse()
 
@@ -69,7 +69,7 @@ fun SplashScreen(
                     }
 
 
-                    SplashManager.NetworkError -> {
+                    SplashNavgationManager.NetworkError -> {
 
                         Text(
                             text = stringResource(Res.string.error_msg),

@@ -1,8 +1,8 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
 import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
-import mayckgomes.com.dateplan.data.api.user.UserApiResults
-import mayckgomes.com.dateplan.data.api.user.UserResults
+import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserApiResults
+import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserName

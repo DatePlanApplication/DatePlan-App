@@ -36,7 +36,7 @@ import mayckgomes.com.dateplan.components.listItems.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.compromissos.ActualCompromisso
+import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateParse
@@ -52,7 +52,7 @@ fun HomeScreen(
 
     val viewmodel: HomeViewmodel = koinInject()
 
-    val actualCompromisso: ActualCompromisso = koinInject()
+    val actualDate: ActualDate = koinInject()
     val userClass: SessionManager = koinInject()
 
     val user = userClass.actualUser.value as UserSession.Authenticated
@@ -218,7 +218,7 @@ fun HomeScreen(
                                         HomeListItem(it,
                                             onClick = {
 
-                                                actualCompromisso.setCompromisso(it)
+                                                actualDate.setCompromisso(it)
 
                                                 editOrAdd(true)
                                             },

@@ -5,13 +5,13 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.user.UserResults
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 
 class ChangePasswordViewmodel(
     private val changePasswordUseCase: PasswordUpdateUser,
-    private val networkScreens: NetworkScreens
+    private val networkStatusState: NetworkStatusState
 ): ViewModel() {
 
     private val _password = MutableStateFlow("")
@@ -56,7 +56,7 @@ class ChangePasswordViewmodel(
 
                 is UserResults.Success -> {
 
-                    networkScreens.setIsConected(true)
+                    networkStatusState.setIsConected(true)
 
                     setShowErrorMessage(false)
 
@@ -66,7 +66,7 @@ class ChangePasswordViewmodel(
 
                 else -> {
 
-                    networkScreens.setIsConected(false)
+                    networkStatusState.setIsConected(false)
 
                     setShowSucessMessage(false)
 

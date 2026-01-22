@@ -6,14 +6,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.data.api.memories.MemoriesResults
+import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
@@ -25,7 +25,7 @@ class MemoriesViewmodel(
     private val editUseCase: EditMemories,
     private val deleteUseCase: DeleteMemories,
     private val syncUseCase: SyncScreens,
-    private val networkUseCase: NetworkScreens
+    private val networkUseCase: NetworkStatusState
 ): ViewModel() {
 
 
@@ -218,7 +218,7 @@ class MemoriesViewmodel(
 
             } else {
 
-                val result = createUseCase.addMemories(
+                val result = createUseCase.createMemories(
                     MemoryCreateRequest(
                         data = _data.value.toString().trim(),
                         lugar = _local.value.trim(),

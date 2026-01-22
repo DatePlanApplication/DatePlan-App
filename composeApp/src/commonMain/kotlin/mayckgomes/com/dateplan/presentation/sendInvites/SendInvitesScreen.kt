@@ -22,11 +22,11 @@ import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.inputtext_id
-import dateplan.composeapp.generated.resources.request_conflict
-import dateplan.composeapp.generated.resources.request_empty
-import dateplan.composeapp.generated.resources.request_self
-import dateplan.composeapp.generated.resources.request_sucess
-import dateplan.composeapp.generated.resources.send_request
+import dateplan.composeapp.generated.resources.invite_conflict
+import dateplan.composeapp.generated.resources.invite_empty
+import dateplan.composeapp.generated.resources.invite_self
+import dateplan.composeapp.generated.resources.invite_sucess
+import dateplan.composeapp.generated.resources.send_invite
 import dateplan.composeapp.generated.resources.user_id
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
@@ -41,7 +41,7 @@ fun SendInvitesScreen(
 
     val viewmodel: SendInvitesViewmodel = koinViewModel()
 
-    val id by viewmodel.id.collectAsStateWithLifecycle()
+    val publicId by viewmodel.publicId.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
@@ -79,7 +79,7 @@ fun SendInvitesScreen(
             ) {
 
                 Text(
-                    text = stringResource(Res.string.send_request),
+                    text = stringResource(Res.string.send_invite),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -100,8 +100,8 @@ fun SendInvitesScreen(
                     Spacer(Modifier.size(25.dp))
 
                     StyledTextfield(
-                        value = id,
-                        onValueChange = {viewmodel.idUpdate(it.uppercase())},
+                        value = publicId,
+                        onValueChange = {viewmodel.publicIdUpdate(it.uppercase())},
                         label = stringResource(Res.string.inputtext_id)
                     )
 
@@ -115,7 +115,7 @@ fun SendInvitesScreen(
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = stringResource(Res.string.request_sucess),
+                            text = stringResource(Res.string.invite_sucess),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -141,7 +141,7 @@ fun SendInvitesScreen(
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = stringResource(Res.string.request_conflict),
+                            text = stringResource(Res.string.invite_conflict),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -167,7 +167,7 @@ fun SendInvitesScreen(
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = stringResource(Res.string.request_self),
+                            text = stringResource(Res.string.invite_self),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -180,7 +180,7 @@ fun SendInvitesScreen(
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = stringResource(Res.string.request_empty),
+                            text = stringResource(Res.string.invite_empty),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -195,14 +195,14 @@ fun SendInvitesScreen(
                 StyledButton(
                     enable = isConnected,
                     onClick = {
-                        viewmodel.enviarPedido(
+                        viewmodel.sendInvite(
                             onDismiss = onDismiss
                         )
                     },
                     conteinerColor = MaterialTheme.colorScheme.primary
                 ){
                     Text(
-                        text = stringResource(Res.string.send_request),
+                        text = stringResource(Res.string.send_invite),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.background
                     )

@@ -182,19 +182,19 @@
 
     <string name="name_edited">Nome aggiornato!</string>
 
-    <!-- send requests -->
+    <!-- send invites -->
 
-    <string name="send-request">Invia un invito</string>
+    <string name="send-invite">Invia un invito</string>
     <string name="user-id">ID utente</string>
-    <string name="request-sucess">Invito inviato!</string>
-    <string name="request-conflict">Questo utente è già in una relazione.</string>
-    <string name="request-self">Non puoi inviarti un invito a te stesso.</string>
-    <string name="request-empty">Devi inserire un ID per inviare un invito</string>
+    <string name="invite-sucess">Invito inviato!</string>
+    <string name="invite-conflict">Questo utente è già in una relazione.</string>
+    <string name="invite-self">Non puoi inviarti un invito a te stesso.</string>
+    <string name="invite-empty">Devi inserire un ID per inviare un invito</string>
 
-    <!-- requests -->
+    <!-- invites -->
 
-    <string name="requests">Inviti ricevuti</string>
-    <string name="no-requests">Non hai ancora inviti.</string>
+    <string name="invites">Inviti ricevuti</string>
+    <string name="no-invites">Non hai ancora inviti.</string>
 
     <!-- dates -->
 

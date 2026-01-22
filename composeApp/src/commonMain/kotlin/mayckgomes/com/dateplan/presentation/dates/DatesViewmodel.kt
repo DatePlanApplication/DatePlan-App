@@ -8,16 +8,16 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
-import mayckgomes.com.dateplan.data.api.compromisso.DateResults
+import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.compromissos.CreateCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.DeleteCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.EditCompromissos
-import mayckgomes.com.dateplan.domain.useCases.compromissos.VerifyCompromisso
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkScreens
+import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
+import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
+import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
+import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
+import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.user.UserRelacionamento
@@ -25,12 +25,12 @@ import mayckgomes.com.dateplan.user.UserRelacionamento
 class DatesViewmodel(
     userClass: SessionManager,
     private val userRelacionamentoUseCase: UserRelacionamento,
-    private val createUseCase: CreateCompromissos,
-    private val editUseCase: EditCompromissos,
-    private val deleteCompromissoUseCase: DeleteCompromissos,
-    private val verifyUseCase: VerifyCompromisso,
+    private val createUseCase: CreateDates,
+    private val editUseCase: EditDates,
+    private val deleteCompromissoUseCase: DeleteDate,
+    private val verifyUseCase: VerifyDate,
     private val syncUseCase: SyncScreens,
-    private val networkUseCase: NetworkScreens
+    private val networkUseCase: NetworkStatusState
 ): ViewModel() {
 
     val user = userClass.actualUser.value as UserSession.Authenticated
@@ -270,7 +270,7 @@ class DatesViewmodel(
             } else {
 
                 val result = createUseCase.createCompromisso(
-                    compromissos = comprimissosCreateRequest(
+                    date = comprimissosCreateRequest(
                         token = user.user.token,
                         data = data.value!!.format(LocalDate.Formats.ISO),
                         hora = hora.value!!.format(LocalTime.Formats.ISO),
@@ -338,7 +338,7 @@ class DatesViewmodel(
             } else {
 
                 val result = editUseCase.editCompromisso(
-                    compromissos = CompromissoEditRequest(
+                    date = CompromissoEditRequest(
                         id = id,
                         token = user.user.token,
                         data = data.value!!.format(LocalDate.Formats.ISO),
