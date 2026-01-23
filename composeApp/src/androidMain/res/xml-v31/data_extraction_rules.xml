@@ -9,15 +9,12 @@
         <!-- NÃO salvar bancos de dados -->
         <exclude domain="database" path="." />
 
-        <!-- NÃO salvar arquivos internos -->
-        <exclude domain="files" path="." />
     </cloud-backup>
 
     <!-- Transferência entre celulares -->
     <device-transfer>
         <exclude domain="sharedpref" path="." />
         <exclude domain="database" path="." />
-        <exclude domain="files" path="." />
     </device-transfer>
 
 </data-extraction-rules>
