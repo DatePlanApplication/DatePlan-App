@@ -21,6 +21,8 @@ class NotificationReceiver : BroadcastReceiver() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onReceive(context: Context, intent: Intent) {
 
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+
         val message = intent.getStringExtra("NOTIFICATION_TEXT") ?: "Lembrete!"
 
         val channelId = "alarm_channel"
