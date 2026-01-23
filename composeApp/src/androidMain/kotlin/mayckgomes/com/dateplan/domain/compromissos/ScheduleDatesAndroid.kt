@@ -31,7 +31,7 @@ class ScheduleDatesAndroid(
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
     @OptIn(ExperimentalTime::class)
-    override fun setCompromissoAlarm(compromissos: List<CompromissoResponse>) {
+    override fun setDateAlarm(compromissos: List<CompromissoResponse>) {
 
         CoroutineScope(Dispatchers.Default).launch {
 
@@ -105,14 +105,14 @@ class ScheduleDatesAndroid(
                         repository.addScheduledCompromisso(compromisso.copy(id = compromisso.id + 1000))
 
                     } else {
-                        Log.d("alarm", "setCompromissoAlarm: não permitido")
+                        Log.d("alarm", "setDateAlarm: não permitido")
                     }
                 }
             }
         }
     }
 
-    override fun deleteSingleCompromissoAlarm(id: Int, titulo: String) {
+    override fun deleteSingleDateAlarm(id: Int, titulo: String) {
 
         CoroutineScope(Dispatchers.Default).launch{
 
@@ -142,14 +142,14 @@ class ScheduleDatesAndroid(
 
             } catch (_: Exception){
 
-                Log.d("alarm", "deleteSingleCompromissoAlarm: Não foi possivel deletar esse alarm")
+                Log.d("alarm", "deleteSingleDateAlarm: Não foi possivel deletar esse alarm")
 
             }
 
         }
     }
 
-    override fun deleteAllCompromissoAlarm() {
+    override fun deleteAllDateAlarm() {
 
         val db = inject<DatesDataBase>().value
 
@@ -161,7 +161,7 @@ class ScheduleDatesAndroid(
 
             compromissos.forEach {
 
-                deleteSingleCompromissoAlarm(it.id,it.titulo)
+                deleteSingleDateAlarm(it.id,it.titulo)
 
             }
         }
@@ -169,7 +169,7 @@ class ScheduleDatesAndroid(
     }
 
     @OptIn(ExperimentalTime::class)
-    override fun setSingleCompromissoAlarm(compromisso: CompromissoResponse) {
+    override fun setSingleDateAlarm(compromisso: CompromissoResponse) {
 
         CoroutineScope(Dispatchers.Default).launch{
 
@@ -242,7 +242,7 @@ class ScheduleDatesAndroid(
                     repository.addScheduledCompromisso(compromisso.copy(id = compromisso.id + 1000))
 
                 } else {
-                    Log.d("alarm", "setCompromissoAlarm: não permitido")
+                    Log.d("alarm", "setDateAlarm: não permitido")
                 }
             }
 

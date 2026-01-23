@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.presentation.relationship
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +36,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -171,20 +175,32 @@ fun RelationshipScreen() {
 
                     Spacer(Modifier.size(20.dp))
 
-                    // box com foto e titulo
+                    val surfaceColors = arrayOf(
+                        0.0f to MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), // vermelho forte no início
+                        0.15f to MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                        0.65f to MaterialTheme.colorScheme.surface,
+                        0.85f to MaterialTheme.colorScheme.surface,
+                        1.0f to MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                    )
+
+                    // box com titulo
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(225.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
-                        color = MaterialTheme.colorScheme.background
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    colorStops = surfaceColors
+                                )
+                            )
+                        ,
+                        color = Color.Transparent
                     ) {
 
                         Box(
                             modifier = Modifier
                                 .fillMaxSize(1f)
-                                .padding(12.dp)
+                                .padding(20.dp)
                         ) {
 
                             if (isLoadingRelationship){
@@ -193,46 +209,41 @@ fun RelationshipScreen() {
                                     text = "                              ",
                                     style = MaterialTheme.typography.bodyMedium,
                                     modifier = Modifier
-                                        .align(Alignment.BottomStart)
+                                        .align(Alignment.Center)
                                         .shimmerEffect()
                                 )
 
                             } else {
 
-                                Text(
-                                    text = "${user.user.nome}&${nomePar}",
-                                    modifier = Modifier.align(Alignment.BottomStart)
-                                )
+
+                                Column(
+                                    modifier = Modifier.align(Alignment.Center),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ){
+                                    Text(
+                                        text = "${user.user.nome}&${nomePar}",
+                                        style = MaterialTheme.typography.headlineLarge
+                                    )
+                                    Spacer(Modifier.height(10.dp))
+                                    Text(
+                                        text = "❤️"
+                                    )
+                                }
 
                                 Column(
                                     modifier = Modifier
                                         .align(Alignment.TopEnd),
                                     ){
 
-                                    Row(
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-//                                        Icon(
-//                                            imageVector = Icons.Edit,
-//                                            tint = MaterialTheme.colorScheme.primary,
-//                                            contentDescription = "edit",
-//                                            modifier = Modifier
-//                                                .clickable {
-//
-//                                                }
-//
-//                                        )
+                                    Text(
+                                        text = "...",
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.clickable {
 
-                                        Text(
-                                            text = "...",
-                                            color = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.clickable {
+                                            viewmodel.setShowBreakRelationshipMenu(true)
 
-                                                viewmodel.setShowBreakRelationshipMenu(true)
-
-                                            }
-                                        )
-                                    }
+                                        }
+                                    )
 
                                     DropdownMenu(
                                         expanded = showBreakRelationshipMenu,

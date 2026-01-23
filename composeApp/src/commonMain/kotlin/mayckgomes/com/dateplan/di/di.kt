@@ -69,7 +69,7 @@ import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
 import mayckgomes.com.dateplan.presentation.memories.MemoriesViewmodel
-import mayckgomes.com.dateplan.presentation.register.profile.ProfileViewmodel
+import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
 import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesViewmodel

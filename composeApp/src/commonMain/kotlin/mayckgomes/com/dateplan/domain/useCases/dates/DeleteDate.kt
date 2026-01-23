@@ -26,7 +26,7 @@ class DeleteDate(
 
         if (result is DateApiResults.Success){
 
-            alarmManager.deleteSingleCompromissoAlarm(idCompromisso,tituloCompromisso)
+            alarmManager.deleteSingleDateAlarm(idCompromisso,tituloCompromisso)
 
         }
 

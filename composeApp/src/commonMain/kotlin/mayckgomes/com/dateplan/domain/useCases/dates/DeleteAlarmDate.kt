@@ -9,7 +9,7 @@ class DeleteAlarmDate(
         titulo: String
     ){
 
-        alarmManager.deleteSingleCompromissoAlarm(
+        alarmManager.deleteSingleDateAlarm(
             id = id,
             titulo = titulo
         )

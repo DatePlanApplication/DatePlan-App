@@ -9,7 +9,7 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.serialization.json.Json
 import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.components.notifications.CreateDateUpdateNotification
+import mayckgomes.com.dateplan.components.notifications.CreateNotificationByFCM
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
@@ -33,7 +33,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
                 title?.contains("update") == true  -> {
 
-                    CreateDateUpdateNotification(applicationContext,
+                    CreateNotificationByFCM(applicationContext,
                         getString(R.string.update_title),
                         getString(R.string.update_msg)
                     )
@@ -55,11 +55,11 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     val compromissoTitle = title.removePrefix("new: ").trim()
                     val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
 
-                    CreateDateUpdateNotification(applicationContext,
+                    CreateNotificationByFCM(applicationContext,
                         getString(R.string.new_date_title),
                         "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.new_date_text2)}")
 
-                    alarmManager.setSingleCompromissoAlarm(compromisso)
+                    alarmManager.setSingleDateAlarm(compromisso)
 
                 }
 
@@ -68,11 +68,11 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     val compromissoTitle = title.removePrefix("edit: ").trim()
                     val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
 
-                    CreateDateUpdateNotification(applicationContext,
+                    CreateNotificationByFCM(applicationContext,
                         getString(R.string.edit_date_title),
                         "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.edit_date_text2)}")
 
-                    alarmManager.setSingleCompromissoAlarm(compromisso)
+                    alarmManager.setSingleDateAlarm(compromisso)
 
                 }
 
@@ -81,11 +81,11 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     val compromissoTitle = title.removePrefix("delete: ").trim()
                     val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
 
-                    CreateDateUpdateNotification(applicationContext,
+                    CreateNotificationByFCM(applicationContext,
                         getString(R.string.delete_date_title),
                         "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.delete_date_text2)}")
 
-                    alarmManager.deleteSingleCompromissoAlarm(compromisso.id,compromisso.titulo)
+                    alarmManager.deleteSingleDateAlarm(compromisso.id,compromisso.titulo)
 
                 }
 
@@ -93,7 +93,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
                     Log.d("alarm", "onMessageReceived: request: ")
 
-                    CreateDateUpdateNotification(applicationContext,
+                    CreateNotificationByFCM(applicationContext,
                         getString(R.string.new_request_title),
                         getString(R.string.new_request_text))
 

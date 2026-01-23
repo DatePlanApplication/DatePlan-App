@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.presentation.register.profile
+package mayckgomes.com.dateplan.presentation.profile
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

@@ -16,9 +16,9 @@ import mayckgomes.com.dateplan.R
 
 @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 @RequiresApi(Build.VERSION_CODES.O)
-fun CreateDateUpdateNotification(context: Context, title: String, text: String){
+fun CreateNotificationByFCM(context: Context, title: String, text: String){
 
-    val channelId = "fcm_canal"
+    val channelId = "fcm_channel"
 
     val channel = NotificationChannel(
         channelId,
@@ -41,6 +41,7 @@ fun CreateDateUpdateNotification(context: Context, title: String, text: String){
 
     val notificacao = NotificationCompat.Builder(context.applicationContext, channelId)
         .setSmallIcon(R.drawable.logo_imagem)
+        .setColor(0xff0000)
         .setContentTitle(title)
         .setContentText(text)
         .setPriority(NotificationCompat.PRIORITY_MAX)

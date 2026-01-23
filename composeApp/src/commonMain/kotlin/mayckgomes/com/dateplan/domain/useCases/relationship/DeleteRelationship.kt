@@ -27,7 +27,7 @@ class DeleteRelationship(
         if (request == RelationshipApiResult.Success(Unit)){
 
             CoroutineScope(Dispatchers.Main).launch {
-                alarmManager.deleteAllCompromissoAlarm()
+                alarmManager.deleteAllDateAlarm()
             }
 
         }

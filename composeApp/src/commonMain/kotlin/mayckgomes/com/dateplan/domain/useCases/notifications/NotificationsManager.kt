@@ -9,9 +9,9 @@ class NotificationsManager(
 
     fun scheduleNotifications(dateList: List<CompromissoResponse>){
 
-        notificationsInterface.deleteAllCompromissoAlarm()
+        notificationsInterface.deleteAllDateAlarm()
 
-        notificationsInterface.setCompromissoAlarm(dateList)
+        notificationsInterface.setDateAlarm(dateList)
 
     }
 

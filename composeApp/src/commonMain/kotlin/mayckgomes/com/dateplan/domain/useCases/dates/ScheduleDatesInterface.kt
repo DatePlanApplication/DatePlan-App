@@ -4,11 +4,11 @@ import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 
 interface ScheduleDatesInterface {
 
-    fun setCompromissoAlarm(compromissos: List<CompromissoResponse>)
+    fun setDateAlarm(compromissos: List<CompromissoResponse>)
 
-    fun setSingleCompromissoAlarm(compromisso: CompromissoResponse)
+    fun setSingleDateAlarm(compromisso: CompromissoResponse)
 
-    fun deleteSingleCompromissoAlarm(id: Int, titulo: String)
+    fun deleteSingleDateAlarm(id: Int, titulo: String)
 
-    fun deleteAllCompromissoAlarm()
+    fun deleteAllDateAlarm()
 }

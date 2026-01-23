@@ -46,7 +46,7 @@ open class SessionManager: KoinComponent {
 
         val user = userRepository.getUser()
 
-        _actualUser.value = UserSession.AuthenticatedOffline(user)
+        _actualUser.value = UserSession.Authenticated(user)
 
     }
 
