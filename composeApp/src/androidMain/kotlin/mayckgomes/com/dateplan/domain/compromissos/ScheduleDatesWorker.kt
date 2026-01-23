@@ -34,35 +34,11 @@ class ScheduleDatesWorker(
             val user = userDb.getUser()
 
             if (user.idRelacionamento != null) {
-                val list = getDates.getDates(
+
+                getDates.getDates(
                     user.idRelacionamento,
                     user.token
                 )
-
-                if (list is DateResults.Success) {
-
-                    val channelId = "alarme_canal"
-
-                    val channel = NotificationChannel(
-                        channelId,
-                        "Date alarm",
-                        NotificationManager.IMPORTANCE_HIGH
-                    )
-                    val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                    manager.createNotificationChannel(channel)
-
-
-                    val notificacao = NotificationCompat.Builder(applicationContext, channelId)
-                        .setSmallIcon(R.drawable.logo_imagem)
-                        .setContentTitle("reagendado")
-                        .setContentText("reagendado")
-                        .setPriority(NotificationCompat.PRIORITY_HIGH)
-                        .setAutoCancel(true)
-                        .build()
-
-                    NotificationManagerCompat.from(applicationContext).notify(1, notificacao)
-
-                }
             }
 
             Result.success()
