@@ -186,10 +186,11 @@
 
     <string name="send-invite">招待を送信</string>
     <string name="user-id">ユーザーID</string>
-    <string name="invite-sucess">招待送信完了！</string>
-    <string name="invite-conflict">このユーザーはすでに関係にあります。</string>
-    <string name="invite-self">自分自身に招待を送信できません。</string>
-    <string name="invite-empty">招待を送信するにはIDを入力してください</string>
+    <string name="invite-sucess">招待が送信されました！</string>
+    <string name="invite-conflict">このユーザーはすでに交際中です。</string>
+    <string name="invite-self">自分自身に招待を送ることはできません。</string>
+    <string name="invite-empty">招待を送るにはIDを入力してください</string>
+
 
     <!-- invites -->
 
@@ -214,7 +215,10 @@
     <string name="memories">思い出</string>
     <string name="important_couple_moments">カップルの大切な思い出</string>
     <string name="add_memory">思い出を追加</string>
+    <string name="edit_memory">思い出を編集</string>
     <string name="memories_description">この関係における大切な思い出を保存できる場所です。</string>
     <string name="no-memories">まだ思い出がありません。</string>
+    <string name="memories-network-error">思い出を編集または削除するにはインターネットに接続してください。</string>
+
 
 </resources>

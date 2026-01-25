@@ -254,7 +254,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(12.dp))
 
             SettingsItem(
-                enabled = isConnected,
+                enabled = true  ,
                 onClick = {viewModel.setShowThemeBottomSheet(true)},
                 icon = {
                     Icon(

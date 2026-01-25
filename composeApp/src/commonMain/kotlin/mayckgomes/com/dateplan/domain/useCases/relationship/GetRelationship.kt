@@ -73,7 +73,7 @@ class GetRelationship(
     }
 
 
-     fun getRelationshipOffline(): Relacionamento {
+     fun getRelationshipOffline(): Relacionamento? {
         return repository.getAll()
      }
 

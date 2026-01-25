@@ -13,7 +13,6 @@ expect class DriverFactory(){
     fun createDriver(): SqlDriver
 
 }
-
 fun createDatesDatabase(driverFactory: DriverFactory): CompromissosQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)

@@ -34,7 +34,7 @@ fun CreateNotificationByFCM(context: Context, title: String, text: String){
 
     val pendingIntent = PendingIntent.getActivity(
         context,
-        0,
+        System.currentTimeMillis().toInt(),
         intent,
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
@@ -49,5 +49,5 @@ fun CreateNotificationByFCM(context: Context, title: String, text: String){
         .setAutoCancel(true)
         .build()
 
-    NotificationManagerCompat.from(context.applicationContext).notify(1, notificacao)
+    NotificationManagerCompat.from(context.applicationContext).notify(System.currentTimeMillis().toInt(), notificacao)
 }

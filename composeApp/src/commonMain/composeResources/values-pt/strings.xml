@@ -186,11 +186,11 @@
     <!-- send invites -->
 
     <string name="send-invite">Enviar um convite</string>
-    <string name="user-id">ID do usuario</string>
-    <string name="invite-sucess">Convite enviado!</string>>
-    <string name="invite-conflict">Este usuario já está em um relacionamento.</string>
+    <string name="user-id">ID do usuário</string>
+    <string name="invite-sucess">Convite enviado!</string>
+    <string name="invite-conflict">Este usuário já está em um relacionamento.</string>
     <string name="invite-self">Você não pode enviar um convite a si mesmo.</string>
-    <string name="invite-empty">Precisa digitar um id para enviar um convite</string>
+    <string name="invite-empty">Precisa digitar um ID para enviar um convite</string>
 
     <!-- invites -->
 
@@ -215,8 +215,10 @@
     <string name="memories">Memórias</string>
     <string name="important_couple_moments">Momentos importantes do casal</string>
     <string name="add_memory">Adicionar memória</string>
+    <string name="edit_memory">Editar memória</string>
     <string name="memories_description">Lugar onde você pode guardar momentos importantes deste relacionamento.</string>
-    <string name="no-memories">Você ainda não tem memorias.</string>
+    <string name="no-memories">Você ainda não tem memórias.</string>
+    <string name="memories-network-error">Conecte-se para editar ou excluir uma memória.</string>
 
 
 </resources>

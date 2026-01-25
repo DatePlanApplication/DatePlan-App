@@ -55,6 +55,11 @@ kotlin {
             // CoroutineWorker
             implementation("androidx.work:work-runtime-ktx:2.11.0")
 
+            // glance
+            implementation("androidx.glance:glance-appwidget:1.1.1")
+            // For interop APIs with Material 3
+            implementation("androidx.glance:glance-material3:1.1.1")
+
         }
         commonMain.dependencies {
 
@@ -125,7 +130,7 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 44
+        versionCode = 45
         versionName = "2.1.0-beta"
     }
     packaging {
@@ -147,6 +152,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        compose = true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.15"
+    }
+
 }
 
 sqldelight {

@@ -184,12 +184,13 @@
 
     <!-- send invites -->
 
-    <string name="send-invite">Enviar una Solicitud</string>
+    <string name="send-invite">Enviar invitación</string>
     <string name="user-id">ID del usuario</string>
-    <string name="invite-sucess">¡Solicitud enviada!</string>
+    <string name="invite-sucess">¡Invitación enviada!</string>
     <string name="invite-conflict">Este usuario ya está en una relación.</string>
-    <string name="invite-self">No puedes enviarte una solicitud a ti mismo.</string>
-    <string name="invite-empty">Necesita ingresar un ID para enviar una solicitud</string>
+    <string name="invite-self">No puedes enviarte una invitación a ti mismo.</string>
+    <string name="invite-empty">Debes ingresar un ID para enviar una invitación</string>
+
 
     <!-- invites -->
 
@@ -214,7 +215,9 @@
     <string name="memories">Recuerdos</string>
     <string name="important_couple_moments">Momentos importantes de la pareja</string>
     <string name="add_memory">Agregar recuerdo</string>
+    <string name="edit_memory">Editar recuerdo</string>
     <string name="memories_description">Un lugar donde puedes guardar momentos importantes de esta relación.</string>
     <string name="no-memories">Aún no tienes recuerdos.</string>
+    <string name="memories-network-error">Conéctate a internet para editar o eliminar un recuerdo.</string>
 
 </resources>

@@ -32,5 +32,7 @@
     <string name="welcome_msg2">「リダイレクト」をタップして設定へ直接移動します。</string>
     <string name="welcome_msg3">その後、DatePlanにアラームとリマインダーの設定を許可してください。</string>
     <string name="redirect">リダイレクト</string>
+    <string name="days_together">一緒に過ごした日数</string>
+    <string name="home_no_relationship_msg">まだ関係を始めていないようです！続行するには誰かを追加してください！</string>
 
 </resources>

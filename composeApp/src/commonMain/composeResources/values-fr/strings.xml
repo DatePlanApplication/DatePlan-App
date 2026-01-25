@@ -170,19 +170,20 @@
 
     <string name="name_edited">Nom modifié !</string>
 
-    <!-- send Solicituds -->
+    <!-- send invites -->
 
-    <string name="send-Solicitud">Envoyer une invitation</string>
-    <string name="user-id">ID de l'utilisateur</string>
-    <string name="Solicitud-sucess">Invitation envoyée !</string>
-    <string name="Solicitud-conflict">Cet utilisateur est déjà en couple.</string>
-    <string name="Solicitud-self">Vous ne pouvez pas vous envoyer une invitation.</string>
-    <string name="Solicitud-empty">Vous devez saisir un ID pour envoyer une invitation</string>
+    <string name="send-invite">Envoyer une invitation</string>
+    <string name="user-id">ID de l’utilisateur</string>
+    <string name="invite-sucess">Invitation envoyée !</string>
+    <string name="invite-conflict">Cet utilisateur est déjà dans une relation.</string>
+    <string name="invite-self">Vous ne pouvez pas vous envoyer une invitation.</string>
+    <string name="invite-empty">Vous devez saisir un ID pour envoyer une invitation</string>
 
-    <!-- Solicituds -->
 
-    <string name="Solicituds">Invitations reçues</string>
-    <string name="no-Solicituds">Vous n'avez encore aucune invitation.</string>
+    <!-- invite -->
+
+    <string name="invites">Invitations reçues</string>
+    <string name="no-invite">Vous n'avez encore aucune invitation.</string>
 
     <!-- dates -->
 
@@ -202,7 +203,9 @@
     <string name="memories">Souvenirs</string>
     <string name="important_couple_moments">Moments importants du couple</string>
     <string name="add_memory">Ajouter un souvenir</string>
+    <string name="edit_memory">Modifier le souvenir</string>
     <string name="memories_description">Un endroit où vous pouvez conserver les moments importants de cette relation.</string>
     <string name="no-memories">Vous n’avez pas encore de souvenirs.</string>
+    <string name="memories-network-error">Connectez-vous à internet pour modifier ou supprimer un souvenir.</string>
 
 </resources>

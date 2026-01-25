@@ -185,12 +185,12 @@
 
     <!-- send invites -->
 
-    <string name="send-invite">आमंत्रण भेजें</string>
-    <string name="user-id">उपयोगकर्ता आईडी</string>
-    <string name="invite-sucess">आमंत्रण भेजा गया!</string>
-    <string name="invite-conflict">यह उपयोगकर्ता पहले से किसी संबंध में है।</string>
-    <string name="invite-self">आप खुद को आमंत्रण नहीं भेज सकते।</string>
-    <string name="invite-empty">आमंत्रण भेजने के लिए आईडी दर्ज करें</string>
+    <string name="send-invite">निमंत्रण भेजें</string>
+    <string name="user-id">उपयोगकर्ता ID</string>
+    <string name="invite-sucess">निमंत्रण भेजा गया!</string>
+    <string name="invite-conflict">यह उपयोगकर्ता पहले से ही किसी रिश्ते में है।</string>
+    <string name="invite-self">आप स्वयं को निमंत्रण नहीं भेज सकते।</string>
+    <string name="invite-empty">निमंत्रण भेजने के लिए ID दर्ज करें</string>
 
     <!-- invites -->
 
@@ -215,7 +215,10 @@
     <string name="memories">यादें</string>
     <string name="important_couple_moments">जोड़े के महत्वपूर्ण पल</string>
     <string name="add_memory">याद जोड़ें</string>
-    <string name="memories_description">यह एक ऐसा स्थान है जहाँ आप इस रिश्ते के महत्वपूर्ण पलों को सुरक्षित रख सकते हैं।</string>
+    <string name="edit_memory">याद संपादित करें</string>
+    <string name="memories_description">यह एक ऐसा स्थान है जहाँ आप इस रिश्ते के महत्वपूर्ण पलों को सहेज सकते हैं।</string>
     <string name="no-memories">आपके पास अभी कोई यादें नहीं हैं।</string>
+    <string name="memories-network-error">याद संपादित या हटाने के लिए इंटरनेट से कनेक्ट करें।</string>
+
 
 </resources>

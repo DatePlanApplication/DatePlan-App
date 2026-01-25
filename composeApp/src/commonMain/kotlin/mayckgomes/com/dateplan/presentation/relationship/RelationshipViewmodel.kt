@@ -58,7 +58,7 @@ class RelationshipViewmodel(
 
                     val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
-                    setNomePar(relacionamentoOffline.nomeConjuge)
+                    setNomePar(relacionamentoOffline!!.nomeConjuge)
                     setDayInitial(DateParse(relacionamentoOffline.dataInicial))
 
                 }
@@ -91,7 +91,7 @@ class RelationshipViewmodel(
 
                             val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
-                            setNomePar(relacionamentoOffline.nomeConjuge)
+                            setNomePar(relacionamentoOffline!!.nomeConjuge)
                             setDayInitial(DateParse(relacionamentoOffline.dataInicial))
                         }
 
@@ -147,7 +147,7 @@ class RelationshipViewmodel(
 
                             val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
-                            setNomePar(relacionamentoOffline.nomeConjuge)
+                            setNomePar(relacionamentoOffline!!.nomeConjuge)
                             setDayInitial(DateParse(relacionamentoOffline.dataInicial))
 
                         }
@@ -161,7 +161,7 @@ class RelationshipViewmodel(
 
                     val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
-                    setNomePar(relacionamentoOffline.nomeConjuge)
+                    setNomePar(relacionamentoOffline!!.nomeConjuge)
                     setDayInitial(DateParse(relacionamentoOffline.dataInicial))
 
                 }

@@ -47,6 +47,7 @@ import dateplan.composeapp.generated.resources.cancel
 import dateplan.composeapp.generated.resources.date
 import dateplan.composeapp.generated.resources.delete
 import dateplan.composeapp.generated.resources.detalls
+import dateplan.composeapp.generated.resources.edit_memory
 import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.icon
 import dateplan.composeapp.generated.resources.inputtext_detalls
@@ -338,7 +339,7 @@ fun MemoriesScreen(
                 }
 
                 Text(
-                    text = stringResource(Res.string.add_memory),
+                    text = if (isEdit) stringResource(Res.string.edit_memory) else stringResource(Res.string.add_memory),
                     style = MaterialTheme.typography.titleLarge,
                 )
 

@@ -33,4 +33,9 @@
     <string name="welcome_msg3">Em seguida, autorize o DatePlan a definir Alarmes e Lembretes.</string>
     <string name="redirect">Redirecionar</string>
 
+    <!-- widget -->
+
+    <string name="home_no_relationship_msg">Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!</string>
+    <string name="days_together">Dias juntos</string>
+
 </resources>

@@ -32,5 +32,7 @@
     <string name="welcome_msg2">Tocca Reindirizza per andare direttamente alle impostazioni.</string>
     <string name="welcome_msg3">Poi, consenti a DatePlan di impostare Allarmi e Promemoria.</string>
     <string name="redirect">Reindirizza</string>
+    <string name="days_together">Giorni insieme</string>
+    <string name="home_no_relationship_msg">Sembra che tu non abbia ancora iniziato una relazione! Aggiungi qualcuno per continuare!</string>
 
 </resources>

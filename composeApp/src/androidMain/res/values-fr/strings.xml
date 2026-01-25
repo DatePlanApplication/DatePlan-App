@@ -32,5 +32,7 @@
     <string name="welcome_msg2">Appuyez sur Rediriger pour accéder directement aux réglages.</string>
     <string name="welcome_msg3">Ensuite, autorisez DatePlan à définir des Alarmes et des Rappels.</string>
     <string name="redirect">Rediriger</string>
+    <string name="days_together">Jours ensemble</string>
+    <string name="home_no_relationship_msg">Il semble que vous n\'avez pas encore commencé une relation ! Ajoutez quelqu\'un pour continuer !</string>
 
 </resources>

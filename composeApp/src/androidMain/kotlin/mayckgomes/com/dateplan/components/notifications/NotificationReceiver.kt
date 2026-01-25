@@ -41,7 +41,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val pendingIntent = PendingIntent.getActivity(
             context,
-            0,
+            System.currentTimeMillis().toInt(),
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -55,6 +55,6 @@ class NotificationReceiver : BroadcastReceiver() {
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(context.applicationContext).notify(2, notificacao)
+        NotificationManagerCompat.from(context.applicationContext).notify(System.currentTimeMillis().toInt(), notificacao)
     }
 }

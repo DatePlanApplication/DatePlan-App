@@ -32,5 +32,7 @@
     <string name="welcome_msg2">सीधे सेटिंग्स में जाने के लिए “फिर निर्देशित करें” पर टैप करें।</string>
     <string name="welcome_msg3">उसके बाद, DatePlan को अलार्म और रिमाइंडर सेट करने की अनुमति दें।</string>
     <string name="redirect">फिर निर्देशित करें</string>
+    <string name="days_together">एक साथ बिताए गए दिन</string>
+    <string name="home_no_relationship_msg">ऐसा लगता है कि आपने अभी तक कोई रिश्ता शुरू नहीं किया है! जारी रखने के लिए किसी को जोड़ें!</string>
 
 </resources>

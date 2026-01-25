@@ -8,15 +8,15 @@ class RelacionamentoDataBase(driverFactory: DriverFactory) {
 
     private val database = createRelationshipDatabase(driverFactory)
 
-    fun getAll(): Relacionamento {
+    fun getAll(): Relacionamento? {
 
-        val relacionamento = database.getAll().executeAsOne()
+        val relacionamento = database.getAll().executeAsOneOrNull()
 
-        return Relacionamento(
+        return if (relacionamento != null) Relacionamento(
             idConjuge = relacionamento.idConjuge,
             nomeConjuge = relacionamento.nomeConjuge,
             dataInicial = relacionamento.dataInicial
-        )
+        ) else null
     }
 
     fun insert(idConjuge: String, nomeConjuge: String, dataInicial: String){

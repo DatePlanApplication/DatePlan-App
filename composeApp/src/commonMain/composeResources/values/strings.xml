@@ -184,12 +184,13 @@
 
     <!-- send invite -->
 
-    <string name="send-invite">Send an invite</string>
+    <string name="send-invite">Send invite</string>
     <string name="user-id">User ID</string>
     <string name="invite-sucess">Invite sent!</string>
     <string name="invite-conflict">This user is already in a relationship.</string>
-    <string name="invite-self">You can’t send a invite to yourself.</string>
-    <string name="invite-empty">You need to enter an ID to send a invite</string>
+    <string name="invite-self">You cannot send an invite to yourself.</string>
+    <string name="invite-empty">You need to enter an ID to send an invite</string>
+
 
     <!-- invite -->
 
@@ -214,7 +215,10 @@
     <string name="memories">Memories</string>
     <string name="important_couple_moments">Important moments of the couple</string>
     <string name="add_memory">Add memory</string>
+    <string name="edit_memory">Edit memory</string>
     <string name="memories_description">A place where you can store important moments of this relationship.</string>
     <string name="no-memories">You don’t have any memories yet.</string>
+    <string name="memories-network-error">Connect to the internet to edit or delete a memory.</string>
+
 
 </resources>

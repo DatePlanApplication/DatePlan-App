@@ -34,5 +34,7 @@
     <string name="welcome_msg2">Tap Redirect to go directly to the settings.</string>
     <string name="welcome_msg3">Then, allow DatePlan to set Alarms and Reminders.</string>
     <string name="redirect">Redirect</string>
+    <string name="days_together">Days together</string>
+    <string name="home_no_relationship_msg">It looks like you haven’t started a relationship yet! Add someone to continue!</string>
 
 </resources>
