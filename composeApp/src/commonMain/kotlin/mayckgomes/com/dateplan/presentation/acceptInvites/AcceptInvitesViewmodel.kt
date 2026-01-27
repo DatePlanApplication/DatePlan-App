@@ -3,16 +3,24 @@ package mayckgomes.com.dateplan.presentation.acceptInvites
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
+import mayckgomes.com.dateplan.domain.models.user.User
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.user.SessionManager
 
 class AcceptInvitesViewmodel(
+    userClass: SessionManager,
     private val networkUseCase: NetworkStatusState,
     private val getInvites: GetInvites,
     private val acceptInvite: AcceptInvite,
@@ -20,6 +28,15 @@ class AcceptInvitesViewmodel(
 ): ViewModel() {
 
     val isConnected = networkUseCase.isConected
+
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
 
     private val _isLoading = MutableStateFlow(false)
@@ -55,7 +72,10 @@ class AcceptInvitesViewmodel(
 
             setIsLoading(true)
 
-            val request = acceptInvite.acceptInvite(idInvite)
+            val request = acceptInvite.acceptInvite(
+                id = idInvite,
+                token = user.value.token
+            )
 
             when(request){
 
@@ -84,18 +104,28 @@ class AcceptInvitesViewmodel(
 
     }
 
-    fun denyInvite(idPedido: Int){
+    fun denyInvite(
+        idPedido: Int,
+        token: String,
+        publicId: String
+    ){
 
         viewModelScope.launch {
 
             setIsLoading(true)
 
-            val request = denyInvites.rejeitarPedido(idPedido)
+            val request = denyInvites.denyInvite(
+                id = idPedido,
+                token = token
+                )
 
             when(request){
 
                 is InvitesResults.Success -> {
-                    pegarPedidos()
+                    pegarPedidos(
+                        publicId = publicId,
+                        token = token
+                    )
 
                 }
 
@@ -112,13 +142,19 @@ class AcceptInvitesViewmodel(
         }
     }
 
-    fun pegarPedidos(){
+    fun pegarPedidos(
+        publicId: String,
+        token: String
+    ){
 
         viewModelScope.launch {
 
             setIsLoading(true)
 
-            val invitesList = getInvites.getInvites()
+            val invitesList = getInvites.getInvites(
+                userPublicId = publicId,
+                token = token
+            )
 
             when(invitesList){
 
@@ -142,7 +178,7 @@ class AcceptInvitesViewmodel(
     }
 
     init {
-        pegarPedidos()
+        pegarPedidos(user.value.publicId, user.value.token)
     }
 
 }

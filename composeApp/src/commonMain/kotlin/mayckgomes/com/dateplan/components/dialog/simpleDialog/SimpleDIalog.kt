@@ -35,6 +35,7 @@ fun SimpleDialog(
 ){
 
     AppTheme{
+
         BasicAlertDialog(onDismissRequest = {}) {
 
             Surface(

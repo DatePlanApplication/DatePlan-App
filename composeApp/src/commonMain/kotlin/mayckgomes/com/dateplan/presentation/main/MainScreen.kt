@@ -65,7 +65,10 @@ fun MainScreen(
 
     val userClass: SessionManager = koinInject()
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user = userClass.actualUser.collectAsStateWithLifecycle()
+
+    val userData = user.value as UserSession.Authenticated
+
     val pages = rememberPagerState(initialPage = 0, pageCount = {3})
 
     AppTheme {
@@ -119,7 +122,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage >= 1 && isConected && user.user.idRelacionamento == null){
+                        if (pages.currentPage >= 1 && isConected && userData.user.idRelacionamento == null){
 
                             IconButton(
                                 onClick = {viewmodel.setShowInviteRequest(true)}

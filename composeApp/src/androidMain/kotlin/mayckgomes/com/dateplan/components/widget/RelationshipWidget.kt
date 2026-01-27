@@ -2,7 +2,6 @@ package mayckgomes.com.dateplan.components.widget
 
 import android.content.Context
 import android.content.res.Configuration
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
@@ -13,7 +12,6 @@ import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.provideContent
-import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -24,6 +22,7 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
 import androidx.glance.material3.ColorProviders
+import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import kotlinx.coroutines.Dispatchers
@@ -113,7 +112,6 @@ class RelationshipWidget : GlanceAppWidget() {
                     contentAlignment = Alignment.Center,
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .background(GlanceTheme.colors.background)
                         .padding(12.dp)
                     ,
                 ) {
@@ -128,18 +126,22 @@ class RelationshipWidget : GlanceAppWidget() {
                                 text = "${data.userName} & ${data.partnerName}",
                                 style = TextStyle(
                                     color = GlanceTheme.colors.onBackground,
-                                    fontSize = 28.sp
+                                    fontSize = 23.sp,
+                                    fontWeight = FontWeight.Bold
                                 )
                             )
 
                             Spacer(modifier = GlanceModifier.height(8.dp))
 
-                            Row {
+                            Row(
+                                modifier = GlanceModifier.padding(horizontal = 5.dp)
+                            ) {
                                 Text(
                                     text = " ❤️ ${ LocalDate.now().toEpochDays() - DateParse(data.initialDay).toEpochDays()}",
                                     style = TextStyle(
                                         color = GlanceTheme.colors.onBackground,
-                                        fontSize = 30.sp
+                                        fontSize = 17.sp,
+                                        fontWeight = FontWeight.Bold
                                     )
                                 )
 
@@ -149,7 +151,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                     text = context.getString(R.string.days_together),
                                     style = TextStyle(
                                         color = GlanceTheme.colors.onBackground,
-                                        fontSize = 20.sp
+                                        fontSize = 17.sp
                                     )
                                 )
                             }

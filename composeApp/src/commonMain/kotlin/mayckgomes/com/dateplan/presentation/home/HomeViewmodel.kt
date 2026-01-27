@@ -4,18 +4,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class HomeViewmodel(
     userClass: SessionManager,
@@ -23,10 +27,17 @@ class HomeViewmodel(
     private val deleteDateUseCase: DeleteDate,
     private val relacionamentoUseCase: VerifyRelationship,
     private val networkUseCase: NetworkStatusState,
-    private val userRelacionamentoUseCase: UserRelacionamento
+    private val userRelationshipUseCase: SessionManager
 ): ViewModel(){
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
     val isConnected = networkUseCase.isConected
 
@@ -85,15 +96,15 @@ class HomeViewmodel(
 
             if (isConnected.value){
 
-                if (user.user.idRelacionamento == null) {
+                if (user.value.idRelacionamento == null) {
 
                     setResultNoRelacionamento()
 
                 } else {
 
                     val result = getDatesUseCase.getDates(
-                        user.user.idRelacionamento,
-                        user.user.token
+                        user.value.idRelacionamento!!,
+                        user.value.token
                     )
 
                     when(result) {
@@ -141,7 +152,7 @@ class HomeViewmodel(
 
             } else {
 
-                if (user.user.idRelacionamento == null){
+                if (user.value.idRelacionamento == null){
 
                     setResultNoRelacionamento()
 
@@ -184,8 +195,8 @@ class HomeViewmodel(
             isLoadingTrue()
 
             val relacionamento = relacionamentoUseCase.verifyRelacionamento(
-                user.user.id,
-                user.user.token
+                user.value.id,
+                user.value.token
             )
 
             when (relacionamento){
@@ -194,7 +205,7 @@ class HomeViewmodel(
 
                     networkUseCase.setIsConected(false)
 
-                    if (user.user.idRelacionamento == null) {
+                    if (user.value.idRelacionamento == null) {
 
                         setResultNoRelacionamento()
 
@@ -223,7 +234,7 @@ class HomeViewmodel(
 
                     networkUseCase.setIsConected(true)
 
-                    userRelacionamentoUseCase.changeRelacionamentoState()
+                    userRelationshipUseCase.changeRelationshipState()
 
                     setResultNoRelacionamento()
 
@@ -231,11 +242,11 @@ class HomeViewmodel(
 
                 is RelationshipResult.Have -> {
 
-                    userRelacionamentoUseCase.changeRelacionamentoState(relacionamento.data)
+                    userRelationshipUseCase.changeRelationshipState(relacionamento.data)
 
                     val result = getDatesUseCase.getDates(
-                        user.user.idRelacionamento!!,
-                        user.user.token
+                        relacionamento.data,
+                        user.value.token
                     )
 
                     when(result) {
@@ -294,9 +305,12 @@ class HomeViewmodel(
 
             isLoadingTrue()
 
-            deleteDateUseCase.deleteCompromisso(
+            deleteDateUseCase.deleteDate(
                 idCompromisso = id,
-                tituloCompromisso = titulo
+                tituloCompromisso = titulo,
+                token = user.value.token,
+                idRelationship = user.value.idRelacionamento!!,
+                userId = user.value.id
             )
 
             updateCompromissos()

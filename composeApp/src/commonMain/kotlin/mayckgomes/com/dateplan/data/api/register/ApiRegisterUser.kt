@@ -6,27 +6,16 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import mayckgomes.com.dateplan.data.api.Api
-import mayckgomes.com.dateplan.domain.models.register.RegisterRequestResult
+import mayckgomes.com.dateplan.data.api.register.resultsTypes.RegisterApiResults
 import mayckgomes.com.dateplan.domain.models.register.UserRegisterRequest
 import mayckgomes.com.dateplan.domain.models.register.UserRegisterResponse
 
 open class ApiRegisterUser: Api() {
 
-    private val _resultado = MutableStateFlow(RegisterRequestResult.None)
-    val resultado = _resultado.asStateFlow()
-
-    fun resultadoNone(){ _resultado.value = RegisterRequestResult.None }
-    fun resultadoFail(){ _resultado.value = RegisterRequestResult.Fail }
-    fun resultadoSucess(){ _resultado.value = RegisterRequestResult.Sucess }
-    fun resultadoConflit(){ _resultado.value = RegisterRequestResult.Conflit }
-
-    suspend fun registerUser(user: UserRegisterRequest): UserRegisterResponse? {
+    suspend fun registerUser(user: UserRegisterRequest): RegisterApiResults<UserRegisterResponse> {
 
         try {
-            resultadoNone()
 
             val request = client.post(url + "/register") {
                 contentType(ContentType.Application.Json)
@@ -35,36 +24,31 @@ open class ApiRegisterUser: Api() {
 
             return when (request.status) {
 
-                HttpStatusCode.Companion.Created -> {
+                HttpStatusCode.Created -> {
 
-                    resultadoSucess()
-
-                    request.body<UserRegisterResponse>()
+                    RegisterApiResults.Sucess(request.body<UserRegisterResponse>())
 
                 }
 
-                HttpStatusCode.Companion.Conflict -> {
+                HttpStatusCode.Conflict -> {
 
-                    resultadoConflit()
+                    RegisterApiResults.Conflit
 
-                    null
 
                 }
 
                 else -> {
 
-                    resultadoFail()
+                    RegisterApiResults.Offline
 
-                    null
+
 
                 }
 
             }
         } catch (_: Exception){
 
-            resultadoFail()
-
-            return null
+            return RegisterApiResults.Offline
 
         }
 

@@ -74,10 +74,8 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.BackAction
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
@@ -101,9 +99,7 @@ fun MemoriesScreen(
 
     val actualMemory = savedMemory.memory.value
 
-    val userClass: SessionManager = koinInject()
-
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user by viewmodel.user.collectAsStateWithLifecycle()
 
     val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
     val data by viewmodel.data.collectAsStateWithLifecycle()
@@ -324,7 +320,7 @@ fun MemoriesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.user.plano == "gratis"){
+                if (user.plano == "gratis"){
                     AdsBanner(
                         idAndroid = "ca-app-pub-3940256099942544/6300978111",
                         idIos = null

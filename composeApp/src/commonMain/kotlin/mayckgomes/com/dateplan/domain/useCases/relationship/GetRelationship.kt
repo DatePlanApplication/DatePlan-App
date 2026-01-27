@@ -8,25 +8,26 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.relationship.ApiGetRelationship
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
-import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
-import mayckgomes.com.dateplan.user.SessionManager
 
 class GetRelationship(
-    private val userClass: SessionManager,
     private val api: ApiGetRelationship,
     private val repository: RelacionamentoDataBase
 ) {
 
     val scope = CoroutineScope(Dispatchers.IO)
 
-    suspend fun getRelationship(): RelationshipResult<Relacionamento> {
+    suspend fun getRelationship(
+        idRelationship: Int,
+        token: String,
+        userPublicId: String,
+        userName: String
 
-        val user = userClass.actualUser.value as UserSession.Authenticated
+    ): RelationshipResult<Relacionamento> {
 
         val request = api.getRelationship(
-            idRelationship = user.user.idRelacionamento!!,
-            token = user.user.token
+            idRelationship = idRelationship,
+            token = token
         )
 
         return when (request) {
@@ -35,8 +36,8 @@ class GetRelationship(
 
                 val relacionamento = Relacionamento(
                     dataInicial = request.data.dataInicial,
-                    idConjuge = if (user.user.publicId == request.data.idUser1) request.data.idUser2 else request.data.idUser1,
-                    nomeConjuge = if (user.user.nome == request.data.nomeUser1) request.data.nomeUser2 else request.data.nomeUser1
+                    idConjuge = if (userPublicId == request.data.idUser1) request.data.idUser2 else request.data.idUser1,
+                    nomeConjuge = if (userName == request.data.nomeUser1) request.data.nomeUser2 else request.data.nomeUser1
 
                 )
 

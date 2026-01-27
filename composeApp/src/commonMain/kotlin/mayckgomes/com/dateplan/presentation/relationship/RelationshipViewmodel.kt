@@ -5,12 +5,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
+import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
@@ -19,7 +24,6 @@ import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.user.UserRelacionamento
 import mayckgomes.com.dateplan.utils.DateParse
 
 class RelationshipViewmodel(
@@ -27,13 +31,20 @@ class RelationshipViewmodel(
     private val verifyRelationship: VerifyRelationship,
     private val relacionamentoRepository: GetRelationship,
     private val deleteRelationship: DeleteRelationship,
-    private val userRelacionamento: UserRelacionamento,
+    private val userRelationship: SessionManager,
     private val editInitialDay: EditRelationshipInitialDay,
     private val getMemories: GetMemories,
     private val networkStatusState: NetworkStatusState
 ): ViewModel() {
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
     val isConnected = networkStatusState.isConected
 
@@ -48,7 +59,7 @@ class RelationshipViewmodel(
             setIsLoadingRelationship(true)
 
             val verifyRelacionamento =
-                verifyRelationship.verifyRelacionamento(user.user.id, user.user.token)
+                verifyRelationship.verifyRelacionamento(user.value.id, user.value.token)
 
             when(verifyRelacionamento){
 
@@ -65,7 +76,7 @@ class RelationshipViewmodel(
 
                 is RelationshipResult.DontHave -> {
 
-                    userRelacionamento.changeRelacionamentoState()
+                    userRelationship.changeRelationshipState()
 
                 }
 
@@ -74,7 +85,12 @@ class RelationshipViewmodel(
                     networkStatusState.setIsConected(true)
 
                     val relacionamento =
-                        relacionamentoRepository.getRelationship()
+                        relacionamentoRepository.getRelationship(
+                            idRelationship = user.value.idRelacionamento!!,
+                            token = user.value.token,
+                            userPublicId = user.value.publicId,
+                            userName = user.value.nome
+                        )
 
                     when(relacionamento) {
 
@@ -97,7 +113,7 @@ class RelationshipViewmodel(
 
                         is RelationshipResult.DontHave -> {
 
-                            userRelacionamento.changeRelacionamentoState()
+                            userRelationship.changeRelationshipState()
 
                         }
                     }
@@ -122,16 +138,21 @@ class RelationshipViewmodel(
 
             if (isConnected.value){
 
-                if (user.user.idRelacionamento != null) {
+                if (user.value.idRelacionamento != null) {
 
                     val relacionamento =
-                        relacionamentoRepository.getRelationship()
+                        relacionamentoRepository.getRelationship(
+                            idRelationship = user.value.idRelacionamento!!,
+                            token = user.value.token,
+                            userPublicId = user.value.publicId,
+                            userName = user.value.nome
+                        )
 
                     when(relacionamento){
 
                         is RelationshipResult.DontHave -> {
 
-                            userRelacionamento.changeRelacionamentoState()
+                            userRelationship.changeRelationshipState()
 
                         }
                         is RelationshipResult.Have -> {
@@ -157,7 +178,7 @@ class RelationshipViewmodel(
 
             } else {
 
-                if (user.user.idRelacionamento != null){
+                if (user.value.idRelacionamento != null){
 
                     val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
 
@@ -178,7 +199,10 @@ class RelationshipViewmodel(
 
         viewModelScope.launch {
 
-            deleteRelationship.deleteRelacionamento()
+            deleteRelationship.deleteRelationship(
+                idRelationship = user.value.idRelacionamento!!,
+                token = user.value.token
+            )
 
         }
 
@@ -242,7 +266,11 @@ class RelationshipViewmodel(
 
         viewModelScope.launch{
 
-            editInitialDay.editInitialDay(date)
+            editInitialDay.editInitialDay(
+                date = date,
+                idRelationship = user.value.idRelacionamento!!,
+                token = user.value.token
+            )
 
         }
 
@@ -303,26 +331,32 @@ class RelationshipViewmodel(
 
             setIsLoadingMemories(true)
 
-            val list = getMemories.getMemories()
+            if (user.value.idRelacionamento != null){
 
-            when(list){
+                val list = getMemories.getMemories(
+                    token = user.value.token,
+                    idRelationship = user.value.idRelacionamento!!
+                )
 
-                is MemoriesResults.Success ->{
+                when (list) {
 
-                    networkStatusState.setIsConected(true)
+                    is MemoriesResults.Success -> {
 
-                    _memories.value = list.data
+                        networkStatusState.setIsConected(true)
+
+                        _memories.value = list.data
+
+                    }
+
+                    else -> {
+
+                        networkStatusState.setIsConected(false)
+
+                        _memories.value = getMemories.getMemoriesOffline()
+
+                    }
 
                 }
-
-                else -> {
-
-                    networkStatusState.setIsConected(false)
-
-                    _memories.value = getMemories.getMemoriesOffline()
-
-                }
-
             }
 
             setIsLoadingMemories(false)

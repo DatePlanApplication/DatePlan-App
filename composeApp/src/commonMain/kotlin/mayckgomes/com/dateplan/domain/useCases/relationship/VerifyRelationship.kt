@@ -3,11 +3,11 @@ package mayckgomes.com.dateplan.domain.useCases.relationship
 import mayckgomes.com.dateplan.data.api.relationship.ApiVerifyRelationship
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult.Success
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
-import mayckgomes.com.dateplan.user.UserRelacionamento
+import mayckgomes.com.dateplan.user.SessionManager
 
 class VerifyRelationship(
     private val api: ApiVerifyRelationship,
-    private val userClass: UserRelacionamento
+    private val userClass: SessionManager
 ) {
 
     suspend fun verifyRelacionamento(idUser: Int, token: String): RelationshipResult<Int> {
@@ -24,7 +24,7 @@ class VerifyRelationship(
 
                 } else {
 
-                    userClass.changeRelacionamentoState(request.data.toInt())
+                    userClass.changeRelationshipState(request.data.toInt())
 
                     RelationshipResult.Have(request.data.toInt())
 

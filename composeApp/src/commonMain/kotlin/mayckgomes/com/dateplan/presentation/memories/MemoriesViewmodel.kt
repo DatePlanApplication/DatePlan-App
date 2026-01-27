@@ -3,12 +3,17 @@ package mayckgomes.com.dateplan.presentation.memories
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
+import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
@@ -16,11 +21,9 @@ import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class MemoriesViewmodel(
-    userClass: SessionManager,
-    private val userRelacionamentoUseCase: UserRelacionamento,
+    private val userClass: SessionManager,
     private val createUseCase: CreateMemories,
     private val editUseCase: EditMemories,
     private val deleteUseCase: DeleteMemories,
@@ -29,7 +32,14 @@ class MemoriesViewmodel(
 ): ViewModel() {
 
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
     val isConnected = networkUseCase.isConected
 
@@ -212,21 +222,22 @@ class MemoriesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.user.idRelacionamento == null){
+            if (user.value.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
             } else {
 
                 val result = createUseCase.createMemories(
-                    MemoryCreateRequest(
+                    memory = MemoryCreateRequest(
                         data = _data.value.toString().trim(),
                         lugar = _local.value.trim(),
                         titulo = _titulo.value.trim(),
                         descricao = _descricao.value.trim(),
                         idIcone = _idIcon.value,
-                        idRelacionamento = user.user.idRelacionamento
-                    )
+                        idRelacionamento = user.value.idRelacionamento!!
+                    ),
+                    token = user.value.token
                 )
 
                 when(result){
@@ -275,7 +286,7 @@ class MemoriesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.user.idRelacionamento == null){
+            if (user.value.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -289,8 +300,9 @@ class MemoriesViewmodel(
                         titulo = _titulo.value.trim(),
                         descricao = _descricao.value.trim(),
                         idIcone = _idIcon.value,
-                        idRelacionamento = user.user.idRelacionamento
-                    )
+                        idRelacionamento = user.value.idRelacionamento!!
+                    ),
+                    token = user.value.token
                 )
 
                 when(result){
@@ -339,7 +351,10 @@ class MemoriesViewmodel(
 
             isLoadingTrue()
 
-            val request = deleteUseCase.deleteMemory(idMemory)
+            val request = deleteUseCase.deleteMemory(
+                idMemory = idMemory,
+                token = user.value.token
+            )
 
             when(request){
 
@@ -367,7 +382,7 @@ class MemoriesViewmodel(
 
     fun changeUserRelacionamento(){
 
-        userRelacionamentoUseCase.changeRelacionamentoState()
+        userClass.changeRelationshipState()
 
         syncUseCase.updateAll()
     }

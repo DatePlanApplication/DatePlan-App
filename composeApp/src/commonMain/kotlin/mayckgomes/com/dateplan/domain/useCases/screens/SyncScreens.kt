@@ -33,8 +33,9 @@ class SyncScreens(
 
     fun updateAll(){
 
-        updateHome()
-        updateProfile()
+        homeViewmodel.updateCompromissos()
+        relationshipViewmodel.updatePartnerName()
+        relationshipViewmodel.getMemories()
 
     }
 

@@ -79,10 +79,8 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
-import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.BackAction
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
@@ -103,9 +101,8 @@ fun DatesScreen(
 
     val viewmodel: DatesViewmodel = koinViewModel()
     val saveCompromisso: ActualDate = koinInject()
-    val userClass: SessionManager = koinInject()
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user by viewmodel.user.collectAsStateWithLifecycle()
 
     val datePickerState = rememberDatePickerState()
     val timePickerState = rememberTimePickerState(is24Hour = is24HourFormat())
@@ -353,7 +350,7 @@ fun DatesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.user.plano == "gratis"){
+                if (user.plano == "gratis"){
                     AdsBanner(
                         idAndroid = "ca-app-pub-3940256099942544/6300978111",
                         idIos = null

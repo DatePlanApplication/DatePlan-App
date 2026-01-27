@@ -3,22 +3,17 @@ package mayckgomes.com.dateplan.domain.useCases.user
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
-import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.user.SessionManager
 
 class PasswordUpdateUser(
-    private val api: ApiPasswordUpdate,
-    private val user: SessionManager
+    private val api: ApiPasswordUpdate
 ) {
 
-    suspend fun updatePassword(newPassword: String): UserResults<Unit> {
-
-        val user = user.actualUser.value as UserSession.Authenticated
+    suspend fun updatePassword(newPassword: String, token: String, userId: Int): UserResults<Unit> {
 
         val request = api.updatePassword(
-            id = user.user.id,
+            id = userId,
             newPassword = newPassword,
-            token = user.user.token
+            token = token
         )
 
         return when(request){

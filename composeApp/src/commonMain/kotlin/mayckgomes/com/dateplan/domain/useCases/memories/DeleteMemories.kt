@@ -3,19 +3,14 @@ package mayckgomes.com.dateplan.domain.useCases.memories
 import mayckgomes.com.dateplan.data.api.memories.ApiDeleteMemories
 import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesApiResults
 import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
-import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.user.SessionManager
 
 class DeleteMemories(
-    private val api: ApiDeleteMemories,
-    private val user: SessionManager
+    private val api: ApiDeleteMemories
 ) {
 
-    suspend fun deleteMemory(idMemory: Int): MemoriesResults<Unit> {
+    suspend fun deleteMemory(idMemory: Int, token: String): MemoriesResults<Unit> {
 
-        val user = user.actualUser.value as UserSession.Authenticated
-
-        val request = api.deleteMemory(token = user.user.token, idMemory = idMemory)
+        val request = api.deleteMemory(token = token, idMemory = idMemory)
 
         return when(request){
 

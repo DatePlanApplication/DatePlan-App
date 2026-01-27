@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.data.api.register.resultsTypes.RegisterResults
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 
 class RegisterViewmodel(
@@ -64,10 +65,8 @@ class RegisterViewmodel(
         _acceptPP.value = !_acceptPP.value
     }
 
-
-
-    val resultadoRequest = registerUser.resultado
-
+    private val _registerState = MutableStateFlow<RegisterResults<Unit>?>(null)
+    val registerState = _registerState.asStateFlow()
 
 
     fun register(){
@@ -76,21 +75,17 @@ class RegisterViewmodel(
 
             isLoadingTrue()
 
-            registerUser.register(
+            val request = registerUser.register(
                 nome.value.trim(),
                 email.value.trim(),
                 senha.value.trim()
             )
 
+            _registerState.value = request
+
             isLoadingFalse()
 
         }
-
-    }
-
-    fun clearResults(){
-
-        registerUser.clearResults()
 
     }
 

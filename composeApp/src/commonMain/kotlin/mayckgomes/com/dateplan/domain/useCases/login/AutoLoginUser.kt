@@ -11,6 +11,7 @@ import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
+import mayckgomes.com.dateplan.notifications.CreateNotificationToken
 import mayckgomes.com.dateplan.user.SessionManager
 
 class AutoLoginUser(
@@ -29,17 +30,21 @@ class AutoLoginUser(
 
                 CoroutineScope(Dispatchers.IO).launch {
 
-                    userRepository.saveUser(
-                        id = request.data.id,
-                        publicId = request.data.publicId,
-                        nome = request.data.nome,
-                        token = request.data.token,
-                        idRelacionamento = request.data.idRelacionamento,
-                        plano = request.data.plano
-                    )
+                    launch{ CreateNotificationToken(request.data.id) }
+
+                    launch{
+                        userRepository.saveUser(
+                            id = request.data.id,
+                            publicId = request.data.publicId,
+                            nome = request.data.nome,
+                            token = request.data.token,
+                            idRelacionamento = request.data.idRelacionamento,
+                            plano = request.data.plano
+                        )
+                    }
                 }
 
-                userClass.loginOnlineUser(
+                userClass.setUser(
 
                     user = User(
                         id = request.data.id,

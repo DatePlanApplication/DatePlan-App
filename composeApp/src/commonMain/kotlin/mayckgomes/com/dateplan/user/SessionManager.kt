@@ -16,7 +16,7 @@ import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-open class SessionManager: KoinComponent {
+open class SessionManager(): KoinComponent {
 
     private val loginRepository by inject<UserLoginRepository>()
     private val userRepository by inject<UserDataBase>()
@@ -28,7 +28,7 @@ open class SessionManager: KoinComponent {
     val actualUser = _actualUser.asStateFlow()
 
 
-    fun loginOnlineUser(
+    fun setUser(
         user: User,
         email: String,
         senha: String
@@ -42,7 +42,7 @@ open class SessionManager: KoinComponent {
         }
     }
 
-    fun loginOfflineUser(){
+    fun setUserByDb(){
 
         val user = userRepository.getUser()
 
@@ -50,7 +50,7 @@ open class SessionManager: KoinComponent {
 
     }
 
-    fun logoutUser(){
+    fun cleanActualUser(){
 
         loginRepository.clearLoginData()
 
@@ -63,6 +63,32 @@ open class SessionManager: KoinComponent {
         memoriesRepository.clear()
 
         _actualUser.value = UserSession.Unauthenticated
+    }
+
+    fun changeName(newName: String){
+
+        val user = _actualUser.value as UserSession.Authenticated
+
+        _actualUser.value = UserSession.Authenticated(
+            user.user.copy(nome = newName)
+        )
+
+    }
+
+    fun changeRelationshipState(state: Int? = null){
+
+        val user = _actualUser.value as UserSession.Authenticated
+
+        _actualUser.value = UserSession.Authenticated(
+            user.user.copy(idRelacionamento = state)
+        )
+
+        CoroutineScope(Dispatchers.IO).launch {
+
+            userRepository.updateRelacionamento(state)
+
+        }
+
     }
 
 }

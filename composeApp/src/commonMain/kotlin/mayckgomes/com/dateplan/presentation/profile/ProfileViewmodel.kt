@@ -3,9 +3,15 @@ package mayckgomes.com.dateplan.presentation.profile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
+import mayckgomes.com.dateplan.domain.models.user.User
+import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
@@ -20,7 +26,14 @@ class ProfileViewmodel(
     private val deleteUser: DeleteUser
 ): ViewModel() {
 
-    val user = userClass.actualUser
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
     val isConnected = network.isConected
 
@@ -97,7 +110,7 @@ class ProfileViewmodel(
 
     fun logout(){
 
-        userClass.logoutUser()
+        userClass.cleanActualUser()
 
     }
 
@@ -107,7 +120,10 @@ class ProfileViewmodel(
 
         viewModelScope.launch{
 
-            val request = deleteUser.deleteUser()
+            val request = deleteUser.deleteUser(
+                token = user.value.token,
+                userId = user.value.id
+            )
 
             when(request){
 

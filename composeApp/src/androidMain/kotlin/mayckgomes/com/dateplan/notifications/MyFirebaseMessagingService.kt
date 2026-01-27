@@ -26,27 +26,30 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
         val alarmManager by inject<ScheduleDatesInterface>()
         val syncScreens by inject<SyncScreens>()
 
-        remoteMessage.notification.let {
-            val title = it?.title
-
-            when{
-
-                title?.contains("update") == true  -> {
-
-                    CreateNotificationByFCM(applicationContext,
-                        getString(R.string.update_title),
-                        getString(R.string.update_msg)
-                    )
-
-                }
-
-            }
-
-        }
+//        remoteMessage.notification.let {
+//            val title = it?.title
+//
+//            when{
+//
+//                title?.contains("update") == true  -> {
+//
+//                    CreateNotificationByFCM(applicationContext,
+//                        getString(R.string.update_title),
+//                        getString(R.string.update_msg)
+//                    )
+//
+//                }
+//
+//            }
+//
+//        }
 
         remoteMessage.data.let {
             val title = it["title"]
             val body = it["body"]
+
+            Log.d("notification","title: $title")
+            Log.d("notification","body: $body")
 
             when{
 

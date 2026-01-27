@@ -3,7 +3,11 @@ package mayckgomes.com.dateplan.presentation.dates
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
@@ -12,6 +16,7 @@ import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
 import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
@@ -20,11 +25,10 @@ import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.user.UserRelacionamento
 
 class DatesViewmodel(
     userClass: SessionManager,
-    private val userRelacionamentoUseCase: UserRelacionamento,
+    private val userRelationshipUseCase: SessionManager,
     private val createUseCase: CreateDates,
     private val editUseCase: EditDates,
     private val deleteCompromissoUseCase: DeleteDate,
@@ -33,7 +37,14 @@ class DatesViewmodel(
     private val networkUseCase: NetworkStatusState
 ): ViewModel() {
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
     val isConnected = networkUseCase.isConected
 
@@ -263,7 +274,7 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.user.idRelacionamento == null){
+            if (user.value.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -271,15 +282,15 @@ class DatesViewmodel(
 
                 val result = createUseCase.createCompromisso(
                     date = comprimissosCreateRequest(
-                        token = user.user.token,
+                        token = user.value.token,
                         data = data.value!!.format(LocalDate.Formats.ISO),
                         hora = hora.value!!.format(LocalTime.Formats.ISO),
                         lugar = local.value,
                         titulo = titulo.value,
                         descricao = descricao.value,
-                        idAutor = user.user.id,
+                        idAutor = user.value.id,
                         idIcone = idIcon.value,
-                        idRelacionamento = user.user.idRelacionamento
+                        idRelacionamento = user.value.idRelacionamento!!
                     )
                 )
 
@@ -331,7 +342,7 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.user.idRelacionamento == null){
+            if (user.value.idRelacionamento == null){
 
                 setShowNoRelationshipError(true)
 
@@ -340,15 +351,15 @@ class DatesViewmodel(
                 val result = editUseCase.editCompromisso(
                     date = CompromissoEditRequest(
                         id = id,
-                        token = user.user.token,
+                        token = user.value.token,
                         data = data.value!!.format(LocalDate.Formats.ISO),
                         hora = hora.value!!.format(LocalTime.Formats.ISO),
                         lugar = local.value,
                         titulo = titulo.value,
                         descricao = descricao.value,
-                        idAutor = user.user.id,
+                        idAutor = user.value.id,
                         idIcone = idIcon.value,
-                        idRelacionamento = user.user.idRelacionamento
+                        idRelacionamento = user.value.idRelacionamento!!
                     )
                 )
 
@@ -406,7 +417,13 @@ class DatesViewmodel(
 
             isLoadingTrue()
 
-            val request = deleteCompromissoUseCase.deleteCompromisso(idCompromisso, titulo.value)
+            val request = deleteCompromissoUseCase.deleteDate(
+                idCompromisso = idCompromisso,
+                tituloCompromisso = titulo.value,
+                token = user.value.token,
+                idRelationship = user.value.idRelacionamento!!,
+                userId = user.value.id
+            )
 
             when(request){
 
@@ -446,7 +463,7 @@ class DatesViewmodel(
 
     fun changeUserRelacionamento(){
 
-        userRelacionamentoUseCase.changeRelacionamentoState()
+        userRelationshipUseCase.changeRelationshipState()
 
         syncUseCase.updateAll()
     }

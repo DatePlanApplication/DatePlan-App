@@ -26,7 +26,7 @@ import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.invite_conflict
 import dateplan.composeapp.generated.resources.invites
 import dateplan.composeapp.generated.resources.no_invites
-import mayckgomes.com.dateplan.components.dialog.SimpleDialog
+import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.pedidoListItem.PedidoListItem
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
@@ -43,6 +43,8 @@ fun AcceptInvitesScreen(
     val syncScreens: SyncScreens = koinInject()
 
     val viewmodel: AcceptInvitesViewmodel = koinViewModel()
+
+    val user by viewmodel.user.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showConflitDialog by viewmodel.showConflitDialog.collectAsStateWithLifecycle()
@@ -82,7 +84,10 @@ fun AcceptInvitesScreen(
                     )
 
                     IconButton(onClick = {
-                        viewmodel.pegarPedidos()
+                        viewmodel.pegarPedidos(
+                            publicId = user.publicId,
+                            token = user.token
+                        )
                     }){
                         Icon(
                             imageVector = Icons.Refresh,
@@ -160,7 +165,11 @@ fun AcceptInvitesScreen(
                                         }
                                     },
                                     onDecline = {
-                                        viewmodel.denyInvite(it.id)
+                                        viewmodel.denyInvite(
+                                            idPedido = it.id,
+                                            token = user.token,
+                                            publicId = user.publicId
+                                        )
                                     }
                                 )
 

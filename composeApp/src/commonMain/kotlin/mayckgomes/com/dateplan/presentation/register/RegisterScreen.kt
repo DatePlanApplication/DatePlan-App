@@ -64,9 +64,7 @@ import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.models.register.isConflited
-import mayckgomes.com.dateplan.domain.models.register.isFail
-import mayckgomes.com.dateplan.domain.models.register.isSucess
+import mayckgomes.com.dateplan.data.api.register.resultsTypes.RegisterResults
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.OpenUrl
 import org.jetbrains.compose.resources.stringResource
@@ -109,7 +107,7 @@ fun RegisterScreen(
     var isPasswordInvalidSymbol by remember { mutableStateOf(false) }
     var isPasswordEmpty by remember { mutableStateOf(false) }
 
-    val resultadoRequest by viewmodel.resultadoRequest.collectAsStateWithLifecycle()
+    val registerState by viewmodel.registerState.collectAsStateWithLifecycle()
 
 
     AppTheme {
@@ -290,9 +288,31 @@ fun RegisterScreen(
 
                 Spacer(Modifier.height(10.dp))
 
-                when{
+                when(registerState){
 
-                    resultadoRequest.isFail() -> {
+                    is RegisterResults.Sucess -> {
+
+                        menu()
+
+                        CoroutineScope(Dispatchers.IO).launch {
+
+                            viewmodel.nomeChange("")
+                            viewmodel.emailChange("")
+                            viewmodel.senhaChange("")
+                            viewmodel.setacceptPP()
+
+                        }
+
+                    }
+
+
+                    is RegisterResults.Conflit -> {
+
+                        isEmailConflited = true
+
+                    }
+
+                    else -> {
 
                         Text(
                             text = stringResource(Res.string.error_msg),
@@ -303,29 +323,6 @@ fun RegisterScreen(
                         Spacer(Modifier.height(10.dp))
 
                     }
-
-                    resultadoRequest.isConflited() -> {
-
-                        isEmailConflited = true
-
-                    }
-
-                    resultadoRequest.isSucess() -> {
-
-                        menu()
-
-                        CoroutineScope(Dispatchers.IO).launch {
-
-                            viewmodel.clearResults()
-                            viewmodel.nomeChange("")
-                            viewmodel.emailChange("")
-                            viewmodel.senhaChange("")
-                            viewmodel.setacceptPP()
-
-                        }
-
-                    }
-
                 }
 
                 Spacer(Modifier.height(15.dp))
@@ -381,7 +378,7 @@ fun RegisterScreen(
 
                         isNameEmpty = nome.trim().isEmpty()
 
-                        isEmailInvalid = "@" !in email
+                        isEmailInvalid = !Regex("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\$").matches(email)
                         isEmailEmpty =  email.isEmpty()
 
                         isPasswordEmpty = senha.trim().isEmpty()

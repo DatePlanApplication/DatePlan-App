@@ -3,19 +3,14 @@ package mayckgomes.com.dateplan.domain.useCases.invites
 import mayckgomes.com.dateplan.data.api.invites.ApiDenyInvite
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
-import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.user.SessionManager
 
 class DenyInvite(
-    private val api: ApiDenyInvite,
-    private val userClass: SessionManager
+    private val api: ApiDenyInvite
 ) {
 
-    suspend fun rejeitarPedido(id: Int): InvitesResults<Unit> {
+    suspend fun denyInvite(id: Int, token: String): InvitesResults<Unit> {
 
-        val user = userClass.actualUser.value as UserSession.Authenticated
-
-        val request = api.denyInvite(id, user.user.token)
+        val request = api.denyInvite(id, token)
 
         return when(request){
 

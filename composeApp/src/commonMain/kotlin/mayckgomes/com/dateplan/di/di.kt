@@ -79,8 +79,6 @@ import mayckgomes.com.dateplan.presentation.settings.notifications.Notifications
 import mayckgomes.com.dateplan.presentation.settings.theme.ThemeViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.user.UserName
-import mayckgomes.com.dateplan.user.UserRelacionamento
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -150,16 +148,15 @@ val viewmodelModules = module{
             get(),
             get(),
             get(),
-            get(),
             get()
         )
     }
     viewModel { ProfileViewmodel(get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
-    viewModel { AcceptInvitesViewmodel(get(),get(),get(), get()) }
-    viewModel { ChangePasswordViewmodel(get(),get()) }
-    viewModel { EditNameViewmodel(get(), get()) }
+    viewModel { AcceptInvitesViewmodel(get(),get(),get(), get(), get()) }
+    viewModel { ChangePasswordViewmodel(get(),get(), get()) }
+    viewModel { EditNameViewmodel(get(), get(), get()) }
     viewModel { NotificationsViewmodel(get(),get(),get()) }
 
 
@@ -186,8 +183,6 @@ val dataBaseModules = module{
 val userSessionModules = module{
 
     single { SessionManager() }
-    single { UserRelacionamento(get(),get()) }
-    single { UserName(get()) }
 
 }
 
@@ -198,10 +193,10 @@ val userUseCasesModules = module{
     single { LoginUser(get(),get(),get()) }
     single { RegisterUser(get(),get(), get()) }
     single { AutoLoginUser(get(),get(), get()) }
-    single { NameUpdateUser(get(),get(), get()) }
-    single { PasswordUpdateUser(get(), get()) }
+    single { NameUpdateUser(get(),get()) }
+    single { PasswordUpdateUser(get()) }
     single { SaveUser(get()) }
-    single { DeleteUser(get(), get()) }
+    single { DeleteUser(get()) }
 
 }
 
@@ -213,7 +208,7 @@ val dateUseCasesModules = module{
     single { GetDates(get(), get(), get()) }
     single { CreateDates(get()) }
     single { EditDates(get()) }
-    single { DeleteDate(get(),get(),get()) }
+    single { DeleteDate(get(),get()) }
     single { DeleteAlarmDate(get()) }
     single { VerifyDate(get()) }
 
@@ -225,8 +220,8 @@ val relationshipUseCasesModules = module{
 
     single { DeleteRelationship(get(), get(), get()) }
     single { VerifyRelationship(get(), get()) }
-    single { GetRelationship(get(),get(), get()) }
-    single { EditRelationshipInitialDay(get(), get(), get(),get()) }
+    single { GetRelationship(get(),get()) }
+    single { EditRelationshipInitialDay(get(), get(), get()) }
 
 
 }
@@ -235,10 +230,10 @@ val relationshipUseCasesModules = module{
 
 val inviteUseCasesModules = module{
 
-    single { SendInvite(get(), get()) }
-    single { GetInvites(get(),get()) }
-    single { AcceptInvite(get(),get(),get(),get(), get()) }
-    single { DenyInvite(get(),get()) }
+    single { SendInvite(get()) }
+    single { GetInvites(get()) }
+    single { AcceptInvite(get(),get(),get(),get()) }
+    single { DenyInvite(get()) }
 
 }
 
@@ -247,10 +242,10 @@ val inviteUseCasesModules = module{
 val memoriesUseCasesModules = module{
 
     single { ActualMemory() }
-    single { GetMemories(get(), get(), get()) }
-    single { CreateMemories(get(), get()) }
-    single { EditMemories(get(), get()) }
-    single { DeleteMemories(get(), get()) }
+    single { GetMemories(get(), get()) }
+    single { CreateMemories(get()) }
+    single { EditMemories(get()) }
+    single { DeleteMemories(get()) }
 
 }
 

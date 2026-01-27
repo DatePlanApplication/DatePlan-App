@@ -20,7 +20,7 @@ class SplashViewmodel(
     private val autoLoginUseCase: AutoLoginUser,
     private val verifyNetworkUseCase: VerifyNetworkStatus,
     private val networkStatusState: NetworkStatusState,
-    private val userSession: SessionManager
+    private val userClass: SessionManager
 ): ViewModel() {
 
     private val _isLoading = MutableStateFlow(true)
@@ -79,7 +79,7 @@ class SplashViewmodel(
 
         viewModelScope.launch {
 
-            userSession.loginOfflineUser()
+            userClass.setUserByDb()
 
             main()
 

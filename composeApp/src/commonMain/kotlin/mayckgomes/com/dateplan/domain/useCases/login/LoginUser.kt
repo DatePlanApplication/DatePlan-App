@@ -30,17 +30,21 @@ class LoginUser(
 
                 CoroutineScope(Dispatchers.IO).launch {
 
-                    userRepository.saveUser(
-                        id = request.data.id,
-                        publicId = request.data.publicId,
-                        nome = request.data.nome,
-                        token = request.data.token,
-                        idRelacionamento = request.data.idRelacionamento,
-                        plano = request.data.plano
-                    )
+                    launch{ CreateNotificationToken(request.data.id) }
+
+                    launch{
+                        userRepository.saveUser(
+                            id = request.data.id,
+                            publicId = request.data.publicId,
+                            nome = request.data.nome,
+                            token = request.data.token,
+                            idRelacionamento = request.data.idRelacionamento,
+                            plano = request.data.plano
+                        )
+                    }
                 }
 
-                userClass.loginOnlineUser(
+                userClass.setUser(
                     user = User(
                         id = request.data.id,
                         publicId = request.data.publicId,
@@ -52,8 +56,6 @@ class LoginUser(
                     email = request.data.email,
                     senha = request.data.senha
                 )
-
-                CreateNotificationToken(request.data.id)
 
                 LoginResults.Sucess(request.data)
 

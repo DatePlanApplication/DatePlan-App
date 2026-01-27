@@ -4,9 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
+import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
@@ -19,7 +24,14 @@ class SendInvitesViewmodel(
 
 ): ViewModel() {
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .map { (it as UserSession.Authenticated).user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+            )
 
     val isConnected = networkUseCase.isConected
 
@@ -126,7 +138,7 @@ class SendInvitesViewmodel(
 
                 clearAlerts()
 
-                if (publicId.value == user.user.publicId) {
+                if (publicId.value == user.value.publicId) {
 
                     changeShowNameAlert(true)
 
@@ -140,7 +152,11 @@ class SendInvitesViewmodel(
 
                         changeShowConflitAlert(false)
 
-                        val request = requestuseCase.enviarPedido(publicId.value)
+                        val request = requestuseCase.sendInvite(
+                            idDestiny = publicId.value,
+                            userPublicId = user.value.publicId,
+                            userName = user.value.nome
+                        )
 
                         when(request){
 

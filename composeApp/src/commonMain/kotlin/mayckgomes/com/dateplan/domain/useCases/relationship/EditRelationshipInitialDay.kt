@@ -4,26 +4,21 @@ import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.api.relationship.ApiEditRelationshipInitialDay
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoEditInitialDay
-import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
-import mayckgomes.com.dateplan.user.SessionManager
 
 class EditRelationshipInitialDay(
-    private val userClass: SessionManager,
     private val api: ApiEditRelationshipInitialDay,
     private val repository: RelacionamentoDataBase,
     private val network: NetworkStatusState
 ) {
 
-    suspend fun editInitialDay(date: LocalDate){
-
-        val user = userClass.actualUser.value as UserSession.Authenticated
+    suspend fun editInitialDay(date: LocalDate, token: String, idRelationship: Int){
 
         val request = api.editRelationshipInitialDay(
-            token = user.user.token,
+            token = token,
             relacionamentoEditInitialDay = RelacionamentoEditInitialDay(
-                idRelacionamento = user.user.idRelacionamento!!,
+                idRelacionamento = idRelationship,
                 novaData = date.toString()
             )
         )
