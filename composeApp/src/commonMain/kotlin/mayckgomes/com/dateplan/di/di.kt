@@ -166,7 +166,7 @@ val viewmodelModules = module{
 
 val dataBaseModules = module{
 
-    single { UserLoginRepository() }
+    single { UserLoginRepository(get()) }
     single { UserTimeNotificationRepository() }
     single { ThemeRepository() }
 

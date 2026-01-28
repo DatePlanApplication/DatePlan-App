@@ -1,34 +1,36 @@
 package mayckgomes.com.dateplan.domain.repository
 
-import com.russhwolf.settings.Settings
+import eu.anifantakis.lib.ksafe.KSafe
+import eu.anifantakis.lib.ksafe.invoke
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 
-class UserLoginRepository(){
+class UserLoginRepository(
+    val repository: KSafe
+){
 
-    val repository = Settings()
-
-    private val email = repository.getString("email","")
-    private val password = repository.getString("password","")
+    private var emailByRepository by repository("")
+    private var passwordByRepository by repository("")
 
     fun getLoginData(): UserLoginRequest {
 
         return UserLoginRequest(
-            email = email,
-            senha = password
+            email = emailByRepository,
+            senha = passwordByRepository
         )
 
     }
 
      fun saveLoginData(email: String, senha: String) {
 
-        repository.putString("email",email)
-        repository.putString("password",senha)
+         emailByRepository = email
+         passwordByRepository = senha
 
     }
 
      fun clearLoginData(){
 
-        repository.clear()
+         emailByRepository = ""
+         passwordByRepository = ""
 
     }
 

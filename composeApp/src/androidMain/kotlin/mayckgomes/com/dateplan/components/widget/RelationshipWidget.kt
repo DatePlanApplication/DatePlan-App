@@ -12,6 +12,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.provideContent
+import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -112,6 +113,7 @@ class RelationshipWidget : GlanceAppWidget() {
                     contentAlignment = Alignment.Center,
                     modifier = GlanceModifier
                         .fillMaxSize()
+                        .background(if (isDarkTheme(context)) Color.White.copy(alpha = 0.20f) else Color.Black.copy(alpha = 0.20f) )
                         .padding(12.dp)
                     ,
                 ) {
@@ -125,7 +127,7 @@ class RelationshipWidget : GlanceAppWidget() {
                             Text(
                                 text = "${data.userName} & ${data.partnerName}",
                                 style = TextStyle(
-                                    color = GlanceTheme.colors.onBackground,
+                                    color = GlanceTheme.colors.background,
                                     fontSize = 23.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -139,7 +141,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                 Text(
                                     text = " ❤️ ${ LocalDate.now().toEpochDays() - DateParse(data.initialDay).toEpochDays()}",
                                     style = TextStyle(
-                                        color = GlanceTheme.colors.onBackground,
+                                        color = GlanceTheme.colors.background,
                                         fontSize = 17.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -150,7 +152,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                 Text(
                                     text = context.getString(R.string.days_together),
                                     style = TextStyle(
-                                        color = GlanceTheme.colors.onBackground,
+                                        color = GlanceTheme.colors.background,
                                         fontSize = 17.sp
                                     )
                                 )
@@ -160,13 +162,17 @@ class RelationshipWidget : GlanceAppWidget() {
                     } else {
 
                         Box(
+                            modifier = GlanceModifier
+                                .fillMaxSize()
+                                .background(if (isDarkTheme(context)) Color.White.copy(alpha = 0.20f) else Color.Black.copy(alpha = 0.20f) )
+                                .padding(12.dp),
                             contentAlignment = Alignment.Center,
                         ) {
 
                             Text(
                                 text = context.getString(R.string.home_no_relationship_msg),
                                 style = TextStyle(
-                                    color = GlanceTheme.colors.onBackground,
+                                    color = GlanceTheme.colors.background,
                                     fontSize = 14.sp,
                                     textAlign = androidx.glance.text.TextAlign.Center
                                 )
