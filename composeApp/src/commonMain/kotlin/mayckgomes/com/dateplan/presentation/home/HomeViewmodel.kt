@@ -129,7 +129,7 @@ class HomeViewmodel(
 
                             networkUseCase.setIsConected(false)
 
-                            val listOffline = getDatesUseCase.getCompromissosOffline()
+                            val listOffline = getDatesUseCase.getDatesOffline()
 
                             if (listOffline.isEmpty()) {
 
@@ -158,7 +158,7 @@ class HomeViewmodel(
 
                 } else {
 
-                    val listOffline = getDatesUseCase.getCompromissosOffline()
+                    val listOffline = getDatesUseCase.getDatesOffline()
 
                     if (listOffline.isEmpty()) {
 
@@ -211,7 +211,7 @@ class HomeViewmodel(
 
                     } else {
 
-                        val listOffline = getDatesUseCase.getCompromissosOffline()
+                        val listOffline = getDatesUseCase.getDatesOffline()
 
                         if (listOffline.isEmpty()) {
 
@@ -273,7 +273,7 @@ class HomeViewmodel(
 
                             networkUseCase.setIsConected(false)
 
-                            val listOffline = getDatesUseCase.getCompromissosOffline()
+                            val listOffline = getDatesUseCase.getDatesOffline()
 
                             if (listOffline.isEmpty()) {
 

@@ -31,7 +31,7 @@ class GetDates(
         }
     }
 
-    fun getCompromissosOffline(): List<CompromissoResponse> {
+    fun getDatesOffline(): List<CompromissoResponse> {
 
         db.getAll()
 
