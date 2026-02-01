@@ -28,7 +28,7 @@ import mayckgomes.com.dateplan.utils.DateParse
 
 class RelationshipViewmodel(
     userClass: SessionManager,
-    private val verifyRelationship: VerifyRelationship,
+    private val verifyRelationshipUseCase: VerifyRelationship,
     private val relacionamentoRepository: GetRelationship,
     private val deleteRelationship: DeleteRelationship,
     private val userRelationship: SessionManager,
@@ -59,7 +59,7 @@ class RelationshipViewmodel(
             setIsLoadingRelationship(true)
 
             val verifyRelacionamento =
-                verifyRelationship.verifyRelacionamento(user.value.id, user.value.token)
+                verifyRelationshipUseCase.verifyRelacionamento(user.value.id, user.value.token)
 
             when(verifyRelacionamento){
 
@@ -333,30 +333,101 @@ class RelationshipViewmodel(
 
             if (user.value.idRelacionamento != null){
 
-                val list = getMemories.getMemories(
-                    token = user.value.token,
-                    idRelationship = user.value.idRelacionamento!!
-                )
+                if (isConnected.value){
 
-                when (list) {
+                    val list = getMemories.getMemories(
+                        token = user.value.token,
+                        idRelationship = user.value.idRelacionamento!!
+                    )
 
-                    is MemoriesResults.Success -> {
+                    when (list) {
 
-                        networkStatusState.setIsConected(true)
+                        is MemoriesResults.Success -> {
 
-                        _memories.value = list.data
+                            networkStatusState.setIsConected(true)
+
+                            _memories.value = list.data
+
+                        }
+
+                        else -> {
+
+                            networkStatusState.setIsConected(false)
+
+                            _memories.value = getMemories.getMemoriesOffline()
+
+                        }
 
                     }
 
-                    else -> {
+                } else {
 
-                        networkStatusState.setIsConected(false)
+                    _memories.value = getMemories.getMemoriesOffline()
 
-                        _memories.value = getMemories.getMemoriesOffline()
+                }
+
+            }
+
+            setIsLoadingMemories(false)
+
+        }
+
+    }
+
+    fun updateMemories(){
+
+        viewModelScope.launch {
+
+            setIsLoadingMemories(true)
+
+            val verifyRelationship =
+                verifyRelationshipUseCase.verifyRelacionamento(user.value.id, user.value.token)
+
+            when(verifyRelationship){
+
+                is RelationshipResult.Have -> {
+
+                    val list = getMemories.getMemories(
+                        token = user.value.token,
+                        idRelationship = user.value.idRelacionamento!!
+                    )
+
+                    when (list) {
+
+                        is MemoriesResults.Success -> {
+
+                            networkStatusState.setIsConected(true)
+
+                            _memories.value = list.data
+
+                        }
+
+                        else -> {
+
+                            networkStatusState.setIsConected(false)
+
+                            _memories.value = getMemories.getMemoriesOffline()
+
+                        }
 
                     }
 
                 }
+
+                is RelationshipResult.DontHave -> {
+
+                    userRelationship.changeRelationshipState()
+
+                }
+
+                is RelationshipResult.Offline -> {
+
+                    networkStatusState.setIsConected(false)
+
+                    _memories.value = getMemories.getMemoriesOffline()
+
+                }
+
             }
 
             setIsLoadingMemories(false)
@@ -372,7 +443,7 @@ class RelationshipViewmodel(
             loadingIndicatorTrue()
 
             launch{ updatePartnerName() }
-            launch{ getMemories() }
+            launch{ updateMemories() }
 
         }
 

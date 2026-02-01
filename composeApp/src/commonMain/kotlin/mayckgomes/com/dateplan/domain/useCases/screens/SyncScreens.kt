@@ -1,5 +1,9 @@
 package mayckgomes.com.dateplan.domain.useCases.screens
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
 
@@ -27,15 +31,16 @@ class SyncScreens(
     fun updateProfile(){
 
         relationshipViewmodel.updatePartnerName()
-        relationshipViewmodel.getMemories()
+        relationshipViewmodel.updateMemories()
 
     }
 
     fun updateAll(){
 
-        homeViewmodel.updateCompromissos()
-        relationshipViewmodel.updatePartnerName()
-        relationshipViewmodel.getMemories()
+        CoroutineScope(Dispatchers.IO).launch{
+            launch{ updateProfile() }
+            launch{ updateHome() }
+        }
 
     }
 

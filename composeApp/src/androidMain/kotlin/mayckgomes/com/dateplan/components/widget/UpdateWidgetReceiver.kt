@@ -8,7 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-class WidgetMidnightReceiver : BroadcastReceiver() {
+class UpdateWidgetReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         // Atualiza TODOS os widgets

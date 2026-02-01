@@ -11,7 +11,7 @@ fun scheduleNextNight(context: Context){
     val alarmManager =
         context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
-    val intent = Intent(context, WidgetMidnightReceiver::class.java)
+    val intent = Intent(context, UpdateWidgetReceiver::class.java)
     val pendingIntent = PendingIntent.getBroadcast(
         context,
         System.currentTimeMillis().toInt(),
