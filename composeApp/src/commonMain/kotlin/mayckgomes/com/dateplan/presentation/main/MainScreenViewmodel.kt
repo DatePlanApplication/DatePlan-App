@@ -3,9 +3,15 @@ package mayckgomes.com.dateplan.presentation.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetworkStatus
+import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
@@ -19,7 +25,15 @@ class MainScreenViewmodel(
     private val refreshScreens: SyncScreens
 ): ViewModel() {
 
-    val user = userClass.actualUser.value as UserSession.Authenticated
+    val user: StateFlow<User> =
+        userClass.actualUser
+            .filterIsInstance<UserSession.Authenticated>()
+            .map { it.user }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.Eagerly,
+                initialValue = User.EMPTY
+            )
 
     val network = networkStatusState.isConected
 

@@ -130,7 +130,7 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 51
+        versionCode = 52
         versionName = "2.1.0-beta"
     }
     packaging {

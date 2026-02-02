@@ -318,9 +318,11 @@ fun ProfileScreen(
             StyledOutlinedButton(
                 onClick = {
 
-                    viewModel.logout()
+                    viewModel.logout {
+                        logout()
+                    }
 
-                    logout()
+
 
                 },
                 conteinerColor = MaterialTheme.colorScheme.background,

@@ -75,14 +75,13 @@ import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class, ExperimentalMaterial3Api::class)
 @Composable
 fun RelationshipScreen() {
 
-    val viewmodel: RelationshipViewmodel = koinViewModel()
+    val viewmodel: RelationshipViewmodel = koinInject()
     val actualMemory: ActualMemory = koinInject()
 
     val datePickerState = rememberDatePickerState()

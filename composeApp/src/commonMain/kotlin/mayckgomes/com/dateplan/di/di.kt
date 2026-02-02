@@ -157,7 +157,7 @@ val viewmodelModules = module{
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get(), get()) }
     viewModel { ChangePasswordViewmodel(get(),get(), get()) }
     viewModel { EditNameViewmodel(get(), get(), get()) }
-    viewModel { NotificationsViewmodel(get(),get()) }
+    viewModel { NotificationsViewmodel(get(),get(),get()) }
 
 
 }

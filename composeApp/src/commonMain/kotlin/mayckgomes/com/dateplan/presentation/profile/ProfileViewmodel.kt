@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -28,11 +29,12 @@ class ProfileViewmodel(
 
     val user: StateFlow<User> =
         userClass.actualUser
-            .map { (it as UserSession.Authenticated).user }
+            .filterIsInstance<UserSession.Authenticated>()
+            .map { it.user }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.Eagerly,
-                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+                initialValue = User.EMPTY
             )
 
     val isConnected = network.isConected
@@ -108,7 +110,11 @@ class ProfileViewmodel(
         _showDeleteMsg2.value = value
     }
 
-    fun logout(){
+    fun logout(
+        back: () -> Unit
+    ){
+
+        back()
 
         userClass.cleanActualUser()
 
