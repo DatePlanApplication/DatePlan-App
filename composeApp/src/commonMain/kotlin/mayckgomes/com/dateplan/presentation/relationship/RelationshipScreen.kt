@@ -55,11 +55,14 @@ import dateplan.composeapp.generated.resources.memories_description
 import dateplan.composeapp.generated.resources.no_memories
 import dateplan.composeapp.generated.resources.relationship
 import dateplan.composeapp.generated.resources.start_day
+import dateplan.composeapp.generated.resources.widget_description
+import dateplan.composeapp.generated.resources.widget_preview
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.components.ads.AdsBanner
 import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogTypes
+import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogWithImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.listItems.memoriesListItem.MemoriesListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
@@ -73,6 +76,7 @@ import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import kotlin.time.ExperimentalTime
@@ -97,7 +101,8 @@ fun RelationshipScreen() {
     val showBreakRelationshipMenu by viewmodel.showBreakRelationshipMenu.collectAsStateWithLifecycle()
     val showBreakRelationshipDialog by viewmodel.showBreakRelationshipDialog.collectAsStateWithLifecycle()
 
-    val showHelpDialog by viewmodel.showHelpDialog.collectAsStateWithLifecycle()
+    val showMemoriesHelpDialog by viewmodel.showMemoriesHelpDialog.collectAsStateWithLifecycle()
+    val showWidgetHelpDialog by viewmodel.showWidgetHelpDialog.collectAsStateWithLifecycle()
 
     val showMemoryBottomSheet by viewmodel.showMemoryBottomSheet.collectAsStateWithLifecycle()
 
@@ -292,10 +297,24 @@ fun RelationshipScreen() {
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
 
-                                Text(
-                                    text = stringResource(Res.string.days_together),
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
+                                Row(
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ){
+                                    Text(
+                                        text = stringResource(Res.string.days_together),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+
+                                    Icon(
+                                        imageVector = Icons.Help,
+                                        contentDescription = "widget dialog",
+                                        tint = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.clickable{
+                                            viewmodel.setShowWidgetHelpDialog(true)
+                                        }
+                                    )
+
+                                }
 
                                 if (isLoadingRelationship){
 
@@ -397,10 +416,10 @@ fun RelationshipScreen() {
 
                         Icon(
                             imageVector = Icons.Help,
-                            contentDescription = "Description of screen",
+                            contentDescription = "memory help Dialog",
                             tint = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.clickable{
-                                viewmodel.setShowHelpDialog(true)
+                                viewmodel.setShowMemoriesHelpDialog(true)
                             }
                         )
 
@@ -533,23 +552,34 @@ fun RelationshipScreen() {
 
         }
 
-        if (showHelpDialog){
+        if (showMemoriesHelpDialog){
 
             SimpleDialog(
                 type = SimpleDialogTypes.Help,
                 textMain = stringResource(Res.string.memories_description),
-                onConfirmRequest = {viewmodel.setShowHelpDialog(false)}
+                onConfirmRequest = {viewmodel.setShowMemoriesHelpDialog(false)}
             )
 
         }
 
-        if(showMemoryBottomSheet){
+        if (showWidgetHelpDialog){
+
+            SimpleDialogWithImage(
+                type = SimpleDialogTypes.Help,
+                image = painterResource(Res.drawable.widget_preview),
+                textMain = stringResource(Res.string.widget_description),
+                onConfirmRequest = {viewmodel.setShowWidgetHelpDialog(false)}
+            )
+
+        }
+
+        if(showMemoryBottomSheet) {
 
             ModalBottomSheet(
                 modifier = Modifier.fillMaxSize(),
                 onDismissRequest = { viewmodel.setShowMemoryBottomSheet(false) },
                 containerColor = MaterialTheme.colorScheme.background
-            ){
+            ) {
 
                 MemoriesScreen(
                     back = { viewmodel.setShowMemoryBottomSheet(false) },
@@ -563,8 +593,6 @@ fun RelationshipScreen() {
                 )
 
             }
-
         }
-
     }
 }

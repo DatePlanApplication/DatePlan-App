@@ -1,60 +1,55 @@
 package mayckgomes.com.dateplan.navgation
 
 import android.content.Context
-import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.App
-import mayckgomes.com.dateplan.presentation.NotificationAlarmScreen
+import mayckgomes.com.dateplan.presentation.AskPermitionsScreen
 import mayckgomes.com.dateplan.utils.verifyAlarmPermission
+import mayckgomes.com.dateplan.utils.verifyNotificationPermission
+import org.koin.compose.koinInject
 
 @Serializable
-object MainScreenAndroid
+object MainScreenRoute
 
 @Serializable
-object AlarmAlertScreen
+object AskPermitionsRoute
 
 @Composable
-fun NavigationAndroid(context: Context) {
+fun NavigationAndroid() {
+
+    val context: Context = koinInject()
 
     val navController = rememberNavController()
 
-    val start = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
+    val canScheduleAlarms = verifyAlarmPermission(context)
+    val canCreateNotifications = verifyNotificationPermission(context)
 
-        val canScheduleAlarms = verifyAlarmPermission(context)
+    val start = if (canCreateNotifications && canScheduleAlarms){
 
-        if (!canScheduleAlarms){
+        MainScreenRoute
 
-            AlarmAlertScreen
-
-        } else {
-
-            MainScreenAndroid
-
-        }
 
     } else {
 
-        MainScreenAndroid
+        AskPermitionsRoute
 
     }
 
     NavHost(navController, startDestination = start){
 
-        composable<MainScreenAndroid> {
+        composable<MainScreenRoute> {
 
             App()
 
         }
 
-        composable<AlarmAlertScreen>{
+        composable<AskPermitionsRoute>{
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                NotificationAlarmScreen({ navController.navigate(MainScreenAndroid) })
-            }
+            AskPermitionsScreen({ navController.navigate(MainScreenRoute) })
 
         }
 

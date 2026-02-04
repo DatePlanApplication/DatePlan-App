@@ -209,6 +209,8 @@
 
     <string name="start_day">Start day</string>
     <string name="days_together">Days together</string>
+    <string name="widget_description">Use the widget to see your days together on the home screen</string>
+
 
     <!-- memories -->
 

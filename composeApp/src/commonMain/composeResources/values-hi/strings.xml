@@ -209,6 +209,8 @@
 
     <string name="start_day">प्रारंभ दिन</string>
     <string name="days_together">एक साथ बिताए गए दिन</string>
+    <string name="widget_description">होम स्क्रीन पर साथ बिताए गए दिनों को देखने के लिए विजेट का उपयोग करें</string>
+
 
     <!-- memories -->
 

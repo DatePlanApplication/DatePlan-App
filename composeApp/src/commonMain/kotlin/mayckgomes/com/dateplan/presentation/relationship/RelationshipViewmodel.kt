@@ -307,12 +307,20 @@ class RelationshipViewmodel(
     }
 
 
-    private val _showHelpDialog = MutableStateFlow(false)
-    val showHelpDialog = _showHelpDialog.asStateFlow()
+    private val _showMemoriesHelpDialog = MutableStateFlow(false)
+    val showMemoriesHelpDialog = _showMemoriesHelpDialog.asStateFlow()
 
-    fun setShowHelpDialog(value: Boolean) {
+    fun setShowMemoriesHelpDialog(value: Boolean) {
 
-        _showHelpDialog.value = value
+        _showMemoriesHelpDialog.value = value
+    }
+
+    private val _showWidgetHelpDialog = MutableStateFlow(false)
+    val showWidgetHelpDialog = _showWidgetHelpDialog.asStateFlow()
+
+    fun setShowWidgetHelpDialog(value: Boolean) {
+
+        _showWidgetHelpDialog.value = value
     }
 
     private val _showMemoryBottomSheet = MutableStateFlow(false)

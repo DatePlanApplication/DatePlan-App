@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.accept
 import dateplan.composeapp.generated.resources.add
+import dateplan.composeapp.generated.resources.alarm
 import dateplan.composeapp.generated.resources.arrow_down
 import dateplan.composeapp.generated.resources.arrow_left
 import dateplan.composeapp.generated.resources.arrow_right
@@ -38,7 +39,6 @@ import dateplan.composeapp.generated.resources.policy
 import dateplan.composeapp.generated.resources.refresh
 import dateplan.composeapp.generated.resources.restaurant
 import dateplan.composeapp.generated.resources.send
-import dateplan.composeapp.generated.resources.settings
 import dateplan.composeapp.generated.resources.shopping
 import dateplan.composeapp.generated.resources.theme
 import dateplan.composeapp.generated.resources.warning
@@ -85,9 +85,6 @@ object Icons {
     val Logout: ImageVector
         @Composable get() = vectorResource(Res.drawable.logout)
 
-    val Settings: ImageVector
-        @Composable get() = vectorResource(Res.drawable.settings)
-
     val Password: ImageVector
         @Composable get() = vectorResource(Res.drawable.password)
 
@@ -99,6 +96,9 @@ object Icons {
 
     val Notifications: ImageVector
         @Composable get() = vectorResource(Res.drawable.notifications)
+
+    val Alarms: ImageVector
+        @Composable get() = vectorResource(Res.drawable.alarm)
 
     val Policy: ImageVector
         @Composable get() = vectorResource(Res.drawable.policy)

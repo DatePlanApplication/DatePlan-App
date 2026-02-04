@@ -197,6 +197,8 @@
 
     <string name="start_day">Jour de début</string>
     <string name="days_together">Jours ensemble</string>
+    <string name="widget_description">Utilisez le widget pour voir les jours passés ensemble sur l’écran d’accueil</string>
+
 
     <!-- memories -->
 

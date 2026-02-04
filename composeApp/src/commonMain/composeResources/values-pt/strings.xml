@@ -209,6 +209,7 @@
 
     <string name="start_day">Dia inicial</string>
     <string name="days_together">Dias juntos</string>
+    <string name="widget_description">Use o widget para ver os dias juntos na tela principal</string>
 
     <!-- memories -->
 

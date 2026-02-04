@@ -209,6 +209,7 @@
 
     <string name="start_day">開始日</string>
     <string name="days_together">一緒に過ごした日数</string>
+    <string name="widget_description">ウィジェットを使ってホーム画面で一緒に過ごした日数を確認できます</string>
 
     <!-- memories -->
 
