@@ -27,13 +27,16 @@
 
     <!-- welcome -->
 
-    <string name="welcome_title">DatePlan में आपका स्वागत है!</string>
-    <string name="welcome_msg1">ऐप की सभी सुविधाओं का उपयोग करने के लिए, आपको अपने डिवाइस पर अलार्म और नोटिफिकेशन बनाने की अनुमति देनी होगी।</string>
+    <string name="welcome_msg1_option1">ऐप की सभी सुविधाओं का उपयोग करने के लिए, आपको अपने डिवाइस पर अलार्म और नोटिफिकेशन बनाने की अनुमति देनी होगी।</string>
+    <string name="welcome_msg1_option2">ऐप की सभी सुविधाओं का उपयोग करने के लिए, आपको अपने डिवाइस पर अलार्म बनाने की अनुमति देनी होगी।</string>
     <string name="welcome_msg2">सीधे सेटिंग्स पर जाने के लिए रीडायरेक्ट पर टैप करें।</string>
     <string name="welcome_msg3">इसके बाद, DatePlan को अलार्म और रिमाइंडर सेट करने की अनुमति दें।</string>
     <string name="welcome_msg4">फिर, DatePlan को नोटिफिकेशन बनाने की अनुमति दें।</string>
+    <string name="allowed">अनुमत</string>
+    <string name="not_allowed">अनुमति नहीं है</string>
     <string name="redirect">फिर निर्देशित करें</string>
     <string name="days_together">एक साथ बिताए गए दिन</string>
     <string name="home_no_relationship_msg">ऐसा लगता है कि आपने अभी तक कोई रिश्ता शुरू नहीं किया है! जारी रखने के लिए किसी को जोड़ें!</string>
+    <string name="welcome_title">DatePlan में आपका स्वागत है!</string>
 
 </resources>

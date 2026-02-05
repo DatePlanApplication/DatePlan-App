@@ -22,18 +22,28 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.TryEverySecond
 import mayckgomes.com.dateplan.utils.verifyAlarmPermission
 import mayckgomes.com.dateplan.utils.verifyNotificationPermission
 
@@ -44,36 +54,62 @@ fun AskPermitionsScreen(
 
     val context = LocalContext.current
 
+    val scope = CoroutineScope(Dispatchers.IO)
+
+    var allowedNotifications by rememberSaveable { mutableStateOf(false) }
+    var allowedAlarms by rememberSaveable { mutableStateOf(false) }
+
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) {}
+
+    LaunchedEffect(Unit) {
+
+        scope.launch{
+
+            TryEverySecond(
+                body = { verifyAlarmPermission(context) },
+                onSucess = { allowedAlarms = true },
+                onError = { allowedAlarms = false }
+            )
+
+        }
+
+        scope.launch {
+
+            TryEverySecond(
+                body = { verifyNotificationPermission(context) },
+                onSucess = { allowedNotifications = true },
+                onError = { allowedNotifications = false }
+            )
+
+        }
+
+    }
+
     AppTheme {
 
         Scaffold(
 
             floatingActionButton = {
 
-                FloatingActionButton(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    onClick = {
+                if (allowedAlarms && allowedNotifications) {
 
-                        val canScheduleAlarms = verifyAlarmPermission(context)
-                        val canCreateNotifications = verifyNotificationPermission(context)
+                    FloatingActionButton(
+                        containerColor = MaterialTheme.colorScheme.background,
+                        onClick = {
 
-                    if (canScheduleAlarms && canCreateNotifications){
+                            goToMain()
 
-                        goToMain()
+                        }) {
+
+                        Icon(
+                            imageVector = Icons.FowardArrow,
+                            contentDescription = "next",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
 
                     }
-
-                }) {
-
-                    Icon(
-                        imageVector = Icons.FowardArrow,
-                        contentDescription = "next",
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-
                 }
 
             }
@@ -99,11 +135,24 @@ fun AskPermitionsScreen(
 
                 Spacer(Modifier.size(30.dp))
 
-                Text(
-                    text = stringResource(R.string.welcome_msg1),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center
-                )
+                when{
+
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+                        Text(
+                            text = stringResource(R.string.welcome_msg1_option1),
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                        Text(
+                            text = stringResource(R.string.welcome_msg1_option2),
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
 
                 Spacer(Modifier.size(30.dp))
 
@@ -142,7 +191,7 @@ fun AskPermitionsScreen(
 
 
                     StyledButton(
-                        enable = true,
+                        enable = !allowedAlarms,
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         onClick = {
 
@@ -180,6 +229,14 @@ fun AskPermitionsScreen(
                     }
 
                     Spacer(Modifier.size(30.dp))
+
+                    Text(
+                        text = if (allowedAlarms) stringResource(R.string.allowed) else stringResource(R.string.not_allowed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (allowedAlarms) Color.Green else MaterialTheme.colorScheme.primary
+                    )
+
+                    Spacer(Modifier.size(30.dp))
                 }
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
@@ -206,7 +263,7 @@ fun AskPermitionsScreen(
                     Spacer(Modifier.size(30.dp))
 
                     StyledButton(
-                        enable = true,
+                        enable = !allowedNotifications,
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         onClick = {
 
@@ -223,6 +280,14 @@ fun AskPermitionsScreen(
                         )
 
                     }
+
+                    Spacer(Modifier.size(30.dp))
+
+                    Text(
+                        text = if (allowedNotifications) stringResource(R.string.allowed) else stringResource(R.string.not_allowed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (allowedNotifications) Color.Green else MaterialTheme.colorScheme.primary
+                    )
 
                     Spacer(Modifier.size(30.dp))
 

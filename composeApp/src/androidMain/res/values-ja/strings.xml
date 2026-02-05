@@ -27,13 +27,16 @@
 
     <!-- welcome -->
 
-    <string name="welcome_title">DatePlanへようこそ！</string>
-    <string name="welcome_msg1">すべての機能を利用するには、端末でアラームと通知を作成する許可が必要です。</string>
+    <string name="welcome_msg1_option1">すべての機能を利用するには、端末でアラームと通知を作成する許可が必要です。</string>
+    <string name="welcome_msg1_option2">すべての機能を利用するには、端末でアラームを作成する許可が必要です。</string>
     <string name="welcome_msg2">「リダイレクト」をタップして設定画面に移動してください。</string>
     <string name="welcome_msg3">次に、DatePlanがアラームとリマインダーを設定できるように許可してください。</string>
     <string name="welcome_msg4">続いて、DatePlanが通知を作成できるように許可してください。</string>
+    <string name="allowed">許可済み</string>
+    <string name="not_allowed">未許可</string>
     <string name="redirect">リダイレクト</string>
     <string name="days_together">一緒に過ごした日数</string>
     <string name="home_no_relationship_msg">まだ関係を始めていないようです！続行するには誰かを追加してください！</string>
+    <string name="welcome_title">DatePlanへようこそ！</string>
 
 </resources>

@@ -28,10 +28,13 @@
     <!-- welcome -->
 
     <string name="welcome_title">Bem-vindo ao Dateplan!</string>
-    <string name="welcome_msg1">Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes e notificações no seu dispositivo.</string>
+    <string name="welcome_msg1_option1">Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes e notificações no seu dispositivo.</string>
+    <string name="welcome_msg1_option2">Para desfrutar de todas as funcionalidades do app, você precisa autorizar o app a criar alarmes no seu dispositivo.</string>
     <string name="welcome_msg2">Clique em Redirecionar, para ir diretamente as configurações.</string>
     <string name="welcome_msg3">Depois, autorize o DatePlan a definir Alarmes e Lembretes.</string>
     <string name="welcome_msg4">Em seguida, autorize o DatePlan a criar notificações.</string>
+    <string name="allowed">Permitido</string>
+    <string name="not_allowed">Não permitido</string>
     <string name="redirect">Redirecionar</string>
 
     <!-- widget -->

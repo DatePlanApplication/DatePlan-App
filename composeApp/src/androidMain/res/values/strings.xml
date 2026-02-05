@@ -29,13 +29,16 @@
 
     <!-- welcome -->
 
-    <string name="welcome_title">Welcome to DatePlan!</string>
-    <string name="welcome_msg1">To enjoy all app features, you need to allow the app to create alarms and notifications on your device.</string>
+    <string name="welcome_msg1_option1">To enjoy all app features, you need to allow the app to create alarms and notifications on your device.</string>
+    <string name="welcome_msg1_option2">To enjoy all app features, you need to allow the app to create alarms on your device.</string>
     <string name="welcome_msg2">Tap Redirect to go directly to the settings.</string>
     <string name="welcome_msg3">Then, allow DatePlan to set alarms and reminders.</string>
     <string name="welcome_msg4">Next, allow DatePlan to create notifications.</string>
+    <string name="allowed">Allowed</string>
+    <string name="not_allowed">Not allowed</string>
     <string name="redirect">Redirect</string>
     <string name="days_together">Days together</string>
     <string name="home_no_relationship_msg">It looks like you haven’t started a relationship yet! Add someone to continue!</string>
+    <string name="welcome_title">Welcome to DatePlan!</string>
 
 </resources>
