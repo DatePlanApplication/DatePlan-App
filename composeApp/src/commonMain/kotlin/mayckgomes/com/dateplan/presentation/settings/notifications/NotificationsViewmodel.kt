@@ -2,14 +2,11 @@ package mayckgomes.com.dateplan.presentation.settings.notifications
 
 import androidx.lifecycle.ViewModel
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
-import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
-import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 
 class NotificationsViewmodel(
     private val notificationsRepository: UserTimeNotificationRepository,
-    private val notificationsManager: NotificationsManager,
-    private val getDates: GetDates
-
+    private val syncScreens: SyncScreens,
 ): ViewModel() {
 
     val actualTime = notificationsRepository.timeNotificationOptionFlow
@@ -18,11 +15,7 @@ class NotificationsViewmodel(
 
         notificationsRepository.setTimeNotification(option)
 
-        val list = getDates.getDatesOffline()
-
-        notificationsManager.scheduleNotifications(list)
-
-        //syncScreens.updateHome()
+        syncScreens.updateHome()
 
     }
 
