@@ -43,7 +43,7 @@ import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.TryEverySecond
+import mayckgomes.com.dateplan.utils.tryEverySecond
 import mayckgomes.com.dateplan.utils.verifyAlarmPermission
 import mayckgomes.com.dateplan.utils.verifyNotificationPermission
 
@@ -67,7 +67,7 @@ fun AskPermitionsScreen(
 
         scope.launch{
 
-            TryEverySecond(
+            tryEverySecond(
                 body = { verifyAlarmPermission(context) },
                 onSucess = { allowedAlarms = true },
                 onError = { allowedAlarms = false }
@@ -77,7 +77,7 @@ fun AskPermitionsScreen(
 
         scope.launch {
 
-            TryEverySecond(
+            tryEverySecond(
                 body = { verifyNotificationPermission(context) },
                 onSucess = { allowedNotifications = true },
                 onError = { allowedNotifications = false }

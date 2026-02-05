@@ -2,7 +2,7 @@ package mayckgomes.com.dateplan.utils
 
 import kotlinx.coroutines.delay
 
-suspend fun TryEverySecond(
+suspend fun tryEverySecond(
     body: () -> Boolean,
     onSucess: () -> Unit,
     onError: () -> Unit

@@ -602,7 +602,7 @@ fun MemoriesScreen(
                 textMain = stringResource(Res.string.warning_relationship_no_exists),
                 onConfirmRequest = {
 
-                    viewmodel.changeUserRelacionamento()
+                    viewmodel.changeUserRelationship()
 
                     back()
 
@@ -617,7 +617,7 @@ fun MemoriesScreen(
                 textMain = stringResource(Res.string.warning_memory_no_exists),
                 onConfirmRequest = {
 
-                    back()
+                    backAndUpdate()
 
                 }
             )

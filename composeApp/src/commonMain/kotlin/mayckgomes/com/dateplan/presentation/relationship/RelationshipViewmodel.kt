@@ -26,6 +26,7 @@ import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateParse
+import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipViewmodel(
     userClass: SessionManager,
@@ -252,7 +253,7 @@ class RelationshipViewmodel(
     }
 
 
-    private val _dayInitial = MutableStateFlow<LocalDate?>(null)
+    private val _dayInitial = MutableStateFlow(LocalDate.now())
     val dayInitial = _dayInitial.asStateFlow()
 
     fun setDayInitial(date: LocalDate){

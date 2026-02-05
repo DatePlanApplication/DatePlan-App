@@ -324,7 +324,7 @@ class MemoriesViewmodel(
 
                         setShowNoRelationshipError(true)
 
-                        changeUserRelacionamento()
+                        changeUserRelationship()
 
                     }
 
@@ -381,7 +381,7 @@ class MemoriesViewmodel(
 
     }
 
-    fun changeUserRelacionamento(){
+    fun changeUserRelationship(){
 
         userClass.changeRelationshipState()
 

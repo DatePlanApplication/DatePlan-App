@@ -112,12 +112,12 @@ fun RelationshipScreen() {
     val memoriesList by viewmodel.memories.collectAsStateWithLifecycle()
 
     var daysTogether by rememberSaveable{
-        mutableStateOf(if(dayOne != null ) LocalDate.now().toEpochDays() - dayOne!!.toEpochDays() else 0)
+        mutableStateOf(LocalDate.now().toEpochDays() - dayOne.toEpochDays())
     }
 
     LaunchedEffect(dayOne){
 
-        daysTogether = if(dayOne != null ) LocalDate.now().toEpochDays() - dayOne!!.toEpochDays() else 0
+        daysTogether = LocalDate.now().toEpochDays() - dayOne.toEpochDays()
 
     }
 
@@ -130,7 +130,9 @@ fun RelationshipScreen() {
 
             if (user.idRelacionamento == null){
 
-                Box(
+                PullToRefreshBox(
+                    isRefreshing = loadingIndicator,
+                    onRefresh = { viewmodel.updateScreen() },
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ){
@@ -298,7 +300,8 @@ fun RelationshipScreen() {
                             ) {
 
                                 Row(
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    modifier = Modifier.fillMaxWidth(1f),
                                 ){
                                     Text(
                                         text = stringResource(Res.string.days_together),
@@ -391,7 +394,7 @@ fun RelationshipScreen() {
                                 } else {
 
                                     Text(
-                                        text = DateFormat(dayOne!!),
+                                        text = DateFormat(dayOne),
                                         style = MaterialTheme.typography.bodyLarge
                                     )
 
