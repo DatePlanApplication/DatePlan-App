@@ -1,0 +1,16 @@
+import kotlin.Boolean;
+
+-- Remove a tabela antiga (se existir)
+DROP TABLE IF EXISTS ScheduledCompromissos;
+
+-- Remove a nova também, por segurança
+DROP TABLE IF EXISTS ScheduleDates;
+
+CREATE TABLE ScheduleDates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idDate INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    date TEXT NOT NULL,
+    time TEXT NOT NULL,
+    isAnteciped INTEGER AS Boolean NOT NULL
+);

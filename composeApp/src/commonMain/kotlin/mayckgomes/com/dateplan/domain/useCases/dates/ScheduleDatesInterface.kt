@@ -6,9 +6,11 @@ interface ScheduleDatesInterface {
 
     fun setDateAlarm(compromissos: List<CompromissoResponse>)
 
-    fun setSingleDateAlarm(compromisso: CompromissoResponse)
+    suspend fun setSingleDateAlarm(compromisso: CompromissoResponse)
 
-    fun deleteSingleDateAlarm(id: Int, titulo: String)
+    fun deleteSingleDateAlarm(idDate: Int, titulo: String)
+
+    fun deleteSingleAlarm(idAlarm: Int, titulo: String)
 
     fun deleteAllDateAlarm()
 }

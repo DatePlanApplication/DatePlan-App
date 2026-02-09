@@ -10,19 +10,32 @@ import kotlinx.coroutines.launch
 
 class UpdateWidgetReceiver : BroadcastReceiver() {
 
-    override fun onReceive(context: Context, intent: Intent?) {
-        // Atualiza TODOS os widgets
+    override fun onReceive(context: Context, intent: Intent) {
+
         val pendingResult = goAsync()
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                RelationshipWidget().updateAll(context)
+
+                if (intent.action == Intent.ACTION_BOOT_COMPLETED){
+
+                    CoroutineScope(Dispatchers.Default).launch {
+                        RelationshipWidget().updateAll(context)
+                        scheduleNextNight(context)
+                    }
+
+                }
+
+                if (intent.action == Intent.ACTION_CONFIGURATION_CHANGED || intent.action == Intent.ACTION_LOCALE_CHANGED){
+                    CoroutineScope(Dispatchers.Default).launch {
+                        RelationshipWidget().updateAll(context)
+                    }
+
+                }
+
             } finally {
                 pendingResult.finish()
             }
         }
-
-        // Agenda o próximo dia
-        scheduleNextNight(context)
     }
 }

@@ -13,6 +13,7 @@ import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
+import mayckgomes.com.dateplan.utils.UpdateWidget
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -23,6 +24,7 @@ open class SessionManager(): KoinComponent {
     private val relationshipRepository by inject<RelacionamentoDataBase>()
     private val datesRepository by inject<DatesDataBase>()
     private val memoriesRepository by inject<MemoriesDatabase>()
+    private val widget by inject<UpdateWidget>()
 
     val _actualUser = MutableStateFlow<UserSession>(UserSession.Unauthenticated)
     val actualUser = _actualUser.asStateFlow()
@@ -63,6 +65,8 @@ open class SessionManager(): KoinComponent {
         memoriesRepository.clear()
 
         _actualUser.value = UserSession.Unauthenticated
+
+        widget.update()
     }
 
     fun changeName(newName: String){
@@ -73,6 +77,8 @@ open class SessionManager(): KoinComponent {
             user.user.copy(nome = newName)
         )
 
+        widget.update()
+
     }
 
     fun changeRelationshipState(state: Int? = null){
@@ -82,6 +88,8 @@ open class SessionManager(): KoinComponent {
         _actualUser.value = UserSession.Authenticated(
             user.user.copy(idRelacionamento = state)
         )
+
+        widget.update()
 
         CoroutineScope(Dispatchers.IO).launch {
 

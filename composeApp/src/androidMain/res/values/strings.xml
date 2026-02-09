@@ -38,7 +38,7 @@
     <string name="not_allowed">Not allowed</string>
     <string name="redirect">Redirect</string>
     <string name="days_together">Days together</string>
-    <string name="home_no_relationship_msg">It looks like you haven’t started a relationship yet! Add someone to continue!</string>
+    <string name="home_no_relationship_msg">You are not in a relationship.</string>
     <string name="welcome_title">Welcome to DatePlan!</string>
 
 </resources>

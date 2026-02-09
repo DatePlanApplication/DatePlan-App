@@ -29,7 +29,7 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val channel = NotificationChannel(
             channelId,
-            "Date alarm",
+            "Date Alarm",
             NotificationManager.IMPORTANCE_HIGH
         )
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

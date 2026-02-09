@@ -164,7 +164,6 @@ class RelationshipWidget : GlanceAppWidget() {
                         Box(
                             modifier = GlanceModifier
                                 .fillMaxSize()
-                                .background(if (isDarkTheme(context)) Color.White.copy(alpha = 0.20f) else Color.Black.copy(alpha = 0.20f) )
                                 .padding(12.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -174,7 +173,8 @@ class RelationshipWidget : GlanceAppWidget() {
                                 style = TextStyle(
                                     color = GlanceTheme.colors.background,
                                     fontSize = 14.sp,
-                                    textAlign = androidx.glance.text.TextAlign.Center
+                                    textAlign = androidx.glance.text.TextAlign.Center,
+                                    fontWeight = FontWeight.Bold
                                 )
                             )
 

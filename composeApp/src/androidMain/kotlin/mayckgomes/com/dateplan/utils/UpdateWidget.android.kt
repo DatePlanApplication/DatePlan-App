@@ -1,0 +1,22 @@
+package mayckgomes.com.dateplan.utils
+
+import android.content.Context
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.components.widget.RelationshipWidget
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
+
+actual class UpdateWidget : KoinComponent {
+
+    actual fun update() {
+
+        val context by inject<Context>()
+
+        CoroutineScope(Dispatchers.Default).launch {
+            RelationshipWidget().updateAll(context)
+        }
+    }
+}

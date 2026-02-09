@@ -39,7 +39,7 @@
 
     <!-- widget -->
 
-    <string name="home_no_relationship_msg">Parece que você ainda não começou um relacionamento! Adicione alguém para continuar!</string>
+    <string name="home_no_relationship_msg">Você não está em um relacionamento.</string>
     <string name="days_together">Dias juntos</string>
 
 </resources>

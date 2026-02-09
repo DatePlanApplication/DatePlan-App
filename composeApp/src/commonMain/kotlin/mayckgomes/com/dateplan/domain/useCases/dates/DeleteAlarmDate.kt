@@ -10,7 +10,7 @@ class DeleteAlarmDate(
     ){
 
         alarmManager.deleteSingleDateAlarm(
-            id = id,
+            idDate = id,
             titulo = titulo
         )
 

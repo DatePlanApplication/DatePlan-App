@@ -4,7 +4,7 @@ import DatePlan.CompromissosQueries
 import DatePlan.Database
 import DatePlan.MemoriesQueries
 import DatePlan.RelacionamentoQueries
-import DatePlan.ScheduledCompromissosQueries
+import DatePlan.ScheduleDatesQueries
 import DatePlan.UserQueries
 import app.cash.sqldelight.db.SqlDriver
 
@@ -26,11 +26,11 @@ fun createRelationshipDatabase(driverFactory: DriverFactory): RelacionamentoQuer
 
     return database.relacionamentoQueries
 }
-fun createScheduledDatesDatabase(driverFactory: DriverFactory): ScheduledCompromissosQueries {
+fun createScheduledDatesDatabase(driverFactory: DriverFactory): ScheduleDatesQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)
 
-    return database.scheduledCompromissosQueries
+    return database.scheduleDatesQueries
 }
 fun createUserDatabase(driverFactory: DriverFactory): UserQueries {
     val driver = driverFactory.createDriver()

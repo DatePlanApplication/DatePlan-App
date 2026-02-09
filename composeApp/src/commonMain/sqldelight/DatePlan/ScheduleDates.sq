@@ -1,0 +1,28 @@
+import kotlin.Boolean;
+
+CREATE TABLE ScheduleDates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    idDate INTEGER NOT NULL DEFAULT 0,
+    title TEXT NOT NULL,
+    date TEXT NOT NULL,
+    time TEXT NOT NULL,
+    isAnteciped INTEGER AS Boolean NOT NULL
+);
+
+getAll:
+SELECT * FROM ScheduleDates;
+
+insert:
+INSERT INTO ScheduleDates (idDate,title,date,time,isAnteciped) VALUES (?, ? ,?, ?, ?);
+
+clear:
+DELETE FROM ScheduleDates;
+
+deleteOne:
+DELETE FROM ScheduleDates WHERE id = ?;
+
+getScheduleDateByDateId:
+SELECT * FROM ScheduleDates WHERE idDate = ?;
+
+getLastInsertId:
+SELECT last_insert_rowid();

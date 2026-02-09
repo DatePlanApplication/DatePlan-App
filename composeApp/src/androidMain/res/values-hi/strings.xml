@@ -36,7 +36,7 @@
     <string name="not_allowed">अनुमति नहीं है</string>
     <string name="redirect">फिर निर्देशित करें</string>
     <string name="days_together">एक साथ बिताए गए दिन</string>
-    <string name="home_no_relationship_msg">ऐसा लगता है कि आपने अभी तक कोई रिश्ता शुरू नहीं किया है! जारी रखने के लिए किसी को जोड़ें!</string>
+    <string name="home_no_relationship_msg">आप किसी रिश्ते में नहीं हैं।</string>
     <string name="welcome_title">DatePlan में आपका स्वागत है!</string>
 
 </resources>

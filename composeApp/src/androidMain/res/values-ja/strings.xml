@@ -36,7 +36,7 @@
     <string name="not_allowed">未許可</string>
     <string name="redirect">リダイレクト</string>
     <string name="days_together">一緒に過ごした日数</string>
-    <string name="home_no_relationship_msg">まだ関係を始めていないようです！続行するには誰かを追加してください！</string>
+    <string name="home_no_relationship_msg">あなたは交際していません。</string>
     <string name="welcome_title">DatePlanへようこそ！</string>
 
 </resources>

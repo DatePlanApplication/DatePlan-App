@@ -26,6 +26,7 @@ import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.utils.UpdateWidget
 import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipViewmodel(
@@ -36,6 +37,7 @@ class RelationshipViewmodel(
     private val userRelationship: SessionManager,
     private val editInitialDay: EditRelationshipInitialDay,
     private val getMemories: GetMemories,
+    private val widget: UpdateWidget,
     private val networkStatusState: NetworkStatusState
 ): ViewModel() {
 
@@ -127,6 +129,8 @@ class RelationshipViewmodel(
 
             setIsLoadingRelationship(false)
 
+            widget.update()
+
         }
 
     }
@@ -194,6 +198,8 @@ class RelationshipViewmodel(
 
             setIsLoadingRelationship(false)
 
+            widget.update()
+
         }
 
     }
@@ -206,6 +212,8 @@ class RelationshipViewmodel(
                 idRelationship = user.value.idRelacionamento!!,
                 token = user.value.token
             )
+
+            widget.update()
 
         }
 

@@ -27,7 +27,7 @@ import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
-import mayckgomes.com.dateplan.domain.repository.ScheduledCompromissosDataBase
+import mayckgomes.com.dateplan.domain.repository.ScheduledDateDataBase
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
@@ -79,6 +79,7 @@ import mayckgomes.com.dateplan.presentation.settings.notifications.Notifications
 import mayckgomes.com.dateplan.presentation.settings.theme.ThemeViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
 import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.utils.UpdateWidget
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -127,6 +128,7 @@ val viewmodelModules = module{
             get(),
             get(),
             get(),
+            get(),
             get())
     }
     // é singleton pq é inicializado antes que a tela seja carregada
@@ -157,7 +159,7 @@ val viewmodelModules = module{
     viewModel { AcceptInvitesViewmodel(get(),get(),get(), get(), get()) }
     viewModel { ChangePasswordViewmodel(get(),get(), get()) }
     viewModel { EditNameViewmodel(get(), get(), get()) }
-    viewModel { NotificationsViewmodel(get(),get()) }
+    viewModel { NotificationsViewmodel(get(),get(),get()) }
 
 
 }
@@ -174,7 +176,7 @@ val dataBaseModules = module{
     single { UserDataBase(get()) }
     single { RelacionamentoDataBase(get()) }
     single { MemoriesDatabase(get()) }
-    single { ScheduledCompromissosDataBase(get()) }
+    single { ScheduledDateDataBase(get()) }
 
 }
 
@@ -331,6 +333,12 @@ val networkStatusModules = module{
 
 }
 
+val widgetModules = module {
+
+    single { UpdateWidget() }
+
+}
+
 
 
 val commonModules = module {
@@ -347,7 +355,8 @@ val commonModules = module {
         inviteUseCasesModules,
         memoriesUseCasesModules,
         apiModules,
-        networkStatusModules
+        networkStatusModules,
+        widgetModules
     )
 
 }

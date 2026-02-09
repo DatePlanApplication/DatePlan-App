@@ -130,7 +130,7 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 55
+        versionCode = 56
         versionName = "2.1.0-beta"
     }
     packaging {
@@ -166,7 +166,7 @@ sqldelight {
     databases {
         create("Database"){ // database name
 
-            version = 2
+            version = 6
 
             packageName.set("DatePlan") // lugar onde sera guardado
             schemaOutputDirectory.set(file("src/commonMain/sqldelight/DatePlan"))

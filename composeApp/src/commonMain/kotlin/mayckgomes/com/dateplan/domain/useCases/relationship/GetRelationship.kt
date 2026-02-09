@@ -43,13 +43,13 @@ class GetRelationship(
 
                 scope.launch {
 
-                        repository.clear()
+                    repository.clear()
 
-                        repository.insert(
-                            dataInicial = relacionamento.dataInicial,
-                            idConjuge = relacionamento.idConjuge,
-                            nomeConjuge = relacionamento.nomeConjuge
-                        )
+                    repository.insert(
+                        dataInicial = relacionamento.dataInicial,
+                        idConjuge = relacionamento.idConjuge,
+                        nomeConjuge = relacionamento.nomeConjuge
+                    )
 
                 }
 
