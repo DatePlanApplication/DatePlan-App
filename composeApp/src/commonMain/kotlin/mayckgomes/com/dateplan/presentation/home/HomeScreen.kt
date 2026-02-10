@@ -18,6 +18,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -51,6 +53,8 @@ fun HomeScreen(
     val viewmodel: HomeViewmodel = koinInject()
 
     val actualDate: ActualDate = koinInject()
+
+    val pullToRefreshState = rememberPullToRefreshState()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
@@ -92,9 +96,19 @@ fun HomeScreen(
         ) {
 
             PullToRefreshBox(
+                state = pullToRefreshState,
                 modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
                 onRefresh = {viewmodel.updateCompromissos()},
+                indicator = {
+                    Indicator(
+                        modifier = Modifier.align(Alignment.TopCenter),
+                        state = pullToRefreshState,
+                        isRefreshing = loadingIndicator,
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
 
             ){
 

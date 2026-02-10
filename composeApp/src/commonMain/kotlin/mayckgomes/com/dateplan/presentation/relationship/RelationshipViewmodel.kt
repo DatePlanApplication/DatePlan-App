@@ -23,7 +23,7 @@ import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.UpdateWidget
@@ -81,6 +81,8 @@ class RelationshipViewmodel(
 
                 is RelationshipResult.DontHave -> {
 
+                    networkStatusState.setIsConected(true)
+
                     userRelationship.changeRelationshipState()
 
                 }
@@ -101,6 +103,8 @@ class RelationshipViewmodel(
 
                         is RelationshipResult.Have -> {
 
+                            networkStatusState.setIsConected(true)
+
                             setNomePar(relacionamento.data.nomeConjuge)
                             setDayInitial(DateParse(relacionamento.data.dataInicial))
 
@@ -117,6 +121,8 @@ class RelationshipViewmodel(
                         }
 
                         is RelationshipResult.DontHave -> {
+
+                            networkStatusState.setIsConected(true)
 
                             userRelationship.changeRelationshipState()
 
@@ -406,6 +412,8 @@ class RelationshipViewmodel(
 
                 is RelationshipResult.Have -> {
 
+                    networkStatusState.setIsConected(true)
+
                     val list = getMemories.getMemories(
                         token = user.value.token,
                         idRelationship = user.value.idRelacionamento!!
@@ -434,6 +442,8 @@ class RelationshipViewmodel(
                 }
 
                 is RelationshipResult.DontHave -> {
+
+                    networkStatusState.setIsConected(true)
 
                     userRelationship.changeRelationshipState()
 

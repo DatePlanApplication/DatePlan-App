@@ -12,7 +12,7 @@ import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 
 class SplashViewmodel(

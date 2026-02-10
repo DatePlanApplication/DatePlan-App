@@ -290,6 +290,8 @@ fun RegisterScreen(
 
                 when(registerState){
 
+                    null -> {}
+
                     is RegisterResults.Sucess -> {
 
                         menu()

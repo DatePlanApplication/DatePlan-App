@@ -60,6 +60,10 @@ kotlin {
             // For interop APIs with Material 3
             implementation("androidx.glance:glance-material3:1.1.1")
 
+            //gif
+            implementation("io.coil-kt:coil-compose:2.6.0")
+            implementation("io.coil-kt:coil-gif:2.6.0")
+
         }
         commonMain.dependencies {
 
@@ -130,8 +134,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 56
-        versionName = "2.1.0-beta"
+        versionCode = 58
+        versionName = "3.0.0-beta"
     }
     packaging {
         resources {

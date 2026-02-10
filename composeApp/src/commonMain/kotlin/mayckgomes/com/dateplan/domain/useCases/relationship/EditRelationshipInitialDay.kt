@@ -5,7 +5,7 @@ import mayckgomes.com.dateplan.data.api.relationship.ApiEditRelationshipInitialD
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoEditInitialDay
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 
 class EditRelationshipInitialDay(
     private val api: ApiEditRelationshipInitialDay,

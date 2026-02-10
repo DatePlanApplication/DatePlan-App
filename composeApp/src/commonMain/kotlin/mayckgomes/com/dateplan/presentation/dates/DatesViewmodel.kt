@@ -23,7 +23,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
 import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
 

@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.user.SessionManager
 
@@ -52,6 +52,13 @@ class EditNameViewmodel(
         _showSucessMessage.value = value
     }
 
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading = _isLoading.asStateFlow()
+
+    fun setIsLoading(value: Boolean){
+        _isLoading.value = value
+    }
+
     fun setNewName(){
 
         setShowErrorMessage(false)
@@ -59,6 +66,8 @@ class EditNameViewmodel(
 
 
         viewModelScope.launch{
+
+            setIsLoading(true)
 
             val request = editNameUseCase.updateName(
                 newName = name.value,
@@ -88,6 +97,8 @@ class EditNameViewmodel(
 
                 }
             }
+
+            setIsLoading(false)
 
         }
 

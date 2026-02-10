@@ -1,11 +1,13 @@
 package mayckgomes.com.dateplan.presentation.settings.changePassword
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +51,7 @@ fun ChangePasswordScreen() {
     val showPassword by viewmodel.showPassword.collectAsStateWithLifecycle()
     val showErrorMessage by viewmodel.showErrorMessage.collectAsStateWithLifecycle()
     val showSucessMessage by viewmodel.showSucessMessage.collectAsStateWithLifecycle()
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
     var isPasswordInvalidSize by remember { mutableStateOf(false) }
     var isPasswordInvalidUppercase by remember { mutableStateOf(false) }
@@ -58,125 +61,140 @@ fun ChangePasswordScreen() {
 
     AppTheme {
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.background)
-                .padding(horizontal = 24.dp)
-        ) {
+        if (isLoading){
 
-            Text(
-                text = stringResource(Res.string.change_password),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground
-            )
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.fillMaxWidth()
+            ){
 
-            Spacer(Modifier.size(25.dp))
+                CircularProgressIndicator()
 
-            StyledTextfield(
-                value = password,
-                onValueChange = { viewmodel.changePassword(it) },
-                label = stringResource(Res.string.inputtext_new_password),
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Password,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary)
-                },
-                trailingIcon = {
+            }
 
-                    IconButton(onClick = {
-                        viewmodel.setShowPassword(!showPassword)
-                    }){
+        } else {
 
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(horizontal = 24.dp)
+            ) {
+
+                Text(
+                    text = stringResource(Res.string.change_password),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(25.dp))
+
+                StyledTextfield(
+                    value = password,
+                    onValueChange = { viewmodel.changePassword(it) },
+                    label = stringResource(Res.string.inputtext_new_password),
+                    leadingIcon = {
                         Icon(
-                            imageVector = Icons.Eye,
-                            contentDescription = "visibilidade"
+                            imageVector = Icons.Password,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary)
+                    },
+                    trailingIcon = {
+
+                        IconButton(onClick = {
+                            viewmodel.setShowPassword(!showPassword)
+                        }){
+
+                            Icon(
+                                imageVector = Icons.Eye,
+                                contentDescription = "visibilidade"
+                            )
+
+                        }
+
+                    },
+                    isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
+                    errorText = when{
+
+                        isPasswordEmpty -> stringResource(Res.string.password_empty)
+                        isPasswordInvalidSize -> stringResource(Res.string.password_size)
+                        isPasswordInvalidUppercase -> stringResource(Res.string.password_uppercase)
+                        isPasswordInvalidNumber -> stringResource(Res.string.password_number)
+                        isPasswordInvalidSymbol -> stringResource(Res.string.password_symbol)
+
+                        else -> ""
+
+                    },
+                    visualTransformation = if (!showPassword) {
+                        PasswordVisualTransformation('•')
+                    } else {
+                        VisualTransformation.None
+                    }
+                )
+
+                when{
+
+                    showErrorMessage -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.error_msg),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
 
                     }
 
-                },
-                isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
-                errorText = when{
+                    showSucessMessage -> {
 
-                    isPasswordEmpty -> stringResource(Res.string.password_empty)
-                    isPasswordInvalidSize -> stringResource(Res.string.password_size)
-                    isPasswordInvalidUppercase -> stringResource(Res.string.password_uppercase)
-                    isPasswordInvalidNumber -> stringResource(Res.string.password_number)
-                    isPasswordInvalidSymbol -> stringResource(Res.string.password_symbol)
+                        Spacer(Modifier.size(12.dp))
 
-                    else -> ""
-
-                },
-                visualTransformation = if (!showPassword) {
-                    PasswordVisualTransformation('•')
-                } else {
-                    VisualTransformation.None
-                }
-            )
-
-            when{
-
-                showErrorMessage -> {
-
-                    Spacer(Modifier.size(12.dp))
-
-                    Text(
-                        text = stringResource(Res.string.error_msg),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                    )
-
-                }
-
-                showSucessMessage -> {
-
-                    Spacer(Modifier.size(12.dp))
-
-                    Text(
-                        text = stringResource(Res.string.password_changed),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                    )
-
-                }
-
-            }
-
-            Spacer(Modifier.size(12.dp))
-
-            StyledButton(
-                onClick = {
-
-                    isPasswordEmpty = password.trim().isEmpty()
-                    isPasswordInvalidSize = password.length < 8
-                    isPasswordInvalidUppercase = !password.trim().any { it.isUpperCase() }
-                    isPasswordInvalidNumber = !password.trim().any { it.isDigit() }
-                    isPasswordInvalidSymbol = !password.trim().any { !it.isLetterOrDigit() }
-
-                    if (
-                        !isPasswordEmpty &&
-                        !isPasswordInvalidSize &&
-                        !isPasswordInvalidUppercase &&
-                        !isPasswordInvalidNumber &&
-                        !isPasswordInvalidSymbol
-                    ){
-
-                        viewmodel.setNewPassword()
+                        Text(
+                            text = stringResource(Res.string.password_changed),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
 
                     }
 
-                },
-                conteinerColor = MaterialTheme.colorScheme.primary
-            ){
+                }
 
-                Text(
-                    text = stringResource(Res.string.change_password),
-                    color = MaterialTheme.colorScheme.background
-                )
+                Spacer(Modifier.size(12.dp))
+
+                StyledButton(
+                    onClick = {
+
+                        isPasswordEmpty = password.trim().isEmpty()
+                        isPasswordInvalidSize = password.length < 8
+                        isPasswordInvalidUppercase = !password.trim().any { it.isUpperCase() }
+                        isPasswordInvalidNumber = !password.trim().any { it.isDigit() }
+                        isPasswordInvalidSymbol = !password.trim().any { !it.isLetterOrDigit() }
+
+                        if (
+                            !isPasswordEmpty &&
+                            !isPasswordInvalidSize &&
+                            !isPasswordInvalidUppercase &&
+                            !isPasswordInvalidNumber &&
+                            !isPasswordInvalidSymbol
+                        ){
+
+                            viewmodel.setNewPassword()
+
+                        }
+
+                    },
+                    conteinerColor = MaterialTheme.colorScheme.primary
+                ){
+
+                    Text(
+                        text = stringResource(Res.string.change_password),
+                        color = MaterialTheme.colorScheme.background
+                    )
+
+                }
 
             }
 

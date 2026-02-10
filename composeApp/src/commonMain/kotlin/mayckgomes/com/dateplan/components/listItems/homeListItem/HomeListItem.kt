@@ -23,7 +23,7 @@ import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
 import mayckgomes.com.dateplan.components.icons.getListIcons
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
 import mayckgomes.com.dateplan.utils.DateParse

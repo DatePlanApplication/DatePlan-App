@@ -15,7 +15,6 @@ class UserTimeNotificationRepository (){
 
     private val timeNotificationOption = repository.getInt("timeNotificationOption", 0)
 
-
     private val _timeNotificationOptionFlow = MutableStateFlow(timeNotificationOption)
     val timeNotificationOptionFlow = _timeNotificationOptionFlow.asStateFlow()
 
@@ -49,7 +48,7 @@ class UserTimeNotificationRepository (){
         val oneHour = 1 * 60 * 60 * 1000L
         val halfHour = 30 * 60 * 1000L
 
-        return when(timeNotificationOption){
+        return when(timeNotificationOptionFlow.value){
             0 -> twoHours
             1 -> oneHour
             2 -> halfHour
@@ -59,7 +58,7 @@ class UserTimeNotificationRepository (){
 
     suspend fun getTimeNotificationInString(): String {
 
-        return when(timeNotificationOption){
+        return when(timeNotificationOptionFlow.value){
             0 -> getString(Res.string._2_hour)
             1 -> getString(Res.string._1_hour)
             2 -> getString(Res.string._30_minutes)

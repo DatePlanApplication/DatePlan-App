@@ -6,13 +6,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.user.SessionManager
 
@@ -24,11 +25,12 @@ class ChangePasswordViewmodel(
 
     val user: StateFlow<User> =
         userClass.actualUser
-            .map { (it as UserSession.Authenticated).user }
+            .filterIsInstance<UserSession.Authenticated>()
+            .map { it.user }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.Eagerly,
-                initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
+                initialValue = User.EMPTY
             )
 
     private val _password = MutableStateFlow("")
@@ -36,6 +38,13 @@ class ChangePasswordViewmodel(
 
     fun changePassword(value: String){
         _password.value = value
+    }
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading = _isLoading.asStateFlow()
+
+    fun setIsLoading(value: Boolean){
+        _isLoading.value = value
     }
 
     private val _showPassword = MutableStateFlow(false)
@@ -67,6 +76,8 @@ class ChangePasswordViewmodel(
 
         viewModelScope.launch{
 
+            setIsLoading(true)
+
             val request = changePasswordUseCase.updatePassword(
                 newPassword = password.value,
                 token = user.value.token,
@@ -95,6 +106,8 @@ class ChangePasswordViewmodel(
 
                 }
             }
+
+            setIsLoading(false)
 
         }
 

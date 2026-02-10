@@ -2,20 +2,29 @@ package mayckgomes.com.dateplan.presentation.splash
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.error_network_msg
 import mayckgomes.com.dateplan.components.LogoImage
+import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.utils.GifPlayer
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -40,7 +49,7 @@ fun SplashScreen(
                 .safeContentPadding(),
         ) {
 
-            LogoImage(modifier = Modifier.align(Alignment.Center))
+            LogoImage(modifier = Modifier.align(Alignment.Center) )
 
             if (!isLoading){
 
@@ -68,27 +77,35 @@ fun SplashScreen(
                         )
                     }
 
-
-                    SplashNavgationManager.NetworkError -> {
-
-                        Text(
-                            text = stringResource(Res.string.error_msg),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.align(Alignment.BottomCenter)
-                        )
-
-                    }
-
                     else -> {
 
-                        Text(
-                            text = stringResource(Res.string.error_network_msg),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.align(Alignment.BottomCenter)
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.BottomCenter)
+                        ){
 
+                            IconButton(onClick = {viewmodel.loadData()}){
+
+                                Icon(
+                                    imageVector = Icons.Refresh,
+                                    contentDescription = "login refresh",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+
+                            }
+
+                            Spacer(Modifier.size(15.dp))
+
+                            Text(
+                                text = stringResource(Res.string.error_network_msg),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+
+                            Spacer(Modifier.size(15.dp))
+                        }
                     }
                 }
             }

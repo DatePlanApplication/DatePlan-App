@@ -4,6 +4,8 @@ import android.app.AlarmManager
 import android.content.Context
 import android.os.Build
 import android.util.Log
+import androidx.compose.ui.util.fastAny
+import androidx.compose.ui.util.fastForEach
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -121,16 +123,43 @@ class ScheduleDatesAndroid(
 
         val antecipacao = repositoryNotification.getTimeNotificationInMiliseconds()
 
+        Log.d("Alarm", "antecipação = ${antecipacao / 60000} minutos: ")
+
         val antecipedTime = timeInMili - antecipacao
 
         val alarmByDb = repository.getScheduledDateByDateId(compromisso.id)
 
+        val haveAnteciped = alarmByDb.fastAny { it.isAnteciped }
+
+        Log.d("alarm", "haveAnteciped: $haveAnteciped ")
+
         if (alarmByDb.isNotEmpty()){
+
+            if (!haveAnteciped && System.currentTimeMillis() < antecipedTime) {
+
+                val alarmIdAnteciped = repository.addScheduledDate(
+                    id = compromisso.id,
+                    title = compromisso.titulo,
+                    date = compromisso.data,
+                    time = compromisso.hora,
+                    isAnteciped = true
+                )
+                val pendingIntentAnteciped = generatePendingIntent(
+                    context = context,
+                    id = alarmIdAnteciped.toInt(),
+                    titulo = compromisso.titulo,
+                    isAnteciped = true,
+                    timeForAlarm = repositoryNotification.getTimeNotificationInString()
+                )
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
+                    scheduleNotification(context, pendingIntentAnteciped, antecipedTime)
+                    Log.d("Alarm", "setSingleAlarm id = $alarmIdAnteciped isAnteciped: agendado")
+                }
+            }
 
             Log.d("Alarm", "alarm db list: ${alarmByDb.size}")
 
-
-            alarmByDb.forEach { alarm ->
+            alarmByDb.fastForEach { alarm ->
 
                 deleteSingleAlarm(alarm.id.toInt(), alarm.title)
 

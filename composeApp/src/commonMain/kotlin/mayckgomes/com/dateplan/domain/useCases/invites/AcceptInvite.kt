@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.domain.useCases.invites
 import mayckgomes.com.dateplan.data.api.invites.ApiAcceptInvite
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
 

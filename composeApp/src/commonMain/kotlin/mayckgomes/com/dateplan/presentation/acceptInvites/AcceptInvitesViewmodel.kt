@@ -16,7 +16,7 @@ import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
-import mayckgomes.com.dateplan.domain.useCases.screens.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 
 class AcceptInvitesViewmodel(

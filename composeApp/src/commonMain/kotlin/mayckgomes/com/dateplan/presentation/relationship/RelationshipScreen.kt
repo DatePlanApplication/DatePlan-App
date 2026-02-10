@@ -27,6 +27,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -89,6 +91,7 @@ fun RelationshipScreen() {
     val actualMemory: ActualMemory = koinInject()
 
     val datePickerState = rememberDatePickerState()
+    val pullToRefreshState = rememberPullToRefreshState()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
@@ -124,31 +127,37 @@ fun RelationshipScreen() {
     AppTheme {
 
         PullToRefreshBox(
+            state = pullToRefreshState,
             isRefreshing = loadingIndicator,
-            onRefresh = { viewmodel.updateScreen() }
+            onRefresh = { viewmodel.updateScreen() },
+            indicator = {
+                Indicator(
+                    modifier = Modifier.align(Alignment.TopCenter),
+                    state = pullToRefreshState,
+                    isRefreshing = loadingIndicator,
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
         ) {
 
             if (user.idRelacionamento == null){
 
-                PullToRefreshBox(
-                    isRefreshing = loadingIndicator,
-                    onRefresh = { viewmodel.updateScreen() },
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ){
 
-                    Column(
-                        Modifier.fillMaxWidth()
-                    ){
-
-                        Text(
-                            text = stringResource(Res.string.home_no_relationship_msg1),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            textAlign = TextAlign.Center
-                        )
-
-                    }
+                    Text(
+                        text = stringResource(Res.string.home_no_relationship_msg1),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Center
+                    )
 
                 }
 

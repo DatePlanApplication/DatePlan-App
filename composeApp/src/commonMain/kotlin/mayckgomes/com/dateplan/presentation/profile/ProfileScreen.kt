@@ -322,8 +322,6 @@ fun ProfileScreen(
                         logout()
                     }
 
-
-
                 },
                 conteinerColor = MaterialTheme.colorScheme.background,
                 borderColor = MaterialTheme.colorScheme.primary,
