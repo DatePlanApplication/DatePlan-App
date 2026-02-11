@@ -8,8 +8,7 @@ import coil.compose.AsyncImage
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.request.ImageRequest
-import dateplan.composeapp.generated.resources.Res
-import dateplan.composeapp.generated.resources.loading
+import mayckgomes.com.dateplan.R
 
 @Composable
 actual fun GifPlayer(modifier: Modifier) {
@@ -17,8 +16,9 @@ actual fun GifPlayer(modifier: Modifier) {
     val context = LocalContext.current
 
     AsyncImage(
+        modifier = modifier,
         model = ImageRequest.Builder(context)
-            .data(Res.drawable.loading)
+            .data(R.drawable.loading)
             .decoderFactory(
                 if (Build.VERSION.SDK_INT >= 28)
                     ImageDecoderDecoder.Factory()

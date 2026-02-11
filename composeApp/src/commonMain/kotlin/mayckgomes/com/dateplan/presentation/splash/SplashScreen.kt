@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
-import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.error_network_msg
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
@@ -39,6 +38,7 @@ fun SplashScreen(
     val splashState by viewmodel.splashState.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val showLoading by viewmodel.showLoading.collectAsStateWithLifecycle()
 
     AppTheme{
         Box(
@@ -49,7 +49,22 @@ fun SplashScreen(
                 .safeContentPadding(),
         ) {
 
-            LogoImage(modifier = Modifier.align(Alignment.Center) )
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxWidth()
+            ){
+                LogoImage()
+
+                if (showLoading){
+
+                    Spacer(Modifier.size(40.dp))
+
+                    GifPlayer(modifier = Modifier.size(70.dp))
+                }
+
+            }
 
             if (!isLoading){
 

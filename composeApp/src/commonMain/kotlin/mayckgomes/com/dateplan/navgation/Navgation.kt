@@ -105,10 +105,18 @@ fun Navgation() {
         composable<SplashRoute>{
             SplashScreen(
                 main = {
-                    navController.navigate(MainRoute)
+                    navController.navigate(MainRoute){
+                        popUpTo(SplashRoute){
+                            inclusive = true
+                        }
+                    }
                 },
                 welcome = {
-                    navController.navigate(WelcomeRoute)
+                    navController.navigate(WelcomeRoute){
+                        popUpTo(SplashRoute){
+                            inclusive = true
+                        }
+                    }
                 }
             )
 

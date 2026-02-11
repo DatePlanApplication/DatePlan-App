@@ -23,15 +23,22 @@ class SplashViewmodel(
     private val userClass: SessionManager
 ): ViewModel() {
 
+    val network = networkStatusState.isConected
+
     private val _isLoading = MutableStateFlow(true)
     val isLoading = _isLoading.asStateFlow()
 
     fun setIsLoading(value: Boolean){
         _isLoading.value = value
+
     }
 
-    val network = networkStatusState.isConected
+    private val _showLoading = MutableStateFlow(true)
+    val showLoading = _showLoading.asStateFlow()
 
+    fun setShowLoading(value: Boolean){
+        _showLoading.value = value
+    }
 
     private val _splashState = MutableStateFlow<SplashNavgationManager?>(null)
     val splashState = _splashState.asStateFlow()
@@ -41,6 +48,7 @@ class SplashViewmodel(
         viewModelScope.launch(Dispatchers.IO) {
 
             setIsLoading(true)
+            setShowLoading(true)
 
             val user = loginRepository.getLoginData()
             val haveNetwork = verifyNetworkUseCase.verifyNetwork() == NetworkApiResult.Sucess
@@ -65,7 +73,10 @@ class SplashViewmodel(
 
                     setNetworkFalse()
 
+                    setShowLoading(false)
+
                     SplashNavgationManager.NetworkError
+
                 }
             }
 
