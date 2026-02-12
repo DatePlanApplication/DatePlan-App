@@ -4,18 +4,18 @@ class RelationshipDatabaseOffline(driverFactory: DriverFactoryOffline) {
 
     private val database = createRelationshipDatabaseOffline(driverFactory)
 
-    fun getPartnerName(): String {
+    fun getPartnerName(): String? {
 
-        val relacionamento = database.getAll().executeAsOne()
+        val relacionamento = database.getAll().executeAsOneOrNull()
 
-        return relacionamento.nomeConjuge
+        return relacionamento?.nomeConjuge
     }
 
-    fun getDayInitial(): String {
+    fun getDayInitial(): String? {
 
-        val relacionamento = database.getAll().executeAsOne()
+        val relacionamento = database.getAll().executeAsOneOrNull()
 
-        return relacionamento.dataInicial
+        return relacionamento?.dataInicial
     }
 }
 

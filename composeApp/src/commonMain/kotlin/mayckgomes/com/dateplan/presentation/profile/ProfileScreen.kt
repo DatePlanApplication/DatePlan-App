@@ -313,54 +313,57 @@ fun ProfileScreen(
                 }
             )
 
-            Spacer(Modifier.height(30.dp))
+            if (isConnected){
 
-            StyledOutlinedButton(
-                onClick = {
+                Spacer(Modifier.height(30.dp))
 
-                    viewModel.logout {
-                        logout()
+                StyledOutlinedButton(
+                    onClick = {
+
+                        viewModel.logout {
+                            logout()
+                        }
+
+                    },
+                    conteinerColor = MaterialTheme.colorScheme.background,
+                    borderColor = MaterialTheme.colorScheme.primary,
+                    enable = isConnected,
+                    text = {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(15.dp)
+                        ) {
+
+                            Icon(
+                                imageVector = Icons.Logout,
+                                contentDescription = "logout",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+
+                            Text(
+                                text = stringResource(Res.string.logout),
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
-
-                },
-                conteinerColor = MaterialTheme.colorScheme.background,
-                borderColor = MaterialTheme.colorScheme.primary,
-                enable = isConnected,
-                text = {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(15.dp)
-                    ){
-
-                        Icon(
-                            imageVector = Icons.Logout,
-                            contentDescription = "logout",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-
-                        Text(
-                            text = stringResource(Res.string.logout),
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-            )
-
-            Spacer(Modifier.height(30.dp))
-
-            TextButton(
-                enabled = isConnected,
-                onClick = { viewModel.setShowDeleteMsg1(true) },
-                modifier = Modifier
-                    .fillMaxWidth()
-            ){
-
-                Text(
-                    text = stringResource(Res.string.delete_account),
-                    color = MaterialTheme.colorScheme.primary
                 )
 
-            }
+                Spacer(Modifier.height(30.dp))
 
+                TextButton(
+                    enabled = isConnected,
+                    onClick = { viewModel.setShowDeleteMsg1(true) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                ) {
+
+                    Text(
+                        text = stringResource(Res.string.delete_account),
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                }
+
+            }
         }
 
         if (needCopy){

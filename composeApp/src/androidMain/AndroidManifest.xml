@@ -73,7 +73,6 @@
             android:name="mayckgomes.com.dateplan.components.widget.UpdateWidgetReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.CONFIGURATION_CHANGED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.LOCALE_CHANGED" />
             </intent-filter>

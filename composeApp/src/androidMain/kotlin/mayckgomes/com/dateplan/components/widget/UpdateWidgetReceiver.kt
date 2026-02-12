@@ -3,6 +3,7 @@ package mayckgomes.com.dateplan.components.widget
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -14,23 +15,22 @@ class UpdateWidgetReceiver : BroadcastReceiver() {
 
         val pendingResult = goAsync()
 
+        val widget = RelationshipWidget()
+
         CoroutineScope(Dispatchers.IO).launch {
             try {
 
-                if (intent.action == Intent.ACTION_BOOT_COMPLETED){
+                Log.d("widget", "Action: ${intent.action}")
 
-                    CoroutineScope(Dispatchers.Default).launch {
-                        RelationshipWidget().updateAll(context)
-                        scheduleNextNight(context)
+                when (intent.action) {
+
+                    Intent.ACTION_BOOT_COMPLETED -> {
+                        widget.updateAll(context)
                     }
 
-                }
-
-                if (intent.action == Intent.ACTION_CONFIGURATION_CHANGED || intent.action == Intent.ACTION_LOCALE_CHANGED){
-                    CoroutineScope(Dispatchers.Default).launch {
-                        RelationshipWidget().updateAll(context)
+                    Intent.ACTION_LOCALE_CHANGED -> {
+                        widget.updateAll(context)
                     }
-
                 }
 
             } finally {

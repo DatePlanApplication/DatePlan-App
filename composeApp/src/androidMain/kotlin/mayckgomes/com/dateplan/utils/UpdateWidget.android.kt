@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.utils
 
 import android.content.Context
+import android.util.Log
 import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +13,8 @@ import org.koin.core.component.inject
 actual class UpdateWidget : KoinComponent {
 
     actual fun update() {
+
+        Log.d("widget", "update: ")
 
         val context by inject<Context>()
 
