@@ -20,6 +20,8 @@ class UpdateWidgetReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
 
+                MidnightScheduler.schedule(context)
+
                 Log.d("widget", "Action: ${intent.action}")
 
                 when (intent.action) {

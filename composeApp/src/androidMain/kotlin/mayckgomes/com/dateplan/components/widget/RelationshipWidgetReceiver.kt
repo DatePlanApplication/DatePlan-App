@@ -10,7 +10,7 @@ class RelationshipWidgetReceiver : GlanceAppWidgetReceiver() {
     override fun onEnabled(context: Context?) {
         super.onEnabled(context)
 
-        scheduleNextNight(context!!)
+        MidnightScheduler.schedule(context!!)
 
     }
 }

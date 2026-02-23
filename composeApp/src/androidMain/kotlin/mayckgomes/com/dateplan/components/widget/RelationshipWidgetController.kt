@@ -6,13 +6,10 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.glance.material3.ColorProviders
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import mayckgomes.com.dateplan.components.widget.dataTypes.WidgetData
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactoryOffline
 import mayckgomes.com.dateplan.data.repository.sqldelight.RelationshipDatabaseOffline
 import mayckgomes.com.dateplan.data.repository.sqldelight.UserDatabaseOffline
-import mayckgomes.com.dateplan.domain.models.user.User
 
 class RelationshipWidgetController(context: Context) {
 
@@ -40,7 +37,7 @@ class RelationshipWidgetController(context: Context) {
 
     val driver = DriverFactoryOffline(context)
 
-    suspend fun getData(): WidgetData {
+    fun getData(): WidgetData {
 
         val user = UserDatabaseOffline(driver)
 

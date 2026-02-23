@@ -72,7 +72,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                     modifier = GlanceModifier.padding(horizontal = 5.dp)
                                 ) {
                                     Text(
-                                        text = " ❤️ ${ LocalDate.now().toEpochDays() - DateParse(data.initialDay).toEpochDays()}",
+                                        text = " ❤️ ${LocalDate.now().toEpochDays() - DateParse(data.initialDay).toEpochDays()}",
                                         style = TextStyle(
                                             color = GlanceTheme.colors.background,
                                             fontSize = 15.sp,
