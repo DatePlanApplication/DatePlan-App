@@ -70,8 +70,8 @@
         </receiver>
 
         <receiver
-            android:name="mayckgomes.com.dateplan.components.widget.UpdateWidgetReceiver"
-            android:exported="false">
+            android:name="mayckgomes.com.dateplan.components.widget.RelationshipWidgetReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.LOCALE_CHANGED" />
