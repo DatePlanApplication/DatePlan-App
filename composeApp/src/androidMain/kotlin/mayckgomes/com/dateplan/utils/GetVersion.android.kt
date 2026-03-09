@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.utils
 
 import android.content.Context
-import com.google.android.datatransport.BuildConfig
+import com.google.firebase.BuildConfig
 
 class GetVersionAndroid(private val context: Context): GetVersion{
 

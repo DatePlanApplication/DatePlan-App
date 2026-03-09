@@ -62,20 +62,13 @@
             android:exported="true"
             android:enabled="true">
             <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/relationship_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name="mayckgomes.com.dateplan.components.widget.RelationshipWidgetReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.LOCALE_CHANGED" />
-            </intent-filter>
         </receiver>
 
     </application>

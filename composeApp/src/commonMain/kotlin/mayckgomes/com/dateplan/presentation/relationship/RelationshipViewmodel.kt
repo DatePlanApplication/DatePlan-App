@@ -19,25 +19,23 @@ import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
 import mayckgomes.com.dateplan.utils.DateParse
-import mayckgomes.com.dateplan.utils.UpdateWidget
 import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipViewmodel(
     userClass: SessionManager,
     private val verifyRelationshipUseCase: VerifyRelationship,
-    private val relacionamentoRepository: GetRelationship,
+    private val relationshipUsecase: GetRelationship,
     private val deleteRelationship: DeleteRelationship,
     private val userRelationship: SessionManager,
     private val editInitialDay: EditRelationshipInitialDay,
     private val getMemories: GetMemories,
-    private val widget: UpdateWidget,
     private val networkStatusState: NetworkStatusState
 ): ViewModel() {
 
@@ -72,7 +70,7 @@ class RelationshipViewmodel(
 
                     networkStatusState.setIsConected(false)
 
-                    val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
+                    val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
                     setNomePar(relacionamentoOffline!!.nomeConjuge)
                     setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -92,7 +90,7 @@ class RelationshipViewmodel(
                     networkStatusState.setIsConected(true)
 
                     val relacionamento =
-                        relacionamentoRepository.getRelationship(
+                        relationshipUsecase.getRelationship(
                             idRelationship = user.value.idRelacionamento!!,
                             token = user.value.token,
                             userPublicId = user.value.publicId,
@@ -114,7 +112,7 @@ class RelationshipViewmodel(
 
                             networkStatusState.setIsConected(false)
 
-                            val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
+                            val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
                             setNomePar(relacionamentoOffline!!.nomeConjuge)
                             setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -135,7 +133,6 @@ class RelationshipViewmodel(
 
             setIsLoadingRelationship(false)
 
-            widget.update()
 
         }
 
@@ -154,7 +151,7 @@ class RelationshipViewmodel(
                 if (user.value.idRelacionamento != null) {
 
                     val relacionamento =
-                        relacionamentoRepository.getRelationship(
+                        relationshipUsecase.getRelationship(
                             idRelationship = user.value.idRelacionamento!!,
                             token = user.value.token,
                             userPublicId = user.value.publicId,
@@ -179,7 +176,7 @@ class RelationshipViewmodel(
 
                             networkStatusState.setIsConected(false)
 
-                            val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
+                            val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
                             setNomePar(relacionamentoOffline!!.nomeConjuge)
                             setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -193,7 +190,7 @@ class RelationshipViewmodel(
 
                 if (user.value.idRelacionamento != null){
 
-                    val relacionamentoOffline = relacionamentoRepository.getRelationshipOffline()
+                    val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
                     setNomePar(relacionamentoOffline!!.nomeConjuge)
                     setDayInitial(DateParse(relacionamentoOffline.dataInicial))
@@ -203,8 +200,6 @@ class RelationshipViewmodel(
             }
 
             setIsLoadingRelationship(false)
-
-            widget.update()
 
         }
 
@@ -218,8 +213,6 @@ class RelationshipViewmodel(
                 idRelationship = user.value.idRelacionamento!!,
                 token = user.value.token
             )
-
-            widget.update()
 
         }
 

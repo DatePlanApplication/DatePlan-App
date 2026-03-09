@@ -9,6 +9,7 @@ plugins {
     kotlin("plugin.serialization") version "2.1.20"
     id("app.cash.sqldelight") version "2.2.1"
     id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
 kotlin {
@@ -47,24 +48,24 @@ kotlin {
 
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:34.2.0"))
             implementation(libs.google.firebase.messaging)
-            implementation ("com.google.firebase:firebase-crashlytics")
-            implementation ("com.google.firebase:firebase-analytics")
+            implementation (libs.firebase.crashlytics)
+            implementation (libs.firebase.analytics)
 
             // database
 
             implementation(libs.android.driver)
 
             // CoroutineWorker
-            implementation("androidx.work:work-runtime-ktx:2.11.0")
+            implementation(libs.androidx.work.runtime.ktx)
 
             // glance
-            implementation("androidx.glance:glance-appwidget:1.1.1")
+            implementation(libs.androidx.glance.appwidget)
             // For interop APIs with Material 3
-            implementation("androidx.glance:glance-material3:1.1.1")
+            implementation(libs.androidx.glance.material3)
 
             //gif
-            implementation("io.coil-kt:coil-compose:2.6.0")
-            implementation("io.coil-kt:coil-gif:2.6.0")
+            implementation(libs.coil.compose)
+            implementation(libs.coil.gif)
 
         }
         commonMain.dependencies {
@@ -136,7 +137,7 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 63
+        versionCode = 64
         versionName = "3.0.1-beta"
     }
     packaging {

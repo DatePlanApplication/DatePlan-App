@@ -9,9 +9,11 @@ import mayckgomes.com.dateplan.data.api.relationship.ApiGetRelationship
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
+import mayckgomes.com.dateplan.utils.UpdateWidget
 
 class GetRelationship(
     private val api: ApiGetRelationship,
+    private val widget: UpdateWidget,
     private val repository: RelacionamentoDataBase
 ) {
 
@@ -29,6 +31,8 @@ class GetRelationship(
             idRelationship = idRelationship,
             token = token
         )
+
+        widget.update()
 
         return when (request) {
 

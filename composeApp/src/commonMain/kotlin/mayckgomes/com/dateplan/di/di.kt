@@ -128,7 +128,6 @@ val viewmodelModules = module{
             get(),
             get(),
             get(),
-            get(),
             get())
     }
     // é singleton pq é inicializado antes que a tela seja carregada
@@ -222,7 +221,7 @@ val relationshipUseCasesModules = module{
 
     single { DeleteRelationship(get(), get(), get()) }
     single { VerifyRelationship(get(), get()) }
-    single { GetRelationship(get(),get()) }
+    single { GetRelationship(get(),get(), get()) }
     single { EditRelationshipInitialDay(get(), get(), get()) }
 
 
