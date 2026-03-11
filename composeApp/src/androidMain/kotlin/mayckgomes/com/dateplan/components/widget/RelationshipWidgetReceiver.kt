@@ -1,5 +1,6 @@
     package mayckgomes.com.dateplan.components.widget
 
+    import android.appwidget.AppWidgetManager
     import android.content.Context
     import android.content.Intent
     import android.util.Log
@@ -40,6 +41,10 @@
                         }
 
                         Intent.ACTION_LOCALE_CHANGED -> {
+                            widget.updateAll(context)
+                        }
+
+                        AppWidgetManager.ACTION_APPWIDGET_UPDATE -> {
                             widget.updateAll(context)
                         }
                     }

@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.widget.dataTypes
+package mayckgomes.com.dateplan.domain.models.widget.dataTypes
 
 sealed class WidgetData {
     data class Have(val partnerName: String,

@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.components.widget
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,7 +25,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.components.widget.dataTypes.WidgetData
+import mayckgomes.com.dateplan.domain.models.widget.dataTypes.WidgetData
 import mayckgomes.com.dateplan.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 
@@ -34,7 +35,17 @@ class RelationshipWidget : GlanceAppWidget() {
 
         val widgetController = RelationshipWidgetController(context)
 
-        val data = widgetController.getData()
+        val data = try {
+            widgetController.getData()
+        } catch (e: Exception) {
+            WidgetData.DontHave
+        }
+
+        if (data is WidgetData.Have){
+            Log.d("widget", "UserNameData: ${data.userName}")
+            Log.d("widget", "PartnerNameData: ${data.partnerName}")
+            Log.d("widget", "InitialDayData: ${data.initialDay}")
+        }
 
         provideContent {
 

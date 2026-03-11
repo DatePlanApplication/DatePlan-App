@@ -32,6 +32,7 @@ import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
+import mayckgomes.com.dateplan.domain.repository.WidgetRepository
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteAlarmDate
@@ -170,6 +171,7 @@ val dataBaseModules = module{
     single { UserLoginRepository(get()) }
     single { UserTimeNotificationRepository() }
     single { ThemeRepository() }
+    single { WidgetRepository() }
 
     single { DatesDataBase(get()) }
     single { UserDataBase(get()) }
@@ -221,8 +223,8 @@ val relationshipUseCasesModules = module{
 
     single { DeleteRelationship(get(), get(), get()) }
     single { VerifyRelationship(get(), get()) }
-    single { GetRelationship(get(),get(), get()) }
-    single { EditRelationshipInitialDay(get(), get(), get()) }
+    single { GetRelationship(get(),get(), get(), get()) }
+    single { EditRelationshipInitialDay(get(), get(), get(), get(), get()) }
 
 
 }

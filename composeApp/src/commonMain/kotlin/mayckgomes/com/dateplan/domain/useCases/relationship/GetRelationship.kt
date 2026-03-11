@@ -9,12 +9,14 @@ import mayckgomes.com.dateplan.data.api.relationship.ApiGetRelationship
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
+import mayckgomes.com.dateplan.domain.repository.WidgetRepository
 import mayckgomes.com.dateplan.utils.UpdateWidget
 
 class GetRelationship(
     private val api: ApiGetRelationship,
     private val widget: UpdateWidget,
-    private val repository: RelacionamentoDataBase
+    private val relationshiprepository: RelacionamentoDataBase,
+    private val widgetRepository: WidgetRepository
 ) {
 
     val scope = CoroutineScope(Dispatchers.IO)
@@ -32,8 +34,6 @@ class GetRelationship(
             token = token
         )
 
-        widget.update()
-
         return when (request) {
 
             is RelationshipApiResult.Success -> {
@@ -47,13 +47,19 @@ class GetRelationship(
 
                 scope.launch {
 
-                    repository.clear()
+                    relationshiprepository.clear()
 
-                    repository.insert(
+                    relationshiprepository.insert(
                         dataInicial = relacionamento.dataInicial,
                         idConjuge = relacionamento.idConjuge,
                         nomeConjuge = relacionamento.nomeConjuge
                     )
+
+                    widgetRepository.setUserName(userName)
+                    widgetRepository.setPartnerName(relacionamento.nomeConjuge)
+                    widgetRepository.setDayInitial(relacionamento.dataInicial)
+
+                    widget.update()
 
                 }
 
@@ -62,6 +68,13 @@ class GetRelationship(
             }
 
             is RelationshipApiResult.NotFound -> {
+
+                scope.launch {
+
+                    relationshiprepository.clear()
+                    widget.update()
+
+                }
 
                  RelationshipResult.DontHave
 
@@ -79,7 +92,7 @@ class GetRelationship(
 
 
      fun getRelationshipOffline(): Relacionamento? {
-        return repository.getAll()
+        return relationshiprepository.getAll()
      }
 
 }

@@ -6,12 +6,14 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.glance.material3.ColorProviders
-import mayckgomes.com.dateplan.components.widget.dataTypes.WidgetData
-import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactoryOffline
-import mayckgomes.com.dateplan.data.repository.sqldelight.RelationshipDatabaseOffline
-import mayckgomes.com.dateplan.data.repository.sqldelight.UserDatabaseOffline
+import mayckgomes.com.dateplan.domain.models.widget.dataTypes.WidgetData
+import mayckgomes.com.dateplan.domain.repository.WidgetRepository
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-class RelationshipWidgetController(context: Context) {
+class RelationshipWidgetController(context: Context): KoinComponent {
+
+    val repository by inject<WidgetRepository>()
 
     val lightColors = ColorProviders(lightColorScheme(
         background = Color(0xFFF0F0F0),
@@ -35,28 +37,9 @@ class RelationshipWidgetController(context: Context) {
                 Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     }
 
-    val driver = DriverFactoryOffline(context)
-
     fun getData(): WidgetData {
 
-        val user = UserDatabaseOffline(driver)
-
-        val relationship = RelationshipDatabaseOffline(driver)
-
-        return if (user.getUser() != null && relationship.getPartnerName() != null) {
-
-            WidgetData.Have(
-                partnerName = relationship.getPartnerName()!!,
-                initialDay = relationship.getDayInitial()!!,
-                userName = user.getUser()!!.nome
-            )
-
-        } else {
-
-            WidgetData.DontHave
-
-        }
-
+        return repository.getData()
 
     }
 
