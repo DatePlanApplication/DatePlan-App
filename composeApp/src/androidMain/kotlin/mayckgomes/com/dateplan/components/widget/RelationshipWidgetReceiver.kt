@@ -34,20 +34,7 @@
 
                     Log.d("widget", "Action: ${intent.action}")
 
-                    when (intent.action) {
-
-                        Intent.ACTION_BOOT_COMPLETED -> {
-                            widget.updateAll(context)
-                        }
-
-                        Intent.ACTION_LOCALE_CHANGED -> {
-                            widget.updateAll(context)
-                        }
-
-                        AppWidgetManager.ACTION_APPWIDGET_UPDATE -> {
-                            widget.updateAll(context)
-                        }
-                    }
+                    widget.updateAll(context)
 
                 } finally {
                     pendingResult.finish()
