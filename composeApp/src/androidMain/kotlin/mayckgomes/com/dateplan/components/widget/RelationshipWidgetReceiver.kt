@@ -1,6 +1,5 @@
     package mayckgomes.com.dateplan.components.widget
 
-    import android.appwidget.AppWidgetManager
     import android.content.Context
     import android.content.Intent
     import android.util.Log
@@ -14,13 +13,6 @@
     class RelationshipWidgetReceiver : GlanceAppWidgetReceiver() {
         override val glanceAppWidget: GlanceAppWidget = RelationshipWidget()
 
-        override fun onEnabled(context: Context?) {
-            super.onEnabled(context)
-
-            MidnightScheduler.schedule(context!!)
-
-        }
-
         override fun onReceive(context: Context, intent: Intent) {
 
             val pendingResult = goAsync()
@@ -29,8 +21,6 @@
 
             CoroutineScope(Dispatchers.IO).launch {
                 try {
-
-                    MidnightScheduler.schedule(context)
 
                     Log.d("widget", "Action: ${intent.action}")
 

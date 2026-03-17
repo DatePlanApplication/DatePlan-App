@@ -37,7 +37,7 @@ class RelationshipWidget : GlanceAppWidget() {
 
         val data = try {
             widgetController.getData()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             WidgetData.DontHave
         }
 
