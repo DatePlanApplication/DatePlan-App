@@ -33,7 +33,7 @@ class RelationshipWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
 
-        val widgetController = RelationshipWidgetController(context)
+        val widgetController = RelationshipWidgetController()
 
         val data = try {
             widgetController.getData()

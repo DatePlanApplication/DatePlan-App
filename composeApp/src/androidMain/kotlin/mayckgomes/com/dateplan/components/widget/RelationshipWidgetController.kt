@@ -11,7 +11,7 @@ import mayckgomes.com.dateplan.domain.repository.WidgetRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-class RelationshipWidgetController(context: Context): KoinComponent {
+class RelationshipWidgetController: KoinComponent {
 
     val repository by inject<WidgetRepository>()
 

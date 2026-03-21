@@ -137,7 +137,7 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 67
+        versionCode = 68
         
         versionName = "3.0.1-beta"
     }
