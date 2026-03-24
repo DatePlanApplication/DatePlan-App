@@ -1,34 +1,43 @@
-    package mayckgomes.com.dateplan.components.widget
+package mayckgomes.com.dateplan.components.widget
 
-    import android.content.Context
-    import android.content.Intent
-    import android.util.Log
-    import androidx.glance.appwidget.GlanceAppWidget
-    import androidx.glance.appwidget.GlanceAppWidgetReceiver
-    import androidx.glance.appwidget.updateAll
-    import kotlinx.coroutines.CoroutineScope
-    import kotlinx.coroutines.Dispatchers
-    import kotlinx.coroutines.launch
+import android.content.Context
+import android.content.Intent
+import android.util.Log
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
-    class RelationshipWidgetReceiver : GlanceAppWidgetReceiver() {
-        override val glanceAppWidget: GlanceAppWidget = RelationshipWidget()
+class RelationshipWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = RelationshipWidget()
 
-        override fun onReceive(context: Context, intent: Intent) {
+    override fun onEnabled(context: Context?) {
+        super.onEnabled(context)
 
-            val pendingResult = goAsync()
+        MidnightScheduler.schedule(context!!)
 
-            val widget = RelationshipWidget()
+    }
 
-            CoroutineScope(Dispatchers.IO).launch {
-                try {
+    override fun onReceive(context: Context, intent: Intent) {
 
-                    Log.d("widget", "Action: ${intent.action}")
+        val pendingResult = goAsync()
 
-                    widget.updateAll(context)
+        val widget = RelationshipWidget()
 
-                } finally {
-                    pendingResult.finish()
-                }
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+
+                MidnightScheduler.schedule(context)
+
+                Log.d("widget", "Action: ${intent.action}")
+
+                widget.updateAll(context)
+
+            } finally {
+                pendingResult.finish()
             }
         }
     }
+}
