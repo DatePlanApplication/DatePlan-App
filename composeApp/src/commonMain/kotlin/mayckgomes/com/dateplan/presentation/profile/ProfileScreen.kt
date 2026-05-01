@@ -430,7 +430,7 @@ fun ProfileScreen(
 
             viewModel.setShowPolicyPrivacy(false)
 
-            OpenUrl("https://mayckgomes.github.io/Politica-de-privacidade-DatePlan/Política%20de%20Privacidade%20–%20DatePlan.pdf")
+            OpenUrl("https://dateplanapp.netlify.app/policy-privacy.html")
         }
 
         if (showDeleteMsg1){
