@@ -16,11 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.maintenance_msg
+import dateplan.composeapp.generated.resources.wait_msg
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -40,6 +42,7 @@ fun SplashScreen(
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showLoading by viewmodel.showLoading.collectAsStateWithLifecycle()
+    val showWaitMsg by viewmodel.showWaitMsg.collectAsStateWithLifecycle()
 
     AppTheme{
         Box(
@@ -63,6 +66,18 @@ fun SplashScreen(
                     Spacer(Modifier.size(40.dp))
 
                     GifPlayer(modifier = Modifier.size(70.dp))
+
+                    if (showWaitMsg){
+
+                        Spacer(Modifier.size(40.dp))
+
+                        Text(
+                            text = stringResource(Res.string.wait_msg),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
 
             }
@@ -110,6 +125,8 @@ fun SplashScreen(
                     }
 
                     else -> {
+
+                        viewmodel.setshowWaitMsg(false)
 
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,

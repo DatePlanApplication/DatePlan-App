@@ -14,6 +14,7 @@ import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.utils.Counter
 
 class SplashViewmodel(
     private val loginRepository: UserLoginRepository,
@@ -141,9 +142,23 @@ class SplashViewmodel(
         networkStatusState.setIsConected(false)
     }
 
+    private val _showWaitMsg = MutableStateFlow(false)
+    val showWaitMsg = _showWaitMsg.asStateFlow()
+
+    fun setshowWaitMsg(value: Boolean){
+
+        _showWaitMsg.value = value
+
+    }
+
     init {
 
         loadData()
+        Counter()
+            .start(
+            onTimeTarget = {setshowWaitMsg(true)},
+            target = 10
+        )
 
     }
 

@@ -224,5 +224,6 @@
     <!-- splash -->
 
     <string name="maintenance_msg">Estamos em manutenção, volte novamente mais tarde.</string>
+    <string name="wait_msg">O primeiro login no dia pode demorar um pouco.</string>
 
 </resources>
