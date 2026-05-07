@@ -139,6 +139,7 @@
 
     <string name="delete-date-msg1">¿Finalizar cita?</string>
     <string name="delete-date-msg2">Finalizar</string>
+    <string name="add_to_memory">Agregar a los recuerdos y finalizar</string>
 
     <!-- profile -->
 

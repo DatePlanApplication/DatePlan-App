@@ -1,5 +1,5 @@
 package mayckgomes.com.dateplan.presentation.home
 
 enum class HomeLoadingResult {
-    None,NoRelacionamento,NoCompromisso,HaveCompromisso
+    None,DontHaveRelationship,DontHaveDates,HaveDates
 }

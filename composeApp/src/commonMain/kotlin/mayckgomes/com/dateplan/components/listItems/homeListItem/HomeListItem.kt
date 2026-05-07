@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dateplan.composeapp.generated.resources.Res
+import dateplan.composeapp.generated.resources.add_to_memory
 import dateplan.composeapp.generated.resources.delete_date_msg1
 import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
@@ -35,9 +36,10 @@ import org.koin.compose.koinInject
 
 @Composable
 fun HomeListItem(
-    compromisso: CompromissoResponse,
+    dateResponse: CompromissoResponse,
     onClick: () -> Unit,
-    onDeleteCompromisso: () -> Unit
+    onDeleteDate: () -> Unit,
+    onAddToMemory: () -> Unit
 ){
 
     val iconsList = getListIcons()
@@ -55,9 +57,9 @@ fun HomeListItem(
                 .fillMaxWidth()
         ) {
 
-            val date = DateParse(compromisso.data)
+            val date = DateParse(dateResponse.data)
 
-            val time = TimeParse(compromisso.hora)
+            val time = TimeParse(dateResponse.hora)
 
             val dateTime = LocalDateTime(date,time)
 
@@ -70,7 +72,7 @@ fun HomeListItem(
                 ) {
 
                     Icon(
-                        imageVector = iconsList[compromisso.idIcone],
+                        imageVector = iconsList[dateResponse.idIcone],
                         modifier = Modifier.size(46.dp),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
@@ -89,7 +91,7 @@ fun HomeListItem(
                         Spacer(Modifier.size(9.dp))
 
                         Text(
-                            text = compromisso.titulo,
+                            text = dateResponse.titulo,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -97,7 +99,7 @@ fun HomeListItem(
                         Spacer(Modifier.size(9.dp))
 
                         Text(
-                            text = compromisso.lugar,
+                            text = dateResponse.lugar,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -126,12 +128,27 @@ fun HomeListItem(
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.clickable {
 
-                                onDeleteCompromisso()
+                                onDeleteDate()
 
                             }
                         )
 
                     }
+
+                    Spacer(Modifier.size(15.dp))
+
+                    Text(
+                        text = stringResource(Res.string.add_to_memory),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .align(Alignment.End)
+                            .clickable {
+
+                            onAddToMemory()
+
+                        }
+                    )
 
                 }
 

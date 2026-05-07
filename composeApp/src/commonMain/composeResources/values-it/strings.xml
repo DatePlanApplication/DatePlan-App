@@ -139,6 +139,7 @@
 
     <string name="delete-date-msg1">Terminare l'appuntamento?</string>
     <string name="delete-date-msg2">Termina</string>
+    <string name="add_to_memory">Ajouter aux souvenirs et terminer</string>
 
     <!-- profile -->
 

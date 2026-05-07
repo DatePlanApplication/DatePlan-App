@@ -15,7 +15,7 @@ class SyncScreens(
 
     fun loadScreens(){
 
-        homeViewmodel.getCompromissos()
+        homeViewmodel.getDates()
         relationshipViewmodel.getPartnerName()
         relationshipViewmodel.getMemories()
 
@@ -24,7 +24,7 @@ class SyncScreens(
 
     fun updateHome(){
 
-        homeViewmodel.updateCompromissos()
+        homeViewmodel.updateDate()
 
     }
 

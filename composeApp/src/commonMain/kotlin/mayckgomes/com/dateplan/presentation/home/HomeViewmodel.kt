@@ -12,12 +12,15 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
+import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
+import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.user.SessionManager
@@ -26,6 +29,7 @@ class HomeViewmodel(
     userClass: SessionManager,
     private val getDatesUseCase: GetDates,
     private val deleteDateUseCase: DeleteDate,
+    private val createMemoriesUseCase: CreateMemories,
     private val relacionamentoUseCase: VerifyRelationship,
     private val networkUseCase: NetworkStatusState,
     private val userRelationshipUseCase: SessionManager
@@ -72,21 +76,21 @@ class HomeViewmodel(
     val loadingResult = _loadingResult.asStateFlow()
 
     fun setResultNone(){ _loadingResult.value = HomeLoadingResult.None }
-    fun setResultNoRelacionamento(){ _loadingResult.value = HomeLoadingResult.NoRelacionamento }
-    fun setResultNoCompromisso(){ _loadingResult.value = HomeLoadingResult.NoCompromisso }
-    fun setResultHaveCompromisso(){ _loadingResult.value = HomeLoadingResult.HaveCompromisso }
+    fun setResultNoRelationship(){ _loadingResult.value = HomeLoadingResult.DontHaveRelationship }
+    fun setResultNoDates(){ _loadingResult.value = HomeLoadingResult.DontHaveDates }
+    fun setResultHaveDates(){ _loadingResult.value = HomeLoadingResult.HaveDates }
 
 
-    private val _compromissosList = MutableStateFlow<List<CompromissoResponse>>(emptyList())
-    val compromissosList = _compromissosList.asStateFlow()
+    private val _datesList = MutableStateFlow<List<CompromissoResponse>>(emptyList())
+    val datesList = _datesList.asStateFlow()
 
-    fun setCompromissosList(list: List<CompromissoResponse>){
-        _compromissosList.value = list
+    fun setDatesList(list: List<CompromissoResponse>){
+        _datesList.value = list
     }
 
 
 
-    fun getCompromissos(){
+    fun getDates(){
 
         viewModelScope.launch {
 
@@ -100,7 +104,7 @@ class HomeViewmodel(
 
                 if (user.value.idRelacionamento == null) {
 
-                    setResultNoRelacionamento()
+                    setResultNoRelationship()
 
                 } else {
 
@@ -115,13 +119,13 @@ class HomeViewmodel(
 
                             if (result.data.isEmpty()) {
 
-                                setResultNoCompromisso()
+                                setResultNoDates()
 
                             } else {
 
-                                setCompromissosList(result.data)
+                                setDatesList(result.data)
 
-                                setResultHaveCompromisso()
+                                setResultHaveDates()
 
                             }
 
@@ -135,13 +139,13 @@ class HomeViewmodel(
 
                             if (listOffline.isEmpty()) {
 
-                                setResultNoCompromisso()
+                                setResultNoDates()
 
                             } else {
 
-                                setCompromissosList(listOffline)
+                                setDatesList(listOffline)
 
-                                setResultHaveCompromisso()
+                                setResultHaveDates()
 
                             }
 
@@ -156,7 +160,7 @@ class HomeViewmodel(
 
                 if (user.value.idRelacionamento == null){
 
-                    setResultNoRelacionamento()
+                    setResultNoRelationship()
 
                 } else {
 
@@ -164,13 +168,13 @@ class HomeViewmodel(
 
                     if (listOffline.isEmpty()) {
 
-                        setResultNoCompromisso()
+                        setResultNoDates()
 
                     } else {
 
-                        setCompromissosList(listOffline)
+                        setDatesList(listOffline)
 
-                        setResultHaveCompromisso()
+                        setResultHaveDates()
 
                     }
 
@@ -188,7 +192,7 @@ class HomeViewmodel(
 
 
 
-    fun updateCompromissos(){
+    fun updateDate(){
 
         viewModelScope.launch {
 
@@ -209,7 +213,7 @@ class HomeViewmodel(
 
                     if (user.value.idRelacionamento == null) {
 
-                        setResultNoRelacionamento()
+                        setResultNoRelationship()
 
                     } else {
 
@@ -217,13 +221,13 @@ class HomeViewmodel(
 
                         if (listOffline.isEmpty()) {
 
-                            setResultNoCompromisso()
+                            setResultNoDates()
 
                         } else {
 
-                            setCompromissosList(listOffline)
+                            setDatesList(listOffline)
 
-                            setResultHaveCompromisso()
+                            setResultHaveDates()
 
                         }
 
@@ -238,7 +242,7 @@ class HomeViewmodel(
 
                     userRelationshipUseCase.changeRelationshipState()
 
-                    setResultNoRelacionamento()
+                    setResultNoRelationship()
 
                 }
 
@@ -259,13 +263,13 @@ class HomeViewmodel(
 
                             if (result.data.isEmpty()) {
 
-                                setResultNoCompromisso()
+                                setResultNoDates()
 
                             } else {
 
-                                setCompromissosList(result.data)
+                                setDatesList(result.data)
 
-                                setResultHaveCompromisso()
+                                setResultHaveDates()
 
                             }
 
@@ -279,13 +283,13 @@ class HomeViewmodel(
 
                             if (listOffline.isEmpty()) {
 
-                                setResultNoCompromisso()
+                                setResultNoDates()
 
                             } else {
 
-                                setCompromissosList(listOffline)
+                                setDatesList(listOffline)
 
-                                setResultHaveCompromisso()
+                                setResultHaveDates()
 
                             }
                         }
@@ -301,7 +305,7 @@ class HomeViewmodel(
 
     }
 
-    fun deleteCompromisso(id: Int, titulo: String){
+    fun deleteDate(id: Int, titulo: String){
 
         viewModelScope.launch{
 
@@ -315,9 +319,66 @@ class HomeViewmodel(
                 userId = user.value.id
             )
 
-            updateCompromissos()
+            updateDate()
 
         }
+    }
+
+
+    fun addToMemory(date: CompromissoResponse){
+
+        viewModelScope.launch {
+
+            if (user.value.idRelacionamento == null){
+
+                setResultNoRelationship()
+
+            } else {
+
+                val result = createMemoriesUseCase.createMemories(
+                    memory = MemoryCreateRequest(
+                        data = date.data,
+                        lugar = date.lugar,
+                        titulo = date.titulo,
+                        descricao = date.descricao,
+                        idIcone = date.idIcone,
+                        idRelacionamento = date.idRelacionamento
+                    ),
+                    token = user.value.token
+                )
+
+                when(result){
+
+                    is MemoriesResults.Success -> {
+
+                        deleteDate(
+                            id = date.id,
+                            titulo = date.titulo
+                        )
+
+                    }
+
+                    is MemoriesResults.NotFound -> {
+
+                        setResultNoRelationship()
+
+                    }
+
+
+                    else -> {
+
+                        networkUseCase.setIsConected(false)
+
+                    }
+
+                }
+
+            }
+
+            isLoadingFalse()
+
+        }
+
     }
 
 }

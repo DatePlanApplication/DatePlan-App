@@ -64,7 +64,7 @@ fun HomeScreen(
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
-    val compromissosList by viewmodel.compromissosList.collectAsStateWithLifecycle()
+    val compromissosList by viewmodel.datesList.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -100,7 +100,7 @@ fun HomeScreen(
                 state = pullToRefreshState,
                 modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
-                onRefresh = {viewmodel.updateCompromissos()},
+                onRefresh = {viewmodel.updateDate()},
                 indicator = {
                     Indicator(
                         modifier = Modifier.align(Alignment.TopCenter),
@@ -153,7 +153,7 @@ fun HomeScreen(
 
                         when (loadingResult) {
 
-                            HomeLoadingResult.NoRelacionamento -> {
+                            HomeLoadingResult.DontHaveRelationship -> {
 
                                 Column(
                                     modifier = Modifier
@@ -184,7 +184,7 @@ fun HomeScreen(
 
                             }
 
-                            HomeLoadingResult.NoCompromisso -> {
+                            HomeLoadingResult.DontHaveDates -> {
 
                                 Column(
                                     modifier = Modifier
@@ -208,13 +208,13 @@ fun HomeScreen(
 
                             }
 
-                            HomeLoadingResult.HaveCompromisso -> {
+                            HomeLoadingResult.HaveDates -> {
 
                                 LazyColumn(
                                     Modifier.fillMaxSize()
                                 ) {
 
-                                    val compromissosListSorted = compromissosList.sortedWith(
+                                    val datesListSorted = compromissosList.sortedWith(
                                         compareBy(
                                             {
                                                 DateParse(it.data)
@@ -225,9 +225,10 @@ fun HomeScreen(
                                         )
                                     )
 
-                                    items(compromissosListSorted) {
+                                    items(datesListSorted) {
 
-                                        HomeListItem(it,
+                                        HomeListItem(
+                                            it,
                                             onClick = {
 
                                                 actualDate.setCompromisso(it)
@@ -235,9 +236,14 @@ fun HomeScreen(
                                                 editOrAdd(true)
                                             },
 
-                                            onDeleteCompromisso = {
+                                            onDeleteDate = {
 
-                                                viewmodel.deleteCompromisso(it.id, it.titulo)
+                                                viewmodel.deleteDate(it.id, it.titulo)
+
+                                            },
+                                            onAddToMemory = {
+
+                                                viewmodel.addToMemory(it)
 
                                             }
                                         )

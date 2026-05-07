@@ -139,6 +139,7 @@
 
     <string name="delete-date-msg1">デートを終了しますか？</string>
     <string name="delete-date-msg2">終了</string>
+    <string name="add_to_memory">思い出に追加して終了</string>
 
     <!-- profile -->
 
