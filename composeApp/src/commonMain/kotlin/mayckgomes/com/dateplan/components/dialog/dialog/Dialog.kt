@@ -43,7 +43,7 @@ fun Dialog(
 
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.padding(12.dp)
+                modifier = Modifier.padding(20.dp)
             ) {
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
