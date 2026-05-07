@@ -431,7 +431,7 @@ fun ProfileScreen(
 
             viewModel.setShowPolicyPrivacy(false)
 
-            OpenUrl("https://dateplanapp.netlify.app/policy-privacy.html")
+            OpenUrl("https://dateplanapp.netlify.app/policy-privacy")
         }
 
         if (showDeleteMsg1){
