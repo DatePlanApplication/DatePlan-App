@@ -1,7 +1,6 @@
 package mayckgomes.com.dateplan.data.api.network
 
 import io.ktor.client.request.get
-import io.ktor.util.network.NetworkAddress
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 
