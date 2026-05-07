@@ -61,6 +61,7 @@ import dateplan.composeapp.generated.resources.widget_description
 import dateplan.composeapp.generated.resources.widget_preview
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.components.ads.AdsBanner
+import mayckgomes.com.dateplan.components.ads.AdsId
 import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogTypes
@@ -173,7 +174,7 @@ fun RelationshipScreen() {
 
                     if (user.plano == "gratis" && isConnected) {
                         AdsBanner(
-                            idAndroid = "ca-app-pub-3940256099942544/6300978111",
+                            idAndroid = AdsId.relationship,
                             idIos = null
                         )
                         Spacer(Modifier.height(10.dp))

@@ -65,6 +65,7 @@ import dateplan.composeapp.generated.resources.warning_memory_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.ads.AdsBanner
+import mayckgomes.com.dateplan.components.ads.AdsId
 import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.components.icons.Icons
@@ -322,7 +323,7 @@ fun MemoriesScreen(
 
                 if (user.plano == "gratis"){
                     AdsBanner(
-                        idAndroid = "ca-app-pub-3940256099942544/6300978111",
+                        idAndroid = AdsId.memories,
                         idIos = null
                     )
 
