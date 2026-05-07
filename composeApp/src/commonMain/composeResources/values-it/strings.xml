@@ -222,5 +222,8 @@
     <string name="no-memories">Non hai ancora ricordi.</string>
     <string name="memories-network-error">Connettiti a internet per modificare o eliminare un ricordo.</string>
 
+    <!-- splash -->
+
+    <string name="maintenance_msg">Siamo in manutenzione, torna più tardi.</string>
 
 </resources>

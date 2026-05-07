@@ -221,5 +221,8 @@
     <string name="no-memories">まだ思い出がありません。</string>
     <string name="memories-network-error">思い出を編集または削除するにはインターネットに接続してください。</string>
 
+    <!-- splash -->
+
+    <string name="maintenance_msg">現在メンテナンス中です。後でもう一度お試しください。</string>
 
 </resources>

@@ -222,5 +222,8 @@
     <string name="no-memories">You don’t have any memories yet.</string>
     <string name="memories-network-error">Connect to the internet to edit or delete a memory.</string>
 
+    <!-- splash -->
+
+    <string name="maintenance_msg">We are currently under maintenance, please come back later.</string>
 
 </resources>

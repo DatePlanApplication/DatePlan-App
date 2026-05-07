@@ -221,5 +221,8 @@
     <string name="no-memories">Você ainda não tem memórias.</string>
     <string name="memories-network-error">Conecte-se para editar ou excluir uma memória.</string>
 
+    <!-- splash -->
+
+    <string name="maintenance_msg">Estamos em manutenção, volte novamente mais tarde.</string>
 
 </resources>

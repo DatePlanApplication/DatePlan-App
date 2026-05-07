@@ -222,5 +222,8 @@
     <string name="no-memories">आपके पास अभी कोई यादें नहीं हैं।</string>
     <string name="memories-network-error">याद संपादित या हटाने के लिए इंटरनेट से कनेक्ट करें।</string>
 
+    <!-- splash -->
+
+    <string name="maintenance_msg">हम वर्तमान में मेंटेनेंस पर हैं, कृपया बाद में फिर से आएं।</string>
 
 </resources>

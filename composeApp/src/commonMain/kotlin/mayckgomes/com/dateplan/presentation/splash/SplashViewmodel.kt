@@ -52,9 +52,14 @@ class SplashViewmodel(
 
             val user = loginRepository.getLoginData()
             val haveNetwork = verifyNetworkUseCase.verifyNetwork() == NetworkApiResult.Sucess
+            val isInMaintenance = verifyNetworkUseCase.verifyNetwork() == NetworkApiResult.Maintenance
             val haveData = user.email.isNotEmpty() && user.senha.isNotEmpty()
 
             _splashState.value = when {
+
+                isInMaintenance -> {
+                    SplashNavgationManager.Maintenance
+                }
 
                 haveNetwork && !haveData ->
                     SplashNavgationManager.Welcome

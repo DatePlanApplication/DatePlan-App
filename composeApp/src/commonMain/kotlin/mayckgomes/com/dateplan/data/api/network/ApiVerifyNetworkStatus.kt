@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.data.api.network
 
 import io.ktor.client.request.get
+import io.ktor.util.network.NetworkAddress
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 
@@ -12,12 +13,13 @@ class ApiVerifyNetworkStatus: Api() {
 
             val request = client.get("https://api.example.com")
 
-            return if (request.status.value == 204) {
+            return when (request.status.value) {
 
-                NetworkApiResult.Sucess
-            } else {
+                204 -> NetworkApiResult.Sucess
 
-                NetworkApiResult.Fail
+                502 -> NetworkApiResult.Maintenance
+
+                else -> NetworkApiResult.Fail
             }
 
         } catch (_: Exception){

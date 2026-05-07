@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_network_msg
+import dateplan.composeapp.generated.resources.maintenance_msg
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.theme.theme.AppTheme
@@ -90,6 +91,22 @@ fun SplashScreen(
                         viewmodel.loginOffline(
                             main
                         )
+                    }
+
+                    SplashNavgationManager.Maintenance -> {
+
+                        Column {
+
+                            Text(
+                                text = stringResource(Res.string.maintenance_msg),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+
+                            Spacer(Modifier.size(15.dp))
+
+                        }
+
                     }
 
                     else -> {
