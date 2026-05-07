@@ -76,7 +76,6 @@ import org.koin.compose.viewmodel.koinViewModel
 */
 
 
-@Preview
 @Composable
 fun RegisterScreen(
     voltar: () -> Unit,
