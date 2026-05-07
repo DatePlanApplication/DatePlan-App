@@ -25,7 +25,6 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -114,8 +113,6 @@ fun Dialog(
 }
 
 
-
-@Preview
 @Composable
 fun DialogPreview(){
 

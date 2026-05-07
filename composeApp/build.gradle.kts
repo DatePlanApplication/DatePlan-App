@@ -37,7 +37,7 @@ kotlin {
 
             // cmp
 
-            implementation(compose.preview)
+            implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
 
             // ads
@@ -60,7 +60,6 @@ kotlin {
 
             // glance
             implementation(libs.androidx.glance.appwidget)
-            // For interop APIs with Material 3
             implementation(libs.androidx.glance.material3)
 
             //gif
@@ -72,12 +71,12 @@ kotlin {
 
             // cmp
 
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.runtime)
+            implementation(libs.foundation)
+            implementation(libs.material3)
+            implementation(libs.ui)
+            implementation(libs.components.resources)
+            implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
@@ -104,9 +103,9 @@ kotlin {
             implementation(libs.multiplatform.settings.no.arg)
             implementation(libs.multiplatform.settings)
 
-            // commonMain or Android-only build.gradle(.kts)
+
             implementation(libs.ksafe)
-            implementation(libs.ksafe.compose) // ← Compose state (optional)
+            implementation(libs.ksafe.compose)
 
             // api client
 

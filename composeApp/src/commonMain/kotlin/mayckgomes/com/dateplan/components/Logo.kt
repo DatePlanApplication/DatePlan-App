@@ -15,9 +15,7 @@ import dateplan.composeapp.generated.resources.logo_imagem
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.theme.typography.Alexandria
 import org.jetbrains.compose.resources.vectorResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
-@Preview
 @Composable
 fun LogoImage(
     modifier: Modifier = Modifier

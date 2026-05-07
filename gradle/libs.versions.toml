@@ -3,32 +3,38 @@ agp = "9.0.1"
 android-compileSdk = "36"
 android-minSdk = "24"
 android-targetSdk = "36"
-androidDriver = "2.2.1"
-androidx-activity = "1.12.4"
+androidDriver = "2.3.2"
+androidx-activity = "1.13.0"
 androidx-appcompat = "1.7.1"
-androidx-core = "1.17.0"
-androidx-lifecycle = "2.9.6"
+androidx-core = "1.18.0"
+androidx-lifecycle = "2.10.0"
 coilCompose = "2.7.0"
-composeMultiplatform = "1.10.2"
+componentsResources = "1.10.3"
+composeMultiplatform = "1.10.3"
+foundation = "1.10.3"
 glanceAppwidget = "1.1.1"
 kmpDateTimePicker = "1.1.1"
-koinComposeViewmodelNavigation = "4.1.1"
-koinComposeViewmodel = "4.1.1"
-koinCompose = "4.1.1"
-kotlin = "2.3.10"
-kotlinxSerializationJson = "1.10.0"
-ksafeCompose = "1.7.0"
-ksafe = "1.7.0"
-ktorClientLogging = "3.4.1"
-ktorSerializationKotlinxJson = "3.4.1"
-ktorClientContentNegotiation = "3.4.1"
-ktorClientCio = "3.4.1"
-ktorClientCore = "3.4.1"
+koinComposeViewmodelNavigation = "4.2.1"
+koinComposeViewmodel = "4.2.1"
+koinCompose = "4.2.1"
+kotlin = "2.3.21"
+kotlinxSerializationJson = "1.11.0"
+ksafeCompose = "1.8.1"
+ksafe = "1.8.1"
+ktorClientLogging = "3.4.3"
+ktorSerializationKotlinxJson = "3.4.3"
+ktorClientContentNegotiation = "3.4.3"
+ktorClientCio = "3.4.3"
+ktorClientCore = "3.4.3"
+material3 = "1.9.0"
 multiplatformSettings = "1.3.0"
 multiplatformSettingsNoArg = "1.3.0"
 navigationCompose = "2.9.2"
-playServicesAds = "25.0.0"
-workRuntimeKtx = "2.11.1"
+playServicesAds = "25.2.0"
+runtime = "1.10.3"
+ui = "1.10.3"
+uiToolingPreview = "1.10.3"
+workRuntimeKtx = "2.11.2"
 
 [libraries]
 android-driver = { module = "app.cash.sqldelight:android-driver", version.ref = "androidDriver" }
@@ -37,8 +43,10 @@ androidx-glance-material3 = { module = "androidx.glance:glance-material3", versi
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 coil-gif = { module = "io.coil-kt:coil-gif", version.ref = "coilCompose" }
+components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "componentsResources" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "foundation" }
 google-firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
 kmp-date-time-picker = { module = "network.chaintech:kmp-date-time-picker", version.ref = "kmpDateTimePicker" }
 koin-compose = { module = "io.insert-koin:koin-compose", version.ref = "koinCompose" }
@@ -59,11 +67,15 @@ ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negoti
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktorSerializationKotlinxJson" }
 ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktorClientLogging" }
 lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
 multiplatform-settings = { module = "com.russhwolf:multiplatform-settings", version.ref = "multiplatformSettings" }
 multiplatform-settings-no-arg = { module = "com.russhwolf:multiplatform-settings-no-arg", version.ref = "multiplatformSettingsNoArg" }
 native-driver = { module = "app.cash.sqldelight:native-driver", version.ref = "androidDriver" }
 navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
+runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "runtime" }
+ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "ui" }
+ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "uiToolingPreview" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
