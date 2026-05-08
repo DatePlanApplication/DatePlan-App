@@ -139,7 +139,7 @@
 
     <string name="delete-date-msg1">डेट समाप्त करें?</string>
     <string name="delete-date-msg2">समाप्त करें</string>
-    <string name="add_to_memory">यादों में जोड़ें और समाप्त करें</string>
+    <string name="add-to-memory">यादों में जोड़ें और समाप्त करें</string>
 
     <!-- profile -->
 
@@ -163,26 +163,26 @@
     <string name="show-notifications-text">सूचनाएँ</string>
     <string name="show-notifications">सूचना दिखाएँ</string>
 
-    <string name="edit_name">नाम संपादित करें</string>
-    <string name="change_password">पासवर्ड बदलें</string>
-    <string name="app_preferences">ऐप प्राथमिकताएँ</string>
+    <string name="edit-name">नाम संपादित करें</string>
+    <string name="change-password">पासवर्ड बदलें</string>
+    <string name="app-preferences">ऐप प्राथमिकताएँ</string>
     <string name="theme">थीम</string>
     <string name="dark">डार्क</string>
     <string name="light">लाइट</string>
     <string name="system">सिस्टम</string>
-    <string name="privacy_security">गोपनीयता और सुरक्षा</string>
-    <string name="delete_account">खाता हटाएँ</string>
-    <string name="delete_account_question">क्या आप वाकई अपना खाता हटाना चाहते हैं?</string>
-    <string name="are_you_sure">क्या आपको यकीन है? यह कार्रवाई अपरिवर्तनीय है!</string>
+    <string name="privacy-security">गोपनीयता और सुरक्षा</string>
+    <string name="delete-account">खाता हटाएँ</string>
+    <string name="delete-account-question">क्या आप वाकई अपना खाता हटाना चाहते हैं?</string>
+    <string name="are-you-sure">क्या आपको यकीन है? यह कार्रवाई अपरिवर्तनीय है!</string>
 
     <!-- change password -->
 
-    <string name="password_changed">पासवर्ड बदल दिया गया!</string>
+    <string name="password-changed">पासवर्ड बदल दिया गया!</string>
 
 
     <!-- edit name -->
 
-    <string name="name_edited">नाम अपडेट कर दिया गया!</string>
+    <string name="name-edited">नाम अपडेट कर दिया गया!</string>
 
     <!-- send invites -->
 
@@ -208,24 +208,25 @@
 
     <!-- relationship -->
 
-    <string name="start_day">प्रारंभ दिन</string>
-    <string name="days_together">एक साथ बिताए गए दिन</string>
-    <string name="widget_description">होम स्क्रीन पर साथ बिताए गए दिनों को देखने के लिए विजेट का उपयोग करें</string>
+    <string name="start-day">प्रारंभ दिन</string>
+    <string name="days-together">एक साथ बिताए गए दिन</string>
+    <string name="widget-description">होम स्क्रीन पर साथ बिताए गए दिनों को देखने के लिए विजेट का उपयोग करें</string>
 
 
     <!-- memories -->
 
     <string name="memories">यादें</string>
-    <string name="important_couple_moments">जोड़े के महत्वपूर्ण पल</string>
-    <string name="add_memory">याद जोड़ें</string>
-    <string name="edit_memory">याद संपादित करें</string>
-    <string name="memories_description">यह एक ऐसा स्थान है जहाँ आप इस रिश्ते के महत्वपूर्ण पलों को सहेज सकते हैं।</string>
+    <string name="important-couple-moments">जोड़े के महत्वपूर्ण पल</string>
+    <string name="add-memory">याद जोड़ें</string>
+    <string name="edit-memory">याद संपादित करें</string>
+    <string name="memories-description">यह एक ऐसा स्थान है जहाँ आप इस रिश्ते के महत्वपूर्ण पलों को सहेज सकते हैं।</string>
     <string name="no-memories">आपके पास अभी कोई यादें नहीं हैं।</string>
     <string name="memories-network-error">याद संपादित या हटाने के लिए इंटरनेट से कनेक्ट करें।</string>
 
     <!-- splash -->
 
-    <string name="maintenance_msg">हम वर्तमान में मेंटेनेंस पर हैं, कृपया बाद में फिर से आएं।</string>
-    <string name="wait_msg">दिन का पहला लॉगिन थोड़ा अधिक समय ले सकता है।</string>
+    <string name="maintenance-msg">हम वर्तमान में मेंटेनेंस पर हैं, कृपया बाद में फिर से आएं।</string>
+    <string name="wait-msg">दिन का पहला लॉगिन थोड़ा अधिक समय ले सकता है।</string>
+    <string name="no-service">यह सेवा अब उपलब्ध नहीं है, कृपया अपना ऐप अपडेट करें।</string>
 
 </resources>

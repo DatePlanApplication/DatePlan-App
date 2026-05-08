@@ -140,7 +140,7 @@
 
     <string name="delete-date-msg1">Finalizar Compromisso?</string>
     <string name="delete-date-msg2">Finalizar</string>
-    <string name="add_to_memory">Adicionar ás memorias e finalizar.</string>
+    <string name="add-to-memory">Adicionar ás memorias e finalizar.</string>
 
     <!-- profile -->
 
@@ -164,25 +164,25 @@
     <string name="show-notifications-text">Notificações</string>
     <string name="show-notifications">Mostrar notificação</string>
 
-    <string name="edit_name">Editar nome</string>
-    <string name="change_password">Alterar senha</string>
-    <string name="app_preferences">Preferências do aplicativo</string>
+    <string name="edit-name">Editar nome</string>
+    <string name="change-password">Alterar senha</string>
+    <string name="app-preferences">Preferências do aplicativo</string>
     <string name="theme">Tema</string>
     <string name="dark">Escuro</string>
     <string name="light">Claro</string>
     <string name="system">Sistema</string>
-    <string name="privacy_security">Privacidade e segurança</string>
-    <string name="delete_account">Excluir conta</string>
-    <string name="delete_account_question">Deseja mesmo excluir sua conta?</string>
-    <string name="are_you_sure">Tem certeza? Essa ação é irreversível!</string>
+    <string name="privacy-security">Privacidade e segurança</string>
+    <string name="delete-account">Excluir conta</string>
+    <string name="delete-account-question">Deseja mesmo excluir sua conta?</string>
+    <string name="are-you-sure">Tem certeza? Essa ação é irreversível!</string>
 
     <!-- change password -->
 
-    <string name="password_changed">Senha alterada!</string>
+    <string name="password-changed">Senha alterada!</string>
 
     <!-- edit name -->
 
-    <string name="name_edited">Nome editado!</string>
+    <string name="name-edited">Nome editado!</string>
 
     <!-- send invites -->
 
@@ -208,23 +208,24 @@
 
     <!-- relationship -->
 
-    <string name="start_day">Dia inicial</string>
-    <string name="days_together">Dias juntos</string>
-    <string name="widget_description">Use o widget para ver os dias juntos na tela principal</string>
+    <string name="start-day">Dia inicial</string>
+    <string name="days-together">Dias juntos</string>
+    <string name="widget-description">Use o widget para ver os dias juntos na tela principal</string>
 
     <!-- memories -->
 
     <string name="memories">Memórias</string>
-    <string name="important_couple_moments">Momentos importantes do casal</string>
-    <string name="add_memory">Adicionar memória</string>
-    <string name="edit_memory">Editar memória</string>
-    <string name="memories_description">Lugar onde você pode guardar momentos importantes deste relacionamento.</string>
+    <string name="important-couple-moments">Momentos importantes do casal</string>
+    <string name="add-memory">Adicionar memória</string>
+    <string name="edit-memory">Editar memória</string>
+    <string name="memories-description">Lugar onde você pode guardar momentos importantes deste relacionamento.</string>
     <string name="no-memories">Você ainda não tem memórias.</string>
     <string name="memories-network-error">Conecte-se para editar ou excluir uma memória.</string>
 
     <!-- splash -->
 
-    <string name="maintenance_msg">Estamos em manutenção, volte novamente mais tarde.</string>
-    <string name="wait_msg">O primeiro login no dia pode demorar um pouco.</string>
+    <string name="maintenance-msg">Estamos em manutenção, volte novamente mais tarde.</string>
+    <string name="wait-msg">O primeiro login no dia pode demorar um pouco.</string>
+    <string name="no-service">Esse serviço não está mais disponivel, por favor, atualize seu app.</string>
 
 </resources>

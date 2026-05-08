@@ -139,7 +139,7 @@
 
     <string name="delete-date-msg1">デートを終了しますか？</string>
     <string name="delete-date-msg2">終了</string>
-    <string name="add_to_memory">思い出に追加して終了</string>
+    <string name="add-to-memory">思い出に追加して終了</string>
 
     <!-- profile -->
 
@@ -163,25 +163,25 @@
     <string name="show-notifications-text">通知</string>
     <string name="show-notifications">通知を表示</string>
 
-    <string name="edit_name">名前を編集</string>
-    <string name="change_password">パスワードを変更</string>
-    <string name="app_preferences">アプリの設定</string>
+    <string name="edit-name">名前を編集</string>
+    <string name="change-password">パスワードを変更</string>
+    <string name="app-preferences">アプリの設定</string>
     <string name="theme">テーマ</string>
     <string name="dark">ダーク</string>
     <string name="light">ライト</string>
     <string name="system">システム</string>
-    <string name="privacy_security">プライバシーとセキュリティ</string>
-    <string name="delete_account">アカウントを削除</string>
-    <string name="delete_account_question">本当にアカウントを削除しますか？</string>
-    <string name="are_you_sure">本当によろしいですか？この操作は元に戻せません！</string>
+    <string name="privacy-security">プライバシーとセキュリティ</string>
+    <string name="delete-account">アカウントを削除</string>
+    <string name="delete-account-question">本当にアカウントを削除しますか？</string>
+    <string name="are-you-sure">本当によろしいですか？この操作は元に戻せません！</string>
 
     <!-- change password -->
 
-    <string name="password_changed">パスワードが変更されました！</string>
+    <string name="password-changed">パスワードが変更されました！</string>
 
     <!-- edit name -->
 
-    <string name="name_edited">名前が更新されました！</string>
+    <string name="name-edited">名前が更新されました！</string>
 
     <!-- send invites -->
 
@@ -208,23 +208,24 @@
 
     <!-- relationship -->
 
-    <string name="start_day">開始日</string>
-    <string name="days_together">一緒に過ごした日数</string>
-    <string name="widget_description">ウィジェットを使ってホーム画面で一緒に過ごした日数を確認できます</string>
+    <string name="start-day">開始日</string>
+    <string name="days-together">一緒に過ごした日数</string>
+    <string name="widget-description">ウィジェットを使ってホーム画面で一緒に過ごした日数を確認できます</string>
 
     <!-- memories -->
 
     <string name="memories">思い出</string>
-    <string name="important_couple_moments">カップルの大切な思い出</string>
-    <string name="add_memory">思い出を追加</string>
-    <string name="edit_memory">思い出を編集</string>
-    <string name="memories_description">この関係における大切な思い出を保存できる場所です。</string>
+    <string name="important-couple-moments">カップルの大切な思い出</string>
+    <string name="add-memory">思い出を追加</string>
+    <string name="edit-memory">思い出を編集</string>
+    <string name="memories-description">この関係における大切な思い出を保存できる場所です。</string>
     <string name="no-memories">まだ思い出がありません。</string>
     <string name="memories-network-error">思い出を編集または削除するにはインターネットに接続してください。</string>
 
     <!-- splash -->
 
-    <string name="maintenance_msg">現在メンテナンス中です。後でもう一度お試しください。</string>
-    <string name="wait_msg">その日の最初のログインには少し時間がかかる場合があります。</string>
+    <string name="maintenance-msg">現在メンテナンス中です。後でもう一度お試しください。</string>
+    <string name="wait-msg">その日の最初のログインには少し時間がかかる場合があります。</string>
+    <string name="no-service">このサービスは現在利用できません。アプリを更新してください。</string>
 
 </resources>

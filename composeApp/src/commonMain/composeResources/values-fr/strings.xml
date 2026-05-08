@@ -139,7 +139,7 @@
 
     <string name="delete-date-msg1">Terminer le rendez-vous ?</string>
     <string name="delete-date-msg2">Terminer</string>
-    <string name="add_to_memory">Ajouter aux souvenirs</string>
+    <string name="add-to-memory">Ajouter aux souvenirs</string>
 
     <!-- profile -->
 
@@ -165,11 +165,11 @@
 
     <!-- change password -->
 
-    <string name="password_changed">Mot de passe modifié !</string>
+    <string name="password-changed">Mot de passe modifié !</string>
 
     <!-- edit name -->
 
-    <string name="name_edited">Nom modifié !</string>
+    <string name="name-edited">Nom modifié !</string>
 
     <!-- send invites -->
 
@@ -196,24 +196,25 @@
 
     <!-- relationship -->
 
-    <string name="start_day">Jour de début</string>
-    <string name="days_together">Jours ensemble</string>
-    <string name="widget_description">Utilisez le widget pour voir les jours passés ensemble sur l’écran d’accueil</string>
+    <string name="start-day">Jour de début</string>
+    <string name="days-together">Jours ensemble</string>
+    <string name="widget-description">Utilisez le widget pour voir les jours passés ensemble sur l’écran d’accueil</string>
 
 
     <!-- memories -->
 
     <string name="memories">Souvenirs</string>
-    <string name="important_couple_moments">Moments importants du couple</string>
-    <string name="add_memory">Ajouter un souvenir</string>
-    <string name="edit_memory">Modifier le souvenir</string>
-    <string name="memories_description">Un endroit où vous pouvez conserver les moments importants de cette relation.</string>
+    <string name="important-couple-moments">Moments importants du couple</string>
+    <string name="add-memory">Ajouter un souvenir</string>
+    <string name="edit-memory">Modifier le souvenir</string>
+    <string name="memories-description">Un endroit où vous pouvez conserver les moments importants de cette relation.</string>
     <string name="no-memories">Vous n’avez pas encore de souvenirs.</string>
     <string name="memories-network-error">Connectez-vous à internet pour modifier ou supprimer un souvenir.</string>
 
     <!-- splash -->
 
-    <string name="maintenance_msg">Nous sommes en maintenance, veuillez revenir plus tard.</string>
-    <string name="wait_msg">La première connexion de la journée prendre un peu plus de temps.</string>
+    <string name="maintenance-msg">Nous sommes en maintenance, veuillez revenir plus tard.</string>
+    <string name="wait-msg">La première connexion de la journée prendre un peu plus de temps.</string>
+    <string name="no-service">Ce service n'est plus disponible, veuillez mettre à jour votre application.</string>
 
 </resources>
