@@ -34,13 +34,6 @@ class SplashViewmodel(
 
     }
 
-    private val _showLoading = MutableStateFlow(true)
-    val showLoading = _showLoading.asStateFlow()
-
-    fun setShowLoading(value: Boolean){
-        _showLoading.value = value
-    }
-
     private val _splashState = MutableStateFlow<SplashNavgationManager?>(null)
     val splashState = _splashState.asStateFlow()
 
@@ -49,16 +42,26 @@ class SplashViewmodel(
         viewModelScope.launch(Dispatchers.IO) {
 
             setIsLoading(true)
-            setShowLoading(true)
+
+            val apiResult = verifyNetworkUseCase.verifyNetwork()
 
             val user = loginRepository.getLoginData()
-            val haveNetwork = verifyNetworkUseCase.verifyNetwork() == NetworkApiResult.Sucess
-            val isInMaintenance = verifyNetworkUseCase.verifyNetwork() == NetworkApiResult.Maintenance
+            val haveNetwork = apiResult == NetworkApiResult.Sucess
+            val isInMaintenance = apiResult == NetworkApiResult.Maintenance
+            val servicesIsNotAvailable = apiResult == NetworkApiResult.NoServiceAvailable
             val haveData = user.email.isNotEmpty() && user.senha.isNotEmpty()
 
             _splashState.value = when {
 
+                servicesIsNotAvailable -> {
+
+                    setIsLoading(false)
+                    SplashNavgationManager.NoServiceAvailable
+                }
+
                 isInMaintenance -> {
+
+                    setIsLoading(false)
                     SplashNavgationManager.Maintenance
                 }
 
@@ -79,7 +82,7 @@ class SplashViewmodel(
 
                     setNetworkFalse()
 
-                    setShowLoading(false)
+                    setIsLoading(false)
 
                     SplashNavgationManager.NetworkError
 

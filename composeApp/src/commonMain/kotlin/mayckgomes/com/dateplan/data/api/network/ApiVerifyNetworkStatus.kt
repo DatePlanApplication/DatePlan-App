@@ -16,7 +16,9 @@ class ApiVerifyNetworkStatus: Api() {
 
                 204 -> NetworkApiResult.Sucess
 
-                502 -> NetworkApiResult.Maintenance
+                503 -> NetworkApiResult.Maintenance
+
+                410 -> NetworkApiResult.NoServiceAvailable
 
                 else -> NetworkApiResult.Fail
             }

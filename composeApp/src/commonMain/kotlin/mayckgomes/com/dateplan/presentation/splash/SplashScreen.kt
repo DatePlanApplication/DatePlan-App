@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.maintenance_msg
+import dateplan.composeapp.generated.resources.no_service
 import dateplan.composeapp.generated.resources.wait_msg
 import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
@@ -41,7 +42,6 @@ fun SplashScreen(
     val splashState by viewmodel.splashState.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-    val showLoading by viewmodel.showLoading.collectAsStateWithLifecycle()
     val showWaitMsg by viewmodel.showWaitMsg.collectAsStateWithLifecycle()
 
     AppTheme{
@@ -61,7 +61,7 @@ fun SplashScreen(
             ){
                 LogoImage()
 
-                if (showLoading){
+                if (isLoading){
 
                     Spacer(Modifier.size(40.dp))
 
@@ -110,18 +110,48 @@ fun SplashScreen(
 
                     SplashNavgationManager.Maintenance -> {
 
-                        Column {
+                        viewmodel.setshowWaitMsg(false)
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.BottomCenter)
+                        ) {
 
                             Text(
                                 text = stringResource(Res.string.maintenance_msg),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                textAlign = TextAlign.Center
                             )
 
                             Spacer(Modifier.size(15.dp))
 
                         }
 
+                    }
+
+                    SplashNavgationManager.NoServiceAvailable -> {
+                        viewmodel.setshowWaitMsg(false)
+
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .align(Alignment.BottomCenter)
+                        ) {
+
+                            Text(
+                                text = stringResource(Res.string.no_service),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                textAlign = TextAlign.Center
+                            )
+
+                            Spacer(Modifier.size(15.dp))
+
+                        }
                     }
 
                     else -> {
