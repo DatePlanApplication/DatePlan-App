@@ -100,7 +100,7 @@ fun ProfileScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            if (user.plano == "gratis" && isConnected){
+            if ((user.plano == "gratis" || user.plano == "Free") && isConnected){
                 AdsBanner(
                     idAndroid = AdsId.profile,
                     idIos = null

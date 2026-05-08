@@ -172,7 +172,7 @@ fun RelationshipScreen() {
                         .verticalScroll(rememberScrollState())
                 ) {
 
-                    if (user.plano == "gratis" && isConnected) {
+                    if ((user.plano == "gratis" || user.plano == "Free") && isConnected) {
                         AdsBanner(
                             idAndroid = AdsId.relationship,
                             idIos = null

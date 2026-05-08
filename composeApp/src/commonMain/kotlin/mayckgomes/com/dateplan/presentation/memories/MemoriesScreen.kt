@@ -321,7 +321,7 @@ fun MemoriesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.plano == "gratis"){
+                if (user.plano == "gratis" || user.plano == "Free"){
                     AdsBanner(
                         idAndroid = AdsId.memories,
                         idIos = null

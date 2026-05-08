@@ -351,7 +351,7 @@ fun DatesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.plano == "gratis"){
+                if (user.plano == "gratis" || user.plano == "Free"){
                     AdsBanner(
                         idAndroid = AdsId.date,
                         idIos = null

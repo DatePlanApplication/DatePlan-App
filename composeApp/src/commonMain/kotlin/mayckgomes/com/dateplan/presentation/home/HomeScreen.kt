@@ -119,7 +119,7 @@ fun HomeScreen(
                         .padding(horizontal = 24.dp)
                 ){
 
-                    if (user.plano == "gratis" && isConnected){
+                    if ((user.plano == "gratis" || user.plano == "Free") && isConnected){
                         AdsBanner(
                             idAndroid = AdsId.home,
                             idIos = null
