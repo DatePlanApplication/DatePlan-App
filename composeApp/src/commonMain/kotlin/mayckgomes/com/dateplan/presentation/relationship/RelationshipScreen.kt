@@ -168,7 +168,6 @@ fun RelationshipScreen() {
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 24.dp)
-                        .padding(top = if (user.plano == "gratis") 0.dp else 40.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
 
@@ -178,6 +177,8 @@ fun RelationshipScreen() {
                             idIos = null
                         )
                         Spacer(Modifier.height(10.dp))
+                    } else {
+                        Spacer(Modifier.size(40.dp))
                     }
 
                     Text(

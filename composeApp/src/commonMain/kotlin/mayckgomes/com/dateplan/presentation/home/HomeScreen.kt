@@ -125,6 +125,8 @@ fun HomeScreen(
                             idIos = null
                         )
                         Spacer(Modifier.height(10.dp))
+                    } else {
+                        Spacer(Modifier.size(40.dp))
                     }
 
                     Text(
