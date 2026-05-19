@@ -27,7 +27,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
             CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
 
-        @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
@@ -36,24 +36,6 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
 
             val alarmManager by inject<ScheduleDatesInterface>()
             val syncScreens by inject<SyncScreens>()
-
-        remoteMessage.notification.let {
-            val title = it?.title
-
-            when{
-
-                title?.contains("update") == true  -> {
-
-                    CreateNotificationByFCM(applicationContext,
-                        getString(R.string.update_title),
-                        getString(R.string.update_msg)
-                    )
-
-                }
-
-            }
-
-        }
 
             remoteMessage.data.let {
                 val title = it["title"]
@@ -116,6 +98,15 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     title?.contains("refresh") == true  -> {
 
                         syncScreens.updateAll()
+
+                    }
+
+                    title?.contains("update") == true  -> {
+
+                        CreateNotificationByFCM(applicationContext,
+                            getString(R.string.update_title),
+                            getString(R.string.update_msg)
+                        )
 
                     }
 
