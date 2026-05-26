@@ -28,6 +28,12 @@ class ApiSendInvite : Api() {
 
                 }
 
+                HttpStatusCode.NotFound -> {
+
+                    InvitesApiResults.NotFound
+
+                }
+
                 HttpStatusCode.Conflict -> {
 
                     InvitesApiResults.Conflict

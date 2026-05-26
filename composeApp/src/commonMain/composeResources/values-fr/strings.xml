@@ -179,7 +179,7 @@
     <string name="invite-conflict">Cet utilisateur est déjà dans une relation.</string>
     <string name="invite-self">Vous ne pouvez pas vous envoyer une invitation.</string>
     <string name="invite-empty">Vous devez saisir un ID pour envoyer une invitation</string>
-
+    <string name="invite-not-found">Utilisateur introuvable.</string>
 
     <!-- invite -->
 

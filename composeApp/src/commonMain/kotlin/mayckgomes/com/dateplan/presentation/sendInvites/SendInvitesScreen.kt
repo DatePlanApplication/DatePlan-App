@@ -24,6 +24,7 @@ import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.inputtext_id
 import dateplan.composeapp.generated.resources.invite_conflict
 import dateplan.composeapp.generated.resources.invite_empty
+import dateplan.composeapp.generated.resources.invite_not_found
 import dateplan.composeapp.generated.resources.invite_self
 import dateplan.composeapp.generated.resources.invite_sucess
 import dateplan.composeapp.generated.resources.send_invite
@@ -51,6 +52,7 @@ fun SendInvitesScreen(
     val showOfflineAlert by viewmodel.showOfflineAlert.collectAsStateWithLifecycle()
     val showNameAlert by viewmodel.showNameAlert.collectAsStateWithLifecycle()
     val showEmptyNameAlert by viewmodel.showEmptyNameAlert.collectAsStateWithLifecycle()
+    val showNotFoundAlert by viewmodel.showNotFoundAlert.collectAsStateWithLifecycle()
 
 
     LaunchedEffect(Unit) {
@@ -109,6 +111,19 @@ fun SendInvitesScreen(
                 }
 
                 when {
+
+                    showNotFoundAlert -> {
+
+                        Spacer(Modifier.size(12.dp))
+
+                        Text(
+                            text = stringResource(Res.string.invite_not_found),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                        )
+
+                    }
 
                     showSucessAlert -> {
 

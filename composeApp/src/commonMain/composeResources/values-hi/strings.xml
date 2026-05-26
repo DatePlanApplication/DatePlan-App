@@ -192,6 +192,7 @@
     <string name="invite-conflict">यह उपयोगकर्ता पहले से ही किसी रिश्ते में है।</string>
     <string name="invite-self">आप स्वयं को निमंत्रण नहीं भेज सकते।</string>
     <string name="invite-empty">निमंत्रण भेजने के लिए ID दर्ज करें</string>
+    <string name="invite-not-found">उपयोगकर्ता नहीं मिला।</string>
 
     <!-- invites -->
 

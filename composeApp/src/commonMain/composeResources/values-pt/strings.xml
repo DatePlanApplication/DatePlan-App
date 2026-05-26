@@ -192,6 +192,7 @@
     <string name="invite-conflict">Este usuário já está em um relacionamento.</string>
     <string name="invite-self">Você não pode enviar um convite a si mesmo.</string>
     <string name="invite-empty">Precisa digitar um ID para enviar um convite</string>
+    <string name="invite-not-found">Usuário não encontrado.</string>
 
     <!-- invites -->
 

@@ -69,6 +69,14 @@ class SendInvitesViewmodel(
 
     }
 
+    private val _showNotFoundAlert = MutableStateFlow(false)
+    val showNotFoundAlert = _showNotFoundAlert.asStateFlow()
+
+    fun changeShowNotFoundAlert(value: Boolean) {
+
+        _showNotFoundAlert.value = value
+
+    }
 
     private val _showSucessAlert = MutableStateFlow(false)
     val showSucessAlert = _showSucessAlert.asStateFlow()
@@ -157,6 +165,12 @@ class SendInvitesViewmodel(
 
                                 clearId()
 
+                                changeShowNotFoundAlert(false)
+                                changeShowConflitAlert(false)
+                                changeShowNameAlert(false)
+                                changeShowFailAlert(false)
+                                changeShowEmptyNameAlert(false)
+
                                 changeShowSucessAlert(true)
 
                                 viewModelScope.launch {
@@ -174,6 +188,22 @@ class SendInvitesViewmodel(
                                 clearId()
 
                                 changeShowConflitAlert(true)
+
+                                viewModelScope.launch {
+
+                                    delay(2000)
+
+                                    onDismiss()
+
+                                }
+
+                            }
+
+                            is InvitesResults.NotFound -> {
+
+                                clearId()
+
+                                changeShowNotFoundAlert(true)
 
                                 viewModelScope.launch {
 

@@ -191,7 +191,7 @@
     <string name="invite-conflict">Questo utente è già in una relazione.</string>
     <string name="invite-self">Non puoi inviare un invito a te stesso.</string>
     <string name="invite-empty">Devi inserire un ID per inviare un invito</string>
-
+    <string name="invite-not-found">Utente non trovato.</string>
 
     <!-- invites -->
 

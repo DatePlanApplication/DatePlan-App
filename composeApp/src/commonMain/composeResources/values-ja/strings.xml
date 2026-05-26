@@ -191,7 +191,7 @@
     <string name="invite-conflict">このユーザーはすでに交際中です。</string>
     <string name="invite-self">自分自身に招待を送ることはできません。</string>
     <string name="invite-empty">招待を送るにはIDを入力してください</string>
-
+    <string name="invite-not-found">ユーザーが見つかりません。</string>
 
     <!-- invites -->
 

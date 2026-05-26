@@ -34,6 +34,10 @@ class SendInvite(
                 InvitesResults.Conflict
             }
 
+            is InvitesApiResults.NotFound -> {
+                InvitesResults.NotFound
+            }
+
             else -> {
                 InvitesResults.Offline
             }
