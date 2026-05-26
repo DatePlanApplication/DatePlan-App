@@ -4,10 +4,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class MemoryCreateRequest(
-    val data: String,
-    val lugar: String,
-    val titulo: String,
-    val descricao: String,
-    val idIcone: Int,
-    val idRelacionamento: Int
+    val date: String,
+    val local: String,
+    val title: String,
+    val description: String,
+    val iconId: Long,
+    val relationshipId: Long,
+    val authorId: Long
 )

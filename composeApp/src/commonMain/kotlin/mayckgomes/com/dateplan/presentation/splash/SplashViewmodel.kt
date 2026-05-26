@@ -7,7 +7,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginResults
+import mayckgomes.com.dateplan.data.api.auth.autologin.resultsTypes.AutoLoginResults
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
@@ -49,7 +49,7 @@ class SplashViewmodel(
             val haveNetwork = apiResult == NetworkApiResult.Sucess
             val isInMaintenance = apiResult == NetworkApiResult.Maintenance
             val servicesIsNotAvailable = apiResult == NetworkApiResult.NoServiceAvailable
-            val haveData = user.email.isNotEmpty() && user.senha.isNotEmpty()
+            val haveData = user.accessToken.isNotEmpty() && user.refreshToken.isNotEmpty()
 
             _splashState.value = when {
 
@@ -109,29 +109,39 @@ class SplashViewmodel(
 
     fun autoLogin(
         main: () -> Unit,
-        welcome: () -> Unit
+        welcome: () -> Unit,
+        login: () -> Unit
     ){
         viewModelScope.launch{
 
             val user = loginRepository.getLoginData()
 
-            val request = autoLoginUseCase.login(user.email, user.senha)
+            val request = autoLoginUseCase.login(
+                accessToken = user.accessToken,
+                refreshToken = user.refreshToken
+            )
 
             when(request){
 
-                is LoginResults.Sucess -> {
+                is AutoLoginResults.Sucess -> {
 
                     main()
 
                 }
 
-                is LoginResults.NotFound -> {
+                is AutoLoginResults.NotFound -> {
 
                     welcome()
 
                 }
 
-                is LoginResults.Offline -> {
+                is AutoLoginResults.Unauthorized -> {
+
+                    login()
+
+                }
+
+                is AutoLoginResults.Offline -> {
 
                     _splashState.value = SplashNavgationManager.LoginOffline
 

@@ -10,12 +10,10 @@ class NameUpdateUser(
     private val userClass: SessionManager
 ) {
 
-    suspend fun updateName(newName: String, token: String, userId: Int): UserResults<Unit> {
+    suspend fun updateName(newName: String): UserResults<Unit> {
 
         val request = api.updateName(
-            id = userId,
-            newName = newName,
-            token = token
+            newName = newName
         )
 
 

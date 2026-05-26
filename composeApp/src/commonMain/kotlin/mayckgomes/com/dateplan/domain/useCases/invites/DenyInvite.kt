@@ -1,16 +1,16 @@
 package mayckgomes.com.dateplan.domain.useCases.invites
 
-import mayckgomes.com.dateplan.data.api.invites.ApiDenyInvite
+import mayckgomes.com.dateplan.data.api.invites.ApiDeclineInvite
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
 
 class DenyInvite(
-    private val api: ApiDenyInvite
+    private val api: ApiDeclineInvite
 ) {
 
-    suspend fun denyInvite(id: Int, token: String): InvitesResults<Unit> {
+    suspend fun denyInvite(id: Long): InvitesResults<Unit> {
 
-        val request = api.denyInvite(id, token)
+        val request = api.declineInvite(id)
 
         return when(request){
 

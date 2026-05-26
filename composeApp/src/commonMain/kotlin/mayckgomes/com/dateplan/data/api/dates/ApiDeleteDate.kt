@@ -2,27 +2,24 @@ package mayckgomes.com.dateplan.data.api.dates
 
 import io.ktor.client.request.delete
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateApiResults
-import mayckgomes.com.dateplan.domain.models.date.compromissoDeleteRequest
+import mayckgomes.com.dateplan.domain.models.date.DeleteDateRequest
 
 class ApiDeleteDate: Api() {
 
-    suspend fun deleteDate(date: compromissoDeleteRequest): DateApiResults<Unit> {
+    suspend fun deleteDate(date: DeleteDateRequest): DateApiResults<Unit> {
 
         try {
 
-            val request = client.delete(url + "/compromissos") {
-                contentType(ContentType.Application.Json)
+            val request = authClient.delete("/dates/delete") {
                 setBody(date)
             }
 
             return when{
 
-                request.status == HttpStatusCode.OK -> {
+                request.status == HttpStatusCode.NoContent -> {
 
                     DateApiResults.Success(Unit)
 

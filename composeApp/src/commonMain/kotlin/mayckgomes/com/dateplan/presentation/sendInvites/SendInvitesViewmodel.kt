@@ -154,8 +154,7 @@ class SendInvitesViewmodel(
 
                         val request = requestuseCase.sendInvite(
                             idDestiny = publicId.value,
-                            userPublicId = user.value.publicId,
-                            userName = user.value.nome
+                            userPublicId = user.value.publicId
                         )
 
                         when(request){

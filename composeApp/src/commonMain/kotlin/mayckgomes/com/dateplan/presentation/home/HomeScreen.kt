@@ -39,6 +39,7 @@ import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.listItems.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateParse
 import mayckgomes.com.dateplan.utils.TimeParse
@@ -54,6 +55,7 @@ fun HomeScreen(
     val viewmodel: HomeViewmodel = koinInject()
 
     val actualDate: ActualDate = koinInject()
+    val syncScreens: SyncScreens = koinInject()
 
     val pullToRefreshState = rememberPullToRefreshState()
 
@@ -73,7 +75,7 @@ fun HomeScreen(
 
             floatingActionButton = {
 
-                if (user.idRelacionamento != null && isConnected){
+                if (user.relationshipId != null && isConnected){
                     FloatingActionButton(
                         onClick = {
                             editOrAdd(false)
@@ -98,7 +100,7 @@ fun HomeScreen(
 
             PullToRefreshBox(
                 state = pullToRefreshState,
-                modifier = Modifier.padding(top = if (user.plano == "gratis") 0.dp else 40.dp ),
+                modifier = Modifier.padding(top = if (user.plan == "gratis") 0.dp else 40.dp ),
                 isRefreshing = loadingIndicator,
                 onRefresh = {viewmodel.updateDate()},
                 indicator = {
@@ -119,7 +121,7 @@ fun HomeScreen(
                         .padding(horizontal = 24.dp)
                 ){
 
-                    if ((user.plano == "gratis" || user.plano == "Free") && isConnected){
+                    if ((user.plan == "gratis" || user.plan == "Free") && isConnected){
                         AdsBanner(
                             idAndroid = AdsId.home,
                             idIos = null
@@ -219,10 +221,10 @@ fun HomeScreen(
                                     val datesListSorted = compromissosList.sortedWith(
                                         compareBy(
                                             {
-                                                DateParse(it.data)
+                                                DateParse(it.date)
                                             }
                                             ,{
-                                                TimeParse(it.hora)
+                                                TimeParse(it.time)
                                             }
                                         )
                                     )
@@ -233,20 +235,23 @@ fun HomeScreen(
                                             it,
                                             onClick = {
 
-                                                actualDate.setCompromisso(it)
+                                                actualDate.setDate(it)
 
                                                 editOrAdd(true)
                                             },
 
                                             onDeleteDate = {
 
-                                                viewmodel.deleteDate(it.id, it.titulo)
+                                                viewmodel.deleteDate(it.id, it.title)
 
                                             },
                                             onAddToMemory = {
 
                                                 viewmodel.addToMemory(it)
 
+                                            },
+                                            onSucess = {
+                                                syncScreens.updateAll()
                                             }
                                         )
 

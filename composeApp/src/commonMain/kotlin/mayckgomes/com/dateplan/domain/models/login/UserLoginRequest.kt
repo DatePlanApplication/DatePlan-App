@@ -5,5 +5,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class UserLoginRequest(
     val email: String,
-    val senha: String
+    val password: String
 )

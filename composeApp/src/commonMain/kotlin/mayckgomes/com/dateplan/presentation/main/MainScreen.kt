@@ -122,7 +122,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage >= 1 && isConected && userData.user.idRelacionamento == null){
+                        if (pages.currentPage >= 1 && isConected && userData.user.relationshipId == null){
 
                             IconButton(
                                 onClick = {viewmodel.setShowInviteRequest(true)}

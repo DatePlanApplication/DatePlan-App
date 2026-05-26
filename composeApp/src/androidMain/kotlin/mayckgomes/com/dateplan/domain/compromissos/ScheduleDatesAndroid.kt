@@ -9,11 +9,10 @@ import androidx.compose.ui.util.fastForEach
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.repository.ScheduledDateDataBase
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
@@ -31,7 +30,7 @@ class ScheduleDatesAndroid(
 
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
-    override fun setDateAlarm(compromissos: List<CompromissoResponse>) {
+    override fun setDateAlarm(compromissos: List<DateResponse>) {
 
         CoroutineScope(Dispatchers.IO).launch{
 
@@ -43,7 +42,7 @@ class ScheduleDatesAndroid(
         }
     }
 
-    override fun deleteSingleDateAlarm(idDate: Int, titulo: String) {
+    override fun deleteSingleDateAlarm(idDate: Long, titulo: String) {
 
         CoroutineScope(Dispatchers.IO).launch{
 
@@ -104,7 +103,7 @@ class ScheduleDatesAndroid(
 
             dates.forEach {
 
-                deleteSingleDateAlarm(it.id.toInt(),it.title)
+                deleteSingleDateAlarm(it.id,it.title)
 
             }
         }
@@ -112,10 +111,10 @@ class ScheduleDatesAndroid(
     }
 
     @OptIn(ExperimentalTime::class)
-    override suspend fun setSingleDateAlarm(compromisso: CompromissoResponse) {
+    override suspend fun setSingleDateAlarm(compromisso: DateResponse) {
 
-        val date = DateParse(compromisso.data)
-        val time = TimeParse(compromisso.hora)
+        val date = DateParse(compromisso.date)
+        val time = TimeParse(compromisso.time)
 
         val timeInMili = LocalDateTime(date, time)
             .toInstant(TimeZone.currentSystemDefault())
@@ -139,15 +138,15 @@ class ScheduleDatesAndroid(
 
                 val alarmIdAnteciped = repository.addScheduledDate(
                     id = compromisso.id,
-                    title = compromisso.titulo,
-                    date = compromisso.data,
-                    time = compromisso.hora,
+                    title = compromisso.title,
+                    date = compromisso.date,
+                    time = compromisso.time,
                     isAnteciped = true
                 )
                 val pendingIntentAnteciped = generatePendingIntent(
                     context = context,
                     id = alarmIdAnteciped.toInt(),
-                    titulo = compromisso.titulo,
+                    titulo = compromisso.title,
                     isAnteciped = true,
                     timeForAlarm = repositoryNotification.getTimeNotificationInString()
                 )
@@ -170,7 +169,7 @@ class ScheduleDatesAndroid(
                     val pendingIntent = generatePendingIntent(
                         context = context,
                         id = alarm.id.toInt(),
-                        titulo = compromisso.titulo,
+                        titulo = compromisso.title,
                         isAnteciped = alarm.isAnteciped,
                         timeForAlarm = repositoryNotification.getTimeNotificationInString()
                     )
@@ -202,16 +201,16 @@ class ScheduleDatesAndroid(
 
                 val alarmIdAnteciped = repository.addScheduledDate(
                     id = compromisso.id,
-                    title = compromisso.titulo,
-                    date = compromisso.data,
-                    time = compromisso.hora,
+                    title = compromisso.title,
+                    date = compromisso.date,
+                    time = compromisso.time,
                     isAnteciped = true
                 )
 
                 val pendingIntentAnteciped = generatePendingIntent(
                     context = context,
                     id = alarmIdAnteciped.toInt(),
-                    titulo = compromisso.titulo,
+                    titulo = compromisso.title,
                     isAnteciped = true,
                     timeForAlarm = repositoryNotification.getTimeNotificationInString()
                 )
@@ -236,16 +235,16 @@ class ScheduleDatesAndroid(
 
                 val alarmId = repository.addScheduledDate(
                     id = compromisso.id,
-                    title = compromisso.titulo,
-                    date = compromisso.data,
-                    time = compromisso.hora,
+                    title = compromisso.title,
+                    date = compromisso.date,
+                    time = compromisso.time,
                     isAnteciped = false
                 )
 
                 val pendingIntent = generatePendingIntent(
                     context = context,
                     id = alarmId.toInt(),
-                    titulo = compromisso.titulo,
+                    titulo = compromisso.title,
                     isAnteciped = false,
                     timeForAlarm = repositoryNotification.getTimeNotificationInString()
                 )

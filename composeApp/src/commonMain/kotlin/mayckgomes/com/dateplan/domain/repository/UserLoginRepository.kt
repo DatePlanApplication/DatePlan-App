@@ -1,36 +1,62 @@
 package mayckgomes.com.dateplan.domain.repository
 
 import eu.anifantakis.lib.ksafe.KSafe
-import eu.anifantakis.lib.ksafe.invoke
-import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
+import kotlinx.coroutines.flow.MutableStateFlow
+import mayckgomes.com.dateplan.domain.models.tokens.TokensResponse
 
 class UserLoginRepository(
     val repository: KSafe
 ){
 
-    private var emailByRepository by repository("")
-    private var passwordByRepository by repository("")
+    private val accessTokenByRepository = repository.getDirect("accessToken","")
+    private val refreshTokenByRepository = repository.getDirect("refreshToken", "")
 
-    fun getLoginData(): UserLoginRequest {
+    val accessToken = MutableStateFlow(accessTokenByRepository)
+    val refreshToken = MutableStateFlow(refreshTokenByRepository)
 
-        return UserLoginRequest(
-            email = emailByRepository,
-            senha = passwordByRepository
+    fun getAccessToken() = accessToken.value
+
+    fun getRefreshToken() = refreshToken.value
+
+    suspend fun setAccessToken(value: String){
+
+        accessToken.value = value
+
+        repository.put("accessToken",value)
+
+    }
+
+    suspend fun setRefreshToken(value: String){
+
+        refreshToken.value = value
+
+        repository.put("refreshToken",value)
+
+    }
+
+    fun getLoginData(): TokensResponse {
+
+        return TokensResponse(
+            accessToken = getAccessToken(),
+            refreshToken = getRefreshToken()
         )
 
     }
 
-     fun saveLoginData(email: String, senha: String) {
+     suspend fun saveLoginData(accessToken: String, refreshToken: String) {
 
-         emailByRepository = email
-         passwordByRepository = senha
+         setAccessToken(accessToken)
+         setRefreshToken(refreshToken)
 
     }
 
      fun clearLoginData(){
 
-         emailByRepository = ""
-         passwordByRepository = ""
+         repository.putDirect("accessToken","")
+         repository.putDirect("refreshToken","")
+
+         accessToken.value = ""
+         refreshToken.value = ""
 
     }
 

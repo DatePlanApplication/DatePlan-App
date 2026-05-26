@@ -2,31 +2,19 @@ package mayckgomes.com.dateplan.data.api.relationship
 
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
-import io.ktor.http.HttpHeaders
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
+import mayckgomes.com.dateplan.domain.models.relationship.VerifyRelationshipResponse
 
 class ApiVerifyRelationship: Api() {
 
-    suspend fun verifyRelationship(idUser: Int, token: String): RelationshipApiResult<String> {
+    suspend fun verifyRelationship(): RelationshipApiResult<VerifyRelationshipResponse> {
 
         try{
 
-            val request = client.get(url + "/userRelacionamento") {
-                headers {
+            val request = authClient.get("/users/relationship")
 
-                    append(HttpHeaders.Authorization, "Bearer $token")
-
-                }
-
-                url {
-                    parameters.append("idUser", idUser.toString())
-                }
-
-            }
-
-            return RelationshipApiResult.Success(request.body<String>())
+            return RelationshipApiResult.Success(request.body<VerifyRelationshipResponse>())
 
 
         } catch (_: Exception){

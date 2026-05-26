@@ -139,11 +139,11 @@ fun MemoriesScreen(
     LaunchedEffect(Unit){
         if (isEdit) {
 
-            viewmodel.setIconInicialValue(actualMemory!!.idIcone)
-            viewmodel.setDataInicialValue(DateParse(actualMemory.data))
-            viewmodel.setlocalInicialValue(actualMemory.lugar)
-            viewmodel.settituloInicialValue(actualMemory.titulo)
-            viewmodel.setDescricaoInicialValue(actualMemory.descricao)
+            viewmodel.setIconInicialValue(actualMemory!!.iconId)
+            viewmodel.setDataInicialValue(DateParse(actualMemory.date))
+            viewmodel.setlocalInicialValue(actualMemory.local)
+            viewmodel.settituloInicialValue(actualMemory.title)
+            viewmodel.setDescricaoInicialValue(actualMemory.description)
 
         }
     }
@@ -321,7 +321,7 @@ fun MemoriesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.plano == "gratis" || user.plano == "Free"){
+                if (user.plan == "gratis" || user.plan == "Free"){
                     AdsBanner(
                         idAndroid = AdsId.memories,
                         idIos = null
@@ -368,7 +368,7 @@ fun MemoriesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getListIcons()[idIcone],
+                                imageVector = getListIcons()[idIcone.toInt()],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -403,7 +403,7 @@ fun MemoriesScreen(
                                             )
                                         },
                                         onClick = {
-                                            viewmodel.setIdIcon(index)
+                                            viewmodel.setIdIcon(index.toLong())
                                             viewmodel.showMenuFalse()
                                         }
                                     )

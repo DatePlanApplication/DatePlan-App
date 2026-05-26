@@ -1,6 +1,6 @@
 package mayckgomes.com.dateplan.presentation.relationship
 
-import DatePlan.Relacionamento
+import DatePlan.Relationship
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
@@ -51,7 +51,7 @@ class RelationshipViewmodel(
 
     val isConnected = networkStatusState.isConected
 
-    val relacionamento = MutableStateFlow<Relacionamento?>(null)
+    val relacionamento = MutableStateFlow<Relationship?>(null)
 
     fun updatePartnerName(){
 
@@ -62,7 +62,7 @@ class RelationshipViewmodel(
             setIsLoadingRelationship(true)
 
             val verifyRelacionamento =
-                verifyRelationshipUseCase.verifyRelacionamento(user.value.id, user.value.token)
+                verifyRelationshipUseCase.verifyRelacionamento()
 
             when(verifyRelacionamento){
 
@@ -72,8 +72,8 @@ class RelationshipViewmodel(
 
                     val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
-                    setNomePar(relacionamentoOffline!!.nomeConjuge)
-                    setDayInitial(DateParse(relacionamentoOffline.dataInicial))
+                    setPartnerName(relacionamentoOffline!!.name_partner)
+                    setDayInitial(DateParse(relacionamentoOffline.initial_day))
 
                 }
 
@@ -89,22 +89,22 @@ class RelationshipViewmodel(
 
                     networkStatusState.setIsConected(true)
 
-                    val relacionamento =
+                    //userRelationship.changeRelationshipState(verifyRelacionamento.data)
+
+                    val relationship =
                         relationshipUsecase.getRelationship(
-                            idRelationship = user.value.idRelacionamento!!,
-                            token = user.value.token,
-                            userPublicId = user.value.publicId,
-                            userName = user.value.nome
+                            userid = user.value.id,
+                            userName = user.value.name
                         )
 
-                    when(relacionamento) {
+                    when(relationship) {
 
                         is RelationshipResult.Have -> {
 
                             networkStatusState.setIsConected(true)
 
-                            setNomePar(relacionamento.data.nomeConjuge)
-                            setDayInitial(DateParse(relacionamento.data.dataInicial))
+                            setPartnerName(relationship.data.name_partner)
+                            setDayInitial(DateParse(relationship.data.initial_day))
 
                         }
 
@@ -114,8 +114,8 @@ class RelationshipViewmodel(
 
                             val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
-                            setNomePar(relacionamentoOffline!!.nomeConjuge)
-                            setDayInitial(DateParse(relacionamentoOffline.dataInicial))
+                            setPartnerName(relacionamentoOffline!!.name_partner)
+                            setDayInitial(DateParse(relacionamentoOffline.initial_day))
                         }
 
                         is RelationshipResult.DontHave -> {
@@ -148,17 +148,15 @@ class RelationshipViewmodel(
 
             if (isConnected.value){
 
-                if (user.value.idRelacionamento != null) {
+                if (user.value.relationshipId != null) {
 
-                    val relacionamento =
+                    val relationship =
                         relationshipUsecase.getRelationship(
-                            idRelationship = user.value.idRelacionamento!!,
-                            token = user.value.token,
-                            userPublicId = user.value.publicId,
-                            userName = user.value.nome
+                            userid = user.value.id,
+                            userName = user.value.name
                         )
 
-                    when(relacionamento){
+                    when(relationship){
 
                         is RelationshipResult.DontHave -> {
 
@@ -167,8 +165,8 @@ class RelationshipViewmodel(
                         }
                         is RelationshipResult.Have -> {
 
-                            setNomePar(relacionamento.data.nomeConjuge)
-                            setDayInitial(DateParse(relacionamento.data.dataInicial))
+                            setPartnerName(relationship.data.name_partner)
+                            setDayInitial(DateParse(relationship.data.initial_day))
 
                         }
 
@@ -178,8 +176,8 @@ class RelationshipViewmodel(
 
                             val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
-                            setNomePar(relacionamentoOffline!!.nomeConjuge)
-                            setDayInitial(DateParse(relacionamentoOffline.dataInicial))
+                            setPartnerName(relacionamentoOffline!!.name_partner)
+                            setDayInitial(DateParse(relacionamentoOffline.initial_day))
 
                         }
                     }
@@ -188,12 +186,12 @@ class RelationshipViewmodel(
 
             } else {
 
-                if (user.value.idRelacionamento != null){
+                if (user.value.relationshipId != null){
 
                     val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
-                    setNomePar(relacionamentoOffline!!.nomeConjuge)
-                    setDayInitial(DateParse(relacionamentoOffline.dataInicial))
+                    setPartnerName(relacionamentoOffline!!.name_partner)
+                    setDayInitial(DateParse(relacionamentoOffline.initial_day))
 
                 }
 
@@ -209,10 +207,7 @@ class RelationshipViewmodel(
 
         viewModelScope.launch {
 
-            deleteRelationship.deleteRelationship(
-                idRelationship = user.value.idRelacionamento!!,
-                token = user.value.token
-            )
+            deleteRelationship.deleteRelationship()
 
         }
 
@@ -234,7 +229,7 @@ class RelationshipViewmodel(
     private val _partnerName = MutableStateFlow("")
     val partnerName = _partnerName.asStateFlow()
 
-    fun setNomePar(text: String){
+    fun setPartnerName(text: String){
 
         _partnerName.value = text
 
@@ -277,9 +272,7 @@ class RelationshipViewmodel(
         viewModelScope.launch{
 
             editInitialDay.editInitialDay(
-                date = date,
-                idRelationship = user.value.idRelacionamento!!,
-                token = user.value.token
+                date = date
             )
 
         }
@@ -349,14 +342,11 @@ class RelationshipViewmodel(
 
             setIsLoadingMemories(true)
 
-            if (user.value.idRelacionamento != null){
+            if (user.value.relationshipId != null){
 
                 if (isConnected.value){
 
-                    val list = getMemories.getMemories(
-                        token = user.value.token,
-                        idRelationship = user.value.idRelacionamento!!
-                    )
+                    val list = getMemories.getMemories()
 
                     when (list) {
 
@@ -399,7 +389,7 @@ class RelationshipViewmodel(
             setIsLoadingMemories(true)
 
             val verifyRelationship =
-                verifyRelationshipUseCase.verifyRelacionamento(user.value.id, user.value.token)
+                verifyRelationshipUseCase.verifyRelacionamento()
 
             when(verifyRelationship){
 
@@ -407,10 +397,7 @@ class RelationshipViewmodel(
 
                     networkStatusState.setIsConected(true)
 
-                    val list = getMemories.getMemories(
-                        token = user.value.token,
-                        idRelationship = user.value.idRelacionamento!!
-                    )
+                    val list = getMemories.getMemories()
 
                     when (list) {
 

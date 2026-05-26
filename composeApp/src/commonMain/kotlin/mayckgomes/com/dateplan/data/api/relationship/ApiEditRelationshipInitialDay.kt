@@ -1,29 +1,19 @@
 package mayckgomes.com.dateplan.data.api.relationship
 
-import io.ktor.client.request.headers
 import io.ktor.client.request.patch
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
-import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
-import mayckgomes.com.dateplan.domain.models.relationship.RelacionamentoEditInitialDay
+import mayckgomes.com.dateplan.domain.models.relationship.RelationshipEditInitialDay
 
 class ApiEditRelationshipInitialDay: Api() {
 
-    suspend fun editRelationshipInitialDay(token: String,relacionamentoEditInitialDay: RelacionamentoEditInitialDay): RelationshipApiResult<Unit> {
+    suspend fun editRelationshipInitialDay(initialDay: RelationshipEditInitialDay): RelationshipApiResult<Unit> {
 
         try{
 
-            client.patch(url + "/relacionamento") {
-                headers {
-
-                    append(HttpHeaders.Authorization, "Bearer $token")
-
-                }
-                contentType(ContentType.Application.Json)
-                setBody(relacionamentoEditInitialDay)
+            authClient.patch("/relationship/initialDay") {
+                setBody(initialDay)
 
             }
 

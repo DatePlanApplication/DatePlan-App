@@ -5,8 +5,9 @@ import mayckgomes.com.dateplan.data.api.dates.ApiDeleteDate
 import mayckgomes.com.dateplan.data.api.dates.ApiEditDate
 import mayckgomes.com.dateplan.data.api.dates.ApiGetDates
 import mayckgomes.com.dateplan.data.api.invites.ApiAcceptInvite
-import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
-import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.auth.autologin.ApiAutoLogin
+import mayckgomes.com.dateplan.data.api.auth.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.auth.refresh.ApiRefreshToken
 import mayckgomes.com.dateplan.data.api.memories.ApiCreateMemories
 import mayckgomes.com.dateplan.data.api.memories.ApiEditMemories
 import mayckgomes.com.dateplan.data.api.memories.ApiGetMemories
@@ -14,8 +15,8 @@ import mayckgomes.com.dateplan.data.api.memories.ApiDeleteMemories
 import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetworkStatus
 import mayckgomes.com.dateplan.data.api.invites.ApiGetInvites
 import mayckgomes.com.dateplan.data.api.invites.ApiSendInvite
-import mayckgomes.com.dateplan.data.api.invites.ApiDenyInvite
-import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
+import mayckgomes.com.dateplan.data.api.invites.ApiDeclineInvite
+import mayckgomes.com.dateplan.data.api.auth.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.api.relationship.ApiDeleteRelationship
 import mayckgomes.com.dateplan.data.api.relationship.ApiEditRelationshipInitialDay
 import mayckgomes.com.dateplan.data.api.relationship.ApiGetRelationship
@@ -26,7 +27,7 @@ import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
-import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
+import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
 import mayckgomes.com.dateplan.domain.repository.ScheduledDateDataBase
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
@@ -142,6 +143,7 @@ val viewmodelModules = module{
         get(),
         get(),
         get(),
+        get(),
         get()
     ) }
     viewModel {
@@ -176,7 +178,7 @@ val dataBaseModules = module{
 
     single { DatesDataBase(get()) }
     single { UserDataBase(get()) }
-    single { RelacionamentoDataBase(get()) }
+    single { RelationshipDataBase(get()) }
     single { MemoriesDatabase(get()) }
     single { ScheduledDateDataBase(get()) }
 
@@ -270,6 +272,7 @@ val apiModules = module {
 
         single { ApiLoginUser() }
         single { ApiAutoLogin() }
+        single { ApiRefreshToken() }
 
     }
 
@@ -303,7 +306,7 @@ val apiModules = module {
         single { ApiGetInvites() }
         single { ApiSendInvite() }
         single { ApiAcceptInvite() }
-        single { ApiDenyInvite() }
+        single { ApiDeclineInvite() }
 
     }
 

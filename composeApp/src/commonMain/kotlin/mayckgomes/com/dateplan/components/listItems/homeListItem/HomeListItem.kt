@@ -23,7 +23,7 @@ import dateplan.composeapp.generated.resources.delete_date_msg1
 import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
 import mayckgomes.com.dateplan.components.icons.getListIcons
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 import mayckgomes.com.dateplan.utils.DateFormat
@@ -36,10 +36,11 @@ import org.koin.compose.koinInject
 
 @Composable
 fun HomeListItem(
-    dateResponse: CompromissoResponse,
+    dateResponse: DateResponse,
     onClick: () -> Unit,
     onDeleteDate: () -> Unit,
-    onAddToMemory: () -> Unit
+    onAddToMemory: () -> Unit,
+    onSucess: () -> Unit
 ){
 
     val iconsList = getListIcons()
@@ -57,9 +58,9 @@ fun HomeListItem(
                 .fillMaxWidth()
         ) {
 
-            val date = DateParse(dateResponse.data)
+            val date = DateParse(dateResponse.date)
 
-            val time = TimeParse(dateResponse.hora)
+            val time = TimeParse(dateResponse.time)
 
             val dateTime = LocalDateTime(date,time)
 
@@ -72,7 +73,7 @@ fun HomeListItem(
                 ) {
 
                     Icon(
-                        imageVector = iconsList[dateResponse.idIcone],
+                        imageVector = iconsList[dateResponse.iconId.toInt()],
                         modifier = Modifier.size(46.dp),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
@@ -91,7 +92,7 @@ fun HomeListItem(
                         Spacer(Modifier.size(9.dp))
 
                         Text(
-                            text = dateResponse.titulo,
+                            text = dateResponse.title,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -99,7 +100,7 @@ fun HomeListItem(
                         Spacer(Modifier.size(9.dp))
 
                         Text(
-                            text = dateResponse.lugar,
+                            text = dateResponse.local,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -129,6 +130,7 @@ fun HomeListItem(
                             modifier = Modifier.clickable {
 
                                 onDeleteDate()
+                                onSucess()
 
                             }
                         )
@@ -146,6 +148,7 @@ fun HomeListItem(
                             .clickable {
 
                             onAddToMemory()
+                            onSucess()
 
                         }
                     )

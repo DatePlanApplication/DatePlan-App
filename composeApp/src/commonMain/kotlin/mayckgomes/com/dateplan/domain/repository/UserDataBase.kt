@@ -13,26 +13,30 @@ class UserDataBase(driverFactory: DriverFactory) {
         val dbUser = database.getUser().executeAsOne()
 
         return User(
-            id = dbUser.id.toInt(),
+            id = dbUser.id,
             publicId = dbUser.publicId,
-            nome = dbUser.nome,
-            token = dbUser.token,
-            idRelacionamento = dbUser.idRelacionamento?.toInt(),
-            plano = dbUser.plano
+            name = dbUser.name,
+            relationshipId = dbUser.id_relationship,
+            plan = dbUser.plan
         )
     }
 
-    fun setUser(id: Int, publicId: String, nome: String, token: String, idRelacionamento: Int?, plano: String){
+    fun setUser(
+        id: Long,
+        publicId: String,
+        name: String,
+        idRelationship: Long?,
+        plan: String
+    ){
 
         clearUser()
 
-        database.insertUser(
-            id = id.toLong(),
+        database.insert(
+            id = id,
             publicId = publicId,
-            nome = nome,
-            token = token,
-            idRelacionamento = idRelacionamento?.toLong(),
-            plano = plano
+            name = name,
+            id_relationship = idRelationship,
+            plan = plan
         )
     }
 
@@ -40,9 +44,9 @@ class UserDataBase(driverFactory: DriverFactory) {
         database.clear()
     }
 
-    fun updateRelacionamento(value: Int?){
+    fun updateRelacionamento(value: Long?){
 
-        database.updateRelacionamento(value?.toLong())
+        database.updateRelationship(value)
 
     }
 

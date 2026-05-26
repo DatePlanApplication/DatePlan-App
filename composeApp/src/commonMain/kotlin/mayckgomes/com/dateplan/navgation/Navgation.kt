@@ -41,6 +41,14 @@ fun Navgation() {
 
     val navController = rememberNavController()
 
+    NavgationCallback.callback = {
+        navController.navigate(LoginRoute) {
+            popUpTo(SplashRoute) {
+                inclusive = true
+            }
+        }
+    }
+
     NavHost(
         navController = navController,
         startDestination = SplashRoute,
@@ -72,7 +80,7 @@ fun Navgation() {
     ){
 
         composable<WelcomeRoute>{ WelcomeScreen(
-            proximaTela = { navController.navigate(LoginRoute) }
+            nextScreen = { navController.navigate(LoginRoute) }
         ) }
 
         composable<LoginRoute>{ LoginScreen(
@@ -113,6 +121,13 @@ fun Navgation() {
                 },
                 welcome = {
                     navController.navigate(WelcomeRoute){
+                        popUpTo(SplashRoute){
+                            inclusive = true
+                        }
+                    }
+                },
+                login = {
+                    navController.navigate(LoginRoute){
                         popUpTo(SplashRoute){
                             inclusive = true
                         }

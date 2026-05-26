@@ -4,9 +4,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginApiResults
-import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginResults
+import mayckgomes.com.dateplan.data.api.auth.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginApiResults
+import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -28,34 +28,34 @@ class LoginUser(
 
             is LoginApiResults.Sucess -> {
 
-                CoroutineScope(Dispatchers.IO).launch {
-
-                    launch{ CreateNotificationToken(request.data.id) }
-
-                    launch{
-                        userRepository.saveUser(
-                            id = request.data.id,
-                            publicId = request.data.publicId,
-                            nome = request.data.nome,
-                            token = request.data.token,
-                            idRelacionamento = request.data.idRelacionamento,
-                            plano = request.data.plano
-                        )
-                    }
-                }
+                val relationshipId = if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
 
                 userClass.setUser(
                     user = User(
-                        id = request.data.id,
-                        publicId = request.data.publicId,
-                        nome = request.data.nome,
-                        token = request.data.token,
-                        idRelacionamento = request.data.idRelacionamento,
-                        plano = request.data.plano
+                        id = request.data.user.id,
+                        publicId = request.data.user.publicId,
+                        name = request.data.user.name,
+                        relationshipId = relationshipId,
+                        plan = request.data.user.plan
                     ),
-                    email = request.data.email,
-                    senha = request.data.senha
+                    accessToken = request.data.tokens.accessToken,
+                    refreshToken = request.data.tokens.refreshToken
                 )
+
+                CoroutineScope(Dispatchers.IO).launch {
+                    
+                    launch{ CreateNotificationToken(request.data.user.id) }
+
+                    launch{
+                        userRepository.saveUser(
+                            id = request.data.user.id,
+                            publicId = request.data.user.publicId,
+                            name = request.data.user.name,
+                            relationshipId = relationshipId,
+                            plan = request.data.user.plan
+                        )
+                    }
+                }
 
                 LoginResults.Sucess(request.data)
 

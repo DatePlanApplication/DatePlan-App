@@ -1,3 +1,3 @@
 package mayckgomes.com.dateplan.notifications
 
-expect suspend fun CreateNotificationToken(id: Int)
+expect suspend fun CreateNotificationToken(id: Long)

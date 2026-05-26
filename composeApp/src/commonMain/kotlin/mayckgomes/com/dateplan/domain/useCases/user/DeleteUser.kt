@@ -9,11 +9,10 @@ class DeleteUser(
 ) {
 
     suspend fun deleteUser(
-        token: String,
-        userId: Int
+        userId: Long
     ): UserResults<Unit>{
 
-        val request = api.deleteUser(userId, token)
+        val request = api.deleteUser(userId)
 
         return when(request){
 

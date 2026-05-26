@@ -1,18 +1,12 @@
 package mayckgomes.com.dateplan.domain.compromissos
 
 import android.Manifest
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import org.koin.core.component.KoinComponent
@@ -33,12 +27,9 @@ class ScheduleDatesWorker(
         return try {
             val user = userDb.getUser()
 
-            if (user.idRelacionamento != null) {
+            if (user.relationshipId != null) {
 
-                getDates.getDates(
-                    user.idRelacionamento,
-                    user.token
-                )
+                getDates.getDatesOffline()
             }
 
             Result.success()

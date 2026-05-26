@@ -23,14 +23,14 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
 
         _data.value = database.selectAll().executeAsList().map {
             MemoryRequest(
-                id = it.id.toInt(),
-                data = it.data_,
-                lugar = it.lugar,
-                titulo = it.titulo,
-                descricao = it.descricao,
-                idIcone = it.idIcone.toInt(),
-                idRelacionamento = it.idRelacionamento.toInt()
-            )
+                id = it.id,
+                date = it.date,
+                local = it.local,
+                title = it.title,
+                description = it.description,
+                iconId = it.id_icon,
+                relationshipId = it.id_relationship,
+                authorId = it.id_author)
         }
 
     }
@@ -39,13 +39,14 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
 
         scope.launch {
             database.insert(
-                id = memory.id.toLong(),
-                data_ = memory.data,
-                lugar = memory.lugar,
-                titulo = memory.titulo,
-                descricao = memory.descricao,
-                idIcone = memory.idIcone.toLong(),
-                idRelacionamento = memory.idRelacionamento.toLong()
+                id = memory.id,
+                date = memory.date,
+                local = memory.local,
+                title = memory.title,
+                description = memory.description,
+                id_icon = memory.iconId,
+                id_relationship = memory.relationshipId,
+                id_author = memory.authorId
             )
         }
     }

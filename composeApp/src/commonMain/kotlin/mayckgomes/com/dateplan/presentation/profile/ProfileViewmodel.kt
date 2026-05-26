@@ -127,7 +127,6 @@ class ProfileViewmodel(
         viewModelScope.launch{
 
             val request = deleteUser.deleteUser(
-                token = user.value.token,
                 userId = user.value.id
             )
 

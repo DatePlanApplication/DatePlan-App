@@ -114,10 +114,15 @@ kotlin {
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.logging)
+            implementation(libs.ktor.client.auth)
 
             // calendar
 
             implementation(libs.kmp.date.time.picker)
+
+            // jwt
+
+            implementation(libs.jwt.kt)
         }
         iosMain.dependencies {
 
@@ -174,7 +179,7 @@ sqldelight {
     databases {
         create("Database"){ // database name
 
-            version = 6
+            version = 7
 
             packageName.set("DatePlan") // lugar onde sera guardado
             schemaOutputDirectory.set(file("src/commonMain/sqldelight/DatePlan"))

@@ -1,0 +1,56 @@
+-- DROP OLDS
+
+DROP TABLE IF EXISTS User;
+DROP TABLE IF EXISTS Relacionamento;
+DROP TABLE IF EXISTS CompromissosTable;
+DROP TABLE IF EXISTS Memories;
+
+-- NEW TABLES
+
+-- USERS
+
+CREATE TABLE user (
+    id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    publicId TEXT NOT NULL,
+    id_relationship INTEGER,
+    plan TEXT NOT NULL
+);
+
+
+-- RELATIONSHIP
+
+CREATE TABLE relationship (
+    id INTEGER NOT NULL,
+    id_partner INTEGER NOT NULL,
+    name_partner TEXT NOT NULL,
+    initial_day TEXT NOT NULL
+);
+
+
+-- DATES
+
+CREATE TABLE dates (
+    id INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    time TEXT NOT NULL,
+    local TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    id_icon INTEGER NOT NULL,
+    id_relationship INTEGER NOT NULL,
+    id_author INTEGER NOT NULL
+);
+
+-- MEMORIES
+
+CREATE TABLE Memories (
+    id INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    local TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    id_icon INTEGER NOT NULL,
+    id_relationship INTEGER NOT NULL,
+    id_author INTEGER NOT NULL
+);

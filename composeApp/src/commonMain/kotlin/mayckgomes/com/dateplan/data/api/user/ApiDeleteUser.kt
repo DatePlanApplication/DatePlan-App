@@ -2,29 +2,27 @@ package mayckgomes.com.dateplan.data.api.user
 
 import io.ktor.client.request.delete
 import io.ktor.client.request.setBody
-import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.domain.models.user.UserDeleteRequest
 
 class ApiDeleteUser: Api() {
 
-    suspend fun deleteUser(id: Int, token: String): UserApiResults<Unit> {
+    suspend fun deleteUser(id: Long): UserApiResults<Unit> {
+
+        val token = loginRepository.getRefreshToken()
 
         try {
 
-            val response = client.delete(url + "/user"){
-
-                contentType(ContentType.Application.Json)
+            val response = authClient.delete("/users/"){
                 setBody(UserDeleteRequest(id, token))
 
             }
 
             return when(response.status){
 
-                HttpStatusCode.OK -> {
+                HttpStatusCode.NoContent -> {
 
                     UserApiResults.Success(Unit)
 

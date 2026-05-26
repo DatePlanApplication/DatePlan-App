@@ -7,7 +7,7 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
 
 
-actual suspend fun CreateNotificationToken(id: Int) {
+actual suspend fun CreateNotificationToken(id: Long) {
 
     val api = ApiNotificationToken()
 
@@ -15,7 +15,7 @@ actual suspend fun CreateNotificationToken(id: Int) {
         .addOnCompleteListener { task ->
 
             CoroutineScope(Dispatchers.IO).launch {
-                api.sendNewToken(id,task.result)
+                api.sendNewToken(task.result)
             }
 
         }

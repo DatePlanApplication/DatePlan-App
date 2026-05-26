@@ -13,12 +13,9 @@ class GetMemories(
 
     val repository = db.data
 
-    suspend fun getMemories(
-        token: String,
-        idRelationship: Int
-    ): MemoriesResults<List<MemoryRequest>> {
+    suspend fun getMemories(): MemoriesResults<List<MemoryRequest>> {
 
-        val request = api.getMemories(token, idRelationship)
+        val request = api.getMemories()
 
         return when(request){
 

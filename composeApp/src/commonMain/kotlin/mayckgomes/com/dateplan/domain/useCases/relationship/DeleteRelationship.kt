@@ -14,12 +14,9 @@ class DeleteRelationship(
     private val alarmManager: ScheduleDatesInterface
 ) {
 
-    suspend fun deleteRelationship(idRelationship: Int, token: String){
+    suspend fun deleteRelationship(){
 
-        val request = api.deleteRelationship(
-            idRelationship = idRelationship,
-            token = token
-        )
+        val request = api.deleteRelationship()
 
         if (request == RelationshipApiResult.Success(Unit)){
 

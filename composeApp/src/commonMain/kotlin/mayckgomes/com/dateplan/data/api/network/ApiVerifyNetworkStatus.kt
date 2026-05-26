@@ -10,7 +10,7 @@ class ApiVerifyNetworkStatus: Api() {
 
         try {
 
-            val request = client.get("https://api.example.com")
+            val request = client.get("")
 
             return when (request.status.value) {
 

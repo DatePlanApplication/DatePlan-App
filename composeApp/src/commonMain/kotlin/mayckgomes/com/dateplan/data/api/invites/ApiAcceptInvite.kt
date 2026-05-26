@@ -1,37 +1,32 @@
 package mayckgomes.com.dateplan.data.api.invites
 
 import io.ktor.client.call.body
-import io.ktor.client.request.get
-import io.ktor.client.request.headers
-import io.ktor.http.HttpHeaders
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.http.HttpStatusCode
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesApiResults
+import mayckgomes.com.dateplan.domain.models.invite.AcceptInviteRequest
+import mayckgomes.com.dateplan.domain.models.invite.AcceptInviteResponse
 
 class ApiAcceptInvite: Api() {
 
-    suspend fun acceptInvite(id: Int, token: String): InvitesApiResults<Int> {
+    suspend fun acceptInvite(inviteId: Long): InvitesApiResults<Long> {
 
         try {
-            val request = client.get(url + "/aceitarPedidos") {
-
-                headers {
-                    append(HttpHeaders.Authorization, token)
-                }
-
-                url {
-
-                    parameters.append("idPedido", id.toString())
-
-                }
-
+            val request = authClient.post("/invites/accept"){
+                setBody(AcceptInviteRequest(inviteId))
             }
 
             return when (request.status) {
 
-                HttpStatusCode.Accepted -> {
+                HttpStatusCode.Created -> {
 
-                    InvitesApiResults.Success(request.body<Int>())
+                    val data = request.body<AcceptInviteResponse>()
+
+                    loginRepository.setAccessToken(data.accessToken)
+
+                    InvitesApiResults.Success(data.relationshipId)
 
                 }
                 HttpStatusCode.Conflict -> {

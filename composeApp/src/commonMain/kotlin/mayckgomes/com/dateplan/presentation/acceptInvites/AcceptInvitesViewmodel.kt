@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
-import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
+import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
@@ -55,16 +55,16 @@ class AcceptInvitesViewmodel(
     }
 
 
-    private val _list = MutableStateFlow<List<PedidoListResponse>>(emptyList())
+    private val _list = MutableStateFlow<List<InviteListResponse>>(emptyList())
     val list = _list.asStateFlow()
 
-    fun setList(list: List<PedidoListResponse>){
+    fun setList(list: List<InviteListResponse>){
         _list.value = list
     }
 
 
     fun acceptInvite(
-        idInvite: Int,
+        idInvite: Long,
         onSucess: () -> Unit
     ){
 
@@ -73,8 +73,7 @@ class AcceptInvitesViewmodel(
             setIsLoading(true)
 
             val request = acceptInvite.acceptInvite(
-                id = idInvite,
-                token = user.value.token
+                id = idInvite
             )
 
             when(request){
@@ -105,27 +104,19 @@ class AcceptInvitesViewmodel(
     }
 
     fun denyInvite(
-        idPedido: Int,
-        token: String,
-        publicId: String
+        id: Long
     ){
 
         viewModelScope.launch {
 
             setIsLoading(true)
 
-            val request = denyInvites.denyInvite(
-                id = idPedido,
-                token = token
-                )
+            val request = denyInvites.denyInvite(id = id)
 
             when(request){
 
                 is InvitesResults.Success -> {
-                    pegarPedidos(
-                        publicId = publicId,
-                        token = token
-                    )
+                    getInvites()
 
                 }
 
@@ -142,19 +133,13 @@ class AcceptInvitesViewmodel(
         }
     }
 
-    fun pegarPedidos(
-        publicId: String,
-        token: String
-    ){
+    fun getInvites(){
 
         viewModelScope.launch {
 
             setIsLoading(true)
 
-            val invitesList = getInvites.getInvites(
-                userPublicId = publicId,
-                token = token
-            )
+            val invitesList = getInvites.getInvites()
 
             when(invitesList){
 
@@ -178,7 +163,7 @@ class AcceptInvitesViewmodel(
     }
 
     init {
-        pegarPedidos(user.value.publicId, user.value.token)
+        getInvites()
     }
 
 }

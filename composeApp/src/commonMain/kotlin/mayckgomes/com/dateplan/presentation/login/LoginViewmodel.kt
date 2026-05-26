@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginResults
+import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 
 class LoginViewmodel(

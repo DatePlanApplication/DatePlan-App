@@ -2,21 +2,21 @@ package mayckgomes.com.dateplan.domain.useCases.dates
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 
 class ActualDate {
 
 
-    private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
-    val compromisso = _compromisso.asStateFlow()
+    private val _date = MutableStateFlow<DateResponse?>(null)
+    val date = _date.asStateFlow()
 
-    fun setCompromisso(compromisso: CompromissoResponse){
+    fun setDate(compromisso: DateResponse){
 
-        _compromisso.value = compromisso
+        _date.value = compromisso
 
     }
 
-    fun getCompromisso() = _compromisso.value
+    fun getDate() = _date.value
 
 
 }

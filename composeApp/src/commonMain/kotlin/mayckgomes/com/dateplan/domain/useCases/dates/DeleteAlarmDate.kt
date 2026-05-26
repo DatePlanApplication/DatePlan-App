@@ -5,7 +5,7 @@ class DeleteAlarmDate(
 ){
 
     fun delete(
-        id: Int,
+        id: Long,
         titulo: String
     ){
 

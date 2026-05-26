@@ -34,6 +34,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun SplashScreen(
     main: () -> Unit,
+    login: () -> Unit,
     welcome: () -> Unit
 ){
 
@@ -93,7 +94,8 @@ fun SplashScreen(
 
                         viewmodel.autoLogin(
                             main = main,
-                            welcome = welcome
+                            welcome = welcome,
+                            login = login
                         )
 
                     }

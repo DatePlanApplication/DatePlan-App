@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.components.notifications.CreateNotificationByFCM
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import org.koin.core.component.KoinComponent
@@ -49,7 +49,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     title?.contains("new: ") == true  -> {
 
                         val compromissoTitle = title.removePrefix("new: ").trim()
-                        val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
+                        val compromisso = Json.decodeFromString<DateResponse>(body!!)
 
                         CreateNotificationByFCM(applicationContext,
                             getString(R.string.new_date_title),
@@ -62,7 +62,7 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     title?.contains("edit: ") == true  -> {
 
                         val compromissoTitle = title.removePrefix("edit: ").trim()
-                        val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
+                        val compromisso = Json.decodeFromString<DateResponse>(body!!)
 
                         CreateNotificationByFCM(applicationContext,
                             getString(R.string.edit_date_title),
@@ -75,13 +75,13 @@ class MyFirebaseMessagingService() : FirebaseMessagingService(), KoinComponent {
                     title?.contains("delete: ") == true  -> {
 
                         val compromissoTitle = title.removePrefix("delete: ").trim()
-                        val compromisso = Json.decodeFromString<CompromissoResponse>(body!!)
+                        val compromisso = Json.decodeFromString<DateResponse>(body!!)
 
                         CreateNotificationByFCM(applicationContext,
                             getString(R.string.delete_date_title),
                             "${getString(R.string.notifications_text1)} $compromissoTitle ${getString(R.string.delete_date_text2)}")
 
-                        alarmManager.deleteSingleDateAlarm(compromisso.id,compromisso.titulo)
+                        alarmManager.deleteSingleDateAlarm(compromisso.id,compromisso.title)
 
                     }
 

@@ -9,9 +9,9 @@ class CreateMemories(
     private val api: ApiCreateMemories
 ) {
 
-    suspend fun createMemories(memory: MemoryCreateRequest, token: String): MemoriesResults<Unit> {
+    suspend fun createMemories(memory: MemoryCreateRequest): MemoriesResults<Unit> {
 
-        val request = api.createMemory(token = token, memory = memory)
+        val request = api.createMemory(memory = memory)
 
         return when(request){
 

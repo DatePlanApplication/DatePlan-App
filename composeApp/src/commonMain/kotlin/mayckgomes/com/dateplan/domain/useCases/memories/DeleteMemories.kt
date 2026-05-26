@@ -8,9 +8,9 @@ class DeleteMemories(
     private val api: ApiDeleteMemories
 ) {
 
-    suspend fun deleteMemory(idMemory: Int, token: String): MemoriesResults<Unit> {
+    suspend fun deleteMemory(idMemory: Long): MemoriesResults<Unit> {
 
-        val request = api.deleteMemory(token = token, idMemory = idMemory)
+        val request = api.deleteMemory(idMemory = idMemory)
 
         return when(request){
 

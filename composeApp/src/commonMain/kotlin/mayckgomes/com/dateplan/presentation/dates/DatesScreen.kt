@@ -108,7 +108,7 @@ fun DatesScreen(
     val datePickerState = rememberDatePickerState()
     val timePickerState = rememberTimePickerState(is24Hour = is24HourFormat())
 
-    val actualCompromisso = saveCompromisso.compromisso.value
+    val actualCompromisso = saveCompromisso.date.value
 
     val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
     val data by viewmodel.data.collectAsStateWithLifecycle()
@@ -151,12 +151,12 @@ fun DatesScreen(
     LaunchedEffect(Unit){
         if (isEdit) {
 
-            viewmodel.setIconInicialValue(actualCompromisso!!.idIcone)
-            viewmodel.setDataInicialValue(DateParse(actualCompromisso.data))
-            viewmodel.setHoraInicialValue(TimeParse(actualCompromisso.hora))
-            viewmodel.setlocalInicialValue(actualCompromisso.lugar)
-            viewmodel.settituloInicialValue(actualCompromisso.titulo)
-            viewmodel.setDescricaoInicialValue(actualCompromisso.descricao)
+            viewmodel.setIconInicialValue(actualCompromisso!!.iconId)
+            viewmodel.setDataInicialValue(DateParse(actualCompromisso.date))
+            viewmodel.setHoraInicialValue(TimeParse(actualCompromisso.time))
+            viewmodel.setlocalInicialValue(actualCompromisso.local)
+            viewmodel.settituloInicialValue(actualCompromisso.title)
+            viewmodel.setDescricaoInicialValue(actualCompromisso.description)
 
         }
     }
@@ -351,7 +351,7 @@ fun DatesScreen(
                     .verticalScroll(rememberScrollState())
             ){
 
-                if (user.plano == "gratis" || user.plano == "Free"){
+                if (user.plan == "gratis" || user.plan == "Free"){
                     AdsBanner(
                         idAndroid = AdsId.date,
                         idIos = null
@@ -375,7 +375,7 @@ fun DatesScreen(
                 if(isEdit){
 
                     Text(
-                        text = "${stringResource(Res.string.last_edit_by)} ${actualCompromisso!!.autor}",
+                        text = "${stringResource(Res.string.last_edit_by)} ${viewmodel.getAuthorName(authorId = actualCompromisso!!.authorId)}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -409,7 +409,7 @@ fun DatesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getListIcons()[idIcone],
+                                imageVector = getListIcons()[idIcone.toInt()],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -444,7 +444,7 @@ fun DatesScreen(
                                             )
                                         },
                                         onClick = {
-                                            viewmodel.setIdIcon(index)
+                                            viewmodel.setIdIcon(index.toLong())
                                             viewmodel.showMenuFalse()
                                         }
                                     )

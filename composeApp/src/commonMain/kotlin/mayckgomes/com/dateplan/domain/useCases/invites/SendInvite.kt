@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.domain.useCases.invites
 import mayckgomes.com.dateplan.data.api.invites.ApiSendInvite
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
-import mayckgomes.com.dateplan.domain.models.invite.PedidoRequest
+import mayckgomes.com.dateplan.domain.models.invite.InviteRequest
 
 class SendInvite(
     private val api: ApiSendInvite
@@ -11,16 +11,14 @@ class SendInvite(
 
     suspend fun sendInvite(
         idDestiny: String,
-        userPublicId: String,
-        userName: String
+        userPublicId: String
 
     ): InvitesResults<Unit> {
 
         val request = api.sendInvite(
-            PedidoRequest(
-                idDestino = idDestiny,
-                idRemetente = userPublicId,
-                nomeRemetente = userName
+            InviteRequest(
+                publicIdTo = idDestiny,
+                publicIdFrom = userPublicId
             )
         )
 

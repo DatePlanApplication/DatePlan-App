@@ -44,8 +44,6 @@ fun AcceptInvitesScreen(
 
     val viewmodel: AcceptInvitesViewmodel = koinViewModel()
 
-    val user by viewmodel.user.collectAsStateWithLifecycle()
-
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showConflitDialog by viewmodel.showConflitDialog.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
@@ -84,10 +82,7 @@ fun AcceptInvitesScreen(
                     )
 
                     IconButton(onClick = {
-                        viewmodel.pegarPedidos(
-                            publicId = user.publicId,
-                            token = user.token
-                        )
+                        viewmodel.getInvites()
                     }){
                         Icon(
                             imageVector = Icons.Refresh,
@@ -165,11 +160,7 @@ fun AcceptInvitesScreen(
                                         }
                                     },
                                     onDecline = {
-                                        viewmodel.denyInvite(
-                                            idPedido = it.id,
-                                            token = user.token,
-                                            publicId = user.publicId
-                                        )
+                                        viewmodel.denyInvite(it.id)
                                     }
                                 )
 

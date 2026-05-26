@@ -4,6 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class UserDeleteRequest(
-    val id: Int,
-    val token: String
+    val id: Long,
+    val refreshToken: String
 )

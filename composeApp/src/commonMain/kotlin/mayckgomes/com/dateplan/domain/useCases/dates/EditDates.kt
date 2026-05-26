@@ -3,13 +3,13 @@ package mayckgomes.com.dateplan.domain.useCases.dates
 import mayckgomes.com.dateplan.data.api.dates.ApiEditDate
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
+import mayckgomes.com.dateplan.domain.models.date.EditDateRequest
 
 class EditDates(
     private val api: ApiEditDate
 ) {
 
-    suspend fun editCompromisso(date: CompromissoEditRequest): DateResults<Unit> {
+    suspend fun editDate(date: EditDateRequest): DateResults<Unit> {
 
         val request = api.editDate(date)
 

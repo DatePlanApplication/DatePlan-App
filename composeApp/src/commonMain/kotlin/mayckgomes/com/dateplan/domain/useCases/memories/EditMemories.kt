@@ -9,9 +9,9 @@ class EditMemories(
     private val api: ApiEditMemories
 ) {
 
-    suspend fun editMemory(memory: MemoryEditRequest, token: String): MemoriesResults<Unit> {
+    suspend fun editMemory(memory: MemoryEditRequest): MemoriesResults<Unit> {
 
-        val request = api.editMemory(token = token, memory = memory)
+        val request = api.editMemory(memory = memory)
 
         return when(request){
 

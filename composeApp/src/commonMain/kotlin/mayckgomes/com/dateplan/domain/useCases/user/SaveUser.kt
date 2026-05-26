@@ -12,17 +12,22 @@ class SaveUser(
 
     val scope = CoroutineScope(Dispatchers.IO)
 
-    fun saveUser(id: Int, publicId: String, nome: String, token: String, idRelacionamento: Int?, plano: String){
+    fun saveUser(
+        id: Long,
+        publicId: String,
+        name: String,
+        relationshipId: Long?,
+        plan: String
+    ){
 
         scope.launch{
 
             repository.setUser(
                 id,
                 publicId,
-                nome,
-                token,
-                idRelacionamento,
-                plano
+                name,
+                relationshipId,
+                plan
             )
         }
 

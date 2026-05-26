@@ -17,12 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.domain.models.invite.PedidoListResponse
+import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
 import mayckgomes.com.dateplan.theme.theme.AppTheme
 
 @Composable
 fun PedidoListItem(
-    pedido: PedidoListResponse,
+    pedido: InviteListResponse,
     onConfirm : () -> Unit,
     onDecline : () -> Unit
 ){
@@ -43,7 +43,7 @@ fun PedidoListItem(
             ){
 
                 Text(
-                    text = pedido.nomeRemetente,
+                    text = pedido.senderName,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground
                 )

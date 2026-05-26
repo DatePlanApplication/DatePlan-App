@@ -3,13 +3,13 @@ package mayckgomes.com.dateplan.domain.useCases.dates
 import mayckgomes.com.dateplan.data.api.dates.ApiCreateDate
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.date.CreateDateRequest
 
 class CreateDates(
     private val api: ApiCreateDate
 ) {
 
-    suspend fun createCompromisso(date: comprimissosCreateRequest): DateResults<Unit> {
+    suspend fun createDate(date: CreateDateRequest): DateResults<Unit> {
 
         val request = api.createDate(date)
 

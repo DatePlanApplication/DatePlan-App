@@ -14,15 +14,15 @@ import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
-import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.user.SessionManager
 
 class HomeViewmodel(
@@ -81,10 +81,10 @@ class HomeViewmodel(
     fun setResultHaveDates(){ _loadingResult.value = HomeLoadingResult.HaveDates }
 
 
-    private val _datesList = MutableStateFlow<List<CompromissoResponse>>(emptyList())
+    private val _datesList = MutableStateFlow<List<DateResponse>>(emptyList())
     val datesList = _datesList.asStateFlow()
 
-    fun setDatesList(list: List<CompromissoResponse>){
+    fun setDatesList(list: List<DateResponse>){
         _datesList.value = list
     }
 
@@ -102,16 +102,13 @@ class HomeViewmodel(
 
             if (isConnected.value){
 
-                if (user.value.idRelacionamento == null) {
+                if (user.value.relationshipId == null) {
 
                     setResultNoRelationship()
 
                 } else {
 
-                    val result = getDatesUseCase.getDates(
-                        user.value.idRelacionamento!!,
-                        user.value.token
-                    )
+                    val result = getDatesUseCase.getDates()
 
                     when(result) {
 
@@ -158,7 +155,7 @@ class HomeViewmodel(
 
             } else {
 
-                if (user.value.idRelacionamento == null){
+                if (user.value.relationshipId == null){
 
                     setResultNoRelationship()
 
@@ -200,10 +197,7 @@ class HomeViewmodel(
 
             isLoadingTrue()
 
-            val relacionamento = relacionamentoUseCase.verifyRelacionamento(
-                user.value.id,
-                user.value.token
-            )
+            val relacionamento = relacionamentoUseCase.verifyRelacionamento()
 
             when (relacionamento){
 
@@ -211,7 +205,7 @@ class HomeViewmodel(
 
                     networkUseCase.setIsConected(false)
 
-                    if (user.value.idRelacionamento == null) {
+                    if (user.value.relationshipId == null) {
 
                         setResultNoRelationship()
 
@@ -250,10 +244,7 @@ class HomeViewmodel(
 
                     userRelationshipUseCase.changeRelationshipState(relacionamento.data)
 
-                    val result = getDatesUseCase.getDates(
-                        relacionamento.data,
-                        user.value.token
-                    )
+                    val result = getDatesUseCase.getDates()
 
                     when(result) {
 
@@ -305,31 +296,26 @@ class HomeViewmodel(
 
     }
 
-    fun deleteDate(id: Int, titulo: String){
+    fun deleteDate(id: Long, title: String){
 
         viewModelScope.launch{
 
             isLoadingTrue()
 
             deleteDateUseCase.deleteDate(
-                idCompromisso = id,
-                tituloCompromisso = titulo,
-                token = user.value.token,
-                idRelationship = user.value.idRelacionamento!!,
-                userId = user.value.id
+                dateId = id,
+                dateTitle = title
             )
-
-            updateDate()
 
         }
     }
 
 
-    fun addToMemory(date: CompromissoResponse){
+    fun addToMemory(date: DateResponse){
 
         viewModelScope.launch {
 
-            if (user.value.idRelacionamento == null){
+            if (user.value.relationshipId == null){
 
                 setResultNoRelationship()
 
@@ -337,14 +323,14 @@ class HomeViewmodel(
 
                 val result = createMemoriesUseCase.createMemories(
                     memory = MemoryCreateRequest(
-                        data = date.data,
-                        lugar = date.lugar,
-                        titulo = date.titulo,
-                        descricao = date.descricao,
-                        idIcone = date.idIcone,
-                        idRelacionamento = date.idRelacionamento
-                    ),
-                    token = user.value.token
+                        date = date.date,
+                        local = date.local,
+                        title = date.title,
+                        description = date.description,
+                        iconId = date.iconId,
+                        relationshipId = date.relationshipId,
+                        authorId = user.value.id
+                    )
                 )
 
                 when(result){
@@ -353,7 +339,7 @@ class HomeViewmodel(
 
                         deleteDate(
                             id = date.id,
-                            titulo = date.titulo
+                            title = date.title
                         )
 
                     }

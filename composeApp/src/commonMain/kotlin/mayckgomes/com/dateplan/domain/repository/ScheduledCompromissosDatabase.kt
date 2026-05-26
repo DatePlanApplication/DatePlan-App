@@ -8,10 +8,10 @@ class ScheduledDateDataBase(driverFactory: DriverFactory) {
 
     private val database = createScheduledDatesDatabase(driverFactory)
 
-    fun addScheduledDate(id: Int, title: String, date: String, time: String, isAnteciped: Boolean): Long {
+    fun addScheduledDate(id: Long, title: String, date: String, time: String, isAnteciped: Boolean): Long {
 
         database.insert(
-            idDate = id.toLong(),
+            idDate = id,
             title = title,
             date = date,
             time = time,
@@ -19,14 +19,6 @@ class ScheduledDateDataBase(driverFactory: DriverFactory) {
         )
 
         return database.getLastInsertId().executeAsOne()
-
-    }
-
-    fun getScheduledDatesHistory(): List<Int> {
-
-        return database.getAll().executeAsList().map {
-            it.id.toInt()
-        }
 
     }
 
@@ -46,9 +38,9 @@ class ScheduledDateDataBase(driverFactory: DriverFactory) {
 
     }
 
-    fun getScheduledDateByDateId(id: Int): List<Alarm> {
+    fun getScheduledDateByDateId(id: Long): List<Alarm> {
 
-        return database.getScheduleDateByDateId(id.toLong()).executeAsList().map {
+        return database.getScheduleDateByDateId(id).executeAsList().map {
 
             Alarm(
                 id = it.id,
@@ -60,12 +52,6 @@ class ScheduledDateDataBase(driverFactory: DriverFactory) {
             )
         }
 
-
-    }
-
-    fun clearAll(){
-
-        database.clear()
 
     }
 

@@ -44,18 +44,18 @@ class MemoriesViewmodel(
 
     val isConnected = networkUseCase.isConected
 
-    private val _iconInicialValue = MutableStateFlow(0)
+    private val _iconInicialValue = MutableStateFlow(0L)
     val iconInicialValue = _iconInicialValue.asStateFlow()
 
-    fun setIconInicialValue(value: Int){
+    fun setIconInicialValue(value: Long){
         _iconInicialValue.value = value
         _idIcon.value = value
     }
 
-    private val _idIcon = MutableStateFlow(0)
+    private val _idIcon = MutableStateFlow(0L)
     val idIcon = _idIcon.asStateFlow()
 
-    fun setIdIcon(id: Int){
+    fun setIdIcon(id: Long){
         _idIcon.value = id
     }
 
@@ -223,7 +223,7 @@ class MemoriesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.value.idRelacionamento == null){
+            if (user.value.relationshipId == null){
 
                 setShowNoRelationshipError(true)
 
@@ -231,14 +231,14 @@ class MemoriesViewmodel(
 
                 val result = createUseCase.createMemories(
                     memory = MemoryCreateRequest(
-                        data = _data.value.toString().trim(),
-                        lugar = _local.value.trim(),
-                        titulo = _titulo.value.trim(),
-                        descricao = _descricao.value.trim(),
-                        idIcone = _idIcon.value,
-                        idRelacionamento = user.value.idRelacionamento!!
-                    ),
-                    token = user.value.token
+                        date = _data.value.toString().trim(),
+                        local = _local.value.trim(),
+                        title = _titulo.value.trim(),
+                        description = _descricao.value.trim(),
+                        iconId = _idIcon.value,
+                        relationshipId = user.value.relationshipId!!,
+                        authorId = user.value.id
+                    )
                 )
 
                 when(result){
@@ -276,7 +276,7 @@ class MemoriesViewmodel(
     }
 
     fun editMemory(
-        id: Int,
+        id: Long,
         update: () -> Unit
     ){
 
@@ -287,7 +287,7 @@ class MemoriesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.value.idRelacionamento == null){
+            if (user.value.relationshipId == null){
 
                 setShowNoRelationshipError(true)
 
@@ -296,14 +296,14 @@ class MemoriesViewmodel(
                 val result = editUseCase.editMemory(
                     memory = MemoryEditRequest(
                         id = id,
-                        data = _data.value.toString().trim(),
-                        lugar = _local.value.trim(),
-                        titulo = _titulo.value.trim(),
-                        descricao = _descricao.value.trim(),
-                        idIcone = _idIcon.value,
-                        idRelacionamento = user.value.idRelacionamento!!
-                    ),
-                    token = user.value.token
+                        date = _data.value.toString().trim(),
+                        local = _local.value.trim(),
+                        title = _titulo.value.trim(),
+                        description = _descricao.value.trim(),
+                        iconId = _idIcon.value,
+                        relationshipId = user.value.relationshipId!!,
+                        authorId = user.value.id
+                    )
                 )
 
                 when(result){
@@ -344,7 +344,7 @@ class MemoriesViewmodel(
     }
 
     fun deleteMemory(
-        idMemory: Int,
+        idMemory: Long,
         update: () -> Unit
     ){
 
@@ -353,8 +353,7 @@ class MemoriesViewmodel(
             isLoadingTrue()
 
             val request = deleteUseCase.deleteMemory(
-                idMemory = idMemory,
-                token = user.value.token
+                idMemory = idMemory
             )
 
             when(request){

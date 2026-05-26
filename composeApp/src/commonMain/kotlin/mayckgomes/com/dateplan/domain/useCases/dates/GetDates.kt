@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.domain.useCases.dates
 import mayckgomes.com.dateplan.data.api.dates.ApiGetDates
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
 
@@ -13,25 +13,38 @@ class GetDates(
     private val scheduleNotifications: NotificationsManager
 ) {
 
-    suspend fun getDates(idRelacionamento: Int, token: String): DateResults<List<CompromissoResponse>> {
+    suspend fun getDates(): DateResults<List<DateResponse>> {
 
-        val result = api.getDates(idRelacionamento, token)
+        return try {
 
-        return when (result) {
+            when (
 
-            is DateApiResults.Success -> {
-                db.update(result.data)
+                val result = api.getDates()
 
-                scheduleNotifications.scheduleNotifications(result.data)
+            ) {
 
-                DateResults.Success(db.data.value)
+                is DateApiResults.Success -> {
+
+                    db.update(result.data)
+
+                    scheduleNotifications.scheduleNotifications(result.data)
+
+                    DateResults.Success(db.data.value)
+                }
+
+                else -> {
+
+                    DateResults.Offline
+                }
             }
 
-            else -> DateResults.Offline
+        } catch (_: Exception) {
+
+            DateResults.Offline
         }
     }
 
-    fun getDatesOffline(): List<CompromissoResponse> {
+    fun getDatesOffline(): List<DateResponse> {
 
         db.getAll()
 

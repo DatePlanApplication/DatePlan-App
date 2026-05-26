@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.register.resultsTypes.RegisterResults
+import mayckgomes.com.dateplan.data.api.auth.register.resultsTypes.RegisterResults
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 
 class RegisterViewmodel(

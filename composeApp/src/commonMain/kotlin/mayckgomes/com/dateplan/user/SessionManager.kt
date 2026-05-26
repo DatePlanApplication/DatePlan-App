@@ -10,7 +10,7 @@ import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
-import mayckgomes.com.dateplan.domain.repository.RelacionamentoDataBase
+import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.repository.WidgetRepository
@@ -22,7 +22,7 @@ open class SessionManager(): KoinComponent {
 
     private val loginRepository by inject<UserLoginRepository>()
     private val userRepository by inject<UserDataBase>()
-    private val relationshipRepository by inject<RelacionamentoDataBase>()
+    private val relationshipRepository by inject<RelationshipDataBase>()
     private val datesRepository by inject<DatesDataBase>()
     private val memoriesRepository by inject<MemoriesDatabase>()
     private val widgetRepository by inject<WidgetRepository>()
@@ -34,14 +34,17 @@ open class SessionManager(): KoinComponent {
 
     fun setUser(
         user: User,
-        email: String,
-        senha: String
+        accessToken: String,
+        refreshToken: String
     ){
         _actualUser.value = UserSession.Authenticated(user)
 
         CoroutineScope(Dispatchers.IO).launch {
 
-            loginRepository.saveLoginData(email,senha)
+            loginRepository.saveLoginData(
+                accessToken = accessToken,
+                refreshToken = refreshToken
+            )
 
         }
     }
@@ -79,7 +82,7 @@ open class SessionManager(): KoinComponent {
         val user = _actualUser.value as UserSession.Authenticated
 
         _actualUser.value = UserSession.Authenticated(
-            user.user.copy(nome = newName)
+            user.user.copy(name = newName)
         )
 
         widgetRepository.setUserName(newName)
@@ -88,12 +91,12 @@ open class SessionManager(): KoinComponent {
 
     }
 
-    fun changeRelationshipState(state: Int? = null){
+    fun changeRelationshipState(state: Long? = null){
 
         val user = _actualUser.value as UserSession.Authenticated
 
         _actualUser.value = UserSession.Authenticated(
-            user.user.copy(idRelacionamento = state)
+            user.user.copy(relationshipId = state)
         )
 
         CoroutineScope(Dispatchers.IO).launch {

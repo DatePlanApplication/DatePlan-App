@@ -14,9 +14,9 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
 import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.domain.models.date.CompromissoEditRequest
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
-import mayckgomes.com.dateplan.domain.models.date.comprimissosCreateRequest
+import mayckgomes.com.dateplan.domain.models.date.EditDateRequest
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
+import mayckgomes.com.dateplan.domain.models.date.CreateDateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
@@ -24,6 +24,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
 import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.user.SessionManager
 
@@ -35,6 +36,7 @@ class DatesViewmodel(
     private val deleteCompromissoUseCase: DeleteDate,
     private val verifyUseCase: VerifyDate,
     private val syncUseCase: SyncScreens,
+    private val relationshipUseCase: GetRelationship,
     private val networkUseCase: NetworkStatusState
 ): ViewModel() {
 
@@ -50,18 +52,18 @@ class DatesViewmodel(
 
     val isConnected = networkUseCase.isConected
 
-    private val _iconInicialValue = MutableStateFlow(0)
+    private val _iconInicialValue = MutableStateFlow(0L)
     val iconInicialValue = _iconInicialValue.asStateFlow()
 
-    fun setIconInicialValue(value: Int){
+    fun setIconInicialValue(value: Long){
         _iconInicialValue.value = value
         _idIcon.value = value
     }
 
-    private val _idIcon = MutableStateFlow(0)
+    private val _idIcon = MutableStateFlow(0L)
     val idIcon = _idIcon.asStateFlow()
 
-    fun setIdIcon(id: Int){
+    fun setIdIcon(id: Long){
         _idIcon.value = id
     }
 
@@ -152,8 +154,6 @@ class DatesViewmodel(
         _descricao.value = text
     }
 
-
-
     private val _showTimePicker = MutableStateFlow(false)
     val showTimePicker = _showTimePicker.asStateFlow()
     
@@ -214,12 +214,6 @@ class DatesViewmodel(
 
     }
 
-
-    private val _compromisso = MutableStateFlow<CompromissoResponse?>(null)
-    val compromisso = _compromisso.asStateFlow()
-
-
-
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
@@ -276,23 +270,22 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.value.idRelacionamento == null){
+            if (user.value.relationshipId == null){
 
                 setShowNoRelationshipError(true)
 
             } else {
 
-                val result = createUseCase.createCompromisso(
-                    date = comprimissosCreateRequest(
-                        token = user.value.token,
-                        data = data.value!!.format(LocalDate.Formats.ISO),
-                        hora = hora.value!!.format(LocalTime.Formats.ISO),
-                        lugar = local.value,
-                        titulo = titulo.value,
-                        descricao = descricao.value,
-                        idAutor = user.value.id,
-                        idIcone = idIcon.value,
-                        idRelacionamento = user.value.idRelacionamento!!
+                val result = createUseCase.createDate(
+                    date = CreateDateRequest(
+                        date = data.value!!.format(LocalDate.Formats.ISO),
+                        time = hora.value!!.format(LocalTime.Formats.ISO),
+                        local = local.value,
+                        title = titulo.value,
+                        description = descricao.value,
+                        iconId = idIcon.value,
+                        relationshipId = user.value.relationshipId!!,
+                        authorId = user.value.id
                     )
                 )
 
@@ -333,7 +326,7 @@ class DatesViewmodel(
     }
 
     fun editCompromissos(
-        id: Int,
+        id: Long,
         onConfirm: () -> Unit
     ){
 
@@ -344,24 +337,23 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.value.idRelacionamento == null){
+            if (user.value.relationshipId == null){
 
                 setShowNoRelationshipError(true)
 
             } else {
 
-                val result = editUseCase.editCompromisso(
-                    date = CompromissoEditRequest(
+                val result = editUseCase.editDate(
+                    date = EditDateRequest(
                         id = id,
-                        token = user.value.token,
-                        data = data.value!!.format(LocalDate.Formats.ISO),
-                        hora = hora.value!!.format(LocalTime.Formats.ISO),
-                        lugar = local.value,
-                        titulo = titulo.value,
-                        descricao = descricao.value,
-                        idAutor = user.value.id,
-                        idIcone = idIcon.value,
-                        idRelacionamento = user.value.idRelacionamento!!
+                        date = data.value!!.format(LocalDate.Formats.ISO),
+                        time = hora.value!!.format(LocalTime.Formats.ISO),
+                        local = local.value,
+                        title = titulo.value,
+                        description = descricao.value,
+                        iconId = idIcon.value,
+                        relationshipId = user.value.relationshipId!!,
+                        authorId = user.value.id
                     )
                 )
 
@@ -411,7 +403,7 @@ class DatesViewmodel(
     }
 
     fun deleteCompromisso(
-        idCompromisso: Int,
+        idCompromisso: Long,
         onConfirm: () -> Unit
     ){
 
@@ -420,11 +412,8 @@ class DatesViewmodel(
             isLoadingTrue()
 
             val request = deleteCompromissoUseCase.deleteDate(
-                idCompromisso = idCompromisso,
-                tituloCompromisso = titulo.value,
-                token = user.value.token,
-                idRelationship = user.value.idRelacionamento!!,
-                userId = user.value.id
+                dateId = idCompromisso,
+                dateTitle = titulo.value
             )
 
             when(request){
@@ -468,6 +457,16 @@ class DatesViewmodel(
         userRelationshipUseCase.changeRelationshipState()
 
         syncUseCase.updateAll()
+    }
+
+    fun getAuthorName(authorId: Long): String {
+
+        return if (authorId == user.value.id){
+            user.value.name
+        } else {
+            relationshipUseCase.getRelationshipOffline()!!.name_partner
+        }
+
     }
 
 

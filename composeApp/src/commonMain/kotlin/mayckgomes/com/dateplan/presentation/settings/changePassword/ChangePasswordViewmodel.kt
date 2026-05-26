@@ -79,9 +79,7 @@ class ChangePasswordViewmodel(
             setIsLoading(true)
 
             val request = changePasswordUseCase.updatePassword(
-                newPassword = password.value,
-                token = user.value.token,
-                userId = user.value.id
+                newPassword = password.value
             )
 
             when(request){

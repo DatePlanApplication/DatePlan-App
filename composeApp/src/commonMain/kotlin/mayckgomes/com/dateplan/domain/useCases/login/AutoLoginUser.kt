@@ -4,11 +4,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.login.ApiAutoLogin
-import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginApiResults
-import mayckgomes.com.dateplan.data.api.login.resultsTypes.LoginResults
-import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
-import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
+import mayckgomes.com.dateplan.data.api.auth.autologin.ApiAutoLogin
+import mayckgomes.com.dateplan.data.api.auth.autologin.resultsTypes.AutoLoginApiResults
+import mayckgomes.com.dateplan.data.api.auth.autologin.resultsTypes.AutoLoginResults
+import mayckgomes.com.dateplan.domain.models.login.UserAutoLoginRequest
+import mayckgomes.com.dateplan.domain.models.login.UserAutoLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
@@ -20,57 +20,62 @@ class AutoLoginUser(
     private val userClass: SessionManager
 ){
 
-    suspend fun login(email: String, senha: String): LoginResults<UserLoginResponse> {
+    suspend fun login(accessToken: String, refreshToken: String): AutoLoginResults<UserAutoLoginResponse> {
 
-        val request = apiLogin.login(UserLoginRequest(email,senha))
+        val request = apiLogin.login(UserAutoLoginRequest(accessToken,refreshToken))
 
         return when(request){
 
-            is LoginApiResults.Sucess -> {
+            is AutoLoginApiResults.Sucess -> {
+
+                val relationshipId = if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
+
+                userClass.setUser(
+                    user = User(
+                        id = request.data.user.id,
+                        publicId = request.data.user.publicId,
+                        name = request.data.user.name,
+                        relationshipId = relationshipId,
+                        plan = request.data.user.plan
+                    ),
+                    accessToken = request.data.tokens.accessToken,
+                    refreshToken = request.data.tokens.refreshToken
+                )
 
                 CoroutineScope(Dispatchers.IO).launch {
 
-                    launch{ CreateNotificationToken(request.data.id) }
+                    launch{ CreateNotificationToken(request.data.user.id) }
 
                     launch{
                         userRepository.saveUser(
-                            id = request.data.id,
-                            publicId = request.data.publicId,
-                            nome = request.data.nome,
-                            token = request.data.token,
-                            idRelacionamento = request.data.idRelacionamento,
-                            plano = request.data.plano
+                            id = request.data.user.id,
+                            publicId = request.data.user.publicId,
+                            name = request.data.user.name,
+                            relationshipId = relationshipId,
+                            plan = request.data.user.plan
                         )
                     }
                 }
 
-                userClass.setUser(
-
-                    user = User(
-                        id = request.data.id,
-                        publicId = request.data.publicId,
-                        nome = request.data.nome,
-                        token = request.data.token,
-                        idRelacionamento = request.data.idRelacionamento,
-                        plano = request.data.plano
-                    ),
-                    email = email,
-                    senha = senha
-                )
-
-                LoginResults.Sucess(request.data)
+                AutoLoginResults.Sucess(request.data)
 
             }
 
-            is LoginApiResults.NotFound -> {
+            is AutoLoginApiResults.Unauthorized -> {
 
-                LoginResults.NotFound
+                AutoLoginResults.Unauthorized
 
             }
 
-            is LoginApiResults.Offline -> {
+            is AutoLoginApiResults.NotFound -> {
 
-                LoginResults.Offline
+                AutoLoginResults.NotFound
+
+            }
+
+            is AutoLoginApiResults.Offline -> {
+
+                AutoLoginResults.Offline
 
             }
 

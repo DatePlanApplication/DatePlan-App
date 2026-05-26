@@ -14,21 +14,21 @@ class AcceptInvite(
     private val syncScreens: SyncScreens
 ) {
 
-    suspend fun acceptInvite(id: Int, token: String): InvitesResults<Int> {
+    suspend fun acceptInvite(id: Long): InvitesResults<Long> {
 
-        val request = api.acceptInvite(id, token)
+        val request = api.acceptInvite(id)
 
         return when(request){
 
             is InvitesApiResults.Success -> {
 
-                val idRelacionamento = request.value
+                val relationshipId = request.value
 
-                userClass.changeRelationshipState(idRelacionamento)
+                userClass.changeRelationshipState(relationshipId)
 
                 syncScreens.updateProfile()
 
-                InvitesResults.Success(idRelacionamento)
+                InvitesResults.Success(relationshipId)
 
             }
 

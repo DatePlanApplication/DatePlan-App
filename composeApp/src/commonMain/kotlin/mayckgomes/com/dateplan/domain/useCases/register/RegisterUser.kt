@@ -4,9 +4,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.register.ApiRegisterUser
-import mayckgomes.com.dateplan.data.api.register.resultsTypes.RegisterApiResults
-import mayckgomes.com.dateplan.data.api.register.resultsTypes.RegisterResults
+import mayckgomes.com.dateplan.data.api.auth.register.ApiRegisterUser
+import mayckgomes.com.dateplan.data.api.auth.register.resultsTypes.RegisterApiResults
+import mayckgomes.com.dateplan.data.api.auth.register.resultsTypes.RegisterResults
 import mayckgomes.com.dateplan.domain.models.register.UserRegisterRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
@@ -27,31 +27,33 @@ class RegisterUser(
 
             is RegisterApiResults.Sucess -> {
 
+                val relationshipId = if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
+
                 userClass.setUser(
                     user = User(
-                        id = request.data.id,
-                        publicId = request.data.publicId,
-                        nome = request.data.nome,
-                        token = request.data.token,
-                        idRelacionamento = request.data.idRelacionamento,
-                        plano = request.data.plano
+                        id = request.data.user.id,
+                        publicId = request.data.user.publicId,
+                        name = request.data.user.name,
+                        relationshipId = relationshipId,
+                        plan = request.data.user.plan
                     ),
-                    email = request.data.email,
-                    senha = request.data.senha
+                    accessToken = request.data.tokens.accessToken,
+                    refreshToken = request.data.tokens.refreshToken
                 )
 
                 CoroutineScope(Dispatchers.IO).launch {
 
-                    CreateNotificationToken(request.data.id)
+                    launch{ CreateNotificationToken(request.data.user.id) }
 
-                    userRepository.saveUser(
-                        id = request.data.id,
-                        publicId = request.data.publicId,
-                        nome = request.data.nome,
-                        token = request.data.token,
-                        idRelacionamento = request.data.idRelacionamento,
-                        plano = request.data.plano
-                    )
+                    launch{
+                        userRepository.saveUser(
+                            id = request.data.user.id,
+                            publicId = request.data.user.publicId,
+                            name = request.data.user.name,
+                            relationshipId = relationshipId,
+                            plan = request.data.user.plan
+                        )
+                    }
                 }
 
                 RegisterResults.Sucess(Unit)

@@ -142,7 +142,7 @@ fun RelationshipScreen() {
             }
         ) {
 
-            if (user.idRelacionamento == null){
+            if (user.relationshipId == null){
 
                 Column(
                     modifier = Modifier
@@ -171,7 +171,7 @@ fun RelationshipScreen() {
                         .verticalScroll(rememberScrollState())
                 ) {
 
-                    if ((user.plano == "gratis" || user.plano == "Free") && isConnected) {
+                    if ((user.plan == "gratis" || user.plan == "Free") && isConnected) {
                         AdsBanner(
                             idAndroid = AdsId.relationship,
                             idIos = null
@@ -234,7 +234,7 @@ fun RelationshipScreen() {
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ){
                                     Text(
-                                        text = "${user.nome}&${nomePar}",
+                                        text = "${user.name}&${nomePar}",
                                         style = MaterialTheme.typography.headlineLarge
                                     )
                                     Spacer(Modifier.height(10.dp))
@@ -485,7 +485,7 @@ fun RelationshipScreen() {
                             ) {
 
                                 items(memoriesList.sortedBy {
-                                    DateParse(it.data)
+                                    DateParse(it.date)
                                 }) {
 
                                     MemoriesListItem(

@@ -32,7 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun WelcomeScreen(
-    proximaTela: () -> Unit
+    nextScreen: () -> Unit
 ){
 
     AppTheme {
@@ -62,7 +62,7 @@ fun WelcomeScreen(
                 )
 
                 ExtendedFloatingActionButton(
-                    onClick = { proximaTela() },
+                    onClick = { nextScreen() },
                     modifier = Modifier.align(Alignment.BottomEnd),
                     containerColor = MaterialTheme.colorScheme.background
                 ) {
@@ -148,5 +148,5 @@ fun WelcomeScreen(
 @Preview()
 @Composable
 fun WelcomePreview(){
-    WelcomeScreen(proximaTela = {})
+    WelcomeScreen(nextScreen = {})
 }

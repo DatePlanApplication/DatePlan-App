@@ -8,12 +8,10 @@ class PasswordUpdateUser(
     private val api: ApiPasswordUpdate
 ) {
 
-    suspend fun updatePassword(newPassword: String, token: String, userId: Int): UserResults<Unit> {
+    suspend fun updatePassword(newPassword: String): UserResults<Unit> {
 
         val request = api.updatePassword(
-            id = userId,
-            newPassword = newPassword,
-            token = token
+            newPassword = newPassword
         )
 
         return when(request){

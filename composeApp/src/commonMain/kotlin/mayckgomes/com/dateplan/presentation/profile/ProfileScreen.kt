@@ -101,7 +101,7 @@ fun ProfileScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            if ((user.plano == "gratis" || user.plano == "Free") && isConnected){
+            if ((user.plan == "gratis" || user.plan == "Free") && isConnected){
                 AdsBanner(
                     idAndroid = AdsId.profile,
                     idIos = null
@@ -119,7 +119,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "${stringResource(Res.string.hello)} ${user.nome} 👋" ,
+                text = "${stringResource(Res.string.hello)} ${user.name} 👋" ,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier

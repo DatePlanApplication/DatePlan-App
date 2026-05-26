@@ -4,6 +4,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class UserTokenNotification(
-    val id: Int,
-    val token: String
+    val notificationToken: String
 )

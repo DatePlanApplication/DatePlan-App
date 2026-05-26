@@ -8,14 +8,14 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesApiResults
-import mayckgomes.com.dateplan.domain.models.invite.PedidoRequest
+import mayckgomes.com.dateplan.domain.models.invite.InviteRequest
 
 class ApiSendInvite: Api() {
 
-    suspend fun sendInvite(pedido: PedidoRequest): InvitesApiResults<String> {
+    suspend fun sendInvite(pedido: InviteRequest): InvitesApiResults<String> {
 
         try {
-            val request = client.post(url + "/pedidos") {
+            val request = authClient.post("/invites/create") {
                 setBody(pedido)
                 contentType(ContentType.Application.Json)
             }

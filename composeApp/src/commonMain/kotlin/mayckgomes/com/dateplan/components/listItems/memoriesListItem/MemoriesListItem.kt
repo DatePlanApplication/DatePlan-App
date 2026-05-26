@@ -42,7 +42,7 @@ fun MemoriesListItem(
                 .fillMaxWidth()
         ) {
 
-            val date = DateParse(memory.data)
+            val date = DateParse(memory.date)
 
             Column(
                 modifier = Modifier.padding(24.dp)
@@ -53,7 +53,7 @@ fun MemoriesListItem(
                 ) {
 
                     Icon(
-                        imageVector = iconsList[memory.idIcone],
+                        imageVector = iconsList[memory.iconId.toInt()],
                         modifier = Modifier.size(46.dp),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
@@ -72,7 +72,7 @@ fun MemoriesListItem(
                         Spacer(Modifier.size(9.dp))
 
                         Text(
-                            text = memory.titulo,
+                            text = memory.title,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -80,7 +80,7 @@ fun MemoriesListItem(
                         Spacer(Modifier.size(9.dp))
 
                         Text(
-                            text = memory.lugar,
+                            text = memory.local,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )

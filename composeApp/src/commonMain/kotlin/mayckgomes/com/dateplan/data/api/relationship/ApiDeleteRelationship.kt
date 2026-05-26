@@ -1,33 +1,37 @@
 package mayckgomes.com.dateplan.data.api.relationship
 
+import io.ktor.client.call.body
 import io.ktor.client.request.delete
-import io.ktor.client.request.headers
-import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
 import mayckgomes.com.dateplan.data.api.Api
 import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipApiResult
+import mayckgomes.com.dateplan.domain.models.relationship.DeleteRelationshipResponse
 
 class ApiDeleteRelationship: Api() {
 
-    suspend fun deleteRelationship(idRelationship: Int, token: String): RelationshipApiResult<Unit> {
+    suspend fun deleteRelationship(): RelationshipApiResult<Unit> {
 
         try {
 
-            client.delete(url + "/relacionamento") {
-                headers {
+            val request = authClient.delete("/relationship/")
 
-                    append(HttpHeaders.Authorization, "Bearer $token")
+            return when(request.status){
+
+                HttpStatusCode.OK -> {
+
+                    val token = request.body<DeleteRelationshipResponse>().accessToken
+
+                    loginRepository.setAccessToken(token)
+
+                    RelationshipApiResult.Success(Unit)
 
                 }
 
-                url {
-                    parameters.append("id", idRelationship.toString())
-                }
+                else -> RelationshipApiResult.Offline
 
             }
 
-            return RelationshipApiResult.Success(Unit)
-
-        } catch (_: io.ktor.client.network.sockets.ConnectTimeoutException){
+        } catch (_: Exception){
 
             return RelationshipApiResult.Offline
 

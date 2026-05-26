@@ -1,18 +1,19 @@
 CREATE TABLE Memories (
     id INTEGER NOT NULL,
-    data TEXT NOT NULL,
-    lugar TEXT NOT NULL,
-    titulo TEXT NOT NULL,
-    descricao TEXT NOT NULL,
-    idIcone INTEGER NOT NULL,
-    idRelacionamento INTEGER NOT NULL
+    date TEXT NOT NULL,
+    local TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    id_icon INTEGER NOT NULL,
+    id_relationship INTEGER NOT NULL,
+    id_author INTEGER NOT NULL
 );
 
 selectAll:
 SELECT * FROM Memories;
 
 insert:
-INSERT INTO Memories (id,data,lugar,titulo,descricao,idIcone,idRelacionamento) VALUES (?,?,?,?,?,?,?);
+INSERT INTO Memories (id,date,local,title,description,id_icon,id_relationship,id_author) VALUES (?,?,?,?,?,?,?,?);
 
 clear:
 DELETE FROM Memories;

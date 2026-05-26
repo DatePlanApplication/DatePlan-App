@@ -9,14 +9,14 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.data.repository.sqldelight.createDatesDatabase
-import mayckgomes.com.dateplan.domain.models.date.CompromissoResponse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.utils.DateParse
 
 class DatesDataBase(driverFactory: DriverFactory) {
 
     private val database = createDatesDatabase(driverFactory)
 
-    private val _data = MutableStateFlow<List<CompromissoResponse>>(emptyList())
+    private val _data = MutableStateFlow<List<DateResponse>>(emptyList())
     val data = _data.asStateFlow()
 
     private val scope = CoroutineScope(Dispatchers.IO)
@@ -24,34 +24,34 @@ class DatesDataBase(driverFactory: DriverFactory) {
      fun getAll() {
 
         _data.value = database.getAll().executeAsList().map {
-            CompromissoResponse(
-                id = it.id.toInt(),
-                data = it.data_,
-                hora = it.hora,
-                lugar = it.lugar,
-                titulo = it.titulo,
-                descricao = it.descricao,
-                autor = it.autor,
-                idIcone = it.idIcone.toInt(),
-                idRelacionamento = it.idRelacionamento.toInt()
+            DateResponse(
+                id = it.id,
+                date = it.date,
+                time = it.time,
+                local = it.local,
+                title = it.title,
+                description = it.description,
+                iconId = it.id_icon,
+                relationshipId = it.id_relationship,
+                authorId = it.id_author
             )
         }
 
     }
 
-     fun insert(date: CompromissoResponse){
+     fun insert(date: DateResponse){
 
         scope.launch {
-            database.insertCompromisso(
-                id = date.id.toLong(),
-                data_ = date.data,
-                hora = date.hora,
-                lugar = date.lugar,
-                titulo = date.titulo,
-                descricao = date.descricao,
-                autor = date.autor,
-                idIcone = date.idIcone.toLong(),
-                idRelacionamento = date.idRelacionamento.toLong()
+            database.insert(
+                id = date.id,
+                date = date.date,
+                time = date.time,
+                local = date.local,
+                title = date.title,
+                description = date.description,
+                id_author = date.authorId,
+                id_icon = date.iconId,
+                id_relationship = date.relationshipId
             )
         }
     }
@@ -62,7 +62,7 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
     }
 
-     fun update(dates: List<CompromissoResponse>){
+     fun update(dates: List<DateResponse>){
 
         _data.value = dates
 
@@ -82,7 +82,7 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
         val list = database.getAll().executeAsList().map {
 
-            DateParse(it.data_)
+            DateParse(it.date)
 
         }
 

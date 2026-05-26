@@ -1,9 +1,9 @@
 package mayckgomes.com.dateplan.data.repository.sqldelight
 
-import DatePlan.CompromissosQueries
 import DatePlan.Database
+import DatePlan.DatesQueries
 import DatePlan.MemoriesQueries
-import DatePlan.RelacionamentoQueries
+import DatePlan.RelationshipQueries
 import DatePlan.ScheduleDatesQueries
 import DatePlan.UserQueries
 import app.cash.sqldelight.db.SqlDriver
@@ -13,18 +13,18 @@ expect class DriverFactory(){
     fun createDriver(): SqlDriver
 
 }
-fun createDatesDatabase(driverFactory: DriverFactory): CompromissosQueries {
+fun createDatesDatabase(driverFactory: DriverFactory): DatesQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)
 
-    return database.compromissosQueries
+    return database.datesQueries
 }
 
-fun createRelationshipDatabase(driverFactory: DriverFactory): RelacionamentoQueries {
+fun createRelationshipDatabase(driverFactory: DriverFactory): RelationshipQueries {
     val driver = driverFactory.createDriver()
     val database = Database(driver)
 
-    return database.relacionamentoQueries
+    return database.relationshipQueries
 }
 fun createScheduledDatesDatabase(driverFactory: DriverFactory): ScheduleDatesQueries {
     val driver = driverFactory.createDriver()

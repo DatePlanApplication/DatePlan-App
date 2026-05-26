@@ -70,9 +70,7 @@ class EditNameViewmodel(
             setIsLoading(true)
 
             val request = editNameUseCase.updateName(
-                newName = name.value,
-                token = user.value.token,
-                userId = user.value.id
+                newName = name.value
             )
 
             when(request){

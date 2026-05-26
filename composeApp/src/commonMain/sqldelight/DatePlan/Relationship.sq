@@ -1,0 +1,21 @@
+CREATE TABLE relationship (
+    id INTEGER NOT NULL,
+    id_partner INTEGER NOT NULL,
+    name_partner TEXT NOT NULL,
+    initial_day TEXT NOT NULL
+);
+
+getAll:
+SELECT * FROM relationship;
+
+getName:
+SELECT name_partner FROM relationship;
+
+updateInitialDate:
+UPDATE relationship SET initial_day = :data;
+
+insert:
+INSERT INTO relationship (id, id_partner, name_partner, initial_day) VALUES (?, ?,? ,?);
+
+clear:
+DELETE FROM relationship;

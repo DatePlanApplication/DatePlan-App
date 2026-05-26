@@ -10,23 +10,23 @@ class VerifyRelationship(
     private val userClass: SessionManager
 ) {
 
-    suspend fun verifyRelacionamento(idUser: Int, token: String): RelationshipResult<Int> {
+    suspend fun verifyRelacionamento(): RelationshipResult<Long> {
 
-        val request = api.verifyRelationship(idUser, token)
+        val request = api.verifyRelationship()
 
         return when(request){
 
             is Success -> {
 
-                if (request.data == "null"){
+                if (request.data.relationshipId == "null"){
 
                     RelationshipResult.DontHave
 
                 } else {
 
-                    userClass.changeRelationshipState(request.data.toInt())
+                    userClass.changeRelationshipState(request.data.relationshipId.toLong())
 
-                    RelationshipResult.Have(request.data.toInt())
+                    RelationshipResult.Have(request.data.relationshipId.toLong())
 
                 }
 

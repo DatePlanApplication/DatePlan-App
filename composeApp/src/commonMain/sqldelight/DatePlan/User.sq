@@ -1,20 +1,19 @@
-CREATE TABLE User (
+CREATE TABLE user (
     id INTEGER NOT NULL,
+    name TEXT NOT NULL,
     publicId TEXT NOT NULL,
-    nome TEXT NOT NULL,
-    token TEXT NOT NULL,
-    idRelacionamento INTEGER,
-    plano TEXT NOT NULL
+    id_relationship INTEGER,
+    plan TEXT NOT NULL
 );
 
 getUser:
-SELECT * FROM User;
+SELECT * FROM user;
 
 clear:
-DELETE FROM User;
+DELETE FROM user;
 
-insertUser:
-INSERT INTO User (id, publicId, nome, token, idRelacionamento, plano) VALUES (?,?,?,?,?,?);
+insert:
+INSERT INTO user (id, name, publicId, id_relationship, plan) VALUES (?,?,?,?,?);
 
-updateRelacionamento:
-UPDATE User SET idRelacionamento = ?;
+updateRelationship:
+UPDATE user SET id_relationship = ?;

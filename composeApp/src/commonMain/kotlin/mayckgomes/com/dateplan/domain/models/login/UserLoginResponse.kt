@@ -4,12 +4,26 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class UserLoginResponse(
-    val id: Int,
+
+    val tokens: UserLoginTokens,
+    val user: UserLoginUser
+
+)
+
+@Serializable
+data class UserLoginTokens(
+
+    val accessToken: String,
+    val refreshToken: String
+
+)
+@Serializable
+data class UserLoginUser(
+
+    val id: Long,
     val publicId: String,
-    val nome: String,
-    val email: String,
-    val senha: String,
-    val idRelacionamento: Int?,
-    val token: String,
-    val plano: String
+    val name: String,
+    val relationshipId: String,
+    val plan: String
+
 )
