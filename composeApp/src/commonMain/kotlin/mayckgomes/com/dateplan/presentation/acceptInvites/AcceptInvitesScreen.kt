@@ -26,11 +26,11 @@ import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.invite_conflict
 import dateplan.composeapp.generated.resources.invites
 import dateplan.composeapp.generated.resources.no_invites
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.pedidoListItem.PedidoListItem
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.pedidoListItem.PedidoListItem
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -85,7 +85,7 @@ fun AcceptInvitesScreen(
                         viewmodel.getInvites()
                     }){
                         Icon(
-                            imageVector = Icons.Refresh,
+                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Refresh,
                             contentDescription = "Refresh",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -151,10 +151,10 @@ fun AcceptInvitesScreen(
 
                             items(list){
 
-                                PedidoListItem(
+                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.pedidoListItem.PedidoListItem(
                                     pedido = it,
                                     onConfirm = {
-                                        viewmodel.acceptInvite(it.id){
+                                        viewmodel.acceptInvite(it.id) {
                                             syncScreens.updateAll()
                                             onDimiss()
                                         }
@@ -176,7 +176,7 @@ fun AcceptInvitesScreen(
 
         if (showConflitDialog){
 
-            SimpleDialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
                 textMain = stringResource(Res.string.invite_conflict),
                 onConfirmRequest = { viewmodel.setShowConflitDialog(false) }
             )

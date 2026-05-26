@@ -1,26 +1,23 @@
 package mayckgomes.com.dateplan.domain.useCases.dates
 
-import mayckgomes.com.dateplan.data.api.dates.ApiDeleteDate
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateApiResults
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.DeleteDateRequest
 
 class DeleteDate(
-    private val api: ApiDeleteDate,
+    private val api: mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate,
     private val alarmManager: ScheduleDatesInterface
 ) {
 
     suspend fun deleteDate(
         dateId: Long,
         dateTitle: String
-    ): DateResults<Unit> {
+    ): mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults<Unit> {
 
 
         val result = api.deleteDate(DeleteDateRequest(
             dateId = dateId
         ))
 
-        if (result is DateApiResults.Success){
+        if (result is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Success){
 
             alarmManager.deleteSingleDateAlarm(dateId,dateTitle)
 
@@ -28,15 +25,15 @@ class DeleteDate(
 
         return when(result){
 
-            is DateApiResults.Success -> {
+            is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Success -> {
 
-                DateResults.Success(result.data)
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success(result.data)
 
             }
 
             else -> {
 
-                DateResults.Offline
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Offline
 
             }
 

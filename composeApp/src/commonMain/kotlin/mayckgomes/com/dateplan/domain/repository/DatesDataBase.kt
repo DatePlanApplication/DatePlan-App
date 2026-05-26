@@ -7,10 +7,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createDatesDatabase
+import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.local.sqldelight.createDatesDatabase
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
-import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.DateParse
 
 class DatesDataBase(driverFactory: DriverFactory) {
 

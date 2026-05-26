@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
-import mayckgomes.com.dateplan.utils.millisUntilNextMidnight
+import mayckgomes.com.dateplan.core.utils.millisUntilNextMidnight
 import java.util.concurrent.TimeUnit
 
 object MidnightScheduler {

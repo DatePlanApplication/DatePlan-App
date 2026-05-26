@@ -10,14 +10,14 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
+import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class ProfileViewmodel(
     private val userClass: SessionManager,
@@ -132,7 +132,7 @@ class ProfileViewmodel(
 
             when(request){
 
-                is UserResults.Success -> back()
+                is mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Success -> back()
 
                 else -> {
 

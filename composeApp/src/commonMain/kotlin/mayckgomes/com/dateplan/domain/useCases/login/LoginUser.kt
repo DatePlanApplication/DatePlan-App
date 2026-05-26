@@ -4,29 +4,29 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.auth.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginApiResults
-import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginResults
+import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults
+import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class LoginUser(
-    private val api: ApiLoginUser,
+    private val api: mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser,
     private val userRepository: SaveUser,
     private val userClass: SessionManager
 ){
 
-    suspend fun login(email: String, senha: String): LoginResults<UserLoginResponse> {
+    suspend fun login(email: String, senha: String): mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults<UserLoginResponse> {
 
         val request = api.login(UserLoginRequest(email,senha))
 
         return when(request){
 
-            is LoginApiResults.Sucess -> {
+            is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.Sucess -> {
 
                 val relationshipId = if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
 
@@ -57,17 +57,17 @@ class LoginUser(
                     }
                 }
 
-                LoginResults.Sucess(request.data)
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess(request.data)
 
             }
 
-            is LoginApiResults.NotFound ->{
-                LoginResults.NotFound
+            is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.NotFound ->{
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.NotFound
 
             }
 
             else -> {
-                LoginResults.Offline
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Offline
 
 
             }

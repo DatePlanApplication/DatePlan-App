@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
-import mayckgomes.com.dateplan.data.api.relationship.resultsTypes.RelationshipResult
+import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
+import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
+import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -23,7 +23,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class HomeViewmodel(
     userClass: SessionManager,
@@ -112,7 +112,7 @@ class HomeViewmodel(
 
                     when(result) {
 
-                        is DateResults.Success -> {
+                        is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
 
                             if (result.data.isEmpty()) {
 
@@ -201,7 +201,7 @@ class HomeViewmodel(
 
             when (relacionamento){
 
-                is RelationshipResult.Offline -> {
+                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline -> {
 
                     networkUseCase.setIsConected(false)
 
@@ -230,7 +230,7 @@ class HomeViewmodel(
 
                 }
 
-                is RelationshipResult.DontHave -> {
+                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave -> {
 
                     networkUseCase.setIsConected(true)
 
@@ -240,7 +240,7 @@ class HomeViewmodel(
 
                 }
 
-                is RelationshipResult.Have -> {
+                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have -> {
 
                     userRelationshipUseCase.changeRelationshipState(relacionamento.data)
 
@@ -248,7 +248,7 @@ class HomeViewmodel(
 
                     when(result) {
 
-                        is DateResults.Success -> {
+                        is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
 
                             networkUseCase.setIsConected(true)
 
@@ -335,7 +335,7 @@ class HomeViewmodel(
 
                 when(result){
 
-                    is MemoriesResults.Success -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
 
                         deleteDate(
                             id = date.id,
@@ -344,7 +344,7 @@ class HomeViewmodel(
 
                     }
 
-                    is MemoriesResults.NotFound -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.NotFound -> {
 
                         setResultNoRelationship()
 

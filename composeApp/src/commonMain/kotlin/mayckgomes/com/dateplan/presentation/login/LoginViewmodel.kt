@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginResults
+import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 
 class LoginViewmodel(
@@ -40,7 +40,7 @@ class LoginViewmodel(
     fun isLoadingFalse(){ _isLoading.value = false }
 
 
-    private val _loginState = MutableStateFlow<LoginResults<Unit>?>(null)
+    private val _loginState = MutableStateFlow<mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults<Unit>?>(null)
     val loginState = _loginState.asStateFlow()
 
 
@@ -52,14 +52,14 @@ class LoginViewmodel(
             val request = loginUser.login(email.value, senha.value)
 
             when(request){
-                is LoginResults.Sucess -> {
-                    _loginState.value = LoginResults.Sucess(Unit)
+                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess -> {
+                    _loginState.value = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess(Unit)
                 }
-                is LoginResults.NotFound -> {
-                    _loginState.value = LoginResults.NotFound
+                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.NotFound -> {
+                    _loginState.value = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.NotFound
                 }
-                is LoginResults.Offline -> {
-                    _loginState.value = LoginResults.Offline
+                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Offline -> {
+                    _loginState.value = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Offline
 
                 }
             }

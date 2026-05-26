@@ -67,27 +67,27 @@ import dateplan.composeapp.generated.resources.warning_date_conflict
 import dateplan.composeapp.generated.resources.warning_date_delete
 import dateplan.composeapp.generated.resources.warning_date_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.ads.AdsId
-import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.icons.getListIcons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
-import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.components.styledComponents.StyledTimePicker
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
+import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTimePicker
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.BackAction
-import mayckgomes.com.dateplan.utils.DateFormat
-import mayckgomes.com.dateplan.utils.DateParse
-import mayckgomes.com.dateplan.utils.TimeFormat
-import mayckgomes.com.dateplan.utils.TimeParse
-import mayckgomes.com.dateplan.utils.is24HourFormat
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.BackAction
+import mayckgomes.com.dateplan.core.utils.DateFormat
+import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.TimeFormat
+import mayckgomes.com.dateplan.core.utils.TimeParse
+import mayckgomes.com.dateplan.core.utils.is24HourFormat
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -174,13 +174,13 @@ fun DatesScreen(
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                     title = {
-                        LogoImage()
+                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.LogoImage()
                     },
                     navigationIcon = {
 
                         IconButton(onClick = {viewmodel.setBackDialog(true)}){
                             Icon(
-                                imageVector = Icons.BackArrow,
+                                imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.BackArrow,
                                 contentDescription = "Back"
                             )
                         }
@@ -215,7 +215,7 @@ fun DatesScreen(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
 
-                                StyledButton(
+                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
 
                                     modifier = Modifier
                                         .fillMaxWidth(0.5f)
@@ -223,11 +223,11 @@ fun DatesScreen(
 
                                     onClick = {
 
-                                        if (isChange){
+                                        if (isChange) {
 
                                             val existsCompromisso = viewmodel.verifyCompromisso()
 
-                                            if (existsCompromisso){
+                                            if (existsCompromisso) {
 
                                                 viewmodel.setShowDuplicateDateAlert(true)
 
@@ -259,7 +259,7 @@ fun DatesScreen(
                                     )
                                 }
 
-                                StyledOutlinedButton(
+                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton(
                                     modifier = Modifier
                                         .fillMaxWidth(1f)
                                         .padding(horizontal = 12.dp),
@@ -286,8 +286,8 @@ fun DatesScreen(
 
                     isConnected && !isEdit -> {
 
-                        StyledButton(
-                            enable = isValid && !isLoading ,
+                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
+                            enable = isValid && !isLoading,
                             modifier = Modifier.padding(horizontal = 12.dp),
                             onClick = {
 
@@ -352,8 +352,8 @@ fun DatesScreen(
             ){
 
                 if (user.plan == "gratis" || user.plan == "Free"){
-                    AdsBanner(
-                        idAndroid = AdsId.date,
+                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.ads.AdsBanner(
+                        idAndroid = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.ads.AdsId.date,
                         idIos = null
                     )
 
@@ -409,7 +409,7 @@ fun DatesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getListIcons()[idIcone.toInt()],
+                                imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.getListIcons()[idIcone.toInt()],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -419,7 +419,7 @@ fun DatesScreen(
                             }){
 
                                 Icon(
-                                    imageVector = Icons.DownArrow,
+                                    imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.DownArrow,
                                     contentDescription = "Icon",
                                     tint = MaterialTheme.colorScheme.onBackground,
                                     modifier = Modifier.rotate(if (showMenu) 180f else 0f)
@@ -433,7 +433,8 @@ fun DatesScreen(
                                 onDismissRequest = {viewmodel.showMenuFalse()}
                             ){
 
-                                getListIcons().forEachIndexed { index, icon ->
+                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.getListIcons()
+                                    .forEachIndexed { index, icon ->
 
                                     DropdownMenuItem(
                                         text = {
@@ -559,12 +560,12 @@ fun DatesScreen(
 
                 Spacer(Modifier.size(10.dp))
 
-                StyledTextfield(
+                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield(
                     value = local,
                     label = stringResource(Res.string.inputtext_local),
                     onValueChange = {
 
-                        if(local.length < 250){
+                        if (local.length < 250) {
 
                             viewmodel.setLocal(it)
 
@@ -583,12 +584,12 @@ fun DatesScreen(
 
                 Spacer(Modifier.size(10.dp))
 
-                StyledTextfield(
+                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield(
                     value = titulo,
                     label = stringResource(Res.string.inputtext_title),
                     onValueChange = {
 
-                        if (titulo.length < 500){
+                        if (titulo.length < 500) {
                             viewmodel.setTitulo(it)
                         }
 
@@ -605,14 +606,14 @@ fun DatesScreen(
 
                 Spacer(Modifier.size(10.dp))
 
-                StyledTextfield(
+                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield(
                     modifier = Modifier.height(140.dp),
                     value = descricao,
                     label = stringResource(Res.string.inputtext_detalls),
                     singleLine = false,
                     onValueChange = {
 
-                        if (descricao.length < 500){
+                        if (descricao.length < 500) {
                             viewmodel.setDescricao(it)
                         }
 
@@ -626,9 +627,9 @@ fun DatesScreen(
 
         if (showDatePicker){
 
-            StyledDatePicker(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePicker(
                 state = datePickerState,
-                time = StyledDatePickerTime.Future,
+                time = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime.Future,
                 onDismiss = { viewmodel.showDatePickerFalse() },
                 onConfirm = {
 
@@ -642,7 +643,7 @@ fun DatesScreen(
         }
 
         if (showTimePicker){
-            StyledTimePicker(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTimePicker(
                 state = timePickerState,
                 onDismiss = {
                     viewmodel.showTimePickerFalse()
@@ -656,7 +657,7 @@ fun DatesScreen(
 
         if (showDeleteAlert){
 
-            Dialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
                 textMain = stringResource(Res.string.warning_date_delete),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete),
@@ -667,7 +668,7 @@ fun DatesScreen(
 
                     viewmodel.deleteCompromisso(
                         idCompromisso = actualCompromisso!!.id
-                    ){
+                    ) {
                         back()
                     }
 
@@ -678,7 +679,7 @@ fun DatesScreen(
 
         if (showDuplicateDateAlert){
 
-            Dialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
                 textMain = stringResource(Res.string.warning_date_conflict),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.`continue`),
@@ -691,7 +692,7 @@ fun DatesScreen(
 
                     viewmodel.setShowDuplicateDateAlert(false)
 
-                    if (isEdit){
+                    if (isEdit) {
 
                         viewmodel.editCompromissos(
                             actualCompromisso!!.id
@@ -701,7 +702,7 @@ fun DatesScreen(
 
                     } else {
 
-                        viewmodel.createCompromissos{
+                        viewmodel.createCompromissos {
                             back()
                         }
 
@@ -714,12 +715,12 @@ fun DatesScreen(
 
         if (showBackAlert){
 
-            Dialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
                 textTitle = stringResource(Res.string.warning_back_title),
                 textMain = stringResource(Res.string.warning_back_main),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.back),
-                onDimissRequest = {viewmodel.setBackDialog(false)},
+                onDimissRequest = { viewmodel.setBackDialog(false) },
                 onConfirmRequest = {
 
                     back()
@@ -733,7 +734,7 @@ fun DatesScreen(
 
         if (showNoRelationshipError){
 
-            SimpleDialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
                 textMain = stringResource(Res.string.warning_relationship_no_exists),
                 onConfirmRequest = {
 
@@ -748,7 +749,7 @@ fun DatesScreen(
 
         if (showDateNotExistsError){
 
-            SimpleDialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
                 textMain = stringResource(Res.string.warning_date_no_exists),
                 onConfirmRequest = {
 
@@ -763,7 +764,7 @@ fun DatesScreen(
 
         if (showOfflineError){
 
-            SimpleDialog(
+            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
                 textMain = stringResource(Res.string.date_network_error),
                 onConfirmRequest = {
 

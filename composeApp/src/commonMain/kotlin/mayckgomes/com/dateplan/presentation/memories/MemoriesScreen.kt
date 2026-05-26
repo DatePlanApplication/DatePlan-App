@@ -76,10 +76,10 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.BackAction
-import mayckgomes.com.dateplan.utils.DateFormat
-import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.BackAction
+import mayckgomes.com.dateplan.core.utils.DateFormat
+import mayckgomes.com.dateplan.core.utils.DateParse
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel

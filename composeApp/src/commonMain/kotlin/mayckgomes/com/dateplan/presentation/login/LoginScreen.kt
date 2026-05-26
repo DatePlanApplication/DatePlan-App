@@ -48,12 +48,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.data.api.auth.login.resultsTypes.LoginResults
-import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -168,7 +168,7 @@ fun LoginScreen(
 
             when(loginState){
 
-                is LoginResults.Sucess -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess -> {
 
                     login()
 
@@ -179,7 +179,7 @@ fun LoginScreen(
 
                 }
 
-                is LoginResults.NotFound -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.NotFound -> {
 
                     Text(
                         text = stringResource(Res.string.email_or_password_incorrect),
@@ -191,7 +191,7 @@ fun LoginScreen(
 
                 }
 
-                is LoginResults.Offline -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Offline -> {
 
                     Text(
                         text = stringResource(Res.string.error_msg),

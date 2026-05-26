@@ -39,13 +39,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.tryEverySecond
-import mayckgomes.com.dateplan.utils.verifyAlarmPermission
-import mayckgomes.com.dateplan.utils.verifyNotificationPermission
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.tryEverySecond
+import mayckgomes.com.dateplan.core.utils.verifyAlarmPermission
+import mayckgomes.com.dateplan.core.utils.verifyNotificationPermission
 
 @Composable
 fun AskPermitionsScreen(
@@ -104,7 +104,7 @@ fun AskPermitionsScreen(
                         }) {
 
                         Icon(
-                            imageVector = Icons.FowardArrow,
+                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.FowardArrow,
                             contentDescription = "next",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -125,7 +125,7 @@ fun AskPermitionsScreen(
                 verticalArrangement = Arrangement.Center
             ) {
 
-                LogoImage()
+                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.LogoImage()
 
                 Spacer(Modifier.size(40.dp))
 
@@ -164,7 +164,7 @@ fun AskPermitionsScreen(
                     ) {
 
                         Icon(
-                            imageVector = Icons.Alarms,
+                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Alarms,
                             contentDescription = "alarms",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(50.dp)
@@ -190,7 +190,7 @@ fun AskPermitionsScreen(
                     Spacer(Modifier.size(30.dp))
 
 
-                    StyledButton(
+                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
                         enable = !allowedAlarms,
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -247,7 +247,7 @@ fun AskPermitionsScreen(
                     ) {
 
                         Icon(
-                            imageVector = Icons.Notifications,
+                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Notifications,
                             contentDescription = "notifications",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(50.dp)
@@ -262,7 +262,7 @@ fun AskPermitionsScreen(
 
                     Spacer(Modifier.size(30.dp))
 
-                    StyledButton(
+                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
                         enable = !allowedNotifications,
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         onClick = {

@@ -4,12 +4,12 @@ import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
+import mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken
 
 
 actual suspend fun CreateNotificationToken(id: Long) {
 
-    val api = ApiNotificationToken()
+    val api = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken()
 
     FirebaseMessaging.getInstance().token
         .addOnCompleteListener { task ->

@@ -8,8 +8,8 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.App
 import mayckgomes.com.dateplan.presentation.AskPermitionsScreen
-import mayckgomes.com.dateplan.utils.verifyAlarmPermission
-import mayckgomes.com.dateplan.utils.verifyNotificationPermission
+import mayckgomes.com.dateplan.core.utils.verifyAlarmPermission
+import mayckgomes.com.dateplan.core.utils.verifyNotificationPermission
 import org.koin.compose.koinInject
 
 @Serializable

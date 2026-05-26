@@ -9,12 +9,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
+import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class EditNameViewmodel(
     userClass: SessionManager,
@@ -75,7 +75,7 @@ class EditNameViewmodel(
 
             when(request){
 
-                is UserResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Success -> {
 
                     networkStatusState.setIsConected(true)
 

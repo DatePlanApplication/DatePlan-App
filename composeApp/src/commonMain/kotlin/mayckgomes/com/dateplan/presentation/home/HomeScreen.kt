@@ -33,16 +33,16 @@ import dateplan.composeapp.generated.resources.home_no_date_msg1
 import dateplan.composeapp.generated.resources.home_no_date_msg2
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.home_no_relationship_msg2
-import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.ads.AdsId
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.listItems.homeListItem.HomeListItem
-import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
+import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
+import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.listItems.homeListItem.HomeListItem
+import mayckgomes.com.dateplan.presentation.components.shimmerComponents.ShimmerListItem
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.DateParse
-import mayckgomes.com.dateplan.utils.TimeParse
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.TimeParse
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -86,7 +86,7 @@ fun HomeScreen(
                     ) {
 
                         Icon(
-                            imageVector = Icons.Add,
+                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Add,
                             contentDescription = "add compromisso",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -122,8 +122,8 @@ fun HomeScreen(
                 ){
 
                     if ((user.plan == "gratis" || user.plan == "Free") && isConnected){
-                        AdsBanner(
-                            idAndroid = AdsId.home,
+                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.ads.AdsBanner(
+                            idAndroid = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.ads.AdsId.home,
                             idIos = null
                         )
                         Spacer(Modifier.height(10.dp))
@@ -146,7 +146,7 @@ fun HomeScreen(
 
                             items(6) {
 
-                                ShimmerListItem()
+                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.shimmerComponents.ShimmerListItem()
 
                                 Spacer(Modifier.size(12.dp))
 
@@ -231,7 +231,7 @@ fun HomeScreen(
 
                                     items(datesListSorted) {
 
-                                        HomeListItem(
+                                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.listItems.homeListItem.HomeListItem(
                                             it,
                                             onClick = {
 

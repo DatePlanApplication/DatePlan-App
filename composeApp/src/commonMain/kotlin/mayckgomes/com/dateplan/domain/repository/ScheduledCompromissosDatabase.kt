@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.repository
 
-import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createScheduledDatesDatabase
+import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.local.sqldelight.createScheduledDatesDatabase
 import mayckgomes.com.dateplan.domain.models.alarm.Alarm
 
 class ScheduledDateDataBase(driverFactory: DriverFactory) {

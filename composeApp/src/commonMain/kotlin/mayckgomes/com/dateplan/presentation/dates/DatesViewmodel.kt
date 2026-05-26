@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
+import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.EditDateRequest
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.models.date.CreateDateRequest
@@ -26,7 +26,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class DatesViewmodel(
     userClass: SessionManager,
@@ -291,7 +291,7 @@ class DatesViewmodel(
 
                 when(result){
 
-                    is DateResults.Success -> {
+                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
 
                         onConfirm()
 
@@ -299,7 +299,7 @@ class DatesViewmodel(
 
                     }
 
-                    is DateResults.NotFound -> {
+                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.NotFound -> {
 
                         setShowNoRelationshipError(true)
 
@@ -359,7 +359,7 @@ class DatesViewmodel(
 
                 when(result){
 
-                    is DateResults.Success -> {
+                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
 
                         onConfirm()
 
@@ -369,7 +369,7 @@ class DatesViewmodel(
 
                     }
 
-                    is DateResults.Conflit -> {
+                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Conflit -> {
 
                         networkUseCase.setIsConected(true)
 
@@ -377,7 +377,7 @@ class DatesViewmodel(
 
                     }
 
-                    is DateResults.NotFound -> {
+                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.NotFound -> {
 
                         networkUseCase.setIsConected(true)
 
@@ -418,7 +418,7 @@ class DatesViewmodel(
 
             when(request){
 
-                is DateResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
 
                     onConfirm()
 

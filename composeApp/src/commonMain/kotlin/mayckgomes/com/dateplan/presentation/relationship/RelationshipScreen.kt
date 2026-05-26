@@ -75,9 +75,9 @@ import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.DateFormat
-import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.DateFormat
+import mayckgomes.com.dateplan.core.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource

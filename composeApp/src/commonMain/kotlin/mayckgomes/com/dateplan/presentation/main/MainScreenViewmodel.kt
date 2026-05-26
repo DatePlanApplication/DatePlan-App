@@ -10,18 +10,18 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetworkStatus
+import mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class MainScreenViewmodel(
     userClass: SessionManager,
     private val networkStatusState: NetworkStatusState,
-    private val verifyNetwork: ApiVerifyNetworkStatus,
+    private val verifyNetwork: mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus,
     private val refreshScreens: SyncScreens
 ): ViewModel() {
 

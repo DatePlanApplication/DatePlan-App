@@ -6,8 +6,8 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createMemoriesDatabase
+import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.local.sqldelight.createMemoriesDatabase
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 
 class MemoriesDatabase(driverFactory: DriverFactory) {

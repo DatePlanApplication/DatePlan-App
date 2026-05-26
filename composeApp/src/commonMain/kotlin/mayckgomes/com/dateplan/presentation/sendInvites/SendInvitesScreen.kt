@@ -30,7 +30,7 @@ import dateplan.composeapp.generated.resources.send_invite
 import dateplan.composeapp.generated.resources.user_id
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

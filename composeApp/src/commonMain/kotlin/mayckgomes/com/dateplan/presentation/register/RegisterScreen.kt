@@ -64,9 +64,9 @@ import mayckgomes.com.dateplan.components.LogoImage
 import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.data.api.auth.register.resultsTypes.RegisterResults
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.OpenUrl
+import mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.OpenUrl
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -290,7 +290,7 @@ fun RegisterScreen(
 
                     null -> {}
 
-                    is RegisterResults.Sucess -> {
+                    is mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults.Sucess -> {
 
                         menu()
 
@@ -306,7 +306,7 @@ fun RegisterScreen(
                     }
 
 
-                    is RegisterResults.Conflit -> {
+                    is mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults.Conflit -> {
 
                         isEmailConflited = true
 

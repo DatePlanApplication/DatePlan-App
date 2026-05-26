@@ -41,9 +41,9 @@ import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipScreen
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesScreen
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.utils.BackAction
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.utils.BackAction
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 

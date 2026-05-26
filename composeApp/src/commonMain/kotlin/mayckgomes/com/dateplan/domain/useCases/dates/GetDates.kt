@@ -1,19 +1,16 @@
 package mayckgomes.com.dateplan.domain.useCases.dates
 
-import mayckgomes.com.dateplan.data.api.dates.ApiGetDates
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateApiResults
-import mayckgomes.com.dateplan.data.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
 
 class GetDates(
-    private val api: ApiGetDates,
+    private val api: mayckgomes.com.dateplan.data.remote.api.dates.ApiGetDates,
     private val db: DatesDataBase,
     private val scheduleNotifications: NotificationsManager
 ) {
 
-    suspend fun getDates(): DateResults<List<DateResponse>> {
+    suspend fun getDates(): mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults<List<DateResponse>> {
 
         return try {
 
@@ -23,24 +20,24 @@ class GetDates(
 
             ) {
 
-                is DateApiResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Success -> {
 
                     db.update(result.data)
 
                     scheduleNotifications.scheduleNotifications(result.data)
 
-                    DateResults.Success(db.data.value)
+                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success(db.data.value)
                 }
 
                 else -> {
 
-                    DateResults.Offline
+                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Offline
                 }
             }
 
         } catch (_: Exception) {
 
-            DateResults.Offline
+            _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Offline
         }
     }
 

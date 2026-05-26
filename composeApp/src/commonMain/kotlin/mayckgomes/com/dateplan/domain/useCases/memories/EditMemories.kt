@@ -1,41 +1,38 @@
 package mayckgomes.com.dateplan.domain.useCases.memories
 
-import mayckgomes.com.dateplan.data.api.memories.ApiEditMemories
-import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesApiResults
-import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
 
 class EditMemories(
-    private val api: ApiEditMemories
+    private val api: mayckgomes.com.dateplan.data.remote.api.memories.ApiEditMemories
 ) {
 
-    suspend fun editMemory(memory: MemoryEditRequest): MemoriesResults<Unit> {
+    suspend fun editMemory(memory: MemoryEditRequest): mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults<Unit> {
 
         val request = api.editMemory(memory = memory)
 
         return when(request){
 
-            is MemoriesApiResults.Success -> {
+            is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Success -> {
 
-                MemoriesResults.Success(Unit)
-
-            }
-
-            is MemoriesApiResults.NotFound -> {
-
-                MemoriesResults.NotFound
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success(Unit)
 
             }
 
-            is MemoriesApiResults.Conflit -> {
+            is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.NotFound -> {
 
-                MemoriesResults.Conflit
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.NotFound
+
+            }
+
+            is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Conflit -> {
+
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Conflit
 
             }
 
             else -> {
 
-                MemoriesResults.Offline
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Offline
             }
 
         }

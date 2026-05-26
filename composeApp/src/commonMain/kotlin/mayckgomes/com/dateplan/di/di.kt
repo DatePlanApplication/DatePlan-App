@@ -1,30 +1,7 @@
 package mayckgomes.com.dateplan.di
 
-import mayckgomes.com.dateplan.data.api.dates.ApiCreateDate
-import mayckgomes.com.dateplan.data.api.dates.ApiDeleteDate
-import mayckgomes.com.dateplan.data.api.dates.ApiEditDate
-import mayckgomes.com.dateplan.data.api.dates.ApiGetDates
-import mayckgomes.com.dateplan.data.api.invites.ApiAcceptInvite
-import mayckgomes.com.dateplan.data.api.auth.autologin.ApiAutoLogin
-import mayckgomes.com.dateplan.data.api.auth.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.api.auth.refresh.ApiRefreshToken
-import mayckgomes.com.dateplan.data.api.memories.ApiCreateMemories
-import mayckgomes.com.dateplan.data.api.memories.ApiEditMemories
-import mayckgomes.com.dateplan.data.api.memories.ApiGetMemories
-import mayckgomes.com.dateplan.data.api.memories.ApiDeleteMemories
-import mayckgomes.com.dateplan.data.api.network.ApiVerifyNetworkStatus
-import mayckgomes.com.dateplan.data.api.invites.ApiGetInvites
-import mayckgomes.com.dateplan.data.api.invites.ApiSendInvite
-import mayckgomes.com.dateplan.data.api.invites.ApiDeclineInvite
-import mayckgomes.com.dateplan.data.api.auth.register.ApiRegisterUser
-import mayckgomes.com.dateplan.data.api.relationship.ApiDeleteRelationship
-import mayckgomes.com.dateplan.data.api.relationship.ApiEditRelationshipInitialDay
-import mayckgomes.com.dateplan.data.api.relationship.ApiGetRelationship
-import mayckgomes.com.dateplan.data.api.relationship.ApiVerifyRelationship
-import mayckgomes.com.dateplan.data.api.user.ApiDeleteUser
-import mayckgomes.com.dateplan.data.api.user.ApiNameUpdate
-import mayckgomes.com.dateplan.data.api.user.ApiNotificationToken
-import mayckgomes.com.dateplan.data.api.user.ApiPasswordUpdate
+import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
@@ -41,6 +18,10 @@ import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
+import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
+import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
@@ -48,18 +29,14 @@ import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
-import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
-import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
-import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
-import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
@@ -80,8 +57,6 @@ import mayckgomes.com.dateplan.presentation.settings.editName.EditNameViewmodel
 import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsViewmodel
 import mayckgomes.com.dateplan.presentation.settings.theme.ThemeViewmodel
 import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
-import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.utils.UpdateWidget
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -261,61 +236,61 @@ val apiModules = module {
 
     val dateApiModule = module {
 
-        single { ApiGetDates() }
-        single { ApiCreateDate() }
-        single { ApiEditDate() }
-        single { ApiDeleteDate() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiGetDates() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate() }
 
     }
 
     val loginApiModule = module {
 
-        single { ApiLoginUser() }
-        single { ApiAutoLogin() }
-        single { ApiRefreshToken() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.refresh.ApiRefreshToken() }
 
     }
 
     val registerApiModule = module {
 
-        single { ApiRegisterUser() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser() }
 
 
     }
 
     val memoriesApiModule = module {
 
-         single { ApiDeleteMemories() }
-         single { ApiGetMemories() }
-         single { ApiCreateMemories() }
-         single { ApiEditMemories() }
+         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiDeleteMemories() }
+         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiGetMemories() }
+         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiCreateMemories() }
+         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiEditMemories() }
 
     }
 
     val relationshipApiModule = module {
 
-        single { ApiGetRelationship() }
-        single { ApiEditRelationshipInitialDay() }
-        single { ApiDeleteRelationship() }
-        single { ApiVerifyRelationship() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiEditRelationshipInitialDay() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationship() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiVerifyRelationship() }
 
     }
 
     val inviteApiModule = module {
 
-        single { ApiGetInvites() }
-        single { ApiSendInvite() }
-        single { ApiAcceptInvite() }
-        single { ApiDeclineInvite() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiGetInvites() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiSendInvite() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiAcceptInvite() }
+        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite() }
 
     }
 
 
-    single { ApiNotificationToken() }
-    single { ApiPasswordUpdate() }
-    single { ApiNameUpdate() }
-    single { ApiDeleteUser() }
-    single { ApiVerifyNetworkStatus() }
+    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken() }
+    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiPasswordUpdate() }
+    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiNameUpdate() }
+    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser() }
+    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus() }
 
     includes(
         dateApiModule,

@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.repository
 
-import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createUserDatabase
+import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.local.sqldelight.createUserDatabase
 import mayckgomes.com.dateplan.domain.models.user.User
 
 class UserDataBase(driverFactory: DriverFactory) {

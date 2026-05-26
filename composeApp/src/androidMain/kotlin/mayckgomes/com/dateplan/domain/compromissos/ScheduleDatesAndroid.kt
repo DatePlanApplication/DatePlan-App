@@ -16,9 +16,9 @@ import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.repository.ScheduledDateDataBase
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
-import mayckgomes.com.dateplan.utils.DateParse
-import mayckgomes.com.dateplan.utils.TimeParse
-import mayckgomes.com.dateplan.utils.generatePendingIntent
+import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.TimeParse
+import mayckgomes.com.dateplan.core.utils.generatePendingIntent
 import org.koin.core.component.KoinComponent
 import kotlin.time.ExperimentalTime
 

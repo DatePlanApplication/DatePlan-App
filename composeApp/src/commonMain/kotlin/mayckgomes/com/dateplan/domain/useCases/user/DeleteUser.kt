@@ -1,30 +1,26 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
-import mayckgomes.com.dateplan.data.api.user.ApiDeleteUser
-import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserApiResults
-import mayckgomes.com.dateplan.data.api.user.resultsTypes.UserResults
-
 class DeleteUser(
-    private val api: ApiDeleteUser
+    private val api: mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser
 ) {
 
     suspend fun deleteUser(
         userId: Long
-    ): UserResults<Unit>{
+    ): mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults<Unit> {
 
         val request = api.deleteUser(userId)
 
         return when(request){
 
-            is UserApiResults.Success -> {
+            is mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults.Success -> {
 
-                UserResults.Success(Unit)
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Success(Unit)
 
             }
 
             else -> {
 
-                UserResults.Offline
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Offline
 
             }
         }

@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
+import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -21,7 +21,7 @@ import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class MemoriesViewmodel(
     private val userClass: SessionManager,
@@ -243,13 +243,13 @@ class MemoriesViewmodel(
 
                 when(result){
 
-                    is MemoriesResults.Success -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
 
                         update()
 
                     }
 
-                    is MemoriesResults.NotFound -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.NotFound -> {
 
                         setShowNoRelationshipError(true)
 
@@ -308,19 +308,19 @@ class MemoriesViewmodel(
 
                 when(result){
 
-                    is MemoriesResults.Success -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
 
                         update()
 
                     }
 
-                    is MemoriesResults.Conflit -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Conflit -> {
 
                         setShowMemoryNotExistsError(true)
 
                     }
 
-                    is MemoriesResults.NotFound -> {
+                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.NotFound -> {
 
                         setShowNoRelationshipError(true)
 
@@ -358,7 +358,7 @@ class MemoriesViewmodel(
 
             when(request){
 
-                is MemoriesResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
 
                     update()
 

@@ -7,14 +7,14 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.auth.autologin.resultsTypes.AutoLoginResults
+import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.user.SessionManager
-import mayckgomes.com.dateplan.utils.Counter
+import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.utils.Counter
 
 class SplashViewmodel(
     private val loginRepository: UserLoginRepository,
@@ -123,25 +123,25 @@ class SplashViewmodel(
 
             when(request){
 
-                is AutoLoginResults.Sucess -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.Sucess -> {
 
                     main()
 
                 }
 
-                is AutoLoginResults.NotFound -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.NotFound -> {
 
                     welcome()
 
                 }
 
-                is AutoLoginResults.Unauthorized -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.Unauthorized -> {
 
                     login()
 
                 }
 
-                is AutoLoginResults.Offline -> {
+                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.Offline -> {
 
                     _splashState.value = SplashNavgationManager.LoginOffline
 

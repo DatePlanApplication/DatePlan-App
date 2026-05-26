@@ -10,12 +10,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
+import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class SendInvitesViewmodel(
     private val requestuseCase: SendInvite,
@@ -159,7 +159,7 @@ class SendInvitesViewmodel(
 
                         when(request){
 
-                            is InvitesResults.Success -> {
+                            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
 
                                 clearId()
 
@@ -175,7 +175,7 @@ class SendInvitesViewmodel(
 
                             }
 
-                            is InvitesResults.Conflict -> {
+                            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Conflict -> {
 
                                 clearId()
 

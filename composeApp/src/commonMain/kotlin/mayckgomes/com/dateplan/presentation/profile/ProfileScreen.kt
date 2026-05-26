@@ -59,9 +59,9 @@ import mayckgomes.com.dateplan.presentation.settings.changePassword.ChangePasswo
 import mayckgomes.com.dateplan.presentation.settings.editName.EditNameScreen
 import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsScreen
 import mayckgomes.com.dateplan.presentation.settings.theme.ThemeScreen
-import mayckgomes.com.dateplan.theme.theme.AppTheme
-import mayckgomes.com.dateplan.utils.CopyFun
-import mayckgomes.com.dateplan.utils.OpenUrl
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.CopyFun
+import mayckgomes.com.dateplan.core.utils.OpenUrl
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

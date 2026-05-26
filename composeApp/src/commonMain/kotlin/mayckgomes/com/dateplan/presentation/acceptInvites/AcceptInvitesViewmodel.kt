@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.data.api.invites.resultsTypes.InvitesResults
+import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
@@ -17,7 +17,7 @@ import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.user.SessionManager
+import mayckgomes.com.dateplan.core.session.SessionManager
 
 class AcceptInvitesViewmodel(
     userClass: SessionManager,
@@ -78,13 +78,13 @@ class AcceptInvitesViewmodel(
 
             when(request){
 
-                is InvitesResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
 
                     onSucess()
 
                 }
 
-                is InvitesResults.Conflict -> {
+                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Conflict -> {
 
                     setShowConflitDialog(true)
 
@@ -115,7 +115,7 @@ class AcceptInvitesViewmodel(
 
             when(request){
 
-                is InvitesResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
                     getInvites()
 
                 }
@@ -143,7 +143,7 @@ class AcceptInvitesViewmodel(
 
             when(invitesList){
 
-                is InvitesResults.Success -> {
+                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
 
                     setList(invitesList.data)
 

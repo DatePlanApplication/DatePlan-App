@@ -23,7 +23,7 @@ import dateplan.composeapp.generated.resources._1_hour_before
 import dateplan.composeapp.generated.resources._2_hour_before
 import dateplan.composeapp.generated.resources._30_minutes_before
 import dateplan.composeapp.generated.resources.show_notifications_text
-import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

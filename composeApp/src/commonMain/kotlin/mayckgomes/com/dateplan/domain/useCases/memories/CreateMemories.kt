@@ -1,35 +1,32 @@
 package mayckgomes.com.dateplan.domain.useCases.memories
 
-import mayckgomes.com.dateplan.data.api.memories.ApiCreateMemories
-import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesApiResults
-import mayckgomes.com.dateplan.data.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 
 class CreateMemories(
-    private val api: ApiCreateMemories
+    private val api: mayckgomes.com.dateplan.data.remote.api.memories.ApiCreateMemories
 ) {
 
-    suspend fun createMemories(memory: MemoryCreateRequest): MemoriesResults<Unit> {
+    suspend fun createMemories(memory: MemoryCreateRequest): mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults<Unit> {
 
         val request = api.createMemory(memory = memory)
 
         return when(request){
 
-            is MemoriesApiResults.Success -> {
+            is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Success -> {
 
-                MemoriesResults.Success(Unit)
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success(Unit)
 
             }
 
-            is MemoriesApiResults.NotFound -> {
+            is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.NotFound -> {
 
-                MemoriesResults.NotFound
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.NotFound
 
             }
 
             else -> {
 
-                MemoriesResults.Offline
+                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Offline
             }
 
         }

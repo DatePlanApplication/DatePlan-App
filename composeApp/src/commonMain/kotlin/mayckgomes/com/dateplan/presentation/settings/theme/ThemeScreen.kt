@@ -23,7 +23,7 @@ import dateplan.composeapp.generated.resources.dark
 import dateplan.composeapp.generated.resources.light
 import dateplan.composeapp.generated.resources.system
 import dateplan.composeapp.generated.resources.theme
-import mayckgomes.com.dateplan.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

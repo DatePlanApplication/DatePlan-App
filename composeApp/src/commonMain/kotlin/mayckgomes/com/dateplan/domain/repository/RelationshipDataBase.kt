@@ -1,8 +1,8 @@
 package mayckgomes.com.dateplan.domain.repository
 
 import DatePlan.Relationship
-import mayckgomes.com.dateplan.data.repository.sqldelight.DriverFactory
-import mayckgomes.com.dateplan.data.repository.sqldelight.createRelationshipDatabase
+import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
+import mayckgomes.com.dateplan.data.local.sqldelight.createRelationshipDatabase
 
 class RelationshipDataBase(driverFactory: DriverFactory) {
 

@@ -26,7 +26,7 @@ import androidx.glance.text.TextStyle
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.domain.models.widget.dataTypes.WidgetData
-import mayckgomes.com.dateplan.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipWidget : GlanceAppWidget() {
