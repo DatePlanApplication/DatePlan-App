@@ -5,7 +5,5 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class AcceptInviteResponse(
 
-    val relationshipId: Long,
-    val accessToken: String
-
+    val relationshipId: Long
 )

@@ -24,8 +24,6 @@ class ApiAcceptInvite : Api() {
 
                     val data = request.body<AcceptInviteResponse>()
 
-                    loginRepository.setAccessToken(data.accessToken)
-
                     InvitesApiResults.Success(data.relationshipId)
 
                 }
