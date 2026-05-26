@@ -10,18 +10,18 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class ChangePasswordViewmodel(
     userClass: SessionManager,
     private val changePasswordUseCase: PasswordUpdateUser,
     private val networkStatusState: NetworkStatusState
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -36,45 +36,45 @@ class ChangePasswordViewmodel(
     private val _password = MutableStateFlow("")
     val password = _password.asStateFlow()
 
-    fun changePassword(value: String){
+    fun changePassword(value: String) {
         _password.value = value
     }
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun setIsLoading(value: Boolean){
+    fun setIsLoading(value: Boolean) {
         _isLoading.value = value
     }
 
     private val _showPassword = MutableStateFlow(false)
     val showPassword = _showPassword.asStateFlow()
 
-    fun setShowPassword(value: Boolean){
+    fun setShowPassword(value: Boolean) {
         _showPassword.value = value
     }
 
     private val _showErrorMessage = MutableStateFlow(false)
     val showErrorMessage = _showErrorMessage.asStateFlow()
 
-    fun setShowErrorMessage(value: Boolean){
+    fun setShowErrorMessage(value: Boolean) {
         _showErrorMessage.value = value
     }
 
     private val _showSucessMessage = MutableStateFlow(false)
     val showSucessMessage = _showSucessMessage.asStateFlow()
 
-    fun setShowSucessMessage(value: Boolean){
+    fun setShowSucessMessage(value: Boolean) {
         _showSucessMessage.value = value
     }
 
-    fun setNewPassword(){
+    fun setNewPassword() {
 
         setShowErrorMessage(false)
         setShowSucessMessage(false)
 
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             setIsLoading(true)
 
@@ -82,9 +82,9 @@ class ChangePasswordViewmodel(
                 newPassword = password.value
             )
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Success -> {
+                is UserResults.Success -> {
 
                     networkStatusState.setIsConected(true)
 

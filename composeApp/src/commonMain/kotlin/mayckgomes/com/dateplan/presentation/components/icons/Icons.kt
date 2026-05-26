@@ -107,19 +107,19 @@ object Icons {
         @Composable get() = vectorResource(Res.drawable.mail)
 
     val Refresh: ImageVector
-        @Composable get()= vectorResource(Res.drawable.refresh)
+        @Composable get() = vectorResource(Res.drawable.refresh)
 
     val Accept: ImageVector
-        @Composable get()= vectorResource(Res.drawable.accept)
+        @Composable get() = vectorResource(Res.drawable.accept)
 
     val Connection: ImageVector
-        @Composable get()= vectorResource(Res.drawable.connection)
+        @Composable get() = vectorResource(Res.drawable.connection)
 
     val Decline: ImageVector
-        @Composable get()= vectorResource(Res.drawable.decline)
+        @Composable get() = vectorResource(Res.drawable.decline)
 
     val Copy: ImageVector
-        @Composable get()= vectorResource(Res.drawable.copy)
+        @Composable get() = vectorResource(Res.drawable.copy)
 
     val Warning: ImageVector
         @Composable get() = vectorResource(Res.drawable.warning)

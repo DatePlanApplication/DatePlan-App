@@ -34,10 +34,10 @@ import dateplan.composeapp.generated.resources.password_number
 import dateplan.composeapp.generated.resources.password_size
 import dateplan.composeapp.generated.resources.password_symbol
 import dateplan.composeapp.generated.resources.password_uppercase
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -61,12 +61,12 @@ fun ChangePasswordScreen() {
 
     AppTheme {
 
-        if (isLoading){
+        if (isLoading) {
 
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.fillMaxWidth()
-            ){
+            ) {
 
                 CircularProgressIndicator()
 
@@ -97,13 +97,14 @@ fun ChangePasswordScreen() {
                         Icon(
                             imageVector = Icons.Password,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary)
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     },
                     trailingIcon = {
 
                         IconButton(onClick = {
                             viewmodel.setShowPassword(!showPassword)
-                        }){
+                        }) {
 
                             Icon(
                                 imageVector = Icons.Eye,
@@ -114,7 +115,7 @@ fun ChangePasswordScreen() {
 
                     },
                     isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
-                    errorText = when{
+                    errorText = when {
 
                         isPasswordEmpty -> stringResource(Res.string.password_empty)
                         isPasswordInvalidSize -> stringResource(Res.string.password_size)
@@ -132,7 +133,7 @@ fun ChangePasswordScreen() {
                     }
                 )
 
-                when{
+                when {
 
                     showErrorMessage -> {
 
@@ -179,7 +180,7 @@ fun ChangePasswordScreen() {
                             !isPasswordInvalidUppercase &&
                             !isPasswordInvalidNumber &&
                             !isPasswordInvalidSymbol
-                        ){
+                        ) {
 
                             viewmodel.setNewPassword()
 
@@ -187,7 +188,7 @@ fun ChangePasswordScreen() {
 
                     },
                     conteinerColor = MaterialTheme.colorScheme.primary
-                ){
+                ) {
 
                     Text(
                         text = stringResource(Res.string.change_password),

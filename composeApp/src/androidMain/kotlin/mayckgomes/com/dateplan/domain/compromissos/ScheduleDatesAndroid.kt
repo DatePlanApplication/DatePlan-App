@@ -12,13 +12,13 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
+import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.TimeParse
+import mayckgomes.com.dateplan.core.utils.generatePendingIntent
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.repository.ScheduledDateDataBase
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
-import mayckgomes.com.dateplan.core.utils.DateParse
-import mayckgomes.com.dateplan.core.utils.TimeParse
-import mayckgomes.com.dateplan.core.utils.generatePendingIntent
 import org.koin.core.component.KoinComponent
 import kotlin.time.ExperimentalTime
 
@@ -26,13 +26,13 @@ class ScheduleDatesAndroid(
     private val repositoryNotification: UserTimeNotificationRepository,
     private val repository: ScheduledDateDataBase,
     private val context: Context
-): ScheduleDatesInterface, KoinComponent {
+) : ScheduleDatesInterface, KoinComponent {
 
     private val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
     override fun setDateAlarm(compromissos: List<DateResponse>) {
 
-        CoroutineScope(Dispatchers.IO).launch{
+        CoroutineScope(Dispatchers.IO).launch {
 
             compromissos.forEach { compromisso ->
 
@@ -44,13 +44,13 @@ class ScheduleDatesAndroid(
 
     override fun deleteSingleDateAlarm(idDate: Long, titulo: String) {
 
-        CoroutineScope(Dispatchers.IO).launch{
+        CoroutineScope(Dispatchers.IO).launch {
 
             try {
 
                 val alarms = repository.getScheduledDateByDateId(idDate)
 
-                alarms.forEach{ alarm ->
+                alarms.forEach { alarm ->
 
                     val pendingIntent = generatePendingIntent(
                         context = context,
@@ -64,7 +64,7 @@ class ScheduleDatesAndroid(
                     Log.d("Alarm", "deleteSingleDateAlarm idDate = $idDate: cancelado")
                 }
 
-            } catch (_: Exception){
+            } catch (_: Exception) {
 
                 Log.d("Alarm", "deleteSingleDateAlarm: Não foi possivel deletar esse Alarm")
 
@@ -87,7 +87,7 @@ class ScheduleDatesAndroid(
 
             Log.d("Alarm", "deleteSingleDateAlarm idAlarm = $idAlarm: cancelado")
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
             Log.d("Alarm", "deleteSingleDateAlarm: Não foi possivel deletar esse Alarm")
 
@@ -103,7 +103,7 @@ class ScheduleDatesAndroid(
 
             dates.forEach {
 
-                deleteSingleDateAlarm(it.id,it.title)
+                deleteSingleDateAlarm(it.id, it.title)
 
             }
         }
@@ -132,7 +132,7 @@ class ScheduleDatesAndroid(
 
         Log.d("alarm", "haveAnteciped: $haveAnteciped ")
 
-        if (alarmByDb.isNotEmpty()){
+        if (alarmByDb.isNotEmpty()) {
 
             if (!haveAnteciped && System.currentTimeMillis() < antecipedTime) {
 
@@ -164,7 +164,7 @@ class ScheduleDatesAndroid(
 
                 val time = if (alarm.isAnteciped) antecipedTime else timeInMili
 
-                if (System.currentTimeMillis() < time){
+                if (System.currentTimeMillis() < time) {
 
                     val pendingIntent = generatePendingIntent(
                         context = context,
@@ -181,7 +181,10 @@ class ScheduleDatesAndroid(
                             timeInMillis = time
                         )
 
-                        Log.d("Alarm", "setSingleAlarm idAlarm = ${alarm.id} idDate = ${alarm.idDate} isanteciped = ${alarm.isAnteciped} : reagendado")
+                        Log.d(
+                            "Alarm",
+                            "setSingleAlarm idAlarm = ${alarm.id} idDate = ${alarm.idDate} isanteciped = ${alarm.isAnteciped} : reagendado"
+                        )
 
                     }
 
@@ -189,7 +192,10 @@ class ScheduleDatesAndroid(
 
                     repository.deleteById(alarm.id.toInt())
 
-                    Log.d("Alarm", "setSingleAlarm id = ${alarm.id} idDate = ${alarm.idDate} isanteciped = ${alarm.isAnteciped} : invalido")
+                    Log.d(
+                        "Alarm",
+                        "setSingleAlarm id = ${alarm.id} idDate = ${alarm.idDate} isanteciped = ${alarm.isAnteciped} : invalido"
+                    )
 
                 }
 
@@ -197,7 +203,7 @@ class ScheduleDatesAndroid(
 
         } else {
 
-            if (System.currentTimeMillis() < antecipedTime){
+            if (System.currentTimeMillis() < antecipedTime) {
 
                 val alarmIdAnteciped = repository.addScheduledDate(
                     id = compromisso.id,
@@ -222,16 +228,22 @@ class ScheduleDatesAndroid(
                         timeInMillis = antecipedTime
                     )
 
-                    Log.d("Alarm", "setSingleAlarm id = ${alarmIdAnteciped} idDate = ${compromisso.id} isAnteciped: agendado")
+                    Log.d(
+                        "Alarm",
+                        "setSingleAlarm id = ${alarmIdAnteciped} idDate = ${compromisso.id} isAnteciped: agendado"
+                    )
 
                 } else {
 
-                    Log.d("Alarm", "setSingleAlarm id = ${alarmIdAnteciped} idDate = ${compromisso.id} isAnteciped: invalido")
+                    Log.d(
+                        "Alarm",
+                        "setSingleAlarm id = ${alarmIdAnteciped} idDate = ${compromisso.id} isAnteciped: invalido"
+                    )
 
                 }
             }
 
-            if (System.currentTimeMillis() < timeInMili){
+            if (System.currentTimeMillis() < timeInMili) {
 
                 val alarmId = repository.addScheduledDate(
                     id = compromisso.id,
@@ -256,11 +268,17 @@ class ScheduleDatesAndroid(
                         timeInMillis = timeInMili
                     )
 
-                    Log.d("Alarm", "setSingleAlarm id = ${alarmId} idDate = ${compromisso.id} : agendado")
+                    Log.d(
+                        "Alarm",
+                        "setSingleAlarm id = ${alarmId} idDate = ${compromisso.id} : agendado"
+                    )
 
                 } else {
 
-                    Log.d("Alarm", "setSingleAlarm id = ${alarmId} idDate = ${compromisso.id} : invalido")
+                    Log.d(
+                        "Alarm",
+                        "setSingleAlarm id = ${alarmId} idDate = ${compromisso.id} : invalido"
+                    )
 
                 }
             }

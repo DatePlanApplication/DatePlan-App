@@ -5,7 +5,7 @@ import kotlinx.datetime.format.char
 
 fun DateParse(date: String): LocalDate {
 
-    return if (date[2] == '/'){
+    return if (date[2] == '/') {
 
         val dateFormat = LocalDate.Format {
             day()
@@ -30,8 +30,6 @@ fun DateParse(date: String): LocalDate {
         dateFormat.parse(date)
 
     }
-
-
 
 
 }

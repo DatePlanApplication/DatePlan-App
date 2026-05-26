@@ -30,7 +30,7 @@ fun StyledTextfield(
     isError: Boolean = false,
     errorText: String = "",
     modifier: Modifier = Modifier
-){
+) {
     AppTheme {
         Column {
             OutlinedTextField(
@@ -59,9 +59,9 @@ fun StyledTextfield(
                 )
             )
 
-            AnimatedVisibility(isError){
+            AnimatedVisibility(isError) {
 
-                Column{
+                Column {
                     Spacer(Modifier.height(5.dp))
 
                     Text(

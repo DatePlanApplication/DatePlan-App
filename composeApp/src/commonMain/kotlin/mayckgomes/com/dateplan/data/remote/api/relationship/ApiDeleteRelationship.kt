@@ -7,33 +7,33 @@ import mayckgomes.com.dateplan.data.remote.api.Api
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.domain.models.relationship.DeleteRelationshipResponse
 
-class ApiDeleteRelationship: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiDeleteRelationship : Api() {
 
-    suspend fun deleteRelationship(): mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult<Unit> {
+    suspend fun deleteRelationship(): RelationshipApiResult<Unit> {
 
         try {
 
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.delete("/relationship/")
+            val request = authClient.delete("/relationship/")
 
-            return when(request.status){
+            return when (request.status) {
 
                 HttpStatusCode.OK -> {
 
                     val token = request.body<DeleteRelationshipResponse>().accessToken
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.loginRepository.setAccessToken(token)
+                    loginRepository.setAccessToken(token)
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult.Success(Unit)
+                    RelationshipApiResult.Success(Unit)
 
                 }
 
-                else -> _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult.Offline
+                else -> RelationshipApiResult.Offline
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult.Offline
+            return RelationshipApiResult.Offline
 
         }
 

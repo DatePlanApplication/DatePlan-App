@@ -89,7 +89,10 @@ fun StyledTimePicker(
                             onClick = onDismiss,
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text(stringResource(Res.string.cancel), color = MaterialTheme.colorScheme.background)
+                            Text(
+                                stringResource(Res.string.cancel),
+                                color = MaterialTheme.colorScheme.background
+                            )
                         }
 
                         Spacer(Modifier.width(5.dp))
@@ -98,7 +101,10 @@ fun StyledTimePicker(
                             onClick = { onConfirm(LocalTime(state.hour, state.minute)) },
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text(stringResource(Res.string.done), color = MaterialTheme.colorScheme.background)
+                            Text(
+                                stringResource(Res.string.done),
+                                color = MaterialTheme.colorScheme.background
+                            )
                         }
                     }
 

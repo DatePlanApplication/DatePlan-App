@@ -13,6 +13,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
@@ -24,8 +26,6 @@ import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
-import mayckgomes.com.dateplan.core.session.SessionManager
-import mayckgomes.com.dateplan.core.utils.DateParse
 import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipViewmodel(
@@ -37,7 +37,7 @@ class RelationshipViewmodel(
     private val editInitialDay: EditRelationshipInitialDay,
     private val getMemories: GetMemories,
     private val networkStatusState: NetworkStatusState
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -53,7 +53,7 @@ class RelationshipViewmodel(
 
     val relacionamento = MutableStateFlow<Relationship?>(null)
 
-    fun updatePartnerName(){
+    fun updatePartnerName() {
 
         viewModelScope.launch {
 
@@ -64,9 +64,9 @@ class RelationshipViewmodel(
             val verifyRelacionamento =
                 verifyRelationshipUseCase.verifyRelacionamento()
 
-            when(verifyRelacionamento){
+            when (verifyRelacionamento) {
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline -> {
+                is RelationshipResult.Offline -> {
 
                     networkStatusState.setIsConected(false)
 
@@ -77,7 +77,7 @@ class RelationshipViewmodel(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave -> {
+                is RelationshipResult.DontHave -> {
 
                     networkStatusState.setIsConected(true)
 
@@ -85,7 +85,7 @@ class RelationshipViewmodel(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have -> {
+                is RelationshipResult.Have -> {
 
                     networkStatusState.setIsConected(true)
 
@@ -97,9 +97,9 @@ class RelationshipViewmodel(
                             userName = user.value.name
                         )
 
-                    when(relationship) {
+                    when (relationship) {
 
-                        is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have -> {
+                        is RelationshipResult.Have -> {
 
                             networkStatusState.setIsConected(true)
 
@@ -108,7 +108,7 @@ class RelationshipViewmodel(
 
                         }
 
-                        is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline -> {
+                        is RelationshipResult.Offline -> {
 
                             networkStatusState.setIsConected(false)
 
@@ -118,7 +118,7 @@ class RelationshipViewmodel(
                             setDayInitial(DateParse(relacionamentoOffline.initial_day))
                         }
 
-                        is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave -> {
+                        is RelationshipResult.DontHave -> {
 
                             networkStatusState.setIsConected(true)
 
@@ -138,7 +138,7 @@ class RelationshipViewmodel(
 
     }
 
-    fun getPartnerName(){
+    fun getPartnerName() {
 
         viewModelScope.launch {
 
@@ -146,7 +146,7 @@ class RelationshipViewmodel(
 
             setIsLoadingRelationship(true)
 
-            if (isConnected.value){
+            if (isConnected.value) {
 
                 if (user.value.relationshipId != null) {
 
@@ -156,21 +156,22 @@ class RelationshipViewmodel(
                             userName = user.value.name
                         )
 
-                    when(relationship){
+                    when (relationship) {
 
-                        is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave -> {
+                        is RelationshipResult.DontHave -> {
 
                             userRelationship.changeRelationshipState()
 
                         }
-                        is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have -> {
+
+                        is RelationshipResult.Have -> {
 
                             setPartnerName(relationship.data.name_partner)
                             setDayInitial(DateParse(relationship.data.initial_day))
 
                         }
 
-                        is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline -> {
+                        is RelationshipResult.Offline -> {
 
                             networkStatusState.setIsConected(false)
 
@@ -186,7 +187,7 @@ class RelationshipViewmodel(
 
             } else {
 
-                if (user.value.relationshipId != null){
+                if (user.value.relationshipId != null) {
 
                     val relacionamentoOffline = relationshipUsecase.getRelationshipOffline()
 
@@ -203,7 +204,7 @@ class RelationshipViewmodel(
 
     }
 
-    fun breakRelationship(){
+    fun breakRelationship() {
 
         viewModelScope.launch {
 
@@ -216,7 +217,7 @@ class RelationshipViewmodel(
     private val _loadingIndicator = MutableStateFlow(false)
     val loadingIndicator = _loadingIndicator.asStateFlow()
 
-    suspend fun loadingIndicatorTrue(){
+    suspend fun loadingIndicatorTrue() {
         _loadingIndicator.value = true
 
         delay(100)
@@ -229,7 +230,7 @@ class RelationshipViewmodel(
     private val _partnerName = MutableStateFlow("")
     val partnerName = _partnerName.asStateFlow()
 
-    fun setPartnerName(text: String){
+    fun setPartnerName(text: String) {
 
         _partnerName.value = text
 
@@ -238,7 +239,7 @@ class RelationshipViewmodel(
     private val _isLoadingRelationship = MutableStateFlow(true)
     val isLoadingRelationship = _isLoadingRelationship.asStateFlow()
 
-    fun setIsLoadingRelationship(value: Boolean){
+    fun setIsLoadingRelationship(value: Boolean) {
 
         _isLoadingRelationship.value = value
 
@@ -248,7 +249,7 @@ class RelationshipViewmodel(
     private val _isLoadingMemories = MutableStateFlow(true)
     val isLoadingMemories = _isLoadingMemories.asStateFlow()
 
-    fun setIsLoadingMemories(value: Boolean){
+    fun setIsLoadingMemories(value: Boolean) {
 
         _isLoadingMemories.value = value
 
@@ -258,18 +259,18 @@ class RelationshipViewmodel(
     private val _dayInitial = MutableStateFlow(LocalDate.now())
     val dayInitial = _dayInitial.asStateFlow()
 
-    fun setDayInitial(date: LocalDate){
+    fun setDayInitial(date: LocalDate) {
 
         _dayInitial.value = date
 
 
     }
 
-    fun editDayInitial(date: LocalDate){
+    fun editDayInitial(date: LocalDate) {
 
         _dayInitial.value = date
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             editInitialDay.editInitialDay(
                 date = date
@@ -292,7 +293,7 @@ class RelationshipViewmodel(
     private val _showBreakRelationshipMenu = MutableStateFlow(false)
     val showBreakRelationshipMenu = _showBreakRelationshipMenu.asStateFlow()
 
-    fun setShowBreakRelationshipMenu(value: Boolean){
+    fun setShowBreakRelationshipMenu(value: Boolean) {
 
         _showBreakRelationshipMenu.value = value
 
@@ -301,7 +302,7 @@ class RelationshipViewmodel(
     private val _showBreakRelationshipDialog = MutableStateFlow(false)
     val showBreakRelationshipDialog = _showBreakRelationshipDialog.asStateFlow()
 
-    fun setShowBreakRelationshipDialog(value: Boolean){
+    fun setShowBreakRelationshipDialog(value: Boolean) {
 
         _showBreakRelationshipDialog.value = value
 
@@ -327,7 +328,7 @@ class RelationshipViewmodel(
     private val _showMemoryBottomSheet = MutableStateFlow(false)
     val showMemoryBottomSheet = _showMemoryBottomSheet.asStateFlow()
 
-    fun setShowMemoryBottomSheet(value: Boolean){
+    fun setShowMemoryBottomSheet(value: Boolean) {
 
         _showMemoryBottomSheet.value = value
 
@@ -336,21 +337,19 @@ class RelationshipViewmodel(
     private val _memories = MutableStateFlow<List<MemoryRequest>>(emptyList())
     val memories = _memories.asStateFlow()
 
-    fun getMemories(){
+    fun getMemories() {
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             setIsLoadingMemories(true)
 
-            if (user.value.relationshipId != null){
+            if (user.value.relationshipId != null) {
 
-                if (isConnected.value){
+                if (isConnected.value) {
 
-                    val list = getMemories.getMemories()
+                    when (val list = getMemories.getMemories()) {
 
-                    when (list) {
-
-                        is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
+                        is MemoriesResults.Success -> {
 
                             networkStatusState.setIsConected(true)
 
@@ -382,7 +381,7 @@ class RelationshipViewmodel(
 
     }
 
-    fun updateMemories(){
+    fun updateMemories() {
 
         viewModelScope.launch {
 
@@ -391,17 +390,15 @@ class RelationshipViewmodel(
             val verifyRelationship =
                 verifyRelationshipUseCase.verifyRelacionamento()
 
-            when(verifyRelationship){
+            when (verifyRelationship) {
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have -> {
+                is RelationshipResult.Have -> {
 
                     networkStatusState.setIsConected(true)
 
-                    val list = getMemories.getMemories()
+                    when (val list = getMemories.getMemories()) {
 
-                    when (list) {
-
-                        is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
+                        is MemoriesResults.Success -> {
 
                             networkStatusState.setIsConected(true)
 
@@ -421,7 +418,7 @@ class RelationshipViewmodel(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave -> {
+                is RelationshipResult.DontHave -> {
 
                     networkStatusState.setIsConected(true)
 
@@ -429,7 +426,7 @@ class RelationshipViewmodel(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline -> {
+                is RelationshipResult.Offline -> {
 
                     networkStatusState.setIsConected(false)
 
@@ -445,14 +442,14 @@ class RelationshipViewmodel(
 
     }
 
-    fun updateScreen(){
+    fun updateScreen() {
 
         viewModelScope.launch {
 
             loadingIndicatorTrue()
 
-            launch{ updatePartnerName() }
-            launch{ updateMemories() }
+            launch { updatePartnerName() }
+            launch { updateMemories() }
 
         }
 

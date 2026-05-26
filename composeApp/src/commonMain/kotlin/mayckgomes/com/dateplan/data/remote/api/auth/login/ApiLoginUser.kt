@@ -9,40 +9,40 @@ import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiR
 import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 
-open class ApiLoginUser: mayckgomes.com.dateplan.data.remote.api.Api() {
+open class ApiLoginUser : Api() {
 
-    suspend fun login(user: UserLoginRequest): mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults<UserLoginResponse> {
+    suspend fun login(user: UserLoginRequest): LoginApiResults<UserLoginResponse> {
 
         try {
 
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.client.post("/auth/login") {
+            val request = client.post("/auth/login") {
                 setBody(user)
             }
 
-            return when(request.status){
+            return when (request.status) {
 
                 HttpStatusCode.OK -> {
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.Sucess(request.body<UserLoginResponse>())
+                    LoginApiResults.Sucess(request.body<UserLoginResponse>())
                 }
 
                 HttpStatusCode.NotFound -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.NotFound
+                    LoginApiResults.NotFound
 
                 }
 
 
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.Offline
+                    LoginApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.Offline
+            return LoginApiResults.Offline
 
         }
 

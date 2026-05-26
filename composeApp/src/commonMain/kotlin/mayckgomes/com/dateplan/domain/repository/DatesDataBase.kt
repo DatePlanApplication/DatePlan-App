@@ -7,10 +7,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.data.local.sqldelight.createDatesDatabase
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
-import mayckgomes.com.dateplan.core.utils.DateParse
 
 class DatesDataBase(driverFactory: DriverFactory) {
 
@@ -21,7 +21,7 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
     private val scope = CoroutineScope(Dispatchers.IO)
 
-     fun getAll() {
+    fun getAll() {
 
         _data.value = database.getAll().executeAsList().map {
             DateResponse(
@@ -39,7 +39,7 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
     }
 
-     fun insert(date: DateResponse){
+    fun insert(date: DateResponse) {
 
         scope.launch {
             database.insert(
@@ -56,17 +56,17 @@ class DatesDataBase(driverFactory: DriverFactory) {
         }
     }
 
-     fun clear(){
+    fun clear() {
 
         database.clear()
 
     }
 
-     fun update(dates: List<DateResponse>){
+    fun update(dates: List<DateResponse>) {
 
         _data.value = dates
 
-        scope.launch{
+        scope.launch {
 
             clear()
 

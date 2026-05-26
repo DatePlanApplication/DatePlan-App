@@ -17,15 +17,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
-import mayckgomes.com.dateplan.presentation.components.shimmerComponents.shimmerEffect
 
 @Preview
 @Composable
 fun ShimmerListItem(
     modifier: Modifier = Modifier
-){
+) {
 
-    AppTheme{
+    AppTheme {
 
         Surface(
             color = MaterialTheme.colorScheme.surface,
@@ -34,14 +33,16 @@ fun ShimmerListItem(
                 .fillMaxWidth()
         ) {
 
-            Row (
+            Row(
                 modifier = Modifier.padding(24.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
 
-                Box(modifier
-                    .size(46.dp)
-                    .shimmerEffect())
+                Box(
+                    modifier
+                        .size(46.dp)
+                        .shimmerEffect()
+                )
 
                 Spacer(Modifier.size(24.dp))
 

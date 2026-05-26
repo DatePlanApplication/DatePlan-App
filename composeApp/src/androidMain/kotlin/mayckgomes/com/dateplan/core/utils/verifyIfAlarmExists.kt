@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.core.utils
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import mayckgomes.com.dateplan.components.notifications.NotificationReceiver
+import mayckgomes.com.dateplan.presentation.components.notifications.NotificationReceiver
 
 fun verifyIfAlarmExists(
     context: Context,
@@ -12,7 +12,7 @@ fun verifyIfAlarmExists(
 
     val intent = Intent(context, NotificationReceiver::class.java)
 
-     return PendingIntent.getBroadcast(
+    return PendingIntent.getBroadcast(
         context,
         id,
         intent,

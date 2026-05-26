@@ -10,11 +10,11 @@ class NotificationsViewmodel(
     private val datesRepository: GetDates,
     private val notificationsManager: NotificationsManager
 
-): ViewModel() {
+) : ViewModel() {
 
     val actualTime = notificationsRepository.timeNotificationOptionFlow
 
-    fun setTime(option: Int){
+    fun setTime(option: Int) {
 
         notificationsRepository.setTimeNotification(option)
 

@@ -6,17 +6,17 @@ suspend fun tryEverySecond(
     body: () -> Boolean,
     onSucess: () -> Unit,
     onError: () -> Unit
-){
+) {
 
-    while (true){
+    while (true) {
 
-        if (body()){
+        if (body()) {
 
             onSucess()
 
             break
 
-        }else{
+        } else {
 
             onError()
 

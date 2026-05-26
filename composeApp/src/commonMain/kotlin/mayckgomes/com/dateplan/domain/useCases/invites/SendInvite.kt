@@ -1,16 +1,19 @@
 package mayckgomes.com.dateplan.domain.useCases.invites
 
+import mayckgomes.com.dateplan.data.remote.api.invites.ApiSendInvite
+import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults
+import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.InviteRequest
 
 class SendInvite(
-    private val api: mayckgomes.com.dateplan.data.remote.api.invites.ApiSendInvite
+    private val api: ApiSendInvite
 ) {
 
     suspend fun sendInvite(
         idDestiny: String,
         userPublicId: String
 
-    ): mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults<Unit> {
+    ): InvitesResults<Unit> {
 
         val request = api.sendInvite(
             InviteRequest(
@@ -19,18 +22,20 @@ class SendInvite(
             )
         )
 
-        return when(request){
-            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Success -> {
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success(Unit)
+        return when (request) {
+            is InvitesApiResults.Success -> {
+                InvitesResults.Success(
+                    Unit
+                )
 
             }
 
-            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Conflict -> {
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Conflict
+            is InvitesApiResults.Conflict -> {
+                InvitesResults.Conflict
             }
 
             else -> {
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Offline
+                InvitesResults.Offline
             }
         }
 

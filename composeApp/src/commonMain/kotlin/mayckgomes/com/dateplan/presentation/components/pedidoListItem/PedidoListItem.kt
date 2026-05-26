@@ -15,19 +15,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 
 @Composable
 fun PedidoListItem(
     pedido: InviteListResponse,
-    onConfirm : () -> Unit,
-    onDecline : () -> Unit
-){
+    onConfirm: () -> Unit,
+    onDecline: () -> Unit
+) {
 
-    AppTheme{
+    AppTheme {
 
         Surface(
             color = MaterialTheme.colorScheme.surface,
@@ -40,7 +40,7 @@ fun PedidoListItem(
                 modifier = Modifier.padding(12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
-            ){
+            ) {
 
                 Text(
                     text = pedido.senderName,
@@ -53,10 +53,10 @@ fun PedidoListItem(
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
-                ){
+                ) {
 
 
-                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton(
+                    StyledOutlinedButton(
                         onClick = onDecline,
                         modifier = Modifier.size(70.dp),
                         conteinerColor = MaterialTheme.colorScheme.surface,
@@ -64,7 +64,7 @@ fun PedidoListItem(
                     ) {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Decline,
+                            imageVector = Icons.Decline,
                             contentDescription = "decline",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -72,7 +72,7 @@ fun PedidoListItem(
                     }
 
 
-                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton(
+                    StyledOutlinedButton(
                         modifier = Modifier.size(70.dp),
                         onClick = onConfirm,
                         borderColor = MaterialTheme.colorScheme.surface,
@@ -80,7 +80,7 @@ fun PedidoListItem(
                     ) {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Accept,
+                            imageVector = Icons.Accept,
                             contentDescription = "accept",
                             tint = MaterialTheme.colorScheme.primary
                         )

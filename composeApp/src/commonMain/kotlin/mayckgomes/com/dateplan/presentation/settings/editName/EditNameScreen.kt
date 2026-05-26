@@ -27,10 +27,10 @@ import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.inputtext_new_name
 import dateplan.composeapp.generated.resources.name_edited
 import dateplan.composeapp.generated.resources.name_empty
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -45,16 +45,16 @@ fun EditNameScreen() {
     val showSucessMessage by viewmodel.showSucessMessage.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
 
-    var isNameEmpty by rememberSaveable{ mutableStateOf(false) }
+    var isNameEmpty by rememberSaveable { mutableStateOf(false) }
 
     AppTheme {
 
-        if (isLoading){
+        if (isLoading) {
 
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.fillMaxWidth()
-            ){
+            ) {
 
                 CircularProgressIndicator()
 
@@ -81,7 +81,7 @@ fun EditNameScreen() {
                     value = name,
                     onValueChange = {
 
-                        if (name.length < 50){
+                        if (name.length < 50) {
                             viewmodel.changeName(it)
                         }
 
@@ -90,14 +90,15 @@ fun EditNameScreen() {
                         Icon(
                             imageVector = Icons.Person,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary)
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     },
                     label = stringResource(Res.string.inputtext_new_name),
                     isError = isNameEmpty,
                     errorText = stringResource(Res.string.name_empty)
                 )
 
-                when{
+                when {
 
                     showErrorMessage -> {
 
@@ -134,7 +135,7 @@ fun EditNameScreen() {
 
                         isNameEmpty = name.trim().isEmpty()
 
-                        if (!isNameEmpty){
+                        if (!isNameEmpty) {
 
                             viewmodel.setNewName()
 
@@ -142,7 +143,7 @@ fun EditNameScreen() {
 
                     },
                     conteinerColor = MaterialTheme.colorScheme.primary
-                ){
+                ) {
 
                     Text(
                         text = stringResource(Res.string.edit_name),

@@ -7,9 +7,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.App
-import mayckgomes.com.dateplan.presentation.AskPermitionsScreen
 import mayckgomes.com.dateplan.core.utils.verifyAlarmPermission
 import mayckgomes.com.dateplan.core.utils.verifyNotificationPermission
+import mayckgomes.com.dateplan.presentation.AskPermitionsScreen
 import org.koin.compose.koinInject
 
 @Serializable
@@ -28,7 +28,7 @@ fun NavigationAndroid() {
     val canScheduleAlarms = verifyAlarmPermission(context)
     val canCreateNotifications = verifyNotificationPermission(context)
 
-    val start = if (canCreateNotifications && canScheduleAlarms){
+    val start = if (canCreateNotifications && canScheduleAlarms) {
 
         MainScreenRoute
 
@@ -39,7 +39,7 @@ fun NavigationAndroid() {
 
     }
 
-    NavHost(navController, startDestination = start){
+    NavHost(navController, startDestination = start) {
 
         composable<MainScreenRoute> {
 
@@ -47,7 +47,7 @@ fun NavigationAndroid() {
 
         }
 
-        composable<AskPermitionsRoute>{
+        composable<AskPermitionsRoute> {
 
             AskPermitionsScreen({ navController.navigate(MainScreenRoute) })
 

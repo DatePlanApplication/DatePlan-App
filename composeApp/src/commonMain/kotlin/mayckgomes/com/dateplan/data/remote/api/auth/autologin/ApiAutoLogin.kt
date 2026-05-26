@@ -9,13 +9,13 @@ import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoL
 import mayckgomes.com.dateplan.domain.models.login.UserAutoLoginRequest
 import mayckgomes.com.dateplan.domain.models.login.UserAutoLoginResponse
 
-open class ApiAutoLogin: mayckgomes.com.dateplan.data.remote.api.Api() {
+open class ApiAutoLogin : Api() {
 
-    suspend fun login(user: UserAutoLoginRequest): mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults<UserAutoLoginResponse> {
+    suspend fun login(user: UserAutoLoginRequest): AutoLoginApiResults<UserAutoLoginResponse> {
 
         try {
 
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.client.post("/auth/autoLogin") {
+            val request = client.post("/auth/autoLogin") {
                 setBody(user)
             }
 
@@ -23,38 +23,38 @@ open class ApiAutoLogin: mayckgomes.com.dateplan.data.remote.api.Api() {
 
                 HttpStatusCode.OK -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults.Sucess(request.body<UserAutoLoginResponse>())
+                    AutoLoginApiResults.Sucess(request.body<UserAutoLoginResponse>())
                 }
 
                 HttpStatusCode.NotFound -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults.NotFound
+                    AutoLoginApiResults.NotFound
 
                 }
 
                 HttpStatusCode.Unauthorized -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults.Unauthorized
+                    AutoLoginApiResults.Unauthorized
 
                 }
 
                 HttpStatusCode.Forbidden -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults.Unauthorized
+                    AutoLoginApiResults.Unauthorized
 
                 }
 
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults.Offline
+                    AutoLoginApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults.Offline
+            return AutoLoginApiResults.Offline
 
         }
 

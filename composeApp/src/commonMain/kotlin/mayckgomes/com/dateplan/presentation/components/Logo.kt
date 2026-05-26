@@ -19,9 +19,9 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 fun LogoImage(
     modifier: Modifier = Modifier
-){
+) {
 
-    AppTheme{
+    AppTheme {
         Row(
             modifier = modifier.height(25.dp)
         ) {

@@ -26,11 +26,11 @@ import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.invite_conflict
 import dateplan.composeapp.generated.resources.invites
 import dateplan.composeapp.generated.resources.no_invites
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.pedidoListItem.PedidoListItem
-import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -52,12 +52,12 @@ fun AcceptInvitesScreen(
 
     AppTheme {
 
-        if (isLoading){
+        if (isLoading) {
 
             Box(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
-            ){
+            ) {
                 CircularProgressIndicator()
             }
 
@@ -68,13 +68,13 @@ fun AcceptInvitesScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
-            ){
+            ) {
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
-                ){
+                ) {
                     Text(
                         text = stringResource(Res.string.invites),
                         style = MaterialTheme.typography.titleLarge,
@@ -83,9 +83,9 @@ fun AcceptInvitesScreen(
 
                     IconButton(onClick = {
                         viewmodel.getInvites()
-                    }){
+                    }) {
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Refresh,
+                            imageVector = Icons.Refresh,
                             contentDescription = "Refresh",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -94,7 +94,7 @@ fun AcceptInvitesScreen(
 
                 Spacer(Modifier.size(45.dp))
 
-                when{
+                when {
 
                     !isConnected -> {
 
@@ -120,12 +120,12 @@ fun AcceptInvitesScreen(
 
                     }
 
-                    list.isEmpty()  -> {
+                    list.isEmpty() -> {
 
                         Box(
                             modifier = Modifier.fillMaxWidth(),
                             contentAlignment = Alignment.Center
-                        ){
+                        ) {
                             Column(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalAlignment = Alignment.CenterHorizontally
@@ -149,9 +149,9 @@ fun AcceptInvitesScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
 
-                            items(list){
+                            items(list) {
 
-                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.pedidoListItem.PedidoListItem(
+                                PedidoListItem(
                                     pedido = it,
                                     onConfirm = {
                                         viewmodel.acceptInvite(it.id) {
@@ -174,9 +174,9 @@ fun AcceptInvitesScreen(
             }
         }
 
-        if (showConflitDialog){
+        if (showConflitDialog) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
+            SimpleDialog(
                 textMain = stringResource(Res.string.invite_conflict),
                 onConfirmRequest = { viewmodel.setShowConflitDialog(false) }
             )

@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
@@ -23,7 +24,6 @@ import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class HomeViewmodel(
     userClass: SessionManager,
@@ -33,7 +33,7 @@ class HomeViewmodel(
     private val relacionamentoUseCase: VerifyRelationship,
     private val networkUseCase: NetworkStatusState,
     private val userRelationshipUseCase: SessionManager
-): ViewModel(){
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -50,11 +50,11 @@ class HomeViewmodel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun isLoadingTrue(){
+    fun isLoadingTrue() {
         _isLoading.value = true
     }
 
-    fun isLoadingFalse(){
+    fun isLoadingFalse() {
         _isLoading.value = false
     }
 
@@ -62,7 +62,7 @@ class HomeViewmodel(
     private val _loadingIndicator = MutableStateFlow(false)
     val loadingIndicator = _loadingIndicator.asStateFlow()
 
-    suspend fun loadingIndicatorTrue(){
+    suspend fun loadingIndicatorTrue() {
         _loadingIndicator.value = true
 
         delay(100)
@@ -75,22 +75,32 @@ class HomeViewmodel(
     private val _loadingResult = MutableStateFlow(HomeLoadingResult.None)
     val loadingResult = _loadingResult.asStateFlow()
 
-    fun setResultNone(){ _loadingResult.value = HomeLoadingResult.None }
-    fun setResultNoRelationship(){ _loadingResult.value = HomeLoadingResult.DontHaveRelationship }
-    fun setResultNoDates(){ _loadingResult.value = HomeLoadingResult.DontHaveDates }
-    fun setResultHaveDates(){ _loadingResult.value = HomeLoadingResult.HaveDates }
+    fun setResultNone() {
+        _loadingResult.value = HomeLoadingResult.None
+    }
+
+    fun setResultNoRelationship() {
+        _loadingResult.value = HomeLoadingResult.DontHaveRelationship
+    }
+
+    fun setResultNoDates() {
+        _loadingResult.value = HomeLoadingResult.DontHaveDates
+    }
+
+    fun setResultHaveDates() {
+        _loadingResult.value = HomeLoadingResult.HaveDates
+    }
 
 
     private val _datesList = MutableStateFlow<List<DateResponse>>(emptyList())
     val datesList = _datesList.asStateFlow()
 
-    fun setDatesList(list: List<DateResponse>){
+    fun setDatesList(list: List<DateResponse>) {
         _datesList.value = list
     }
 
 
-
-    fun getDates(){
+    fun getDates() {
 
         viewModelScope.launch {
 
@@ -100,7 +110,7 @@ class HomeViewmodel(
 
             setResultNone()
 
-            if (isConnected.value){
+            if (isConnected.value) {
 
                 if (user.value.relationshipId == null) {
 
@@ -108,11 +118,9 @@ class HomeViewmodel(
 
                 } else {
 
-                    val result = getDatesUseCase.getDates()
+                    when (val result = getDatesUseCase.getDates()) {
 
-                    when(result) {
-
-                        is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
+                        is DateResults.Success -> {
 
                             if (result.data.isEmpty()) {
 
@@ -155,7 +163,7 @@ class HomeViewmodel(
 
             } else {
 
-                if (user.value.relationshipId == null){
+                if (user.value.relationshipId == null) {
 
                     setResultNoRelationship()
 
@@ -188,8 +196,7 @@ class HomeViewmodel(
     }
 
 
-
-    fun updateDate(){
+    fun updateDate() {
 
         viewModelScope.launch {
 
@@ -197,11 +204,9 @@ class HomeViewmodel(
 
             isLoadingTrue()
 
-            val relacionamento = relacionamentoUseCase.verifyRelacionamento()
+            when (val relacionamento = relacionamentoUseCase.verifyRelacionamento()) {
 
-            when (relacionamento){
-
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline -> {
+                is RelationshipResult.Offline -> {
 
                     networkUseCase.setIsConected(false)
 
@@ -230,7 +235,7 @@ class HomeViewmodel(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave -> {
+                is RelationshipResult.DontHave -> {
 
                     networkUseCase.setIsConected(true)
 
@@ -240,15 +245,13 @@ class HomeViewmodel(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have -> {
+                is RelationshipResult.Have -> {
 
                     userRelationshipUseCase.changeRelationshipState(relacionamento.data)
 
-                    val result = getDatesUseCase.getDates()
+                    when (val result = getDatesUseCase.getDates()) {
 
-                    when(result) {
-
-                        is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
+                        is DateResults.Success -> {
 
                             networkUseCase.setIsConected(true)
 
@@ -296,9 +299,9 @@ class HomeViewmodel(
 
     }
 
-    fun deleteDate(id: Long, title: String){
+    fun deleteDate(id: Long, title: String) {
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             isLoadingTrue()
 
@@ -311,11 +314,11 @@ class HomeViewmodel(
     }
 
 
-    fun addToMemory(date: DateResponse){
+    fun addToMemory(date: DateResponse) {
 
         viewModelScope.launch {
 
-            if (user.value.relationshipId == null){
+            if (user.value.relationshipId == null) {
 
                 setResultNoRelationship()
 
@@ -333,9 +336,9 @@ class HomeViewmodel(
                     )
                 )
 
-                when(result){
+                when (result) {
 
-                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.Success -> {
+                    is MemoriesResults.Success -> {
 
                         deleteDate(
                             id = date.id,
@@ -344,7 +347,7 @@ class HomeViewmodel(
 
                     }
 
-                    is mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults.NotFound -> {
+                    is MemoriesResults.NotFound -> {
 
                         setResultNoRelationship()
 

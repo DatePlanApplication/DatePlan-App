@@ -27,17 +27,17 @@ import mayckgomes.com.dateplan.navgation.NavgationCallback
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-open class Api: KoinComponent {
+open class Api : KoinComponent {
 
     val loginRepository by inject<UserLoginRepository>()
 
     private val baseUrl = "http://192.168.0.1:8080"
 
-    val client = HttpClient(CIO){
+    val client = HttpClient(CIO) {
 
         expectSuccess = false
 
-        install(ContentNegotiation){
+        install(ContentNegotiation) {
             json(Json {
                 isLenient = true
                 ignoreUnknownKeys = true
@@ -69,11 +69,11 @@ open class Api: KoinComponent {
 
     }
 
-    val authClient = HttpClient(CIO){
+    val authClient = HttpClient(CIO) {
 
         expectSuccess = false
 
-        install(ContentNegotiation){
+        install(ContentNegotiation) {
             json(Json {
                 isLenient = true
                 ignoreUnknownKeys = true
@@ -99,8 +99,8 @@ open class Api: KoinComponent {
                 // Quantas vezes tenta o refresh antes de desistir
                 sendWithoutRequest { request ->
                     request.url.encodedPath != "/auth/login" &&
-                    request.url.encodedPath != "/auth/register" &&
-                    request.url.encodedPath != "/auth/refreshToken"
+                            request.url.encodedPath != "/auth/register" &&
+                            request.url.encodedPath != "/auth/refreshToken"
                 }
 
                 val maxRetries = 2
@@ -139,7 +139,7 @@ open class Api: KoinComponent {
                         }.body()
 
                         attempt = 0  // sucesso → reseta o contador
-                        loginRepository.saveLoginData(response.accessToken,response.refreshToken)
+                        loginRepository.saveLoginData(response.accessToken, response.refreshToken)
                         BearerTokens(response.accessToken, response.refreshToken)
 
                     } catch (_: Exception) {

@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.widget
+package mayckgomes.com.dateplan.presentation.components.widget
 
 import android.content.Context
 import android.util.Log
@@ -22,11 +22,12 @@ import androidx.glance.layout.padding
 import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
+import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.domain.models.widget.dataTypes.WidgetData
 import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.domain.models.widget.dataTypes.WidgetData
 import network.chaintech.kmp_date_time_picker.utils.now
 
 class RelationshipWidget : GlanceAppWidget() {
@@ -41,7 +42,7 @@ class RelationshipWidget : GlanceAppWidget() {
             WidgetData.DontHave
         }
 
-        if (data is WidgetData.Have){
+        if (data is WidgetData.Have) {
             Log.d("widget", "UserNameData: ${data.userName}")
             Log.d("widget", "PartnerNameData: ${data.partnerName}")
             Log.d("widget", "InitialDayData: ${data.initialDay}")
@@ -55,12 +56,15 @@ class RelationshipWidget : GlanceAppWidget() {
                     contentAlignment = Alignment.Center,
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .background(if (widgetController.isDarkTheme(context)) Color.White.copy(alpha = 0.20f) else Color.Black.copy(alpha = 0.20f) )
-                        .padding(horizontal = 8.dp, vertical = 6.dp)
-                    ,
+                        .background(
+                            if (widgetController.isDarkTheme(context)) Color.White.copy(
+                                alpha = 0.20f
+                            ) else Color.Black.copy(alpha = 0.20f)
+                        )
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
 
-                    when(data){
+                    when (data) {
 
                         is WidgetData.Have -> {
 
@@ -83,7 +87,10 @@ class RelationshipWidget : GlanceAppWidget() {
                                     modifier = GlanceModifier.padding(horizontal = 5.dp)
                                 ) {
                                     Text(
-                                        text = " ❤️ ${LocalDate.now().toEpochDays() - DateParse(data.initialDay).toEpochDays()}",
+                                        text = " ❤️ ${
+                                            LocalDate.now()
+                                                .toEpochDays() - DateParse(data.initialDay).toEpochDays()
+                                        }",
                                         style = TextStyle(
                                             color = GlanceTheme.colors.background,
                                             fontSize = 15.sp,
@@ -119,7 +126,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                     style = TextStyle(
                                         color = GlanceTheme.colors.background,
                                         fontSize = 14.sp,
-                                        textAlign = androidx.glance.text.TextAlign.Center,
+                                        textAlign = TextAlign.Center,
                                         fontWeight = FontWeight.Bold
                                     )
                                 )

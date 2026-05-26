@@ -7,13 +7,13 @@ import mayckgomes.com.dateplan.data.remote.api.Api
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.domain.models.date.CreateDateRequest
 
-class ApiCreateDate: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiCreateDate : Api() {
 
-    suspend fun createDate(date: CreateDateRequest): mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults<Unit> {
+    suspend fun createDate(date: CreateDateRequest): DateApiResults<Unit> {
 
         try {
 
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.post("/dates/create") {
+            val request = authClient.post("/dates/create") {
                 setBody(date)
             }
 
@@ -21,24 +21,26 @@ class ApiCreateDate: mayckgomes.com.dateplan.data.remote.api.Api() {
 
                 HttpStatusCode.Created -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Success(Unit)
+                    DateApiResults.Success(Unit)
 
                 }
+
                 HttpStatusCode.NotFound -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.NotFound
+                    DateApiResults.NotFound
 
                 }
+
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Offline
+                    DateApiResults.Offline
                 }
             }
 
 
         } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Offline
+            return DateApiResults.Offline
 
         }
     }

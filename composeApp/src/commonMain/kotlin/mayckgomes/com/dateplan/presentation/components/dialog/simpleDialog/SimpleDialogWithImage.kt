@@ -24,9 +24,9 @@ import androidx.compose.ui.unit.dp
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.help
 import dateplan.composeapp.generated.resources.warning
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,10 +36,10 @@ fun SimpleDialogWithImage(
     image: Painter,
     onClickImage: () -> Unit = {},
     onConfirmRequest: () -> Unit,
-    type: mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialogTypes = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialogTypes.Warning
-){
+    type: SimpleDialogTypes = SimpleDialogTypes.Warning
+) {
 
-    AppTheme{
+    AppTheme {
 
         BasicAlertDialog(onDismissRequest = {}) {
 
@@ -52,9 +52,9 @@ fun SimpleDialogWithImage(
 
                     Spacer(Modifier.size(20.dp))
 
-                    if (type == _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialogTypes.Warning){
+                    if (type == SimpleDialogTypes.Warning) {
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Warning,
+                            imageVector = Icons.Warning,
                             contentDescription = "Warning",
                             tint = MaterialTheme.colorScheme.primary
 
@@ -70,7 +70,7 @@ fun SimpleDialogWithImage(
                     } else {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Help,
+                            imageVector = Icons.Help,
                             contentDescription = "help",
                             tint = MaterialTheme.colorScheme.primary
 
@@ -102,7 +102,7 @@ fun SimpleDialogWithImage(
                         contentDescription = "image",
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
-                            .clickable{
+                            .clickable {
 
                                 onClickImage()
 
@@ -113,7 +113,7 @@ fun SimpleDialogWithImage(
 
                     Row {
 
-                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
+                        StyledButton(
                             modifier = Modifier.fillMaxWidth(1f),
                             onClick = onConfirmRequest,
                             conteinerColor = MaterialTheme.colorScheme.primary

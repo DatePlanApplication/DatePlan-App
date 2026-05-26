@@ -8,7 +8,7 @@ class NetworkStatusState {
     private val _isConected = MutableStateFlow(true)
     val isConected = _isConected.asStateFlow()
 
-    fun setIsConected(value: Boolean){
+    fun setIsConected(value: Boolean) {
 
         _isConected.value = value
 

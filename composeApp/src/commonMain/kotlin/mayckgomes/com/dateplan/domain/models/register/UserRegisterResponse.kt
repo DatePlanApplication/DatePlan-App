@@ -17,6 +17,7 @@ data class UserRegisterTokens(
     val refreshToken: String
 
 )
+
 @Serializable
 data class UserRegisterUser(
 

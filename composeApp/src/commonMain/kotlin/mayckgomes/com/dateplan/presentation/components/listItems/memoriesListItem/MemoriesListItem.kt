@@ -16,28 +16,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
-import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
+import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
 
 @Composable
 fun MemoriesListItem(
     memory: MemoryRequest,
     onClick: () -> Unit
-){
+) {
 
     val iconsList =
-        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.getListIcons()
+        getListIcons()
 
-    AppTheme{
+    AppTheme {
 
         Surface(
             color = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
-                .clickable{
+                .clickable {
                     onClick()
                 }
                 .fillMaxWidth()

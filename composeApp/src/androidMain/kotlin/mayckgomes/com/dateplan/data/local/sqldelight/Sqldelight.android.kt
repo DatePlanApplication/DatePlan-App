@@ -7,7 +7,7 @@ import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-actual class DriverFactory actual constructor(): KoinComponent {
+actual class DriverFactory actual constructor() : KoinComponent {
 
     val context: Context by inject()
 

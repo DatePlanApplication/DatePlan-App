@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 
 @Composable
@@ -39,9 +38,9 @@ fun SettingsItem(
                 .clip(RoundedCornerShape(12.dp))
                 .alpha(if (enabled) 1f else 0.38f)
                 .background(MaterialTheme.colorScheme.surface)
-                .clickable{
+                .clickable {
 
-                    if (enabled){
+                    if (enabled) {
 
                         onClick()
 
@@ -64,7 +63,7 @@ fun SettingsItem(
             Spacer(Modifier.width(10.dp))
 
             Icon(
-                imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.FowardArrow,
+                imageVector = mayckgomes.com.dateplan.presentation.components.icons.Icons.FowardArrow,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary
             )

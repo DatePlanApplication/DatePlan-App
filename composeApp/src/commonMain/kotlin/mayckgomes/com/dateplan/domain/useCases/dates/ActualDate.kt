@@ -10,7 +10,7 @@ class ActualDate {
     private val _date = MutableStateFlow<DateResponse?>(null)
     val date = _date.asStateFlow()
 
-    fun setDate(compromisso: DateResponse){
+    fun setDate(compromisso: DateResponse) {
 
         _date.value = compromisso
 

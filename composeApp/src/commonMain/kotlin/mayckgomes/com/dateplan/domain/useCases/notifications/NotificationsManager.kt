@@ -7,7 +7,7 @@ class NotificationsManager(
     val notificationsInterface: ScheduleDatesInterface
 ) {
 
-    fun scheduleNotifications(dateList: List<DateResponse>){
+    fun scheduleNotifications(dateList: List<DateResponse>) {
 
         notificationsInterface.setDateAlarm(dateList)
 

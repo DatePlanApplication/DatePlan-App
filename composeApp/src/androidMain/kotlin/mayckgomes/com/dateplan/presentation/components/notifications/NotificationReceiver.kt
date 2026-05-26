@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.notifications
+package mayckgomes.com.dateplan.presentation.components.notifications
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -63,9 +63,10 @@ class NotificationReceiver : BroadcastReceiver(), KoinComponent {
             .setAutoCancel(true)
             .build()
 
-        NotificationManagerCompat.from(context.applicationContext).notify(System.currentTimeMillis().toInt(), notificacao)
+        NotificationManagerCompat.from(context.applicationContext)
+            .notify(System.currentTimeMillis().toInt(), notificacao)
 
-        if (alarmId != null){
+        if (alarmId != null) {
 
             alarmsRepository.deleteById(alarmId.toInt())
 

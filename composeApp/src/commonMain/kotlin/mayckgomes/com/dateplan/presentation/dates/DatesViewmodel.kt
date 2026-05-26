@@ -13,10 +13,10 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.domain.models.date.EditDateRequest
-import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.models.date.CreateDateRequest
+import mayckgomes.com.dateplan.domain.models.date.EditDateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
@@ -26,7 +26,6 @@ import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class DatesViewmodel(
     userClass: SessionManager,
@@ -38,7 +37,7 @@ class DatesViewmodel(
     private val syncUseCase: SyncScreens,
     private val relationshipUseCase: GetRelationship,
     private val networkUseCase: NetworkStatusState
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -55,7 +54,7 @@ class DatesViewmodel(
     private val _iconInicialValue = MutableStateFlow(0L)
     val iconInicialValue = _iconInicialValue.asStateFlow()
 
-    fun setIconInicialValue(value: Long){
+    fun setIconInicialValue(value: Long) {
         _iconInicialValue.value = value
         _idIcon.value = value
     }
@@ -63,16 +62,15 @@ class DatesViewmodel(
     private val _idIcon = MutableStateFlow(0L)
     val idIcon = _idIcon.asStateFlow()
 
-    fun setIdIcon(id: Long){
+    fun setIdIcon(id: Long) {
         _idIcon.value = id
     }
-
 
 
     private val _datainicialValue = MutableStateFlow<LocalDate?>(null)
     val datainicialValue = _datainicialValue.asStateFlow()
 
-    fun setDataInicialValue(date: LocalDate){
+    fun setDataInicialValue(date: LocalDate) {
 
         _datainicialValue.value = date
         _data.value = date
@@ -81,51 +79,48 @@ class DatesViewmodel(
 
     private val _data = MutableStateFlow<LocalDate?>(null)
     val data = _data.asStateFlow()
-    
-    fun setData(date: LocalDate){
+
+    fun setData(date: LocalDate) {
         _data.value = date
     }
 
-    
 
     private val _horaInicialValue = MutableStateFlow<LocalTime?>(null)
     val horaInicialValue = _horaInicialValue.asStateFlow()
 
-    fun setHoraInicialValue(value: LocalTime){
+    fun setHoraInicialValue(value: LocalTime) {
         _horaInicialValue.value = value
         _hora.value = value
     }
 
     private val _hora = MutableStateFlow<LocalTime?>(null)
     val hora = _hora.asStateFlow()
-    
-    fun setHora(value: LocalTime){
+
+    fun setHora(value: LocalTime) {
         _hora.value = value
     }
-    
 
 
     private val _localInicialValue = MutableStateFlow("")
     val localInicialValue = _localInicialValue.asStateFlow()
 
-    fun setlocalInicialValue(value: String){
+    fun setlocalInicialValue(value: String) {
         _localInicialValue.value = value
         _local.value = value
     }
 
     private val _local = MutableStateFlow("")
     val local = _local.asStateFlow()
-    
-    fun setLocal(text: String){
+
+    fun setLocal(text: String) {
         _local.value = text
     }
-
 
 
     private val _tituloInicialValue = MutableStateFlow("")
     val tituloInicialValue = _tituloInicialValue.asStateFlow()
 
-    fun settituloInicialValue(value: String){
+    fun settituloInicialValue(value: String) {
         _tituloInicialValue.value = value
         _titulo.value = value
     }
@@ -133,61 +128,58 @@ class DatesViewmodel(
     private val _titulo = MutableStateFlow("")
     val titulo = _titulo.asStateFlow()
 
-    fun setTitulo(text: String){
+    fun setTitulo(text: String) {
         _titulo.value = text
     }
-
 
 
     private val _descricaoInicialValue = MutableStateFlow("")
     val descricaoInicialValue = _descricaoInicialValue.asStateFlow()
 
-    fun setDescricaoInicialValue(value: String){
+    fun setDescricaoInicialValue(value: String) {
         _descricaoInicialValue.value = value
         _descricao.value = value
     }
 
     private val _descricao = MutableStateFlow("")
     val descricao = _descricao.asStateFlow()
-    
-    fun setDescricao(text: String){
+
+    fun setDescricao(text: String) {
         _descricao.value = text
     }
 
     private val _showTimePicker = MutableStateFlow(false)
     val showTimePicker = _showTimePicker.asStateFlow()
-    
-    fun showTimePickerTrue(){
+
+    fun showTimePickerTrue() {
         _showTimePicker.value = true
     }
-    
-    fun showTimePickerFalse(){
+
+    fun showTimePickerFalse() {
         _showTimePicker.value = false
     }
 
-    
-    
+
     private val _showDatePicker = MutableStateFlow(false)
     val showDatePicker = _showDatePicker.asStateFlow()
-    
-    fun showDatePickerTrue(){
+
+    fun showDatePickerTrue() {
         _showDatePicker.value = true
     }
-    
-    fun showDatePickerFalse(){
+
+    fun showDatePickerFalse() {
         _showDatePicker.value = false
     }
-
 
 
     private val _showMenu = MutableStateFlow(false)
     val showMenu = _showMenu.asStateFlow()
 
-    fun showMenuTrue(){
+    fun showMenuTrue() {
         _showMenu.value = true
     }
 
-    fun showMenuFalse(){
+    fun showMenuFalse() {
         _showMenu.value = false
     }
 
@@ -195,20 +187,19 @@ class DatesViewmodel(
     private val _showDeleteDialog = MutableStateFlow(false)
     val showDeleteDialog = _showDeleteDialog.asStateFlow()
 
-    fun showDeleteDialogTrue(){
+    fun showDeleteDialogTrue() {
         _showDeleteDialog.value = true
     }
 
-    fun showDeleteDialogFalse(){
+    fun showDeleteDialogFalse() {
         _showDeleteDialog.value = false
     }
-
 
 
     private val _showBackDialog = MutableStateFlow(false)
     val showBackDialog = _showBackDialog.asStateFlow()
 
-    fun setBackDialog(value: Boolean){
+    fun setBackDialog(value: Boolean) {
 
         _showBackDialog.value = value
 
@@ -217,11 +208,11 @@ class DatesViewmodel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun isLoadingTrue(){
+    fun isLoadingTrue() {
         _isLoading.value = true
     }
 
-    fun isLoadingFalse(){
+    fun isLoadingFalse() {
         _isLoading.value = false
     }
 
@@ -229,7 +220,7 @@ class DatesViewmodel(
     private val _showNoRelationshipError = MutableStateFlow(false)
     val showNoRelationshipError = _showNoRelationshipError.asStateFlow()
 
-    fun setShowNoRelationshipError(value: Boolean){
+    fun setShowNoRelationshipError(value: Boolean) {
         _showNoRelationshipError.value = value
     }
 
@@ -237,7 +228,7 @@ class DatesViewmodel(
     private val _showOfflineError = MutableStateFlow(false)
     val showOfflineError = _showOfflineError.asStateFlow()
 
-    fun setShowOfflineError(value: Boolean){
+    fun setShowOfflineError(value: Boolean) {
         _showOfflineError.value = value
     }
 
@@ -245,7 +236,7 @@ class DatesViewmodel(
     private val _showDateNotExistsError = MutableStateFlow(false)
     val showDateNotExistsError = _showDateNotExistsError.asStateFlow()
 
-    fun setShowDateNotExistsError(value: Boolean){
+    fun setShowDateNotExistsError(value: Boolean) {
         _showDateNotExistsError.value = value
     }
 
@@ -254,14 +245,14 @@ class DatesViewmodel(
     val showDuplicateDateAlert = _showDuplicateDateAlert.asStateFlow()
 
 
-    fun setShowDuplicateDateAlert(value: Boolean){
+    fun setShowDuplicateDateAlert(value: Boolean) {
         _showDuplicateDateAlert.value = value
     }
 
 
     fun createCompromissos(
         onConfirm: () -> Unit
-    ){
+    ) {
 
         viewModelScope.launch {
 
@@ -270,7 +261,7 @@ class DatesViewmodel(
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.value.relationshipId == null){
+            if (user.value.relationshipId == null) {
 
                 setShowNoRelationshipError(true)
 
@@ -289,9 +280,9 @@ class DatesViewmodel(
                     )
                 )
 
-                when(result){
+                when (result) {
 
-                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
+                    is DateResults.Success -> {
 
                         onConfirm()
 
@@ -299,7 +290,7 @@ class DatesViewmodel(
 
                     }
 
-                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.NotFound -> {
+                    is DateResults.NotFound -> {
 
                         setShowNoRelationshipError(true)
 
@@ -328,16 +319,16 @@ class DatesViewmodel(
     fun editCompromissos(
         id: Long,
         onConfirm: () -> Unit
-    ){
+    ) {
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             isLoadingTrue()
 
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
             // o relacionamento, o app ja trata na hora e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
-            if (user.value.relationshipId == null){
+            if (user.value.relationshipId == null) {
 
                 setShowNoRelationshipError(true)
 
@@ -357,9 +348,9 @@ class DatesViewmodel(
                     )
                 )
 
-                when(result){
+                when (result) {
 
-                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
+                    is DateResults.Success -> {
 
                         onConfirm()
 
@@ -369,7 +360,7 @@ class DatesViewmodel(
 
                     }
 
-                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Conflit -> {
+                    is DateResults.Conflit -> {
 
                         networkUseCase.setIsConected(true)
 
@@ -377,7 +368,7 @@ class DatesViewmodel(
 
                     }
 
-                    is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.NotFound -> {
+                    is DateResults.NotFound -> {
 
                         networkUseCase.setIsConected(true)
 
@@ -405,7 +396,7 @@ class DatesViewmodel(
     fun deleteCompromisso(
         idCompromisso: Long,
         onConfirm: () -> Unit
-    ){
+    ) {
 
         viewModelScope.launch {
 
@@ -416,9 +407,9 @@ class DatesViewmodel(
                 dateTitle = titulo.value
             )
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults.Success -> {
+                is DateResults.Success -> {
 
                     onConfirm()
 
@@ -441,18 +432,17 @@ class DatesViewmodel(
     }
 
 
-
     fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value!!)
 
 
-    fun updateMainScreen(){
+    fun updateMainScreen() {
 
         syncUseCase.updateAll()
 
     }
 
 
-    fun changeUserRelacionamento(){
+    fun changeUserRelacionamento() {
 
         userRelationshipUseCase.changeRelationshipState()
 
@@ -461,7 +451,7 @@ class DatesViewmodel(
 
     fun getAuthorName(authorId: Long): String {
 
-        return if (authorId == user.value.id){
+        return if (authorId == user.value.id) {
             user.value.name
         } else {
             relationshipUseCase.getRelationshipOffline()!!.name_partner

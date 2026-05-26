@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -63,23 +64,23 @@ import dateplan.composeapp.generated.resources.warning_back_title
 import dateplan.composeapp.generated.resources.warning_memory_delete
 import dateplan.composeapp.generated.resources.warning_memory_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.ads.AdsId
-import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.icons.getListIcons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
-import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
+import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -136,7 +137,7 @@ fun MemoriesScreen(
         }
     }
 
-    LaunchedEffect(Unit){
+    LaunchedEffect(Unit) {
         if (isEdit) {
 
             viewmodel.setIconInicialValue(actualMemory!!.iconId)
@@ -165,7 +166,7 @@ fun MemoriesScreen(
                     },
                     navigationIcon = {
 
-                        IconButton(onClick = {viewmodel.setBackDialog(true)}){
+                        IconButton(onClick = { viewmodel.setBackDialog(true) }) {
                             Icon(
                                 imageVector = Icons.BackArrow,
                                 contentDescription = "Back"
@@ -179,11 +180,11 @@ fun MemoriesScreen(
 
             bottomBar = {
 
-                when{
+                when {
 
                     isConnected && isEdit -> {
 
-                        if (isLoading){
+                        if (isLoading) {
 
                             Row(
                                 horizontalArrangement = Arrangement.Center,
@@ -210,14 +211,13 @@ fun MemoriesScreen(
 
                                     onClick = {
 
-                                        if (isChange){
+                                        if (isChange) {
 
                                             viewmodel.editMemory(
                                                 id = actualMemory!!.id
                                             ) {
                                                 backAndUpdate()
                                             }
-
 
 
                                         } else {
@@ -265,7 +265,7 @@ fun MemoriesScreen(
                     isConnected && !isEdit -> {
 
                         StyledButton(
-                            enable = isValid && !isLoading ,
+                            enable = isValid && !isLoading,
                             modifier = Modifier.padding(horizontal = 12.dp),
                             onClick = {
 
@@ -319,9 +319,11 @@ fun MemoriesScreen(
                     .padding(paddingValues)
                     .padding(horizontal = 24.dp)
                     .verticalScroll(rememberScrollState())
-            ){
+                    .imePadding()
 
-                if (user.plan == "gratis" || user.plan == "Free"){
+            ) {
+
+                if (user.plan == "gratis" || user.plan == "Free") {
                     AdsBanner(
                         idAndroid = AdsId.memories,
                         idIos = null
@@ -336,7 +338,9 @@ fun MemoriesScreen(
                 }
 
                 Text(
-                    text = if (isEdit) stringResource(Res.string.edit_memory) else stringResource(Res.string.add_memory),
+                    text = if (isEdit) stringResource(Res.string.edit_memory) else stringResource(
+                        Res.string.add_memory
+                    ),
                     style = MaterialTheme.typography.titleLarge,
                 )
 
@@ -346,7 +350,7 @@ fun MemoriesScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
-                ){
+                ) {
 
                     Text(
                         text = stringResource(Res.string.icon),
@@ -375,7 +379,7 @@ fun MemoriesScreen(
 
                             IconButton(onClick = {
                                 viewmodel.showMenuTrue()
-                            }){
+                            }) {
 
                                 Icon(
                                     imageVector = Icons.DownArrow,
@@ -389,8 +393,8 @@ fun MemoriesScreen(
                             DropdownMenu(
                                 containerColor = MaterialTheme.colorScheme.background,
                                 expanded = showMenu,
-                                onDismissRequest = {viewmodel.showMenuFalse()}
-                            ){
+                                onDismissRequest = { viewmodel.showMenuFalse() }
+                            ) {
 
                                 getListIcons().forEachIndexed { index, icon ->
 
@@ -442,15 +446,17 @@ fun MemoriesScreen(
                     ) {
 
                         Text(
-                            text = if (data == null) stringResource(Res.string.not_defined) else DateFormat(data!!  ),
+                            text = if (data == null) stringResource(Res.string.not_defined) else DateFormat(
+                                data!!
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
                         )
 
                         Button(
-                            onClick = {viewmodel.showDatePickerTrue()},
+                            onClick = { viewmodel.showDatePickerTrue() },
                             shape = RoundedCornerShape(12.dp)
-                        ){
+                        ) {
                             Text(
                                 text = stringResource(Res.string.select),
                                 style = MaterialTheme.typography.bodySmall,
@@ -478,7 +484,7 @@ fun MemoriesScreen(
                     label = stringResource(Res.string.inputtext_local),
                     onValueChange = {
 
-                        if(local.length < 250){
+                        if (local.length < 250) {
 
                             viewmodel.setLocal(it)
 
@@ -502,7 +508,7 @@ fun MemoriesScreen(
                     label = stringResource(Res.string.inputtext_title),
                     onValueChange = {
 
-                        if (titulo.length < 500){
+                        if (titulo.length < 500) {
                             viewmodel.setTitulo(it)
                         }
 
@@ -526,7 +532,7 @@ fun MemoriesScreen(
                     singleLine = false,
                     onValueChange = {
 
-                        if (descricao.length < 500){
+                        if (descricao.length < 500) {
                             viewmodel.setDescricao(it)
                         }
 
@@ -538,7 +544,7 @@ fun MemoriesScreen(
 
         }
 
-        if (showDatePicker){
+        if (showDatePicker) {
 
             StyledDatePicker(
                 state = datePickerState,
@@ -555,7 +561,7 @@ fun MemoriesScreen(
 
         }
 
-        if (showDeleteAlert){
+        if (showDeleteAlert) {
 
             Dialog(
                 textMain = stringResource(Res.string.warning_memory_delete),
@@ -568,7 +574,7 @@ fun MemoriesScreen(
 
                     viewmodel.deleteMemory(
                         idMemory = actualMemory!!.id
-                    ){
+                    ) {
                         backAndUpdate()
                     }
 
@@ -578,14 +584,14 @@ fun MemoriesScreen(
         }
 
 
-        if (showBackAlert){
+        if (showBackAlert) {
 
             Dialog(
                 textTitle = stringResource(Res.string.warning_back_title),
                 textMain = stringResource(Res.string.warning_back_main),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.back),
-                onDimissRequest = {viewmodel.setBackDialog(false)},
+                onDimissRequest = { viewmodel.setBackDialog(false) },
                 onConfirmRequest = {
 
                     back()
@@ -597,7 +603,7 @@ fun MemoriesScreen(
 
         }
 
-        if (showNoRelationshipError){
+        if (showNoRelationshipError) {
 
             SimpleDialog(
                 textMain = stringResource(Res.string.warning_relationship_no_exists),
@@ -612,7 +618,7 @@ fun MemoriesScreen(
 
         }
 
-        if (showMemoryNotExistsError){
+        if (showMemoryNotExistsError) {
 
             SimpleDialog(
                 textMain = stringResource(Res.string.warning_memory_no_exists),
@@ -625,7 +631,7 @@ fun MemoriesScreen(
 
         }
 
-        if (showOfflineError){
+        if (showOfflineError) {
 
             SimpleDialog(
                 textMain = stringResource(Res.string.error_msg),

@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.ads
+package mayckgomes.com.dateplan.presentation.components.ads
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

@@ -48,12 +48,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -61,7 +60,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun LoginScreen(
     cadastro: () -> Unit,
     login: () -> Unit
-){
+) {
 
     val viewmodel: LoginViewmodel = koinViewModel()
 
@@ -110,14 +109,15 @@ fun LoginScreen(
 
             StyledTextfield(
                 value = email,
-                onValueChange = {viewmodel.emailChange(it)},
+                onValueChange = { viewmodel.emailChange(it) },
                 label = stringResource(Res.string.inputtext_email),
                 isError = isEmailEmpty,
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Email,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary)
+                        tint = MaterialTheme.colorScheme.primary
+                    )
                 },
                 errorText = if (isEmailEmpty) stringResource(Res.string.email_empty) else ""
             )
@@ -135,17 +135,18 @@ fun LoginScreen(
 
             StyledTextfield(
                 value = senha,
-                onValueChange = {viewmodel.senhaChange(it)},
+                onValueChange = { viewmodel.senhaChange(it) },
                 label = stringResource(Res.string.inputtext_password),
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Password,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary)
+                        tint = MaterialTheme.colorScheme.primary
+                    )
                 },
                 trailingIcon = {
 
-                    IconButton(onClick = {viewmodel.showChange()}){
+                    IconButton(onClick = { viewmodel.showChange() }) {
 
                         Icon(
                             imageVector = Icons.Eye,
@@ -157,7 +158,7 @@ fun LoginScreen(
                 },
                 isError = isPasswordEmpty,
                 errorText = if (isPasswordEmpty) stringResource(Res.string.password_empty) else "",
-                visualTransformation = if(show) {
+                visualTransformation = if (show) {
                     VisualTransformation.None
                 } else {
                     PasswordVisualTransformation('•')
@@ -166,7 +167,7 @@ fun LoginScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            when(loginState){
+            when (loginState) {
 
                 is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess -> {
 
@@ -214,12 +215,12 @@ fun LoginScreen(
                     isEmailEmpty = email.trim().isEmpty()
                     isPasswordEmpty = senha.trim().isEmpty()
 
-                    if (!isEmailEmpty && !isPasswordEmpty){
+                    if (!isEmailEmpty && !isPasswordEmpty) {
                         viewmodel.login()
                     }
                 },
                 text = {
-                    if (isLoading){
+                    if (isLoading) {
 
                         CircularProgressIndicator(
                             color = MaterialTheme.colorScheme.background
@@ -241,7 +242,7 @@ fun LoginScreen(
             Row(
                 modifier = Modifier.fillMaxWidth(1f),
                 verticalAlignment = Alignment.CenterVertically
-            ){
+            ) {
 
                 HorizontalDivider(
                     modifier = Modifier.weight(0.4f),
@@ -284,7 +285,7 @@ fun LoginScreen(
                     text = stringResource(Res.string.register_title),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable{
+                    modifier = Modifier.clickable {
                         cadastro()
                     }
                 )

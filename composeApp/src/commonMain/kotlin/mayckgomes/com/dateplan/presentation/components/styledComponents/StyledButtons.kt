@@ -31,7 +31,7 @@ fun StyledButton(
         modifier = modifier
             .fillMaxWidth()
             .height(55.dp)
-    ){
+    ) {
 
         text()
 
@@ -60,7 +60,7 @@ fun StyledOutlinedButton(
         modifier = modifier
             .fillMaxWidth()
             .height(55.dp)
-    ){
+    ) {
 
         text()
 

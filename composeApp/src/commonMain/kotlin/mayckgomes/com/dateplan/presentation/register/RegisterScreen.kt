@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
@@ -60,13 +61,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
-import mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.OpenUrl
+import mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -79,7 +80,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun RegisterScreen(
     voltar: () -> Unit,
     menu: () -> Unit
-){
+) {
 
     val viewmodel: RegisterViewmodel = koinViewModel()
 
@@ -116,12 +117,12 @@ fun RegisterScreen(
                 .background(MaterialTheme.colorScheme.background)
                 .padding(40.dp)
                 .systemBarsPadding()
-        ){
+        ) {
 
             //layer da logo
             Box(
                 modifier = Modifier.fillMaxSize()
-            ){
+            ) {
                 LogoImage(modifier = Modifier.align(Alignment.TopCenter))
             }
 
@@ -129,11 +130,11 @@ fun RegisterScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-            ){
+            ) {
 
                 IconButton(onClick = {
                     voltar()
-                }){
+                }) {
                     Icon(
                         imageVector = Icons.BackArrow,
                         contentDescription = null,
@@ -148,6 +149,7 @@ fun RegisterScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(top = 40.dp)
+                    .imePadding()
 
             ) {
 
@@ -174,7 +176,7 @@ fun RegisterScreen(
                     value = nome,
                     onValueChange = {
 
-                        if (nome.length < 50){
+                        if (nome.length < 50) {
                             viewmodel.nomeChange(it)
                         }
 
@@ -183,7 +185,8 @@ fun RegisterScreen(
                         Icon(
                             imageVector = Icons.Person,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary)
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     },
                     label = stringResource(Res.string.inputtext_name),
                     isError = isNameEmpty,
@@ -205,7 +208,7 @@ fun RegisterScreen(
                     value = email,
                     onValueChange = {
 
-                        if (email.length < 50){
+                        if (email.length < 50) {
                             viewmodel.emailChange(it)
                         }
 
@@ -214,11 +217,12 @@ fun RegisterScreen(
                         Icon(
                             imageVector = Icons.Email,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary)
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     },
                     label = stringResource(Res.string.inputtext_email),
                     isError = isEmailEmpty || isEmailInvalid || isEmailConflited,
-                    errorText = when{
+                    errorText = when {
 
                         isEmailEmpty -> stringResource(Res.string.email_empty)
                         isEmailInvalid -> stringResource(Res.string.email_valid)
@@ -248,13 +252,14 @@ fun RegisterScreen(
                         Icon(
                             imageVector = Icons.Password,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary)
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                     },
                     trailingIcon = {
 
                         IconButton(onClick = {
                             viewmodel.showChange()
-                        }){
+                        }) {
 
                             Icon(
                                 imageVector = Icons.Eye,
@@ -265,7 +270,7 @@ fun RegisterScreen(
 
                     },
                     isError = isPasswordEmpty || isPasswordInvalidSize || isPasswordInvalidUppercase || isPasswordInvalidNumber || isPasswordInvalidSymbol,
-                    errorText = when{
+                    errorText = when {
 
                         isPasswordEmpty -> stringResource(Res.string.password_empty)
                         isPasswordInvalidSize -> stringResource(Res.string.password_size)
@@ -286,11 +291,11 @@ fun RegisterScreen(
 
                 Spacer(Modifier.height(10.dp))
 
-                when(registerState){
+                when (registerState) {
 
                     null -> {}
 
-                    is mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults.Sucess -> {
+                    is RegisterResults.Sucess -> {
 
                         menu()
 
@@ -306,7 +311,7 @@ fun RegisterScreen(
                     }
 
 
-                    is mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults.Conflit -> {
+                    is RegisterResults.Conflit -> {
 
                         isEmailConflited = true
 
@@ -339,7 +344,7 @@ fun RegisterScreen(
                             append(".")
                         }
                     },
-                    modifier = Modifier.clickable{
+                    modifier = Modifier.clickable {
 
                         viewmodel.setShowPP(true)
 
@@ -378,8 +383,11 @@ fun RegisterScreen(
 
                         isNameEmpty = nome.trim().isEmpty()
 
-                        isEmailInvalid = !Regex("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\$").matches(email)
-                        isEmailEmpty =  email.isEmpty()
+                        isEmailInvalid =
+                            !Regex("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\$").matches(
+                                email
+                            )
+                        isEmailEmpty = email.isEmpty()
 
                         isPasswordEmpty = senha.trim().isEmpty()
                         isPasswordInvalidSize = senha.length < 8
@@ -396,14 +404,14 @@ fun RegisterScreen(
                             !isPasswordInvalidUppercase &&
                             !isPasswordInvalidNumber &&
                             !isPasswordInvalidSymbol
-                            ){
+                        ) {
 
                             viewmodel.register()
                         }
                     }
                 ) {
 
-                    if (isLoading){
+                    if (isLoading) {
 
                         CircularProgressIndicator(color = MaterialTheme.colorScheme.background)
 
@@ -419,11 +427,11 @@ fun RegisterScreen(
 
                 }
 
-                if (showPP){
+                if (showPP) {
 
                     viewmodel.setShowPP(false)
 
-                    OpenUrl("https://mayckgomes.github.io/Politica-de-privacidade-DatePlan/Política%20de%20Privacidade%20–%20DatePlan.pdf")
+                    OpenUrl("https://dateplanapp.netlify.app/policy-privacy")
 
                 }
 

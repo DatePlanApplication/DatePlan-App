@@ -19,8 +19,8 @@ actual fun DateFormat(date: LocalDate): String {
 
     val components = NSDateComponents().apply {
         year = date.year.toLong()
-        month = date.monthNumber.toLong()
-        day = date.dayOfMonth.toLong()
+        month = date.month.ordinal.toLong()
+        day = date.day.toLong()
     }
 
     val calendar = NSCalendar.currentCalendar

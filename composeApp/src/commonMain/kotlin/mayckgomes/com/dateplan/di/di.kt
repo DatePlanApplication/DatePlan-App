@@ -2,6 +2,31 @@ package mayckgomes.com.dateplan.di
 
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
+import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
+import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
+import mayckgomes.com.dateplan.data.remote.api.auth.refresh.ApiRefreshToken
+import mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser
+import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
+import mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate
+import mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate
+import mayckgomes.com.dateplan.data.remote.api.dates.ApiGetDates
+import mayckgomes.com.dateplan.data.remote.api.invites.ApiAcceptInvite
+import mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite
+import mayckgomes.com.dateplan.data.remote.api.invites.ApiGetInvites
+import mayckgomes.com.dateplan.data.remote.api.invites.ApiSendInvite
+import mayckgomes.com.dateplan.data.remote.api.memories.ApiCreateMemories
+import mayckgomes.com.dateplan.data.remote.api.memories.ApiDeleteMemories
+import mayckgomes.com.dateplan.data.remote.api.memories.ApiEditMemories
+import mayckgomes.com.dateplan.data.remote.api.memories.ApiGetMemories
+import mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus
+import mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationship
+import mayckgomes.com.dateplan.data.remote.api.relationship.ApiEditRelationshipInitialDay
+import mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship
+import mayckgomes.com.dateplan.data.remote.api.relationship.ApiVerifyRelationship
+import mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser
+import mayckgomes.com.dateplan.data.remote.api.user.ApiNameUpdate
+import mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken
+import mayckgomes.com.dateplan.data.remote.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
@@ -64,7 +89,6 @@ import org.koin.dsl.module
 expect val platafromModules: Module
 
 
-
 val notificationManagerModules = module {
 
     single { NotificationsManager(get()) }
@@ -72,30 +96,29 @@ val notificationManagerModules = module {
 }
 
 
-
 val screenManagerModules = module {
 
-    single { SyncScreens(get(),get()) }
+    single { SyncScreens(get(), get()) }
 }
 
 
-
-val viewmodelModules = module{
+val viewmodelModules = module {
 
     viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
     viewModel { RegisterViewmodel(get()) }
     viewModel { LoginViewmodel(get()) }
 
     // home e profile são declarados singletons para a inicialização na main ocorrer na mesma instancia
-    single { HomeViewmodel(
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get()
-    )
+    single {
+        HomeViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
     }
     single {
         RelationshipViewmodel(
@@ -106,21 +129,24 @@ val viewmodelModules = module{
             get(),
             get(),
             get(),
-            get())
+            get()
+        )
     }
     // é singleton pq é inicializado antes que a tela seja carregada
     single { ThemeViewmodel(get()) }
-    viewModel { DatesViewmodel(
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get(),
-        get()
-    ) }
+    viewModel {
+        DatesViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
     viewModel {
         MemoriesViewmodel(
             get(),
@@ -133,18 +159,17 @@ val viewmodelModules = module{
     }
     viewModel { ProfileViewmodel(get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
-    viewModel { MainScreenViewmodel(get(), get(),get(), get()) }
-    viewModel { AcceptInvitesViewmodel(get(),get(),get(), get(), get()) }
-    viewModel { ChangePasswordViewmodel(get(),get(), get()) }
+    viewModel { MainScreenViewmodel(get(), get(), get(), get()) }
+    viewModel { AcceptInvitesViewmodel(get(), get(), get(), get(), get()) }
+    viewModel { ChangePasswordViewmodel(get(), get(), get()) }
     viewModel { EditNameViewmodel(get(), get(), get()) }
-    viewModel { NotificationsViewmodel(get(),get(),get()) }
+    viewModel { NotificationsViewmodel(get(), get(), get()) }
 
 
 }
 
 
-
-val dataBaseModules = module{
+val dataBaseModules = module {
 
     single { UserLoginRepository(get()) }
     single { UserTimeNotificationRepository() }
@@ -160,21 +185,19 @@ val dataBaseModules = module{
 }
 
 
-
-val userSessionModules = module{
+val userSessionModules = module {
 
     single { SessionManager() }
 
 }
 
 
+val userUseCasesModules = module {
 
-val userUseCasesModules = module{
-
-    single { LoginUser(get(),get(),get()) }
-    single { RegisterUser(get(),get(), get()) }
-    single { AutoLoginUser(get(),get(), get()) }
-    single { NameUpdateUser(get(),get()) }
+    single { LoginUser(get(), get(), get()) }
+    single { RegisterUser(get(), get(), get()) }
+    single { AutoLoginUser(get(), get(), get()) }
+    single { NameUpdateUser(get(), get()) }
     single { PasswordUpdateUser(get()) }
     single { SaveUser(get()) }
     single { DeleteUser(get()) }
@@ -182,45 +205,41 @@ val userUseCasesModules = module{
 }
 
 
-
-val dateUseCasesModules = module{
+val dateUseCasesModules = module {
 
     single { ActualDate() }
     single { GetDates(get(), get(), get()) }
     single { CreateDates(get()) }
     single { EditDates(get()) }
-    single { DeleteDate(get(),get()) }
+    single { DeleteDate(get(), get()) }
     single { DeleteAlarmDate(get()) }
     single { VerifyDate(get()) }
 
 }
 
 
-
-val relationshipUseCasesModules = module{
+val relationshipUseCasesModules = module {
 
     single { DeleteRelationship(get(), get(), get()) }
     single { VerifyRelationship(get(), get()) }
-    single { GetRelationship(get(),get(), get(), get()) }
+    single { GetRelationship(get(), get(), get(), get()) }
     single { EditRelationshipInitialDay(get(), get(), get(), get(), get()) }
 
 
 }
 
 
-
-val inviteUseCasesModules = module{
+val inviteUseCasesModules = module {
 
     single { SendInvite(get()) }
     single { GetInvites(get()) }
-    single { AcceptInvite(get(),get(),get(),get()) }
+    single { AcceptInvite(get(), get(), get(), get()) }
     single { DenyInvite(get()) }
 
 }
 
 
-
-val memoriesUseCasesModules = module{
+val memoriesUseCasesModules = module {
 
     single { ActualMemory() }
     single { GetMemories(get(), get()) }
@@ -231,66 +250,65 @@ val memoriesUseCasesModules = module{
 }
 
 
-
 val apiModules = module {
 
     val dateApiModule = module {
 
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiGetDates() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate() }
+        single { ApiGetDates() }
+        single { ApiCreateDate() }
+        single { ApiEditDate() }
+        single { ApiDeleteDate() }
 
     }
 
     val loginApiModule = module {
 
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.refresh.ApiRefreshToken() }
+        single { ApiLoginUser() }
+        single { ApiAutoLogin() }
+        single { ApiRefreshToken() }
 
     }
 
     val registerApiModule = module {
 
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser() }
+        single { ApiRegisterUser() }
 
 
     }
 
     val memoriesApiModule = module {
 
-         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiDeleteMemories() }
-         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiGetMemories() }
-         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiCreateMemories() }
-         single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.ApiEditMemories() }
+        single { ApiDeleteMemories() }
+        single { ApiGetMemories() }
+        single { ApiCreateMemories() }
+        single { ApiEditMemories() }
 
     }
 
     val relationshipApiModule = module {
 
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiEditRelationshipInitialDay() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationship() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.ApiVerifyRelationship() }
+        single { ApiGetRelationship() }
+        single { ApiEditRelationshipInitialDay() }
+        single { ApiDeleteRelationship() }
+        single { ApiVerifyRelationship() }
 
     }
 
     val inviteApiModule = module {
 
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiGetInvites() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiSendInvite() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiAcceptInvite() }
-        single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite() }
+        single { ApiGetInvites() }
+        single { ApiSendInvite() }
+        single { ApiAcceptInvite() }
+        single { ApiDeclineInvite() }
 
     }
 
 
-    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken() }
-    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiPasswordUpdate() }
-    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiNameUpdate() }
-    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser() }
-    single { _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus() }
+    single { ApiNotificationToken() }
+    single { ApiPasswordUpdate() }
+    single { ApiNameUpdate() }
+    single { ApiDeleteUser() }
+    single { ApiVerifyNetworkStatus() }
 
     includes(
         dateApiModule,
@@ -304,8 +322,7 @@ val apiModules = module {
 }
 
 
-
-val networkStatusModules = module{
+val networkStatusModules = module {
 
     single { NetworkStatusState() }
 
@@ -318,7 +335,6 @@ val widgetModules = module {
     single { UpdateWidget() }
 
 }
-
 
 
 val commonModules = module {

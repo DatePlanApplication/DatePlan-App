@@ -17,6 +17,7 @@ data class UserAutoLoginTokens(
     val refreshToken: String
 
 )
+
 @Serializable
 data class UserAutoLoginUser(
 

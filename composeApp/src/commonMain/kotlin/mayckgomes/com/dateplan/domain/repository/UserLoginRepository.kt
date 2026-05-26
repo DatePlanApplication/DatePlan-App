@@ -6,9 +6,9 @@ import mayckgomes.com.dateplan.domain.models.tokens.TokensResponse
 
 class UserLoginRepository(
     val repository: KSafe
-){
+) {
 
-    private val accessTokenByRepository = repository.getDirect("accessToken","")
+    private val accessTokenByRepository = repository.getDirect("accessToken", "")
     private val refreshTokenByRepository = repository.getDirect("refreshToken", "")
 
     val accessToken = MutableStateFlow(accessTokenByRepository)
@@ -18,19 +18,19 @@ class UserLoginRepository(
 
     fun getRefreshToken() = refreshToken.value
 
-    suspend fun setAccessToken(value: String){
+    suspend fun setAccessToken(value: String) {
 
         accessToken.value = value
 
-        repository.put("accessToken",value)
+        repository.put("accessToken", value)
 
     }
 
-    suspend fun setRefreshToken(value: String){
+    suspend fun setRefreshToken(value: String) {
 
         refreshToken.value = value
 
-        repository.put("refreshToken",value)
+        repository.put("refreshToken", value)
 
     }
 
@@ -43,20 +43,20 @@ class UserLoginRepository(
 
     }
 
-     suspend fun saveLoginData(accessToken: String, refreshToken: String) {
+    suspend fun saveLoginData(accessToken: String, refreshToken: String) {
 
-         setAccessToken(accessToken)
-         setRefreshToken(refreshToken)
+        setAccessToken(accessToken)
+        setRefreshToken(refreshToken)
 
     }
 
-     fun clearLoginData(){
+    fun clearLoginData() {
 
-         repository.putDirect("accessToken","")
-         repository.putDirect("refreshToken","")
+        repository.putDirect("accessToken", "")
+        repository.putDirect("refreshToken", "")
 
-         accessToken.value = ""
-         refreshToken.value = ""
+        accessToken.value = ""
+        refreshToken.value = ""
 
     }
 

@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.widget
+package mayckgomes.com.dateplan.presentation.components.widget
 
 import android.content.Context
 import androidx.work.ExistingWorkPolicy

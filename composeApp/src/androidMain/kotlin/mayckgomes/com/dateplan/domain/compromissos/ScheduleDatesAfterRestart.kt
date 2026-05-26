@@ -7,7 +7,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkManager
 
-class ScheduleDatesAfterRestart: BroadcastReceiver() {
+class ScheduleDatesAfterRestart : BroadcastReceiver() {
 
     override fun onReceive(p0: Context?, p1: Intent?) {
         if (p1?.action == Intent.ACTION_BOOT_COMPLETED) {

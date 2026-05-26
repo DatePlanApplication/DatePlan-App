@@ -30,12 +30,13 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
                 description = it.description,
                 iconId = it.id_icon,
                 relationshipId = it.id_relationship,
-                authorId = it.id_author)
+                authorId = it.id_author
+            )
         }
 
     }
 
-    fun insert(memory: MemoryRequest){
+    fun insert(memory: MemoryRequest) {
 
         scope.launch {
             database.insert(
@@ -51,17 +52,17 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
         }
     }
 
-    fun clear(){
+    fun clear() {
 
         database.clear()
 
     }
 
-    fun update(memories: List<MemoryRequest>){
+    fun update(memories: List<MemoryRequest>) {
 
         _data.value = memories
 
-        scope.launch{
+        scope.launch {
 
             clear()
 

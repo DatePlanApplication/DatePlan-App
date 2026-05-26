@@ -22,14 +22,14 @@ import dateplan.composeapp.generated.resources.add_to_memory
 import dateplan.composeapp.generated.resources.delete_date_msg1
 import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
-import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
-import mayckgomes.com.dateplan.domain.models.date.DateResponse
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.core.utils.TimeFormat
 import mayckgomes.com.dateplan.core.utils.TimeParse
+import mayckgomes.com.dateplan.domain.models.date.DateResponse
+import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -41,19 +41,19 @@ fun HomeListItem(
     onDeleteDate: () -> Unit,
     onAddToMemory: () -> Unit,
     onSucess: () -> Unit
-){
+) {
 
     val iconsList =
-        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.getListIcons()
+        getListIcons()
     val network: NetworkStatusState = koinInject()
-    
-    AppTheme{
+
+    AppTheme {
 
         Surface(
             color = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
-                .clickable{
+                .clickable {
                     onClick()
                 }
                 .fillMaxWidth()
@@ -63,7 +63,7 @@ fun HomeListItem(
 
             val time = TimeParse(dateResponse.time)
 
-            val dateTime = LocalDateTime(date,time)
+            val dateTime = LocalDateTime(date, time)
 
             Column(
                 modifier = Modifier.padding(24.dp)
@@ -108,7 +108,7 @@ fun HomeListItem(
                     }
                 }
 
-                if (dateTime <= LocalDateTime.now() && network.isConected.value){
+                if (dateTime <= LocalDateTime.now() && network.isConected.value) {
 
                     Spacer(Modifier.size(15.dp))
 
@@ -148,10 +148,10 @@ fun HomeListItem(
                             .align(Alignment.End)
                             .clickable {
 
-                            onAddToMemory()
-                            onSucess()
+                                onAddToMemory()
+                                onSucess()
 
-                        }
+                            }
                     )
 
                 }

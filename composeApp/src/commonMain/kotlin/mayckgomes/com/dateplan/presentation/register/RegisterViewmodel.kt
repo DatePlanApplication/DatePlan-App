@@ -10,66 +10,72 @@ import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 
 class RegisterViewmodel(
     private val registerUser: RegisterUser
-): ViewModel() {
+) : ViewModel() {
 
     private val _nome = MutableStateFlow("")
     val nome = _nome.asStateFlow()
 
-    fun nomeChange(string: String){ _nome.value = string }
-
+    fun nomeChange(string: String) {
+        _nome.value = string
+    }
 
 
     private val _email = MutableStateFlow("")
     val email = _email.asStateFlow()
 
-    fun emailChange(string: String){ _email.value = string }
-
+    fun emailChange(string: String) {
+        _email.value = string
+    }
 
 
     private val _senha = MutableStateFlow("")
     val senha = _senha.asStateFlow()
 
-    fun senhaChange(string: String){ _senha.value = string }
-
+    fun senhaChange(string: String) {
+        _senha.value = string
+    }
 
 
     private val _show = MutableStateFlow(false)
     val show = _show.asStateFlow()
 
-    fun showChange(){ _show.value = !_show.value }
-
+    fun showChange() {
+        _show.value = !_show.value
+    }
 
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun isLoadingTrue(){ _isLoading.value = true }
+    fun isLoadingTrue() {
+        _isLoading.value = true
+    }
 
-    fun isLoadingFalse(){ _isLoading.value = false }
-
+    fun isLoadingFalse() {
+        _isLoading.value = false
+    }
 
 
     private val _showPP = MutableStateFlow(false)
     val showPP = _showPP.asStateFlow()
 
-    fun setShowPP(state: Boolean){
+    fun setShowPP(state: Boolean) {
         _showPP.value = state
     }
-
 
 
     private val _acceptPP = MutableStateFlow(false)
     val acceptPP = _acceptPP.asStateFlow()
 
-    fun setacceptPP(){
+    fun setacceptPP() {
         _acceptPP.value = !_acceptPP.value
     }
 
-    private val _registerState = MutableStateFlow<mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults<Unit>?>(null)
+    private val _registerState = MutableStateFlow<RegisterResults<Unit>?>(null)
     val registerState = _registerState.asStateFlow()
 
 
-    fun register(){
+    fun register() {
 
         viewModelScope.launch {
 

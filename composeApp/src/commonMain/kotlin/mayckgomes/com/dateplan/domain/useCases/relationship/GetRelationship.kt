@@ -5,15 +5,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
 import mayckgomes.com.dateplan.domain.repository.WidgetRepository
-import mayckgomes.com.dateplan.core.utils.UpdateWidget
 
 class GetRelationship(
-    private val api: mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship,
+    private val api: ApiGetRelationship,
     private val widget: UpdateWidget,
     private val relationshiprepository: RelationshipDataBase,
     private val widgetRepository: WidgetRepository
@@ -25,13 +25,11 @@ class GetRelationship(
         userid: Long,
         userName: String
 
-    ): mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult<Relationship> {
+    ): RelationshipResult<Relationship> {
 
-        val request = api.getRelationship()
+        return when (val request = api.getRelationship()) {
 
-        return when (request) {
-
-            is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult.Success -> {
+            is RelationshipApiResult.Success -> {
 
                 val relationship = Relationship(
                     id = request.data.id,
@@ -60,11 +58,11 @@ class GetRelationship(
 
                 }
 
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Have(relationship)
+                RelationshipResult.Have(relationship)
 
             }
 
-            is mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult.NotFound -> {
+            is RelationshipApiResult.NotFound -> {
 
                 scope.launch {
 
@@ -73,14 +71,14 @@ class GetRelationship(
 
                 }
 
-                 _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.DontHave
+                RelationshipResult.DontHave
 
 
             }
 
             else -> {
 
-                 _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult.Offline
+                RelationshipResult.Offline
 
             }
 
@@ -88,8 +86,8 @@ class GetRelationship(
     }
 
 
-     fun getRelationshipOffline(): Relationship? {
+    fun getRelationshipOffline(): Relationship? {
         return relationshiprepository.getAll()
-     }
+    }
 
 }

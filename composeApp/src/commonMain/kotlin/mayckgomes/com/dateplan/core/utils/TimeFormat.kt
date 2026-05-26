@@ -6,7 +6,7 @@ fun TimeFormat(time: LocalTime): String {
 
     val is24Hrs = is24HourFormat()
 
-    return if (is24Hrs){
+    return if (is24Hrs) {
 
         val hour = time.hour.toString().padStart(2, '0')
         val minute = time.minute.toString().padStart(2, '0')

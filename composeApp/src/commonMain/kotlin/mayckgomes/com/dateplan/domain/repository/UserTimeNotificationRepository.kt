@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.jetbrains.compose.resources.getString
 
-class UserTimeNotificationRepository (){
+class UserTimeNotificationRepository() {
 
     val repository = Settings()
 
@@ -24,18 +24,20 @@ class UserTimeNotificationRepository (){
     * - opção 2 = 30 minutos
     */
 
-     fun setTimeNotification(option: Int) {
+    fun setTimeNotification(option: Int) {
 
-        when(option){
+        when (option) {
 
             0 -> {
                 repository.putInt("timeNotificationOption", option)
                 _timeNotificationOptionFlow.value = option
             }
+
             1 -> {
                 repository.putInt("timeNotificationOption", option)
                 _timeNotificationOptionFlow.value = option
             }
+
             2 -> {
                 repository.putInt("timeNotificationOption", option)
                 _timeNotificationOptionFlow.value = option
@@ -48,7 +50,7 @@ class UserTimeNotificationRepository (){
         val oneHour = 1 * 60 * 60 * 1000L
         val halfHour = 30 * 60 * 1000L
 
-        return when(timeNotificationOptionFlow.value){
+        return when (timeNotificationOptionFlow.value) {
             0 -> twoHours
             1 -> oneHour
             2 -> halfHour
@@ -58,7 +60,7 @@ class UserTimeNotificationRepository (){
 
     suspend fun getTimeNotificationInString(): String {
 
-        return when(timeNotificationOptionFlow.value){
+        return when (timeNotificationOptionFlow.value) {
             0 -> getString(Res.string._2_hour)
             1 -> getString(Res.string._1_hour)
             2 -> getString(Res.string._30_minutes)

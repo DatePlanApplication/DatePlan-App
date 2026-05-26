@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
@@ -17,15 +18,14 @@ import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class ProfileViewmodel(
     private val userClass: SessionManager,
-    network : NetworkStatusState,
+    network: NetworkStatusState,
     themeRepository: ThemeRepository,
     notifiationsRepository: UserTimeNotificationRepository,
     private val deleteUser: DeleteUser
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -46,73 +46,73 @@ class ProfileViewmodel(
     private val _needCopy = MutableStateFlow(false)
     val needCopy = _needCopy.asStateFlow()
 
-    fun needCopyTrue(){
+    fun needCopyTrue() {
         _needCopy.value = true
     }
 
-    fun needCopyFalse(){
+    fun needCopyFalse() {
         _needCopy.value = false
     }
 
     private val _showEditNameBottomSheet = MutableStateFlow(false)
     val showEditNameBottomSheet = _showEditNameBottomSheet.asStateFlow()
 
-    fun setShowEditNameBottomSheet(value: Boolean){
+    fun setShowEditNameBottomSheet(value: Boolean) {
         _showEditNameBottomSheet.value = value
     }
 
     private val _showChangePasswordBottomSheet = MutableStateFlow(false)
     val showChangePasswordBottomSheet = _showChangePasswordBottomSheet.asStateFlow()
 
-    fun setShowChangePasswordBottomSheet(value: Boolean){
+    fun setShowChangePasswordBottomSheet(value: Boolean) {
         _showChangePasswordBottomSheet.value = value
     }
 
     private val _showNotificationsBottomSheet = MutableStateFlow(false)
     val showNotificationsBottomSheet = _showNotificationsBottomSheet.asStateFlow()
 
-    fun setShowNotificationsBottomSheet(value: Boolean){
+    fun setShowNotificationsBottomSheet(value: Boolean) {
         _showNotificationsBottomSheet.value = value
     }
 
     private val _showThemeBottomSheet = MutableStateFlow(false)
     val showThemeBottomSheet = _showThemeBottomSheet.asStateFlow()
 
-    fun setShowThemeBottomSheet(value: Boolean){
+    fun setShowThemeBottomSheet(value: Boolean) {
         _showThemeBottomSheet.value = value
     }
 
     private val _showPolicyPrivacy = MutableStateFlow(false)
     val showPolicyPrivacy = _showPolicyPrivacy.asStateFlow()
 
-    fun setShowPolicyPrivacy(value: Boolean){
+    fun setShowPolicyPrivacy(value: Boolean) {
         _showPolicyPrivacy.value = value
     }
 
     private val _showDeleteError = MutableStateFlow(false)
     val showDeleteError = _showDeleteError.asStateFlow()
 
-    fun setShowDeleteError(value: Boolean){
+    fun setShowDeleteError(value: Boolean) {
         _showDeleteError.value = value
     }
 
     private val _showDeleteMsg1 = MutableStateFlow(false)
     val showDeleteMsg1 = _showDeleteMsg1.asStateFlow()
 
-    fun setShowDeleteMsg1(value: Boolean){
+    fun setShowDeleteMsg1(value: Boolean) {
         _showDeleteMsg1.value = value
     }
 
     private val _showDeleteMsg2 = MutableStateFlow(false)
     val showDeleteMsg2 = _showDeleteMsg2.asStateFlow()
 
-    fun setShowDeleteMsg2(value: Boolean){
+    fun setShowDeleteMsg2(value: Boolean) {
         _showDeleteMsg2.value = value
     }
 
     fun logout(
         back: () -> Unit
-    ){
+    ) {
 
         back()
 
@@ -122,17 +122,17 @@ class ProfileViewmodel(
 
     fun deleteUser(
         back: () -> Unit
-    ){
+    ) {
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             val request = deleteUser.deleteUser(
                 userId = user.value.id
             )
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Success -> back()
+                is UserResults.Success -> back()
 
                 else -> {
 

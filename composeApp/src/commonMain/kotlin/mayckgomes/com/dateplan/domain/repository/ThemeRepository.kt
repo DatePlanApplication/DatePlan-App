@@ -13,7 +13,7 @@ class ThemeRepository() {
 
     private val _actualThemeFlow = MutableStateFlow(
 
-        when(actualTheme){
+        when (actualTheme) {
 
             "Light" -> ThemeType.Light
             "Dark" -> ThemeType.Dark
@@ -26,7 +26,7 @@ class ThemeRepository() {
 
     fun getActualTheme() = actualThemeFlow
 
-    fun setActualTheme(theme: ThemeType){
+    fun setActualTheme(theme: ThemeType) {
 
         repository.putString("actualTheme", theme.name)
 

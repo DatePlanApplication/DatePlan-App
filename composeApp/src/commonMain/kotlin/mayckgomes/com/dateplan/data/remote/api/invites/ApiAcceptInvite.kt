@@ -9,12 +9,12 @@ import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiRe
 import mayckgomes.com.dateplan.domain.models.invite.AcceptInviteRequest
 import mayckgomes.com.dateplan.domain.models.invite.AcceptInviteResponse
 
-class ApiAcceptInvite: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiAcceptInvite : Api() {
 
-    suspend fun acceptInvite(inviteId: Long): mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults<Long> {
+    suspend fun acceptInvite(inviteId: Long): InvitesApiResults<Long> {
 
         try {
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.post("/invites/accept"){
+            val request = authClient.post("/invites/accept") {
                 setBody(AcceptInviteRequest(inviteId))
             }
 
@@ -24,26 +24,28 @@ class ApiAcceptInvite: mayckgomes.com.dateplan.data.remote.api.Api() {
 
                     val data = request.body<AcceptInviteResponse>()
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.loginRepository.setAccessToken(data.accessToken)
+                    loginRepository.setAccessToken(data.accessToken)
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Success(data.relationshipId)
+                    InvitesApiResults.Success(data.relationshipId)
 
                 }
+
                 HttpStatusCode.Conflict -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Conflict
+                    InvitesApiResults.Conflict
 
                 }
+
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Offline
+                    InvitesApiResults.Offline
 
                 }
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Offline
+            return InvitesApiResults.Offline
 
         }
     }

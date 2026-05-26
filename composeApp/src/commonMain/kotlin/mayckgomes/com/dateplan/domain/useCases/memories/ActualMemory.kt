@@ -9,7 +9,7 @@ class ActualMemory {
     private val _memory = MutableStateFlow<MemoryRequest?>(null)
     val memory = _memory.asStateFlow()
 
-    fun setMemory(memory: MemoryRequest?){
+    fun setMemory(memory: MemoryRequest?) {
 
         _memory.value = memory
 

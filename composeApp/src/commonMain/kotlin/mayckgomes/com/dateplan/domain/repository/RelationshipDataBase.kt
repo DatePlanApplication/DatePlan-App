@@ -15,7 +15,7 @@ class RelationshipDataBase(driverFactory: DriverFactory) {
         return relationship
     }
 
-    fun insert(id: Long, idPartner: Long, namePartner: String, initialDay: String){
+    fun insert(id: Long, idPartner: Long, namePartner: String, initialDay: String) {
 
         clear()
 
@@ -28,13 +28,13 @@ class RelationshipDataBase(driverFactory: DriverFactory) {
 
     }
 
-    fun updateInitialDay(date: String){
+    fun updateInitialDay(date: String) {
 
         database.updateInitialDate(date)
 
     }
 
-    fun clear(){
+    fun clear() {
 
         database.clear()
 

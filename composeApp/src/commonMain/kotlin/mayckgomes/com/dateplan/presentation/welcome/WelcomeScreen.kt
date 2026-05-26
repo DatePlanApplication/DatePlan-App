@@ -24,23 +24,24 @@ import dateplan.composeapp.generated.resources.coracao
 import dateplan.composeapp.generated.resources.next
 import dateplan.composeapp.generated.resources.welcome1
 import dateplan.composeapp.generated.resources.welcome2
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun WelcomeScreen(
     nextScreen: () -> Unit
-){
+) {
 
     AppTheme {
 
-        Box(modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .systemBarsPadding()
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .systemBarsPadding()
 
         ) {
 
@@ -147,6 +148,6 @@ fun WelcomeScreen(
 
 @Preview()
 @Composable
-fun WelcomePreview(){
+fun WelcomePreview() {
     WelcomeScreen(nextScreen = {})
 }

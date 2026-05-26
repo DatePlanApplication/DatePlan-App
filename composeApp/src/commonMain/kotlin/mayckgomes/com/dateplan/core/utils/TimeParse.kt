@@ -7,7 +7,7 @@ fun TimeParse(time: String): LocalTime {
 
     val timeFormat = LocalTime.Format {
 
-        if (time.length > 5){
+        if (time.length > 5) {
 
             hour()
             char(':')

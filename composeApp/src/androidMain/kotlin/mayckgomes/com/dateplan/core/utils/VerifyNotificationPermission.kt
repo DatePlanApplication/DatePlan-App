@@ -5,7 +5,8 @@ import android.content.Context
 
 fun verifyNotificationPermission(context: Context): Boolean {
 
-    val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    val notificationManager =
+        context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
     return notificationManager.areNotificationsEnabled()
 

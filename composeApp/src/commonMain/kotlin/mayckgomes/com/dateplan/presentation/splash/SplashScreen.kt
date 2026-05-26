@@ -24,10 +24,10 @@ import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.maintenance_msg
 import dateplan.composeapp.generated.resources.no_service
 import dateplan.composeapp.generated.resources.wait_msg
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.icons.Icons
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.GifPlayer
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -36,7 +36,7 @@ fun SplashScreen(
     main: () -> Unit,
     login: () -> Unit,
     welcome: () -> Unit
-){
+) {
 
     val viewmodel: SplashViewmodel = koinViewModel()
 
@@ -45,7 +45,7 @@ fun SplashScreen(
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showWaitMsg by viewmodel.showWaitMsg.collectAsStateWithLifecycle()
 
-    AppTheme{
+    AppTheme {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
@@ -59,16 +59,16 @@ fun SplashScreen(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .fillMaxWidth()
-            ){
+            ) {
                 LogoImage()
 
-                if (isLoading){
+                if (isLoading) {
 
                     Spacer(Modifier.size(40.dp))
 
                     GifPlayer(modifier = Modifier.size(70.dp))
 
-                    if (showWaitMsg){
+                    if (showWaitMsg) {
 
                         Spacer(Modifier.size(40.dp))
 
@@ -83,9 +83,9 @@ fun SplashScreen(
 
             }
 
-            if (!isLoading){
+            if (!isLoading) {
 
-                when(splashState){
+                when (splashState) {
 
                     SplashNavgationManager.Welcome -> welcome()
 
@@ -165,9 +165,9 @@ fun SplashScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .align(Alignment.BottomCenter)
-                        ){
+                        ) {
 
-                            IconButton(onClick = {viewmodel.loadData()}){
+                            IconButton(onClick = { viewmodel.loadData() }) {
 
                                 Icon(
                                     imageVector = Icons.Refresh,

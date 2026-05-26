@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults
 import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
@@ -12,23 +13,21 @@ import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class LoginUser(
-    private val api: mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser,
+    private val api: ApiLoginUser,
     private val userRepository: SaveUser,
     private val userClass: SessionManager
-){
+) {
 
-    suspend fun login(email: String, senha: String): mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults<UserLoginResponse> {
+    suspend fun login(email: String, senha: String): LoginResults<UserLoginResponse> {
 
-        val request = api.login(UserLoginRequest(email,senha))
+        return when (val request = api.login(UserLoginRequest(email, senha))) {
 
-        return when(request){
+            is LoginApiResults.Sucess -> {
 
-            is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.Sucess -> {
-
-                val relationshipId = if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
+                val relationshipId =
+                    if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
 
                 userClass.setUser(
                     user = User(
@@ -43,10 +42,10 @@ class LoginUser(
                 )
 
                 CoroutineScope(Dispatchers.IO).launch {
-                    
-                    launch{ CreateNotificationToken(request.data.user.id) }
 
-                    launch{
+                    launch { CreateNotificationToken(request.data.user.id) }
+
+                    launch {
                         userRepository.saveUser(
                             id = request.data.user.id,
                             publicId = request.data.user.publicId,
@@ -57,17 +56,17 @@ class LoginUser(
                     }
                 }
 
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess(request.data)
+                LoginResults.Sucess(request.data)
 
             }
 
-            is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults.NotFound ->{
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.NotFound
+            is LoginApiResults.NotFound -> {
+                LoginResults.NotFound
 
             }
 
             else -> {
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Offline
+                LoginResults.Offline
 
 
             }

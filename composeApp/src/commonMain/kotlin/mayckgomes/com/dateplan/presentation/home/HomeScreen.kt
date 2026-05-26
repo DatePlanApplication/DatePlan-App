@@ -33,16 +33,16 @@ import dateplan.composeapp.generated.resources.home_no_date_msg1
 import dateplan.composeapp.generated.resources.home_no_date_msg2
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.home_no_relationship_msg2
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.core.utils.TimeParse
+import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
+import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
 import mayckgomes.com.dateplan.presentation.components.ads.AdsId
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.listItems.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.presentation.components.shimmerComponents.ShimmerListItem
-import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
-import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
-import mayckgomes.com.dateplan.core.utils.DateParse
-import mayckgomes.com.dateplan.core.utils.TimeParse
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
@@ -75,7 +75,7 @@ fun HomeScreen(
 
             floatingActionButton = {
 
-                if (user.relationshipId != null && isConnected){
+                if (user.relationshipId != null && isConnected) {
                     FloatingActionButton(
                         onClick = {
                             editOrAdd(false)
@@ -86,7 +86,7 @@ fun HomeScreen(
                     ) {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Add,
+                            imageVector = Icons.Add,
                             contentDescription = "add compromisso",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -100,9 +100,9 @@ fun HomeScreen(
 
             PullToRefreshBox(
                 state = pullToRefreshState,
-                modifier = Modifier.padding(top = if (user.plan == "gratis") 0.dp else 40.dp ),
+                modifier = Modifier.padding(top = if (user.plan == "gratis") 0.dp else 40.dp),
                 isRefreshing = loadingIndicator,
-                onRefresh = {viewmodel.updateDate()},
+                onRefresh = { viewmodel.updateDate() },
                 indicator = {
                     Indicator(
                         modifier = Modifier.align(Alignment.TopCenter),
@@ -113,17 +113,17 @@ fun HomeScreen(
                     )
                 }
 
-            ){
+            ) {
 
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 24.dp)
-                ){
+                ) {
 
-                    if ((user.plan == "gratis" || user.plan == "Free") && isConnected){
-                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.ads.AdsBanner(
-                            idAndroid = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.ads.AdsId.home,
+                    if ((user.plan == "gratis" || user.plan == "Free") && isConnected) {
+                        AdsBanner(
+                            idAndroid = AdsId.home,
                             idIos = null
                         )
                         Spacer(Modifier.height(10.dp))
@@ -138,7 +138,7 @@ fun HomeScreen(
 
                     Spacer(Modifier.size(20.dp))
 
-                    if (isLoading){
+                    if (isLoading) {
 
                         LazyColumn(
                             Modifier.fillMaxSize()
@@ -146,7 +146,7 @@ fun HomeScreen(
 
                             items(6) {
 
-                                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.shimmerComponents.ShimmerListItem()
+                                ShimmerListItem()
 
                                 Spacer(Modifier.size(12.dp))
 
@@ -162,8 +162,7 @@ fun HomeScreen(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .verticalScroll(rememberScrollState())
-                                    ,
+                                        .verticalScroll(rememberScrollState()),
                                     verticalArrangement = Arrangement.Center,
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
@@ -193,8 +192,7 @@ fun HomeScreen(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .verticalScroll(rememberScrollState())
-                                    ,
+                                        .verticalScroll(rememberScrollState()),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
@@ -222,8 +220,7 @@ fun HomeScreen(
                                         compareBy(
                                             {
                                                 DateParse(it.date)
-                                            }
-                                            ,{
+                                            }, {
                                                 TimeParse(it.time)
                                             }
                                         )
@@ -231,7 +228,7 @@ fun HomeScreen(
 
                                     items(datesListSorted) {
 
-                                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.listItems.homeListItem.HomeListItem(
+                                        HomeListItem(
                                             it,
                                             onClick = {
 

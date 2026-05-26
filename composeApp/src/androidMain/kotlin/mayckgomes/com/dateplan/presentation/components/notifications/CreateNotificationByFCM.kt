@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.notifications
+package mayckgomes.com.dateplan.presentation.components.notifications
 
 import android.Manifest
 import android.app.NotificationChannel
@@ -16,7 +16,7 @@ import mayckgomes.com.dateplan.R
 
 @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 @RequiresApi(Build.VERSION_CODES.O)
-fun CreateNotificationByFCM(context: Context, title: String, text: String){
+fun CreateNotificationByFCM(context: Context, title: String, text: String) {
 
     val channelId = "fcm_channel"
 
@@ -49,5 +49,6 @@ fun CreateNotificationByFCM(context: Context, title: String, text: String){
         .setAutoCancel(true)
         .build()
 
-    NotificationManagerCompat.from(context.applicationContext).notify(System.currentTimeMillis().toInt(), notificacao)
+    NotificationManagerCompat.from(context.applicationContext)
+        .notify(System.currentTimeMillis().toInt(), notificacao)
 }

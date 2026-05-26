@@ -20,10 +20,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.warning
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,9 +35,9 @@ fun Dialog(
     textConfirm: String,
     onDimissRequest: () -> Unit,
     onConfirmRequest: () -> Unit,
-){
+) {
 
-    AppTheme{
+    AppTheme {
         BasicAlertDialog(onDismissRequest = {}) {
 
             Surface(
@@ -50,7 +50,7 @@ fun Dialog(
                     Spacer(Modifier.size(20.dp))
 
                     Icon(
-                        imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Warning,
+                        imageVector = Icons.Warning,
                         contentDescription = "Warning",
                         tint = MaterialTheme.colorScheme.primary
 
@@ -77,7 +77,7 @@ fun Dialog(
 
                     Row {
 
-                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton(
+                        StyledOutlinedButton(
                             modifier = Modifier.fillMaxWidth(0.5f),
                             onClick = onDimissRequest,
                             borderColor = MaterialTheme.colorScheme.surface,
@@ -90,7 +90,7 @@ fun Dialog(
 
                         }
 
-                        _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
+                        StyledButton(
                             modifier = Modifier.fillMaxWidth(1f),
                             onClick = onConfirmRequest,
                             conteinerColor = MaterialTheme.colorScheme.primary
@@ -114,9 +114,9 @@ fun Dialog(
 
 
 @Composable
-fun DialogPreview(){
+fun DialogPreview() {
 
-    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
+    Dialog(
         textMain = "teste",
         textDimiss = "Cancelar",
         textConfirm = "Confirmar",

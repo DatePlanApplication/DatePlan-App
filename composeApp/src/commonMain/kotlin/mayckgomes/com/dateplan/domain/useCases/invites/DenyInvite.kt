@@ -1,24 +1,30 @@
 package mayckgomes.com.dateplan.domain.useCases.invites
 
+import mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite
+import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults
+import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
+
 class DenyInvite(
-    private val api: mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite
+    private val api: ApiDeclineInvite
 ) {
 
-    suspend fun denyInvite(id: Long): mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults<Unit> {
+    suspend fun denyInvite(id: Long): InvitesResults<Unit> {
 
         val request = api.declineInvite(id)
 
-        return when(request){
+        return when (request) {
 
-            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults.Success -> {
+            is InvitesApiResults.Success -> {
 
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success(Unit)
+                InvitesResults.Success(
+                    Unit
+                )
 
             }
 
             else -> {
 
-                _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Offline
+                InvitesResults.Offline
 
             }
 

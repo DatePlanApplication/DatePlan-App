@@ -6,7 +6,7 @@ import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.widget.RelationshipWidget
+import mayckgomes.com.dateplan.presentation.components.widget.RelationshipWidget
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 

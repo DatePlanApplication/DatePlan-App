@@ -77,21 +77,27 @@ fun Navgation() {
             )
         }
 
-    ){
+    ) {
 
-        composable<WelcomeRoute>{ WelcomeScreen(
-            nextScreen = { navController.navigate(LoginRoute) }
-        ) }
+        composable<WelcomeRoute> {
+            WelcomeScreen(
+                nextScreen = { navController.navigate(LoginRoute) }
+            )
+        }
 
-        composable<LoginRoute>{ LoginScreen(
-            cadastro = { navController.navigate(RegisterRoute) },
-            login = { navController.navigate(MainRoute) }
-        ) }
+        composable<LoginRoute> {
+            LoginScreen(
+                cadastro = { navController.navigate(RegisterRoute) },
+                login = { navController.navigate(MainRoute) }
+            )
+        }
 
-        composable<RegisterRoute>{ RegisterScreen(
-            voltar = { navController.navigateUp() },
-            menu = { navController.navigate(MainRoute) }
-        ) }
+        composable<RegisterRoute> {
+            RegisterScreen(
+                voltar = { navController.navigateUp() },
+                menu = { navController.navigate(MainRoute) }
+            )
+        }
 
         composable<MainRoute> {
             MainScreen(
@@ -110,25 +116,25 @@ fun Navgation() {
             )
         }
 
-        composable<SplashRoute>{
+        composable<SplashRoute> {
             SplashScreen(
                 main = {
-                    navController.navigate(MainRoute){
-                        popUpTo(SplashRoute){
+                    navController.navigate(MainRoute) {
+                        popUpTo(SplashRoute) {
                             inclusive = true
                         }
                     }
                 },
                 welcome = {
-                    navController.navigate(WelcomeRoute){
-                        popUpTo(SplashRoute){
+                    navController.navigate(WelcomeRoute) {
+                        popUpTo(SplashRoute) {
                             inclusive = true
                         }
                     }
                 },
                 login = {
-                    navController.navigate(LoginRoute){
-                        popUpTo(SplashRoute){
+                    navController.navigate(LoginRoute) {
+                        popUpTo(SplashRoute) {
                             inclusive = true
                         }
                     }
@@ -137,7 +143,7 @@ fun Navgation() {
 
         }
 
-        composable<EditAddRoute>{
+        composable<EditAddRoute> {
 
             DatesScreen(
                 isEdit = it.toRoute<EditAddRoute>().isEdit,

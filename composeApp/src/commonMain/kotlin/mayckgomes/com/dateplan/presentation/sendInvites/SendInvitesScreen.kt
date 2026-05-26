@@ -28,9 +28,9 @@ import dateplan.composeapp.generated.resources.invite_self
 import dateplan.composeapp.generated.resources.invite_sucess
 import dateplan.composeapp.generated.resources.send_invite
 import dateplan.composeapp.generated.resources.user_id
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledTextfield
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -53,20 +53,20 @@ fun SendInvitesScreen(
     val showEmptyNameAlert by viewmodel.showEmptyNameAlert.collectAsStateWithLifecycle()
 
 
-    LaunchedEffect(Unit){
+    LaunchedEffect(Unit) {
 
         viewmodel.clearAlerts()
 
     }
 
-    AppTheme{
+    AppTheme {
 
-        if (isLoading){
+        if (isLoading) {
 
             Box(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
-            ){
+            ) {
                 CircularProgressIndicator()
             }
 
@@ -101,14 +101,14 @@ fun SendInvitesScreen(
 
                     StyledTextfield(
                         value = publicId,
-                        onValueChange = {viewmodel.publicIdUpdate(it.uppercase())},
+                        onValueChange = { viewmodel.publicIdUpdate(it.uppercase()) },
                         label = stringResource(Res.string.inputtext_id)
                     )
 
 
                 }
 
-                when{
+                when {
 
                     showSucessAlert -> {
 
@@ -200,7 +200,7 @@ fun SendInvitesScreen(
                         )
                     },
                     conteinerColor = MaterialTheme.colorScheme.primary
-                ){
+                ) {
                     Text(
                         text = stringResource(Res.string.send_invite),
                         style = MaterialTheme.typography.bodyMedium,

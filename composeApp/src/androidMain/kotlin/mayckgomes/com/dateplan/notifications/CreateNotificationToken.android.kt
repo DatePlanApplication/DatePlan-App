@@ -9,7 +9,7 @@ import mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken
 
 actual suspend fun CreateNotificationToken(id: Long) {
 
-    val api = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken()
+    val api = ApiNotificationToken()
 
     FirebaseMessaging.getInstance().token
         .addOnCompleteListener { task ->

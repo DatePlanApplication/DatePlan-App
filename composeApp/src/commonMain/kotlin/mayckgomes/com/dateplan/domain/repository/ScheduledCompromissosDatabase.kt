@@ -8,7 +8,13 @@ class ScheduledDateDataBase(driverFactory: DriverFactory) {
 
     private val database = createScheduledDatesDatabase(driverFactory)
 
-    fun addScheduledDate(id: Long, title: String, date: String, time: String, isAnteciped: Boolean): Long {
+    fun addScheduledDate(
+        id: Long,
+        title: String,
+        date: String,
+        time: String,
+        isAnteciped: Boolean
+    ): Long {
 
         database.insert(
             idDate = id,
@@ -55,7 +61,7 @@ class ScheduledDateDataBase(driverFactory: DriverFactory) {
 
     }
 
-    fun deleteById(id: Int){
+    fun deleteById(id: Int) {
 
         database.deleteOne(id.toLong())
 

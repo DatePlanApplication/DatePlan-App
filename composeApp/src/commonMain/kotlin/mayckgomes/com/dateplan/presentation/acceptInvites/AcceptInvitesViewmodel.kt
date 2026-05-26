@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -17,7 +18,6 @@ import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class AcceptInvitesViewmodel(
     userClass: SessionManager,
@@ -25,7 +25,7 @@ class AcceptInvitesViewmodel(
     private val getInvites: GetInvites,
     private val acceptInvite: AcceptInvite,
     private val denyInvites: DenyInvite,
-): ViewModel() {
+) : ViewModel() {
 
     val isConnected = networkUseCase.isConected
 
@@ -42,7 +42,7 @@ class AcceptInvitesViewmodel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun setIsLoading(value: Boolean){
+    fun setIsLoading(value: Boolean) {
         _isLoading.value = value
     }
 
@@ -50,7 +50,7 @@ class AcceptInvitesViewmodel(
     private val _showConflitDialog = MutableStateFlow(false)
     val showConflitDialog = _showConflitDialog.asStateFlow()
 
-    fun setShowConflitDialog(value: Boolean){
+    fun setShowConflitDialog(value: Boolean) {
         _showConflitDialog.value = value
     }
 
@@ -58,7 +58,7 @@ class AcceptInvitesViewmodel(
     private val _list = MutableStateFlow<List<InviteListResponse>>(emptyList())
     val list = _list.asStateFlow()
 
-    fun setList(list: List<InviteListResponse>){
+    fun setList(list: List<InviteListResponse>) {
         _list.value = list
     }
 
@@ -66,7 +66,7 @@ class AcceptInvitesViewmodel(
     fun acceptInvite(
         idInvite: Long,
         onSucess: () -> Unit
-    ){
+    ) {
 
         viewModelScope.launch {
 
@@ -76,15 +76,15 @@ class AcceptInvitesViewmodel(
                 id = idInvite
             )
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
+                is InvitesResults.Success -> {
 
                     onSucess()
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Conflict -> {
+                is InvitesResults.Conflict -> {
 
                     setShowConflitDialog(true)
 
@@ -105,7 +105,7 @@ class AcceptInvitesViewmodel(
 
     fun denyInvite(
         id: Long
-    ){
+    ) {
 
         viewModelScope.launch {
 
@@ -113,9 +113,9 @@ class AcceptInvitesViewmodel(
 
             val request = denyInvites.denyInvite(id = id)
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
+                is InvitesResults.Success -> {
                     getInvites()
 
                 }
@@ -133,17 +133,15 @@ class AcceptInvitesViewmodel(
         }
     }
 
-    fun getInvites(){
+    fun getInvites() {
 
         viewModelScope.launch {
 
             setIsLoading(true)
 
-            val invitesList = getInvites.getInvites()
+            when (val invitesList = getInvites.getInvites()) {
 
-            when(invitesList){
-
-                is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
+                is InvitesResults.Success -> {
 
                     setList(invitesList.data)
 

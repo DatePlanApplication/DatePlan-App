@@ -11,13 +11,13 @@ import mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.Regist
 import mayckgomes.com.dateplan.domain.models.register.UserRegisterRequest
 import mayckgomes.com.dateplan.domain.models.register.UserRegisterResponse
 
-open class ApiRegisterUser: mayckgomes.com.dateplan.data.remote.api.Api() {
+open class ApiRegisterUser : Api() {
 
-    suspend fun registerUser(user: UserRegisterRequest): mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterApiResults<UserRegisterResponse> {
+    suspend fun registerUser(user: UserRegisterRequest): RegisterApiResults<UserRegisterResponse> {
 
         try {
 
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.client.post("/auth/register") {
+            val request = client.post("/auth/register") {
                 contentType(ContentType.Application.Json)
                 setBody(user)
             }
@@ -26,29 +26,28 @@ open class ApiRegisterUser: mayckgomes.com.dateplan.data.remote.api.Api() {
 
                 HttpStatusCode.Created -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterApiResults.Sucess(request.body<UserRegisterResponse>())
+                    RegisterApiResults.Sucess(request.body<UserRegisterResponse>())
 
                 }
 
                 HttpStatusCode.Conflict -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterApiResults.Conflit
+                    RegisterApiResults.Conflit
 
 
                 }
 
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterApiResults.Offline
-
+                    RegisterApiResults.Offline
 
 
                 }
 
             }
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterApiResults.Offline
+            return RegisterApiResults.Offline
 
         }
 

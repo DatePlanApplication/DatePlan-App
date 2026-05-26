@@ -10,14 +10,14 @@ class Counter {
     fun start(
         onTimeTarget: () -> Unit,
         target: Int
-    ){
+    ) {
 
         val initial = 0
         var actual = initial
 
-        CoroutineScope(Dispatchers.Default).launch{
+        CoroutineScope(Dispatchers.Default).launch {
 
-            while (actual != target){
+            while (actual != target) {
 
                 delay(1000)
 

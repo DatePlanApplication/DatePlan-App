@@ -8,46 +8,46 @@ import mayckgomes.com.dateplan.data.remote.api.Api
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryEditRequest
 
-class ApiEditMemories: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiEditMemories : Api() {
 
-    suspend fun editMemory(memory: MemoryEditRequest): mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults<Unit> {
+    suspend fun editMemory(memory: MemoryEditRequest): MemoriesApiResults<Unit> {
 
         try {
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.put("/memories/edit") {
+            val request = authClient.put("/memories/edit") {
                 setBody(memory)
             }
 
-            when(request.status){
+            when (request.status) {
 
                 HttpStatusCode.OK -> {
 
-                    return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Success(request.body<Unit>())
+                    return MemoriesApiResults.Success(request.body<Unit>())
 
                 }
 
                 HttpStatusCode.NotFound -> {
 
-                    return  _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.NotFound
+                    return MemoriesApiResults.NotFound
 
                 }
 
                 HttpStatusCode.Conflict -> {
 
-                    return  _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Conflit
+                    return MemoriesApiResults.Conflit
 
                 }
 
                 else -> {
 
-                    return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Offline
+                    return MemoriesApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Offline
+            return MemoriesApiResults.Offline
 
         }
     }

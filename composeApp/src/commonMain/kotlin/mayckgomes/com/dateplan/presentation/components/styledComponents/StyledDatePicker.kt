@@ -27,16 +27,16 @@ fun StyledDatePicker(
     state: DatePickerState,
     onDismiss: () -> Unit,
     onConfirm: (LocalDate) -> Unit,
-    time: mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime.Both,
+    time: StyledDatePickerTime = StyledDatePickerTime.Both,
 ) {
-    AppTheme{
+    AppTheme {
 
         DatePickerDialog(
             onDismissRequest = onDismiss,
             confirmButton = {
 
                 Button(
-                    enabled = if(state.selectedDateMillis != null) {
+                    enabled = if (state.selectedDateMillis != null) {
 
                         val instant =
                             Instant
@@ -46,27 +46,29 @@ fun StyledDatePicker(
 
                         when (time) {
 
-                            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime.Future -> {
+                            StyledDatePickerTime.Future -> {
 
                                 instant >= LocalDate.now() && state.selectedDateMillis != null
 
                             }
 
-                            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime.Past -> {
+                            StyledDatePickerTime.Past -> {
 
                                 instant <= LocalDate.now() && state.selectedDateMillis != null
 
                             }
 
 
-                            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime.Both -> {
+                            StyledDatePickerTime.Both -> {
 
                                 state.selectedDateMillis != null
 
                             }
 
                         }
-                    } else { false},
+                    } else {
+                        false
+                    },
                     onClick = {
 
                         val instant =
@@ -80,7 +82,7 @@ fun StyledDatePicker(
 
                     },
                     shape = RoundedCornerShape(12.dp),
-                ){
+                ) {
 
                     Text(
                         text = stringResource(Res.string.select),
@@ -98,7 +100,7 @@ fun StyledDatePicker(
                 dayContentColor = MaterialTheme.colorScheme.onBackground,
                 dayInSelectionRangeContentColor = MaterialTheme.colorScheme.background
             )
-        ){
+        ) {
             DatePicker(
                 state = state,
                 colors = DatePickerDefaults.colors(
@@ -114,6 +116,6 @@ fun StyledDatePicker(
     }
 }
 
-enum class StyledDatePickerTime{
-    Future,Past,Both
+enum class StyledDatePickerTime {
+    Future, Past, Both
 }

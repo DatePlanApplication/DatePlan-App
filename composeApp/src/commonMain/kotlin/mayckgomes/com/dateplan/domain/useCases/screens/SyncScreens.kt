@@ -13,7 +13,7 @@ class SyncScreens(
 ) {
 
 
-    fun loadScreens(){
+    fun loadScreens() {
 
         homeViewmodel.getDates()
         relationshipViewmodel.getPartnerName()
@@ -22,24 +22,24 @@ class SyncScreens(
     }
 
 
-    fun updateHome(){
+    fun updateHome() {
 
         homeViewmodel.updateDate()
 
     }
 
-    fun updateProfile(){
+    fun updateProfile() {
 
         relationshipViewmodel.updatePartnerName()
         relationshipViewmodel.updateMemories()
 
     }
 
-    fun updateAll(){
+    fun updateAll() {
 
-        CoroutineScope(Dispatchers.IO).launch{
-            launch{ updateProfile() }
-            launch{ updateHome() }
+        CoroutineScope(Dispatchers.IO).launch {
+            launch { updateProfile() }
+            launch { updateHome() }
         }
 
     }

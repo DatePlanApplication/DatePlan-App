@@ -7,14 +7,14 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.utils.Counter
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
-import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.core.session.SessionManager
-import mayckgomes.com.dateplan.core.utils.Counter
+import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 
 class SplashViewmodel(
     private val loginRepository: UserLoginRepository,
@@ -22,14 +22,14 @@ class SplashViewmodel(
     private val verifyNetworkUseCase: VerifyNetworkStatus,
     private val networkStatusState: NetworkStatusState,
     private val userClass: SessionManager
-): ViewModel() {
+) : ViewModel() {
 
     val network = networkStatusState.isConected
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading = _isLoading.asStateFlow()
 
-    fun setIsLoading(value: Boolean){
+    fun setIsLoading(value: Boolean) {
         _isLoading.value = value
 
     }
@@ -95,7 +95,7 @@ class SplashViewmodel(
 
     fun loginOffline(
         main: () -> Unit,
-    ){
+    ) {
 
         viewModelScope.launch {
 
@@ -111,8 +111,8 @@ class SplashViewmodel(
         main: () -> Unit,
         welcome: () -> Unit,
         login: () -> Unit
-    ){
-        viewModelScope.launch{
+    ) {
+        viewModelScope.launch {
 
             val user = loginRepository.getLoginData()
 
@@ -121,27 +121,27 @@ class SplashViewmodel(
                 refreshToken = user.refreshToken
             )
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.Sucess -> {
+                is AutoLoginResults.Sucess -> {
 
                     main()
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.NotFound -> {
+                is AutoLoginResults.NotFound -> {
 
                     welcome()
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.Unauthorized -> {
+                is AutoLoginResults.Unauthorized -> {
 
                     login()
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults.Offline -> {
+                is AutoLoginResults.Offline -> {
 
                     _splashState.value = SplashNavgationManager.LoginOffline
 
@@ -151,14 +151,14 @@ class SplashViewmodel(
         }
     }
 
-    fun setNetworkFalse(){
+    fun setNetworkFalse() {
         networkStatusState.setIsConected(false)
     }
 
     private val _showWaitMsg = MutableStateFlow(false)
     val showWaitMsg = _showWaitMsg.asStateFlow()
 
-    fun setshowWaitMsg(value: Boolean){
+    fun setshowWaitMsg(value: Boolean) {
 
         _showWaitMsg.value = value
 
@@ -169,9 +169,9 @@ class SplashViewmodel(
         loadData()
         Counter()
             .start(
-            onTimeTarget = {setshowWaitMsg(true)},
-            target = 10
-        )
+                onTimeTarget = { setshowWaitMsg(true) },
+                target = 10
+            )
 
     }
 

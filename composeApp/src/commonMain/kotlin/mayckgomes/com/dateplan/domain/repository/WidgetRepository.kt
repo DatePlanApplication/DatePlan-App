@@ -30,25 +30,25 @@ class WidgetRepository() {
 
     }
 
-    fun setUserName(name: String){
+    fun setUserName(name: String) {
 
         settings.putString("userName", name)
 
     }
 
-    fun setPartnerName(name: String){
+    fun setPartnerName(name: String) {
 
         settings.putString("partnerName", name)
 
     }
 
-    fun setDayInitial(day: String){
+    fun setDayInitial(day: String) {
 
         settings.putString("dayInitial", day)
 
     }
 
-    fun clear(){
+    fun clear() {
 
         settings.set("dayInitial", null)
         settings.set("partnerName", null)

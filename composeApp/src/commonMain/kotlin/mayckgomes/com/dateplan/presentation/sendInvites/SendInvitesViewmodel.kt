@@ -10,19 +10,19 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class SendInvitesViewmodel(
     private val requestuseCase: SendInvite,
     private val networkUseCase: NetworkStatusState,
     userClass: SessionManager
 
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -39,11 +39,11 @@ class SendInvitesViewmodel(
     private val _publicId = MutableStateFlow("")
     val publicId = _publicId.asStateFlow()
 
-    fun publicIdUpdate(text: String){
+    fun publicIdUpdate(text: String) {
         _publicId.value = text
     }
 
-    fun clearId(){
+    fun clearId() {
         _publicId.value = ""
     }
 
@@ -51,11 +51,11 @@ class SendInvitesViewmodel(
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun isLoadingTrue(){
+    fun isLoadingTrue() {
         _isLoading.value = true
     }
 
-    fun isLoadingFalse(){
+    fun isLoadingFalse() {
         _isLoading.value = false
     }
 
@@ -63,72 +63,66 @@ class SendInvitesViewmodel(
     private val _showConflitAlert = MutableStateFlow(false)
     val showConflitAlert = _showConflitAlert.asStateFlow()
 
-    fun changeShowConflitAlert(value: Boolean){
+    fun changeShowConflitAlert(value: Boolean) {
 
         _showConflitAlert.value = value
 
     }
 
 
-
     private val _showSucessAlert = MutableStateFlow(false)
     val showSucessAlert = _showSucessAlert.asStateFlow()
 
-    fun changeShowSucessAlert(value: Boolean){
+    fun changeShowSucessAlert(value: Boolean) {
 
         _showSucessAlert.value = value
 
     }
 
 
-
     private val _showFailAlert = MutableStateFlow(false)
     val showFailAlert = _showFailAlert.asStateFlow()
 
-    fun changeShowFailAlert(value: Boolean){
+    fun changeShowFailAlert(value: Boolean) {
 
         _showFailAlert.value = value
 
     }
 
 
-
     private val _showOfflineAlert = MutableStateFlow(false)
     val showOfflineAlert = _showOfflineAlert.asStateFlow()
 
-    fun changeShowOfflineAlert(value: Boolean){
+    fun changeShowOfflineAlert(value: Boolean) {
 
         _showOfflineAlert.value = value
 
     }
 
 
-
     private val _showNameAlert = MutableStateFlow(false)
     val showNameAlert = _showNameAlert.asStateFlow()
 
-    fun changeShowNameAlert(value: Boolean){
+    fun changeShowNameAlert(value: Boolean) {
 
         _showNameAlert.value = value
 
     }
 
 
-
     private val _showEmptyNameAlert = MutableStateFlow(false)
     val showEmptyNameAlert = _showEmptyNameAlert.asStateFlow()
 
-    fun changeShowEmptyNameAlert(value: Boolean){
+    fun changeShowEmptyNameAlert(value: Boolean) {
 
         _showEmptyNameAlert.value = value
 
     }
 
 
-
     fun sendInvite(
         onDismiss: () -> Unit
-    ){
+    ) {
 
         viewModelScope.launch {
 
@@ -144,7 +138,7 @@ class SendInvitesViewmodel(
 
                 } else {
 
-                    if (publicId.value == ""){
+                    if (publicId.value == "") {
 
                         changeShowEmptyNameAlert(true)
 
@@ -157,9 +151,9 @@ class SendInvitesViewmodel(
                             userPublicId = user.value.publicId
                         )
 
-                        when(request){
+                        when (request) {
 
-                            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Success -> {
+                            is InvitesResults.Success -> {
 
                                 clearId()
 
@@ -175,7 +169,7 @@ class SendInvitesViewmodel(
 
                             }
 
-                            is mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults.Conflict -> {
+                            is InvitesResults.Conflict -> {
 
                                 clearId()
 
@@ -234,7 +228,7 @@ class SendInvitesViewmodel(
         }
     }
 
-    fun clearAlerts(){
+    fun clearAlerts() {
 
         changeShowSucessAlert(false)
         changeShowFailAlert(false)

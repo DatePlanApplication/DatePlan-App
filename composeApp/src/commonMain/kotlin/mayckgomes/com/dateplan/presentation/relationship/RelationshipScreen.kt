@@ -60,24 +60,24 @@ import dateplan.composeapp.generated.resources.start_day
 import dateplan.composeapp.generated.resources.widget_description
 import dateplan.composeapp.generated.resources.widget_preview
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.ads.AdsId
-import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogTypes
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialogWithImage
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.listItems.memoriesListItem.MemoriesListItem
-import mayckgomes.com.dateplan.components.shimmerComponents.ShimmerListItem
-import mayckgomes.com.dateplan.components.shimmerComponents.shimmerEffect
-import mayckgomes.com.dateplan.components.styledComponents.StyledButton
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePicker
-import mayckgomes.com.dateplan.components.styledComponents.StyledDatePickerTime
-import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
-import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
+import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
+import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialogTypes
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialogWithImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.listItems.memoriesListItem.MemoriesListItem
+import mayckgomes.com.dateplan.presentation.components.shimmerComponents.ShimmerListItem
+import mayckgomes.com.dateplan.presentation.components.shimmerComponents.shimmerEffect
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime
+import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -115,11 +115,11 @@ fun RelationshipScreen() {
 
     val memoriesList by viewmodel.memories.collectAsStateWithLifecycle()
 
-    var daysTogether by rememberSaveable{
+    var daysTogether by rememberSaveable {
         mutableStateOf(LocalDate.now().toEpochDays() - dayOne.toEpochDays())
     }
 
-    LaunchedEffect(dayOne){
+    LaunchedEffect(dayOne) {
 
         daysTogether = LocalDate.now().toEpochDays() - dayOne.toEpochDays()
 
@@ -142,7 +142,7 @@ fun RelationshipScreen() {
             }
         ) {
 
-            if (user.relationshipId == null){
+            if (user.relationshipId == null) {
 
                 Column(
                     modifier = Modifier
@@ -151,7 +151,7 @@ fun RelationshipScreen() {
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
-                ){
+                ) {
 
                     Text(
                         text = stringResource(Res.string.home_no_relationship_msg1),
@@ -205,8 +205,7 @@ fun RelationshipScreen() {
                                 Brush.linearGradient(
                                     colorStops = surfaceColors
                                 )
-                            )
-                        ,
+                            ),
                         color = Color.Transparent
                     ) {
 
@@ -216,7 +215,7 @@ fun RelationshipScreen() {
                                 .padding(20.dp)
                         ) {
 
-                            if (isLoadingRelationship){
+                            if (isLoadingRelationship) {
 
                                 Text(
                                     text = "                              ",
@@ -232,7 +231,7 @@ fun RelationshipScreen() {
                                 Column(
                                     modifier = Modifier.align(Alignment.Center),
                                     horizontalAlignment = Alignment.CenterHorizontally
-                                ){
+                                ) {
                                     Text(
                                         text = "${user.name}&${nomePar}",
                                         style = MaterialTheme.typography.headlineLarge
@@ -246,7 +245,7 @@ fun RelationshipScreen() {
                                 Column(
                                     modifier = Modifier
                                         .align(Alignment.TopEnd),
-                                    ){
+                                ) {
 
                                     Text(
                                         text = "...",
@@ -260,8 +259,12 @@ fun RelationshipScreen() {
 
                                     DropdownMenu(
                                         expanded = showBreakRelationshipMenu,
-                                        onDismissRequest = {viewmodel.setShowBreakRelationshipMenu(false)}
-                                    ){
+                                        onDismissRequest = {
+                                            viewmodel.setShowBreakRelationshipMenu(
+                                                false
+                                            )
+                                        }
+                                    ) {
 
                                         DropdownMenuItem(
                                             onClick = {
@@ -313,7 +316,7 @@ fun RelationshipScreen() {
                                 Row(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     modifier = Modifier.fillMaxWidth(1f),
-                                ){
+                                ) {
                                     Text(
                                         text = stringResource(Res.string.days_together),
                                         style = MaterialTheme.typography.bodyMedium
@@ -323,14 +326,14 @@ fun RelationshipScreen() {
                                         imageVector = Icons.Help,
                                         contentDescription = "widget dialog",
                                         tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.clickable{
+                                        modifier = Modifier.clickable {
                                             viewmodel.setShowWidgetHelpDialog(true)
                                         }
                                     )
 
                                 }
 
-                                if (isLoadingRelationship){
+                                if (isLoadingRelationship) {
 
                                     Text(
                                         text = "                              ",
@@ -394,7 +397,7 @@ fun RelationshipScreen() {
                                     }
                                 }
 
-                                if (isLoadingRelationship){
+                                if (isLoadingRelationship) {
 
                                     Text(
                                         text = "                              ",
@@ -422,7 +425,7 @@ fun RelationshipScreen() {
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
-                    ){
+                    ) {
                         Text(
                             text = stringResource(Res.string.memories),
                             style = MaterialTheme.typography.titleLarge
@@ -432,7 +435,7 @@ fun RelationshipScreen() {
                             imageVector = Icons.Help,
                             contentDescription = "memory help Dialog",
                             tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.clickable{
+                            modifier = Modifier.clickable {
                                 viewmodel.setShowMemoriesHelpDialog(true)
                             }
                         )
@@ -441,7 +444,7 @@ fun RelationshipScreen() {
 
                     Spacer(Modifier.size(20.dp))
 
-                    if (isConnected){
+                    if (isConnected) {
                         StyledButton(
                             onClick = {
 
@@ -450,10 +453,12 @@ fun RelationshipScreen() {
                                 viewmodel.setShowMemoryBottomSheet(true)
                             },
                             conteinerColor = MaterialTheme.colorScheme.primary,
-                            text = { Text(
-                                text = stringResource(Res.string.add_memory),
-                                color = MaterialTheme.colorScheme.background
-                            ) }
+                            text = {
+                                Text(
+                                    text = stringResource(Res.string.add_memory),
+                                    color = MaterialTheme.colorScheme.background
+                                )
+                            }
                         )
 
                         Spacer(Modifier.size(10.dp))
@@ -530,11 +535,11 @@ fun RelationshipScreen() {
 
         }
 
-        if (showDatePicker){
+        if (showDatePicker) {
 
             StyledDatePicker(
                 state = datePickerState,
-                onDismiss = { viewmodel.setShowDatePicker(false)},
+                onDismiss = { viewmodel.setShowDatePicker(false) },
                 time = StyledDatePickerTime.Past,
                 onConfirm = {
 
@@ -547,7 +552,7 @@ fun RelationshipScreen() {
             )
         }
 
-        if (showBreakRelationshipDialog){
+        if (showBreakRelationshipDialog) {
 
             Dialog(
                 textTitle = stringResource(Res.string.break_relationship),
@@ -566,28 +571,28 @@ fun RelationshipScreen() {
 
         }
 
-        if (showMemoriesHelpDialog){
+        if (showMemoriesHelpDialog) {
 
             SimpleDialog(
                 type = SimpleDialogTypes.Help,
                 textMain = stringResource(Res.string.memories_description),
-                onConfirmRequest = {viewmodel.setShowMemoriesHelpDialog(false)}
+                onConfirmRequest = { viewmodel.setShowMemoriesHelpDialog(false) }
             )
 
         }
 
-        if (showWidgetHelpDialog){
+        if (showWidgetHelpDialog) {
 
             SimpleDialogWithImage(
                 type = SimpleDialogTypes.Help,
                 image = painterResource(Res.drawable.widget_preview),
                 textMain = stringResource(Res.string.widget_description),
-                onConfirmRequest = {viewmodel.setShowWidgetHelpDialog(false)}
+                onConfirmRequest = { viewmodel.setShowWidgetHelpDialog(false) }
             )
 
         }
 
-        if(showMemoryBottomSheet) {
+        if (showMemoryBottomSheet) {
 
             ModalBottomSheet(
                 modifier = Modifier.fillMaxSize(),

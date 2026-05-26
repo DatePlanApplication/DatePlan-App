@@ -18,9 +18,9 @@ class SaveUser(
         name: String,
         relationshipId: Long?,
         plan: String
-    ){
+    ) {
 
-        scope.launch{
+        scope.launch {
 
             repository.setUser(
                 id,

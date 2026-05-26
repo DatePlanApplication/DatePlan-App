@@ -48,27 +48,27 @@ import dateplan.composeapp.generated.resources.show_notifications
 import dateplan.composeapp.generated.resources.show_notifications_text
 import dateplan.composeapp.generated.resources.system
 import dateplan.composeapp.generated.resources.theme
-import mayckgomes.com.dateplan.components.ads.AdsBanner
-import mayckgomes.com.dateplan.components.ads.AdsId
-import mayckgomes.com.dateplan.components.dialog.dialog.Dialog
-import mayckgomes.com.dateplan.components.dialog.simpleDialog.SimpleDialog
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.settingsItem.SettingsItem
-import mayckgomes.com.dateplan.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.CopyFun
+import mayckgomes.com.dateplan.core.utils.OpenUrl
+import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
+import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.settingsItem.SettingsItem
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.presentation.settings.changePassword.ChangePasswordScreen
 import mayckgomes.com.dateplan.presentation.settings.editName.EditNameScreen
 import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsScreen
 import mayckgomes.com.dateplan.presentation.settings.theme.ThemeScreen
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
-import mayckgomes.com.dateplan.core.utils.CopyFun
-import mayckgomes.com.dateplan.core.utils.OpenUrl
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-    logout: ()-> Unit
+    logout: () -> Unit
 ) {
 
     val viewModel: ProfileViewmodel = koinViewModel()
@@ -101,7 +101,7 @@ fun ProfileScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            if ((user.plan == "gratis" || user.plan == "Free") && isConnected){
+            if ((user.plan == "gratis" || user.plan == "Free") && isConnected) {
                 AdsBanner(
                     idAndroid = AdsId.profile,
                     idIos = null
@@ -119,7 +119,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "${stringResource(Res.string.hello)} ${user.name} 👋" ,
+                text = "${stringResource(Res.string.hello)} ${user.name} 👋",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier
@@ -133,7 +133,7 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
-            ){
+            ) {
                 Text(
                     text = "${stringResource(Res.string.id)} ${user.publicId}",
                     style = MaterialTheme.typography.titleMedium,
@@ -213,7 +213,7 @@ fun ProfileScreen(
 
             SettingsItem(
                 enabled = isConnected,
-                onClick = {viewModel.setShowNotificationsBottomSheet(true)},
+                onClick = { viewModel.setShowNotificationsBottomSheet(true) },
                 icon = {
                     Icon(
                         imageVector = Icons.Notifications,
@@ -230,7 +230,7 @@ fun ProfileScreen(
                 optionText = {
 
                     Text(
-                        text = when(actualTime){
+                        text = when (actualTime) {
 
                             0 -> stringResource(Res.string._2_hour_before)
                             1 -> stringResource(Res.string._1_hour_before)
@@ -257,8 +257,8 @@ fun ProfileScreen(
             Spacer(Modifier.height(12.dp))
 
             SettingsItem(
-                enabled = true  ,
-                onClick = {viewModel.setShowThemeBottomSheet(true)},
+                enabled = true,
+                onClick = { viewModel.setShowThemeBottomSheet(true) },
                 icon = {
                     Icon(
                         imageVector = Icons.Theme,
@@ -274,7 +274,7 @@ fun ProfileScreen(
                 },
                 optionText = {
                     Text(
-                        text = when(actualTheme.name){
+                        text = when (actualTheme.name) {
 
                             "Light" -> stringResource(Res.string.light)
                             "Dark" -> stringResource(Res.string.dark)
@@ -317,7 +317,7 @@ fun ProfileScreen(
                 }
             )
 
-            if (isConnected){
+            if (isConnected) {
 
                 Spacer(Modifier.height(30.dp))
 
@@ -370,7 +370,7 @@ fun ProfileScreen(
             }
         }
 
-        if (needCopy){
+        if (needCopy) {
 
             CopyFun(user.publicId)
 
@@ -378,12 +378,12 @@ fun ProfileScreen(
 
         }
 
-        if (showEditNameBottomSheet){
+        if (showEditNameBottomSheet) {
 
             ModalBottomSheet(
-                onDismissRequest = {viewModel.setShowEditNameBottomSheet(false)},
+                onDismissRequest = { viewModel.setShowEditNameBottomSheet(false) },
                 containerColor = MaterialTheme.colorScheme.background,
-            ){
+            ) {
 
                 EditNameScreen()
 
@@ -391,12 +391,12 @@ fun ProfileScreen(
 
         }
 
-        if (showChangePasswordBottomSheet){
+        if (showChangePasswordBottomSheet) {
 
             ModalBottomSheet(
-                onDismissRequest = {viewModel.setShowChangePasswordBottomSheet(false)},
+                onDismissRequest = { viewModel.setShowChangePasswordBottomSheet(false) },
                 containerColor = MaterialTheme.colorScheme.background,
-            ){
+            ) {
 
                 ChangePasswordScreen()
 
@@ -404,12 +404,12 @@ fun ProfileScreen(
 
         }
 
-        if (showNotificationsBottomSheet){
+        if (showNotificationsBottomSheet) {
 
             ModalBottomSheet(
-                onDismissRequest = {viewModel.setShowNotificationsBottomSheet(false)},
+                onDismissRequest = { viewModel.setShowNotificationsBottomSheet(false) },
                 containerColor = MaterialTheme.colorScheme.background
-            ){
+            ) {
 
                 NotificationsScreen()
 
@@ -417,12 +417,12 @@ fun ProfileScreen(
 
         }
 
-        if (showThemeBottomSheet){
+        if (showThemeBottomSheet) {
 
             ModalBottomSheet(
-                onDismissRequest = {viewModel.setShowThemeBottomSheet(false)},
+                onDismissRequest = { viewModel.setShowThemeBottomSheet(false) },
                 containerColor = MaterialTheme.colorScheme.background,
-            ){
+            ) {
 
                 ThemeScreen()
 
@@ -430,21 +430,21 @@ fun ProfileScreen(
 
         }
 
-        if (showPolicyPrivacy){
+        if (showPolicyPrivacy) {
 
             viewModel.setShowPolicyPrivacy(false)
 
             OpenUrl("https://dateplanapp.netlify.app/policy-privacy")
         }
 
-        if (showDeleteMsg1){
+        if (showDeleteMsg1) {
 
             Dialog(
                 textTitle = stringResource(Res.string.delete_account),
                 textMain = stringResource(Res.string.delete_account_question),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete_account),
-                onDimissRequest = {viewModel.setShowDeleteMsg1(false)},
+                onDimissRequest = { viewModel.setShowDeleteMsg1(false) },
                 onConfirmRequest = {
 
                     viewModel.setShowDeleteMsg1(false)
@@ -456,14 +456,14 @@ fun ProfileScreen(
 
         }
 
-        if (showDeleteMsg2){
+        if (showDeleteMsg2) {
 
             Dialog(
                 textTitle = stringResource(Res.string.delete_account),
                 textMain = stringResource(Res.string.are_you_sure),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete_account),
-                onDimissRequest = {viewModel.setShowDeleteMsg2(false)},
+                onDimissRequest = { viewModel.setShowDeleteMsg2(false) },
                 onConfirmRequest = {
 
                     viewModel.setShowDeleteMsg2(false)
@@ -475,11 +475,11 @@ fun ProfileScreen(
 
         }
 
-        if (showErrorMsg){
+        if (showErrorMsg) {
 
             SimpleDialog(
                 textMain = stringResource(Res.string.error),
-                onConfirmRequest = {viewModel.setShowDeleteError(false)}
+                onConfirmRequest = { viewModel.setShowDeleteError(false) }
             )
 
         }

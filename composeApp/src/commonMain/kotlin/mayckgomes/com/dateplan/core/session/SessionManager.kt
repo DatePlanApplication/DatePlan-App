@@ -18,7 +18,7 @@ import mayckgomes.com.dateplan.domain.repository.WidgetRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-open class SessionManager(): KoinComponent {
+open class SessionManager() : KoinComponent {
 
     private val loginRepository by inject<UserLoginRepository>()
     private val userRepository by inject<UserDataBase>()
@@ -36,7 +36,7 @@ open class SessionManager(): KoinComponent {
         user: User,
         accessToken: String,
         refreshToken: String
-    ){
+    ) {
         _actualUser.value = UserSession.Authenticated(user)
 
         CoroutineScope(Dispatchers.IO).launch {
@@ -49,7 +49,7 @@ open class SessionManager(): KoinComponent {
         }
     }
 
-    fun setUserByDb(){
+    fun setUserByDb() {
 
         val user = userRepository.getUser()
 
@@ -57,7 +57,7 @@ open class SessionManager(): KoinComponent {
 
     }
 
-    fun cleanActualUser(){
+    fun cleanActualUser() {
 
         loginRepository.clearLoginData()
 
@@ -77,7 +77,7 @@ open class SessionManager(): KoinComponent {
 
     }
 
-    fun changeName(newName: String){
+    fun changeName(newName: String) {
 
         val user = _actualUser.value as UserSession.Authenticated
 
@@ -91,7 +91,7 @@ open class SessionManager(): KoinComponent {
 
     }
 
-    fun changeRelationshipState(state: Long? = null){
+    fun changeRelationshipState(state: Long? = null) {
 
         val user = _actualUser.value as UserSession.Authenticated
 

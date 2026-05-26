@@ -4,7 +4,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.components.notifications.NotificationReceiver
+import mayckgomes.com.dateplan.presentation.components.notifications.NotificationReceiver
 
 fun generatePendingIntent(
     context: Context,
@@ -16,7 +16,16 @@ fun generatePendingIntent(
 
 
     val intent = Intent(context, NotificationReceiver::class.java).apply {
-        putExtra("NOTIFICATION_TEXT", if(isAnteciped) "${context.getString(R.string.reminder_date_msg1)} $timeForAlarm ${context.getString(R.string.reminder_date_msg2)} $titulo" else "${context.getString(R.string.start_date_msg1)} $titulo, ${context.getString(R.string.start_date_msg2)}")
+        putExtra(
+            "NOTIFICATION_TEXT",
+            if (isAnteciped) "${context.getString(R.string.reminder_date_msg1)} $timeForAlarm ${
+                context.getString(R.string.reminder_date_msg2)
+            } $titulo" else "${context.getString(R.string.start_date_msg1)} $titulo, ${
+                context.getString(
+                    R.string.start_date_msg2
+                )
+            }"
+        )
         putExtra("ID_ALARM", id.toString())
     }
 

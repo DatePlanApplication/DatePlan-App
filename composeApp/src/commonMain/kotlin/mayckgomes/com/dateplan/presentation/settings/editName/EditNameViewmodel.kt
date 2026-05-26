@@ -9,18 +9,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class EditNameViewmodel(
     userClass: SessionManager,
     private val editNameUseCase: NameUpdateUser,
     private val networkStatusState: NetworkStatusState
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -34,38 +34,38 @@ class EditNameViewmodel(
     private val _name = MutableStateFlow("")
     val name = _name.asStateFlow()
 
-    fun changeName(value: String){
+    fun changeName(value: String) {
         _name.value = value
     }
 
     private val _showErrorMessage = MutableStateFlow(false)
     val showErrorMessage = _showErrorMessage.asStateFlow()
 
-    fun setShowErrorMessage(value: Boolean){
+    fun setShowErrorMessage(value: Boolean) {
         _showErrorMessage.value = value
     }
 
     private val _showSucessMessage = MutableStateFlow(false)
     val showSucessMessage = _showSucessMessage.asStateFlow()
 
-    fun setShowSucessMessage(value: Boolean){
+    fun setShowSucessMessage(value: Boolean) {
         _showSucessMessage.value = value
     }
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
 
-    fun setIsLoading(value: Boolean){
+    fun setIsLoading(value: Boolean) {
         _isLoading.value = value
     }
 
-    fun setNewName(){
+    fun setNewName() {
 
         setShowErrorMessage(false)
         setShowSucessMessage(false)
 
 
-        viewModelScope.launch{
+        viewModelScope.launch {
 
             setIsLoading(true)
 
@@ -73,9 +73,9 @@ class EditNameViewmodel(
                 newName = name.value
             )
 
-            when(request){
+            when (request) {
 
-                is mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults.Success -> {
+                is UserResults.Success -> {
 
                     networkStatusState.setIsConected(true)
 

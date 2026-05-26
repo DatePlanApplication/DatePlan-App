@@ -39,18 +39,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.R
-import mayckgomes.com.dateplan.presentation.components.LogoImage
-import mayckgomes.com.dateplan.presentation.components.icons.Icons
-import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.tryEverySecond
 import mayckgomes.com.dateplan.core.utils.verifyAlarmPermission
 import mayckgomes.com.dateplan.core.utils.verifyNotificationPermission
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
 
 @Composable
 fun AskPermitionsScreen(
     goToMain: () -> Unit
-){
+) {
 
     val context = LocalContext.current
 
@@ -65,7 +65,7 @@ fun AskPermitionsScreen(
 
     LaunchedEffect(Unit) {
 
-        scope.launch{
+        scope.launch {
 
             tryEverySecond(
                 body = { verifyAlarmPermission(context) },
@@ -104,7 +104,7 @@ fun AskPermitionsScreen(
                         }) {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.FowardArrow,
+                            imageVector = Icons.FowardArrow,
                             contentDescription = "next",
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -125,7 +125,7 @@ fun AskPermitionsScreen(
                 verticalArrangement = Arrangement.Center
             ) {
 
-                _root_ide_package_.mayckgomes.com.dateplan.presentation.components.LogoImage()
+                LogoImage()
 
                 Spacer(Modifier.size(40.dp))
 
@@ -135,7 +135,7 @@ fun AskPermitionsScreen(
 
                 Spacer(Modifier.size(30.dp))
 
-                when{
+                when {
 
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
                         Text(
@@ -164,7 +164,7 @@ fun AskPermitionsScreen(
                     ) {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Alarms,
+                            imageVector = Icons.Alarms,
                             contentDescription = "alarms",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(50.dp)
@@ -190,7 +190,7 @@ fun AskPermitionsScreen(
                     Spacer(Modifier.size(30.dp))
 
 
-                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
+                    StyledButton(
                         enable = !allowedAlarms,
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -231,7 +231,9 @@ fun AskPermitionsScreen(
                     Spacer(Modifier.size(30.dp))
 
                     Text(
-                        text = if (allowedAlarms) stringResource(R.string.allowed) else stringResource(R.string.not_allowed),
+                        text = if (allowedAlarms) stringResource(R.string.allowed) else stringResource(
+                            R.string.not_allowed
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (allowedAlarms) Color.Green else MaterialTheme.colorScheme.primary
                     )
@@ -239,7 +241,7 @@ fun AskPermitionsScreen(
                     Spacer(Modifier.size(30.dp))
                 }
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU){
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -247,7 +249,7 @@ fun AskPermitionsScreen(
                     ) {
 
                         Icon(
-                            imageVector = _root_ide_package_.mayckgomes.com.dateplan.presentation.components.icons.Icons.Notifications,
+                            imageVector = Icons.Notifications,
                             contentDescription = "notifications",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(50.dp)
@@ -262,7 +264,7 @@ fun AskPermitionsScreen(
 
                     Spacer(Modifier.size(30.dp))
 
-                    _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton(
+                    StyledButton(
                         enable = !allowedNotifications,
                         conteinerColor = MaterialTheme.colorScheme.primary,
                         onClick = {
@@ -284,7 +286,9 @@ fun AskPermitionsScreen(
                     Spacer(Modifier.size(30.dp))
 
                     Text(
-                        text = if (allowedNotifications) stringResource(R.string.allowed) else stringResource(R.string.not_allowed),
+                        text = if (allowedNotifications) stringResource(R.string.allowed) else stringResource(
+                            R.string.not_allowed
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (allowedNotifications) Color.Green else MaterialTheme.colorScheme.primary
                     )
@@ -299,11 +303,10 @@ fun AskPermitionsScreen(
     }
 
 
-
 }
 
 @RequiresApi(Build.VERSION_CODES.S)
 @Preview
 @Composable
-fun NotificationAlarmPreview(){
+fun NotificationAlarmPreview() {
 }

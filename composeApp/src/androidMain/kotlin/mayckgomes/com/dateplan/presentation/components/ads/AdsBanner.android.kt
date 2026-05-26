@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.components.ads
+package mayckgomes.com.dateplan.presentation.components.ads
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -34,7 +34,7 @@ actual fun AdsBanner(
 
         AdView(context).apply {
 
-            if (BuildConfig.DEBUG){
+            if (BuildConfig.DEBUG) {
                 adUnitId = "ca-app-pub-3940256099942544/6300978111"
             } else {
                 adUnitId = idAndroid!!

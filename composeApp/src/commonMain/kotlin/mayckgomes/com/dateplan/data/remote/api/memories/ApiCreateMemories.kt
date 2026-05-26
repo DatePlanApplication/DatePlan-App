@@ -8,41 +8,41 @@ import mayckgomes.com.dateplan.data.remote.api.Api
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 
-class ApiCreateMemories: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiCreateMemories : Api() {
 
-    suspend fun createMemory(memory: MemoryCreateRequest): mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults<Unit> {
+    suspend fun createMemory(memory: MemoryCreateRequest): MemoriesApiResults<Unit> {
 
         try {
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.post("/memories/create") {
+            val request = authClient.post("/memories/create") {
                 setBody(memory)
             }
 
-            when(request.status){
+            when (request.status) {
 
                 HttpStatusCode.Created -> {
 
-                    return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Success(request.body<Unit>())
+                    return MemoriesApiResults.Success(request.body<Unit>())
 
                 }
 
                 HttpStatusCode.NotFound -> {
 
-                    return  _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.NotFound
+                    return MemoriesApiResults.NotFound
 
                 }
 
                 else -> {
 
-                    return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Offline
+                    return MemoriesApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults.Offline
+            return MemoriesApiResults.Offline
 
         }
 

@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.data.remote.api.network
 import io.ktor.client.request.get
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 
-class ApiVerifyNetworkStatus: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiVerifyNetworkStatus : mayckgomes.com.dateplan.data.remote.api.Api() {
 
     suspend fun verifyNetworkStatus(): NetworkApiResult {
 
@@ -22,7 +22,7 @@ class ApiVerifyNetworkStatus: mayckgomes.com.dateplan.data.remote.api.Api() {
                 else -> NetworkApiResult.Fail
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
             return NetworkApiResult.Fail
 

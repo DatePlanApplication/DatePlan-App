@@ -7,38 +7,38 @@ import mayckgomes.com.dateplan.data.remote.api.Api
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.domain.models.user.UserDeleteRequest
 
-class ApiDeleteUser: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiDeleteUser : Api() {
 
-    suspend fun deleteUser(id: Long): mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults<Unit> {
+    suspend fun deleteUser(id: Long): UserApiResults<Unit> {
 
-        val token = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.loginRepository.getRefreshToken()
+        val token = loginRepository.getRefreshToken()
 
         try {
 
-            val response = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.delete("/users/"){
+            val response = authClient.delete("/users/") {
                 setBody(UserDeleteRequest(id, token))
 
             }
 
-            return when(response.status){
+            return when (response.status) {
 
                 HttpStatusCode.NoContent -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults.Success(Unit)
+                    UserApiResults.Success(Unit)
 
                 }
 
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults.Offline
+                    UserApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults.Offline
+            return UserApiResults.Offline
 
         }
 

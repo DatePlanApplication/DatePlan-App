@@ -10,20 +10,20 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
-import mayckgomes.com.dateplan.core.session.SessionManager
 
 class MainScreenViewmodel(
     userClass: SessionManager,
     private val networkStatusState: NetworkStatusState,
-    private val verifyNetwork: mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus,
+    private val verifyNetwork: ApiVerifyNetworkStatus,
     private val refreshScreens: SyncScreens
-): ViewModel() {
+) : ViewModel() {
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -40,26 +40,26 @@ class MainScreenViewmodel(
     private val _showInviteRequest = MutableStateFlow(false)
     val showInviteRequest = _showInviteRequest.asStateFlow()
 
-    fun setShowInviteRequest(value: Boolean){
+    fun setShowInviteRequest(value: Boolean) {
         _showInviteRequest.value = value
     }
 
     private val _showInviteList = MutableStateFlow(false)
     val showInviteList = _showInviteList.asStateFlow()
 
-    fun setShowInviteList(value: Boolean){
+    fun setShowInviteList(value: Boolean) {
         _showInviteList.value = value
     }
 
     private val _isLoadingNetwork = MutableStateFlow(false)
     val isLoadingNetwork = _isLoadingNetwork.asStateFlow()
 
-    fun setIsLoadingNetwork(value: Boolean){
+    fun setIsLoadingNetwork(value: Boolean) {
         _isLoadingNetwork.value = value
     }
 
 
-    fun updateNetworkState(){
+    fun updateNetworkState() {
 
         viewModelScope.launch {
 
@@ -74,7 +74,7 @@ class MainScreenViewmodel(
 
     }
 
-    fun loadScreens(){
+    fun loadScreens() {
 
         refreshScreens.loadScreens()
 

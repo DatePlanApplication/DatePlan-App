@@ -32,18 +32,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.components.LogoImage
-import mayckgomes.com.dateplan.components.icons.Icons
-import mayckgomes.com.dateplan.components.navBarList.navBarItens
+import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesScreen
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.navBarList.navBarItens
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.profile.ProfileScreen
 import mayckgomes.com.dateplan.presentation.relationship.RelationshipScreen
 import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesScreen
-import mayckgomes.com.dateplan.core.theme.theme.AppTheme
-import mayckgomes.com.dateplan.core.session.SessionManager
-import mayckgomes.com.dateplan.core.utils.BackAction
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -53,7 +53,7 @@ fun MainScreen(
     logout: () -> Unit,
     editOrAdd: (Boolean) -> Unit
 
-){
+) {
 
     val viewmodel: MainScreenViewmodel = koinViewModel()
 
@@ -69,7 +69,7 @@ fun MainScreen(
 
     val userData = user.value as UserSession.Authenticated
 
-    val pages = rememberPagerState(initialPage = 0, pageCount = {3})
+    val pages = rememberPagerState(initialPage = 0, pageCount = { 3 })
 
     AppTheme {
 
@@ -83,7 +83,7 @@ fun MainScreen(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                     title = {
 
-                        if (isConected){
+                        if (isConected) {
 
                             LogoImage()
 
@@ -91,7 +91,7 @@ fun MainScreen(
 
                             Row(
                                 verticalAlignment = Alignment.CenterVertically
-                            ){
+                            ) {
                                 LogoImage()
 
                                 Spacer(Modifier.width(5.dp))
@@ -122,10 +122,10 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage >= 1 && isConected && userData.user.relationshipId == null){
+                        if (pages.currentPage >= 1 && isConected && userData.user.relationshipId == null) {
 
                             IconButton(
-                                onClick = {viewmodel.setShowInviteRequest(true)}
+                                onClick = { viewmodel.setShowInviteRequest(true) }
                             ) {
 
                                 Icon(
@@ -229,14 +229,14 @@ fun MainScreen(
         }
 
 
-        if (showInviteRequest){
+        if (showInviteRequest) {
 
             ModalBottomSheet(
                 containerColor = MaterialTheme.colorScheme.background,
                 onDismissRequest = {
                     viewmodel.setShowInviteRequest(false)
                 }
-            ){
+            ) {
                 SendInvitesScreen(
                     onDismiss = {
                         viewmodel.setShowInviteRequest(false)
@@ -246,12 +246,12 @@ fun MainScreen(
 
         }
 
-        if (showInviteList){
+        if (showInviteList) {
 
             ModalBottomSheet(
                 containerColor = MaterialTheme.colorScheme.background,
-                onDismissRequest = {viewmodel.setShowInviteList(false)}
-            ){
+                onDismissRequest = { viewmodel.setShowInviteList(false) }
+            ) {
 
                 AcceptInvitesScreen(
                     onDimiss = { viewmodel.setShowInviteList(false) }
@@ -261,7 +261,7 @@ fun MainScreen(
 
         }
 
-        BackAction{}
+        BackAction {}
 
     }
 

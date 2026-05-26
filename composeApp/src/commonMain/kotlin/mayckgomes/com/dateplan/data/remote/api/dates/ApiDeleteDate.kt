@@ -7,35 +7,35 @@ import mayckgomes.com.dateplan.data.remote.api.Api
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.domain.models.date.DeleteDateRequest
 
-class ApiDeleteDate: mayckgomes.com.dateplan.data.remote.api.Api() {
+class ApiDeleteDate : Api() {
 
-    suspend fun deleteDate(date: DeleteDateRequest): mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults<Unit> {
+    suspend fun deleteDate(date: DeleteDateRequest): DateApiResults<Unit> {
 
         try {
 
-            val request = _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.Api.authClient.delete("/dates/delete") {
+            val request = authClient.delete("/dates/delete") {
                 setBody(date)
             }
 
-            return when{
+            return when {
 
                 request.status == HttpStatusCode.NoContent -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Success(Unit)
+                    DateApiResults.Success(Unit)
 
                 }
 
                 else -> {
 
-                    _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Offline
+                    DateApiResults.Offline
 
                 }
 
             }
 
-        } catch (_: Exception){
+        } catch (_: Exception) {
 
-            return _root_ide_package_.mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults.Offline
+            return DateApiResults.Offline
 
         }
     }

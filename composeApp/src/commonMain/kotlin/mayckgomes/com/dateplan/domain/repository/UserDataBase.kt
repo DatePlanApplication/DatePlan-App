@@ -27,7 +27,7 @@ class UserDataBase(driverFactory: DriverFactory) {
         name: String,
         idRelationship: Long?,
         plan: String
-    ){
+    ) {
 
         clearUser()
 
@@ -40,11 +40,11 @@ class UserDataBase(driverFactory: DriverFactory) {
         )
     }
 
-    fun clearUser(){
+    fun clearUser() {
         database.clear()
     }
 
-    fun updateRelacionamento(value: Long?){
+    fun updateRelacionamento(value: Long?) {
 
         database.updateRelationship(value)
 
