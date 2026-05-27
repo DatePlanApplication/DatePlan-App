@@ -98,6 +98,7 @@
     <string name="error">Une erreur est survenue</string>
     <string name="error-msg">Une erreur est survenue, veuillez réessayer plus tard.</string>
     <string name="error-network-msg">Connectez-vous à Internet avant de vous connecter.</string>
+    <string name="error-unexpected">Une erreur inattendue s'est produite.</string>
 
     <!-- buttons labels -->
 

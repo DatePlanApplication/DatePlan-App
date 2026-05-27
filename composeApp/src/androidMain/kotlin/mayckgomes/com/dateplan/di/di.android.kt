@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.di
 
 import eu.anifantakis.lib.ksafe.KSafe
+import mayckgomes.com.dateplan.core.error.errorReport.ErrorReport
 import mayckgomes.com.dateplan.core.utils.GetVersion
 import mayckgomes.com.dateplan.core.utils.GetVersionAndroid
 import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
@@ -15,5 +16,6 @@ actual val platafromModules = module {
     single { KSafe(androidContext()) }
     single<GetVersion> { GetVersionAndroid(androidContext()) }
     single<ScheduleDatesInterface> { ScheduleDatesAndroid(get(), get(), androidContext()) }
+    single { ErrorReport() }
 
 }

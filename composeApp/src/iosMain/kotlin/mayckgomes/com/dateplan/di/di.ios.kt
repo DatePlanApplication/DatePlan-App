@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.di
 
 import eu.anifantakis.lib.ksafe.KSafe
+import mayckgomes.com.dateplan.core.error.errorReport.ErrorReport
 import mayckgomes.com.dateplan.core.utils.GetVersion
 import mayckgomes.com.dateplan.core.utils.GetVersionIOS
 import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
@@ -12,4 +13,5 @@ actual val platafromModules: Module = module {
     single { DriverFactory() }
     single { KSafe() }
     single<GetVersion> { GetVersionIOS() }
+    single { ErrorReport() }
 }

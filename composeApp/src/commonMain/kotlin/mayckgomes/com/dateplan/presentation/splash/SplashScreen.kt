@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.splash
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,7 +69,7 @@ fun SplashScreen(
 
                     GifPlayer(modifier = Modifier.size(70.dp))
 
-                    if (showWaitMsg) {
+                    AnimatedVisibility(showWaitMsg) {
 
                         Spacer(Modifier.size(40.dp))
 

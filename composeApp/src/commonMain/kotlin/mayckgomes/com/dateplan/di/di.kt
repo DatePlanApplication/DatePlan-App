@@ -1,5 +1,7 @@
 package mayckgomes.com.dateplan.di
 
+import mayckgomes.com.dateplan.core.error.errorDialogUsecase.ErrorDialogUseCase
+import mayckgomes.com.dateplan.core.error.errorHandler.ErrorHandler
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
@@ -336,6 +338,12 @@ val widgetModules = module {
 
 }
 
+val errorModules = module {
+
+    single { ErrorDialogUseCase() }
+    single { ErrorHandler(get(), get()) }
+}
+
 
 val commonModules = module {
 
@@ -352,7 +360,8 @@ val commonModules = module {
         memoriesUseCasesModules,
         apiModules,
         networkStatusModules,
-        widgetModules
+        widgetModules,
+        errorModules
     )
 
 }

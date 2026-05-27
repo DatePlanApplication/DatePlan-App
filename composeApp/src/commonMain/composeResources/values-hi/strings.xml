@@ -98,6 +98,7 @@
     <string name="error">एक त्रुटि हुई</string>
     <string name="error-msg">एक त्रुटि हुई, कृपया बाद में पुनः प्रयास करें।</string>
     <string name="error-network-msg">लॉगिन करने से पहले इंटरनेट से कनेक्ट करें।</string>
+    <string name="error-unexpected">एक अनपेक्षित त्रुटि हुई।</string>
 
     <!-- buttons labels -->
 
