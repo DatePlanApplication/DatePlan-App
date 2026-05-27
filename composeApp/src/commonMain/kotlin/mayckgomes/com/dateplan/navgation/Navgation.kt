@@ -87,14 +87,14 @@ fun Navgation() {
 
         composable<LoginRoute> {
             LoginScreen(
-                cadastro = { navController.navigate(RegisterRoute) },
+                register = { navController.navigate(RegisterRoute) },
                 login = { navController.navigate(MainRoute) }
             )
         }
 
         composable<RegisterRoute> {
             RegisterScreen(
-                voltar = { navController.navigateUp() },
+                back = { navController.navigateUp() },
                 menu = { navController.navigate(MainRoute) }
             )
         }

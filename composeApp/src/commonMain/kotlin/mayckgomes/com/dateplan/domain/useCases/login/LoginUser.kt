@@ -20,9 +20,9 @@ class LoginUser(
     private val userClass: SessionManager
 ) {
 
-    suspend fun login(email: String, senha: String): LoginResults<UserLoginResponse> {
+    suspend fun login(email: String, password: String): LoginResults<UserLoginResponse> {
 
-        return when (val request = api.login(UserLoginRequest(email, senha))) {
+        return when (val request = api.login(UserLoginRequest(email, password))) {
 
             is LoginApiResults.Sucess -> {
 

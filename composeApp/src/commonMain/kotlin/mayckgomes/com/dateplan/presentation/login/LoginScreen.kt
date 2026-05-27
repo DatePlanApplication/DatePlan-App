@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -23,11 +27,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
@@ -47,8 +58,10 @@ import dateplan.composeapp.generated.resources.register_title
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
@@ -58,14 +71,24 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LoginScreen(
-    cadastro: () -> Unit,
+    register: () -> Unit,
     login: () -> Unit
 ) {
 
     val viewmodel: LoginViewmodel = koinViewModel()
 
+    val scope = rememberCoroutineScope()
+
+    val focusManager = LocalFocusManager.current
+
     val email by viewmodel.email.collectAsStateWithLifecycle()
-    val senha by viewmodel.senha.collectAsStateWithLifecycle()
+    val emailFocusRequester = remember { FocusRequester() }
+    val emailBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val password by viewmodel.password.collectAsStateWithLifecycle()
+    val passwordFocusRequester = remember { FocusRequester() }
+    val passwordBringIntoViewRequester = remember { BringIntoViewRequester() }
+
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loginState by viewmodel.loginState.collectAsStateWithLifecycle()
 
@@ -108,6 +131,23 @@ fun LoginScreen(
             Spacer(Modifier.height(15.dp))
 
             StyledTextfield(
+                modifier = Modifier
+                    .focusRequester(emailFocusRequester)
+                    .bringIntoViewRequester(emailBringIntoViewRequester)
+                    .onFocusChanged { focusState ->
+
+                        if (focusState.isFocused) {
+
+                            scope.launch {
+
+                                delay(50)
+                                emailBringIntoViewRequester.bringIntoView()
+
+                            }
+
+                        }
+
+                    },
                 value = email,
                 onValueChange = { viewmodel.emailChange(it) },
                 label = stringResource(Res.string.inputtext_email),
@@ -119,7 +159,13 @@ fun LoginScreen(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 },
-                errorText = if (isEmailEmpty) stringResource(Res.string.email_empty) else ""
+                errorText = if (isEmailEmpty) stringResource(Res.string.email_empty) else "",
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Next
+                ),
+                keyboardActions = KeyboardActions(
+                    onNext = {passwordFocusRequester.requestFocus()}
+                )
             )
 
             Spacer(Modifier.height(30.dp))
@@ -134,8 +180,26 @@ fun LoginScreen(
             Spacer(Modifier.height(15.dp))
 
             StyledTextfield(
-                value = senha,
-                onValueChange = { viewmodel.senhaChange(it) },
+                modifier = Modifier
+                    .focusRequester(passwordFocusRequester)
+                    .bringIntoViewRequester(passwordBringIntoViewRequester)
+                    .onFocusChanged { focusState ->
+
+                        if (focusState.isFocused) {
+
+                            scope.launch {
+
+                                delay(50)
+
+                                passwordBringIntoViewRequester.bringIntoView()
+
+                            }
+
+                        }
+
+                    },
+                value = password,
+                onValueChange = { viewmodel.passwordChange(it) },
                 label = stringResource(Res.string.inputtext_password),
                 leadingIcon = {
                     Icon(
@@ -162,25 +226,33 @@ fun LoginScreen(
                     VisualTransformation.None
                 } else {
                     PasswordVisualTransformation('•')
-                }
+                },
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Done
+                ),
+                keyboardActions = KeyboardActions(
+                    onDone = {
+                        focusManager.clearFocus()
+                    }
+                )
             )
 
             Spacer(Modifier.height(20.dp))
 
             when (loginState) {
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Sucess -> {
+                is LoginResults.Sucess -> {
 
                     login()
 
                     CoroutineScope(Dispatchers.IO).launch {
                         viewmodel.emailChange("")
-                        viewmodel.senhaChange("")
+                        viewmodel.passwordChange("")
                     }
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.NotFound -> {
+                is LoginResults.NotFound -> {
 
                     Text(
                         text = stringResource(Res.string.email_or_password_incorrect),
@@ -192,7 +264,7 @@ fun LoginScreen(
 
                 }
 
-                is mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults.Offline -> {
+                is LoginResults.Offline -> {
 
                     Text(
                         text = stringResource(Res.string.error_msg),
@@ -213,7 +285,7 @@ fun LoginScreen(
                 onClick = {
 
                     isEmailEmpty = email.trim().isEmpty()
-                    isPasswordEmpty = senha.trim().isEmpty()
+                    isPasswordEmpty = password.trim().isEmpty()
 
                     if (!isEmailEmpty && !isPasswordEmpty) {
                         viewmodel.login()
@@ -286,11 +358,20 @@ fun LoginScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable {
-                        cadastro()
+                        register()
                     }
                 )
             }
 
         }
     }
+}
+
+@Preview
+@Composable
+fun LoginPreview(){
+    LoginScreen(
+        register = {  },
+        login = {  }
+    )
 }

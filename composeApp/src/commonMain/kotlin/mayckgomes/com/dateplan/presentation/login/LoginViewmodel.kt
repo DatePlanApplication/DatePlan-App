@@ -20,11 +20,11 @@ class LoginViewmodel(
     }
 
 
-    private val _senha = MutableStateFlow("")
-    val senha = _senha.asStateFlow()
+    private val _password = MutableStateFlow("")
+    val password = _password.asStateFlow()
 
-    fun senhaChange(string: String) {
-        _senha.value = string.trim()
+    fun passwordChange(string: String) {
+        _password.value = string.trim()
     }
 
 
@@ -57,7 +57,7 @@ class LoginViewmodel(
         viewModelScope.launch {
             isLoadingTrue()
 
-            val request = loginUser.login(email.value, senha.value)
+            val request = loginUser.login(email.value, password.value)
 
             when (request) {
                 is LoginResults.Sucess -> {

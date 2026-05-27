@@ -91,7 +91,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(
-    voltar: () -> Unit,
+    back: () -> Unit,
     menu: () -> Unit
 ) {
 
@@ -152,7 +152,7 @@ fun RegisterScreen(
 
                         IconButton(
                             onClick = {
-                                voltar()
+                                back()
                             }
                         ) {
                             Icon(
@@ -547,7 +547,7 @@ fun RegisterScreen(
 @Composable
 fun RegisterPreview(){
     RegisterScreen(
-        voltar = {},
+        back = {},
         menu = {}
     )
 }
