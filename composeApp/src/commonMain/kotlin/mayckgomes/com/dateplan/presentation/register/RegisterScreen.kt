@@ -2,7 +2,6 @@ package mayckgomes.com.dateplan.presentation.register
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,27 +11,44 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
@@ -60,6 +76,7 @@ import dateplan.composeapp.generated.resources.signup
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.OpenUrl
@@ -71,11 +88,7 @@ import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTe
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
-/*
-*   Essa tela é organizada em layers
-*/
-
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(
     voltar: () -> Unit,
@@ -84,14 +97,27 @@ fun RegisterScreen(
 
     val viewmodel: RegisterViewmodel = koinViewModel()
 
-    val nome by viewmodel.nome.collectAsStateWithLifecycle()
+    val name by viewmodel.name.collectAsStateWithLifecycle()
     val email by viewmodel.email.collectAsStateWithLifecycle()
-    val senha by viewmodel.senha.collectAsStateWithLifecycle()
+    val password by viewmodel.password.collectAsStateWithLifecycle()
 
     val show by viewmodel.show.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showPP by viewmodel.showPP.collectAsStateWithLifecycle()
     val acceptPP by viewmodel.acceptPP.collectAsStateWithLifecycle()
+
+    val scope = rememberCoroutineScope()
+
+    val nameFocusRequester = remember { FocusRequester() }
+    val nameBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val emailFocusRequester = remember { FocusRequester() }
+    val emailBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val passwordFocusRequester = remember { FocusRequester() }
+    val passwordBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val focusManager = LocalFocusManager.current
 
     // neste caso usasse remember pois, se usado o stateFlow, haverá problemas de sincronização
     var isNameEmpty by remember { mutableStateOf(false) }
@@ -107,48 +133,47 @@ fun RegisterScreen(
     var isPasswordEmpty by remember { mutableStateOf(false) }
 
     val registerState by viewmodel.registerState.collectAsStateWithLifecycle()
-
+    val verticalState = rememberScrollState()
 
     AppTheme {
 
-        Box(
+        Scaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(40.dp)
-                .systemBarsPadding()
-        ) {
+                .padding(top = 40.dp, start = 40.dp, end = 40.dp)
+                .systemBarsPadding(),
+            topBar = {
 
-            //layer da logo
-            Box(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                LogoImage(modifier = Modifier.align(Alignment.TopCenter))
+                CenterAlignedTopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                    title = { LogoImage()},
+                    navigationIcon = {
+
+                        IconButton(
+                            onClick = {
+                                voltar()
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.BackArrow,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
+                    }
+                )
+
             }
 
-            // layer do botão de voltar
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-            ) {
+        ) { paddingValues ->
 
-                IconButton(onClick = {
-                    voltar()
-                }) {
-                    Icon(
-                        imageVector = Icons.BackArrow,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onBackground
-                    )
-                }
-            }
-
-            // layer dos campos e botão
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = 40.dp)
+                    .verticalScroll(verticalState)
+                    .padding(paddingValues)
                     .imePadding()
 
             ) {
@@ -173,11 +198,29 @@ fun RegisterScreen(
                 Spacer(Modifier.height(15.dp))
 
                 StyledTextfield(
-                    value = nome,
+                    modifier = Modifier
+                        .focusRequester(nameFocusRequester)
+                        .bringIntoViewRequester(nameBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+
+                                    nameBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = name,
                     onValueChange = {
 
-                        if (nome.length < 50) {
-                            viewmodel.nomeChange(it)
+                        if (name.length < 50) {
+                            viewmodel.nameChange(it)
                         }
 
                     },
@@ -190,7 +233,15 @@ fun RegisterScreen(
                     },
                     label = stringResource(Res.string.inputtext_name),
                     isError = isNameEmpty,
-                    errorText = stringResource(Res.string.name_empty)
+                    errorText = stringResource(Res.string.name_empty),
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {
+                            emailFocusRequester.requestFocus()
+                        }
+                    )
                 )
 
                 Spacer(Modifier.height(20.dp))
@@ -205,6 +256,23 @@ fun RegisterScreen(
                 Spacer(Modifier.height(15.dp))
 
                 StyledTextfield(
+                    modifier = Modifier
+                        .focusRequester(emailFocusRequester)
+                        .bringIntoViewRequester(emailBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    emailBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
                     value = email,
                     onValueChange = {
 
@@ -230,7 +298,15 @@ fun RegisterScreen(
 
                         else -> ""
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {
+                            passwordFocusRequester.requestFocus()
+                        }
+                    )
                 )
 
                 Spacer(Modifier.height(20.dp))
@@ -245,8 +321,26 @@ fun RegisterScreen(
                 Spacer(Modifier.height(15.dp))
 
                 StyledTextfield(
-                    value = senha,
-                    onValueChange = { viewmodel.senhaChange(it) },
+                    modifier = Modifier
+                        .focusRequester(passwordFocusRequester)
+                        .bringIntoViewRequester(passwordBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+
+                                    passwordBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = password,
+                    onValueChange = { viewmodel.passwordChange(it) },
                     label = stringResource(Res.string.inputtext_password),
                     leadingIcon = {
                         Icon(
@@ -285,7 +379,15 @@ fun RegisterScreen(
                         PasswordVisualTransformation('•')
                     } else {
                         VisualTransformation.None
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = {
+                            focusManager.clearFocus()
+                        }
+                    )
                 )
 
 
@@ -301,9 +403,9 @@ fun RegisterScreen(
 
                         CoroutineScope(Dispatchers.IO).launch {
 
-                            viewmodel.nomeChange("")
+                            viewmodel.nameChange("")
                             viewmodel.emailChange("")
-                            viewmodel.senhaChange("")
+                            viewmodel.passwordChange("")
                             viewmodel.setacceptPP()
 
                         }
@@ -381,7 +483,7 @@ fun RegisterScreen(
                     conteinerColor = MaterialTheme.colorScheme.primary,
                     onClick = {
 
-                        isNameEmpty = nome.trim().isEmpty()
+                        isNameEmpty = name.trim().isEmpty()
 
                         isEmailInvalid =
                             !Regex("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\$").matches(
@@ -389,11 +491,11 @@ fun RegisterScreen(
                             )
                         isEmailEmpty = email.isEmpty()
 
-                        isPasswordEmpty = senha.trim().isEmpty()
-                        isPasswordInvalidSize = senha.length < 8
-                        isPasswordInvalidUppercase = !senha.trim().any { it.isUpperCase() }
-                        isPasswordInvalidNumber = !senha.trim().any { it.isDigit() }
-                        isPasswordInvalidSymbol = !senha.trim().any { !it.isLetterOrDigit() }
+                        isPasswordEmpty = password.trim().isEmpty()
+                        isPasswordInvalidSize = password.length < 8
+                        isPasswordInvalidUppercase = !password.trim().any { it.isUpperCase() }
+                        isPasswordInvalidNumber = !password.trim().any { it.isDigit() }
+                        isPasswordInvalidSymbol = !password.trim().any { !it.isLetterOrDigit() }
 
                         if (
                             !isNameEmpty &&
@@ -437,5 +539,15 @@ fun RegisterScreen(
 
             }
         }
+
     }
+}
+
+@Preview
+@Composable
+fun RegisterPreview(){
+    RegisterScreen(
+        voltar = {},
+        menu = {}
+    )
 }

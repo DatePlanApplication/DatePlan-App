@@ -165,14 +165,6 @@ class SendInvitesViewmodel(
 
                                 clearId()
 
-                                changeShowNotFoundAlert(false)
-                                changeShowConflitAlert(false)
-                                changeShowNameAlert(false)
-                                changeShowFailAlert(false)
-                                changeShowEmptyNameAlert(false)
-
-                                changeShowSucessAlert(true)
-
                                 viewModelScope.launch {
 
                                     delay(2000)
@@ -265,6 +257,7 @@ class SendInvitesViewmodel(
         changeShowOfflineAlert(false)
         changeShowNameAlert(false)
         changeShowEmptyNameAlert(false)
+        changeShowNotFoundAlert(false)
 
     }
 

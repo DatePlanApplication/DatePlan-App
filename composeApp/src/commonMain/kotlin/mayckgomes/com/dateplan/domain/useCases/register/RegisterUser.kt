@@ -19,9 +19,9 @@ class RegisterUser(
     private val userRepository: SaveUser,
 ) {
 
-    suspend fun register(nome: String, email: String, senha: String): RegisterResults<Unit> {
+    suspend fun register(name: String, email: String, password: String): RegisterResults<Unit> {
 
-        return when (val request = api.registerUser(UserRegisterRequest(nome, email, senha))) {
+        return when (val request = api.registerUser(UserRegisterRequest(name, email, password))) {
 
             is RegisterApiResults.Sucess -> {
 
