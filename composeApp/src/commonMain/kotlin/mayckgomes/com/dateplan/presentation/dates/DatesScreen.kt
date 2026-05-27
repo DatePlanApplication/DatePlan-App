@@ -12,8 +12,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -35,9 +39,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,6 +78,8 @@ import dateplan.composeapp.generated.resources.warning_date_conflict
 import dateplan.composeapp.generated.resources.warning_date_delete
 import dateplan.composeapp.generated.resources.warning_date_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.core.utils.DateFormat
@@ -79,6 +91,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
 import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
@@ -99,21 +112,34 @@ fun DatesScreen(
 ) {
 
     val viewmodel: DatesViewmodel = koinViewModel()
-    val saveCompromisso: ActualDate = koinInject()
+    val saveDate: ActualDate = koinInject()
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
     val datePickerState = rememberDatePickerState()
     val timePickerState = rememberTimePickerState(is24Hour = is24HourFormat())
 
-    val actualCompromisso = saveCompromisso.date.value
+    val actualDate = saveDate.date.value
 
-    val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
-    val data by viewmodel.data.collectAsStateWithLifecycle()
-    val hora by viewmodel.hora.collectAsStateWithLifecycle()
+    val focusManager = LocalFocusManager.current
+
+    val scope = rememberCoroutineScope()
+
+    val iconId by viewmodel.idIcon.collectAsStateWithLifecycle()
+    val date by viewmodel.date.collectAsStateWithLifecycle()
+    val time by viewmodel.time.collectAsStateWithLifecycle()
+
     val local by viewmodel.local.collectAsStateWithLifecycle()
-    val titulo by viewmodel.titulo.collectAsStateWithLifecycle()
-    val descricao by viewmodel.descricao.collectAsStateWithLifecycle()
+    val localFocusRequester = remember { FocusRequester() }
+    val localBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val title by viewmodel.title.collectAsStateWithLifecycle()
+    val titleFocusRequester = remember { FocusRequester() }
+    val titleBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val description by viewmodel.description.collectAsStateWithLifecycle()
+    val descriptionFocusRequester = remember { FocusRequester() }
+    val descriptionBringIntoViewRequester = remember { BringIntoViewRequester() }
 
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
     val showTimePicker by viewmodel.showTimePicker.collectAsStateWithLifecycle()
@@ -128,33 +154,33 @@ fun DatesScreen(
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
-    val isValid by remember(data, hora, titulo, local, descricao) {
+    val isValid by remember(date, time, title, local, description) {
         derivedStateOf {
-            data != null && hora != null && titulo.isNotEmpty() && local.isNotEmpty()
+            date != null && time != null && title.isNotEmpty() && local.isNotEmpty()
         }
     }
 
-    val isChange by remember(data, hora, local, titulo) {
+    val isChange by remember(date, time, local, title) {
 
         derivedStateOf {
-            idIcone != viewmodel.iconInicialValue.value ||
-                    data != viewmodel.datainicialValue.value ||
-                    hora != viewmodel.horaInicialValue.value ||
-                    local != viewmodel.localInicialValue.value ||
-                    titulo != viewmodel.tituloInicialValue.value ||
-                    descricao != viewmodel.descricaoInicialValue.value
+            iconId != viewmodel.iconInitialValue.value ||
+            date != viewmodel.dateInitialValue.value ||
+            time != viewmodel.timeInitialValue.value ||
+            local != viewmodel.localInitialValue.value ||
+            title != viewmodel.titleInitialValue.value ||
+            description != viewmodel.descriptionInitialValue.value
         }
     }
 
     LaunchedEffect(Unit) {
         if (isEdit) {
 
-            viewmodel.setIconInicialValue(actualCompromisso!!.iconId)
-            viewmodel.setDataInicialValue(DateParse(actualCompromisso.date))
-            viewmodel.setHoraInicialValue(TimeParse(actualCompromisso.time))
-            viewmodel.setlocalInicialValue(actualCompromisso.local)
-            viewmodel.settituloInicialValue(actualCompromisso.title)
-            viewmodel.setDescricaoInicialValue(actualCompromisso.description)
+            viewmodel.setIconInitialValue(actualDate!!.iconId)
+            viewmodel.setDateInitialValue(DateParse(actualDate.date))
+            viewmodel.setTimeInitialValue(TimeParse(actualDate.time))
+            viewmodel.setlocalInitialValue(actualDate.local)
+            viewmodel.setTitleInitialValue(actualDate.title)
+            viewmodel.setDescriptionInitialValue(actualDate.description)
 
         }
     }
@@ -223,7 +249,7 @@ fun DatesScreen(
 
                                         if (isChange) {
 
-                                            val existsCompromisso = viewmodel.verifyCompromisso()
+                                            val existsCompromisso = viewmodel.verifyDate()
 
                                             if (existsCompromisso) {
 
@@ -231,8 +257,8 @@ fun DatesScreen(
 
                                             } else {
 
-                                                viewmodel.editCompromissos(
-                                                    actualCompromisso!!.id
+                                                viewmodel.editDate(
+                                                    actualDate!!.id
                                                 ) {
                                                     back()
                                                 }
@@ -289,7 +315,7 @@ fun DatesScreen(
                             modifier = Modifier.padding(horizontal = 12.dp),
                             onClick = {
 
-                                val existsCompromisso = viewmodel.verifyCompromisso()
+                                val existsCompromisso = viewmodel.verifyDate()
 
                                 if (existsCompromisso) {
 
@@ -297,7 +323,7 @@ fun DatesScreen(
 
                                 } else {
 
-                                    viewmodel.createCompromissos {
+                                    viewmodel.createDate {
                                         back()
                                     }
 
@@ -376,7 +402,7 @@ fun DatesScreen(
                     Text(
                         text = "${stringResource(Res.string.last_edit_by)} ${
                             viewmodel.getAuthorName(
-                                authorId = actualCompromisso!!.authorId
+                                authorId = actualDate!!.authorId
                             )
                         }",
                         style = MaterialTheme.typography.bodyMedium,
@@ -412,7 +438,7 @@ fun DatesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getListIcons()[idIcone.toInt()],
+                                imageVector = getListIcons()[iconId.toInt()],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -487,8 +513,8 @@ fun DatesScreen(
                     ) {
 
                         Text(
-                            text = if (data == null) stringResource(Res.string.not_defined) else DateFormat(
-                                data!!
+                            text = if (date == null) stringResource(Res.string.not_defined) else DateFormat(
+                                date!!
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
@@ -535,8 +561,8 @@ fun DatesScreen(
                     ) {
 
                         Text(
-                            text = if (hora == null) stringResource(Res.string.not_defined) else TimeFormat(
-                                hora!!
+                            text = if (time == null) stringResource(Res.string.not_defined) else TimeFormat(
+                                time!!
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
@@ -568,6 +594,23 @@ fun DatesScreen(
                 Spacer(Modifier.size(10.dp))
 
                 StyledTextfield(
+                    modifier = Modifier
+                        .focusRequester(localFocusRequester)
+                        .bringIntoViewRequester(localBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    localBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
                     value = local,
                     label = stringResource(Res.string.inputtext_local),
                     onValueChange = {
@@ -578,7 +621,13 @@ fun DatesScreen(
 
                         }
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {titleFocusRequester.requestFocus()}
+                    )
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -592,15 +641,38 @@ fun DatesScreen(
                 Spacer(Modifier.size(10.dp))
 
                 StyledTextfield(
-                    value = titulo,
+                    modifier = Modifier
+                        .focusRequester(titleFocusRequester)
+                        .bringIntoViewRequester(titleBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    titleBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = title,
                     label = stringResource(Res.string.inputtext_title),
                     onValueChange = {
 
-                        if (titulo.length < 500) {
-                            viewmodel.setTitulo(it)
+                        if (title.length < 500) {
+                            viewmodel.setTitle(it)
                         }
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {descriptionFocusRequester.requestFocus()}
+                    )
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -614,17 +686,40 @@ fun DatesScreen(
                 Spacer(Modifier.size(10.dp))
 
                 StyledTextfield(
-                    modifier = Modifier.height(140.dp),
-                    value = descricao,
+                    modifier = Modifier
+                        .height(140.dp)
+                        .focusRequester(descriptionFocusRequester)
+                        .bringIntoViewRequester(descriptionBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    descriptionBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = description,
                     label = stringResource(Res.string.inputtext_detalls),
                     singleLine = false,
                     onValueChange = {
 
-                        if (descricao.length < 500) {
-                            viewmodel.setDescricao(it)
+                        if (description.length < 500) {
+                            viewmodel.setDescription(it)
                         }
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = {focusManager.clearFocus()}
+                    )
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -640,7 +735,7 @@ fun DatesScreen(
                 onDismiss = { viewmodel.showDatePickerFalse() },
                 onConfirm = {
 
-                    viewmodel.setData(it)
+                    viewmodel.setDate(it)
 
                     viewmodel.showDatePickerFalse()
 
@@ -656,7 +751,7 @@ fun DatesScreen(
                     viewmodel.showTimePickerFalse()
                 },
                 onConfirm = {
-                    viewmodel.setHora(it)
+                    viewmodel.setTime(it)
                     viewmodel.showTimePickerFalse()
                 }
             )
@@ -664,7 +759,7 @@ fun DatesScreen(
 
         if (showDeleteAlert) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
+            Dialog(
                 textMain = stringResource(Res.string.warning_date_delete),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.delete),
@@ -673,8 +768,8 @@ fun DatesScreen(
 
                     viewmodel.showDeleteDialogFalse()
 
-                    viewmodel.deleteCompromisso(
-                        idCompromisso = actualCompromisso!!.id
+                    viewmodel.deleteDate(
+                        idDate = actualDate!!.id
                     ) {
                         back()
                     }
@@ -686,7 +781,7 @@ fun DatesScreen(
 
         if (showDuplicateDateAlert) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
+            Dialog(
                 textMain = stringResource(Res.string.warning_date_conflict),
                 textDimiss = stringResource(Res.string.cancel),
                 textConfirm = stringResource(Res.string.`continue`),
@@ -701,15 +796,15 @@ fun DatesScreen(
 
                     if (isEdit) {
 
-                        viewmodel.editCompromissos(
-                            actualCompromisso!!.id
+                        viewmodel.editDate(
+                            actualDate!!.id
                         ) {
                             back()
                         }
 
                     } else {
 
-                        viewmodel.createCompromissos {
+                        viewmodel.createDate {
                             back()
                         }
 
@@ -722,7 +817,7 @@ fun DatesScreen(
 
         if (showBackAlert) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog(
+            Dialog(
                 textTitle = stringResource(Res.string.warning_back_title),
                 textMain = stringResource(Res.string.warning_back_main),
                 textDimiss = stringResource(Res.string.cancel),
@@ -745,7 +840,7 @@ fun DatesScreen(
                 textMain = stringResource(Res.string.warning_relationship_no_exists),
                 onConfirmRequest = {
 
-                    viewmodel.changeUserRelacionamento()
+                    viewmodel.changeUserRelationship()
 
                     back()
 

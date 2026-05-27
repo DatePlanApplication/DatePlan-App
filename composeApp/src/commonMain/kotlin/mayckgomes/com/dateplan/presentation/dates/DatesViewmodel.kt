@@ -32,7 +32,7 @@ class DatesViewmodel(
     private val userRelationshipUseCase: SessionManager,
     private val createUseCase: CreateDates,
     private val editUseCase: EditDates,
-    private val deleteCompromissoUseCase: DeleteDate,
+    private val deleteUseCase: DeleteDate,
     private val verifyUseCase: VerifyDate,
     private val syncUseCase: SyncScreens,
     private val relationshipUseCase: GetRelationship,
@@ -51,11 +51,11 @@ class DatesViewmodel(
 
     val isConnected = networkUseCase.isConected
 
-    private val _iconInicialValue = MutableStateFlow(0L)
-    val iconInicialValue = _iconInicialValue.asStateFlow()
+    private val _iconInitialValue = MutableStateFlow(0L)
+    val iconInitialValue = _iconInitialValue.asStateFlow()
 
-    fun setIconInicialValue(value: Long) {
-        _iconInicialValue.value = value
+    fun setIconInitialValue(value: Long) {
+        _iconInitialValue.value = value
         _idIcon.value = value
     }
 
@@ -67,45 +67,45 @@ class DatesViewmodel(
     }
 
 
-    private val _datainicialValue = MutableStateFlow<LocalDate?>(null)
-    val datainicialValue = _datainicialValue.asStateFlow()
+    private val _dateInitialValue = MutableStateFlow<LocalDate?>(null)
+    val dateInitialValue = _dateInitialValue.asStateFlow()
 
-    fun setDataInicialValue(date: LocalDate) {
+    fun setDateInitialValue(date: LocalDate) {
 
-        _datainicialValue.value = date
-        _data.value = date
+        _dateInitialValue.value = date
+        _date.value = date
 
     }
 
-    private val _data = MutableStateFlow<LocalDate?>(null)
-    val data = _data.asStateFlow()
+    private val _date = MutableStateFlow<LocalDate?>(null)
+    val date = _date.asStateFlow()
 
-    fun setData(date: LocalDate) {
-        _data.value = date
+    fun setDate(date: LocalDate) {
+        _date.value = date
     }
 
 
-    private val _horaInicialValue = MutableStateFlow<LocalTime?>(null)
-    val horaInicialValue = _horaInicialValue.asStateFlow()
+    private val _timeInitialValue = MutableStateFlow<LocalTime?>(null)
+    val timeInitialValue = _timeInitialValue.asStateFlow()
 
-    fun setHoraInicialValue(value: LocalTime) {
-        _horaInicialValue.value = value
-        _hora.value = value
+    fun setTimeInitialValue(value: LocalTime) {
+        _timeInitialValue.value = value
+        _time.value = value
     }
 
-    private val _hora = MutableStateFlow<LocalTime?>(null)
-    val hora = _hora.asStateFlow()
+    private val _time = MutableStateFlow<LocalTime?>(null)
+    val time = _time.asStateFlow()
 
-    fun setHora(value: LocalTime) {
-        _hora.value = value
+    fun setTime(value: LocalTime) {
+        _time.value = value
     }
 
 
-    private val _localInicialValue = MutableStateFlow("")
-    val localInicialValue = _localInicialValue.asStateFlow()
+    private val _localInitialValue = MutableStateFlow("")
+    val localInitialValue = _localInitialValue.asStateFlow()
 
-    fun setlocalInicialValue(value: String) {
-        _localInicialValue.value = value
+    fun setlocalInitialValue(value: String) {
+        _localInitialValue.value = value
         _local.value = value
     }
 
@@ -117,35 +117,35 @@ class DatesViewmodel(
     }
 
 
-    private val _tituloInicialValue = MutableStateFlow("")
-    val tituloInicialValue = _tituloInicialValue.asStateFlow()
+    private val _titleInitialValue = MutableStateFlow("")
+    val titleInitialValue = _titleInitialValue.asStateFlow()
 
-    fun settituloInicialValue(value: String) {
-        _tituloInicialValue.value = value
-        _titulo.value = value
+    fun setTitleInitialValue(value: String) {
+        _titleInitialValue.value = value
+        _title.value = value
     }
 
-    private val _titulo = MutableStateFlow("")
-    val titulo = _titulo.asStateFlow()
+    private val _title = MutableStateFlow("")
+    val title = _title.asStateFlow()
 
-    fun setTitulo(text: String) {
-        _titulo.value = text
+    fun setTitle(text: String) {
+        _title.value = text
     }
 
 
-    private val _descricaoInicialValue = MutableStateFlow("")
-    val descricaoInicialValue = _descricaoInicialValue.asStateFlow()
+    private val _descriptionInitialValue = MutableStateFlow("")
+    val descriptionInitialValue = _descriptionInitialValue.asStateFlow()
 
-    fun setDescricaoInicialValue(value: String) {
-        _descricaoInicialValue.value = value
-        _descricao.value = value
+    fun setDescriptionInitialValue(value: String) {
+        _descriptionInitialValue.value = value
+        _description.value = value
     }
 
-    private val _descricao = MutableStateFlow("")
-    val descricao = _descricao.asStateFlow()
+    private val _description = MutableStateFlow("")
+    val description = _description.asStateFlow()
 
-    fun setDescricao(text: String) {
-        _descricao.value = text
+    fun setDescription(text: String) {
+        _description.value = text
     }
 
     private val _showTimePicker = MutableStateFlow(false)
@@ -250,7 +250,7 @@ class DatesViewmodel(
     }
 
 
-    fun createCompromissos(
+    fun createDate(
         onConfirm: () -> Unit
     ) {
 
@@ -259,7 +259,7 @@ class DatesViewmodel(
             isLoadingTrue()
 
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
-            // o relacionamento, o app ja trata na hora e atualiza o estado.
+            // o relacionamento, o app ja trata na time e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
             if (user.value.relationshipId == null) {
 
@@ -269,11 +269,11 @@ class DatesViewmodel(
 
                 val result = createUseCase.createDate(
                     date = CreateDateRequest(
-                        date = data.value!!.format(LocalDate.Formats.ISO),
-                        time = hora.value!!.format(LocalTime.Formats.ISO),
+                        date = date.value!!.format(LocalDate.Formats.ISO),
+                        time = time.value!!.format(LocalTime.Formats.ISO),
                         local = local.value,
-                        title = titulo.value,
-                        description = descricao.value,
+                        title = title.value,
+                        description = description.value,
                         iconId = idIcon.value,
                         relationshipId = user.value.relationshipId!!,
                         authorId = user.value.id
@@ -316,7 +316,7 @@ class DatesViewmodel(
 
     }
 
-    fun editCompromissos(
+    fun editDate(
         id: Long,
         onConfirm: () -> Unit
     ) {
@@ -326,7 +326,7 @@ class DatesViewmodel(
             isLoadingTrue()
 
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
-            // o relacionamento, o app ja trata na hora e atualiza o estado.
+            // o relacionamento, o app ja trata na time e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
             if (user.value.relationshipId == null) {
 
@@ -337,11 +337,11 @@ class DatesViewmodel(
                 val result = editUseCase.editDate(
                     date = EditDateRequest(
                         id = id,
-                        date = data.value!!.format(LocalDate.Formats.ISO),
-                        time = hora.value!!.format(LocalTime.Formats.ISO),
+                        date = date.value!!.format(LocalDate.Formats.ISO),
+                        time = time.value!!.format(LocalTime.Formats.ISO),
                         local = local.value,
-                        title = titulo.value,
-                        description = descricao.value,
+                        title = title.value,
+                        description = description.value,
                         iconId = idIcon.value,
                         relationshipId = user.value.relationshipId!!,
                         authorId = user.value.id
@@ -393,8 +393,8 @@ class DatesViewmodel(
 
     }
 
-    fun deleteCompromisso(
-        idCompromisso: Long,
+    fun deleteDate(
+        idDate: Long,
         onConfirm: () -> Unit
     ) {
 
@@ -402,9 +402,9 @@ class DatesViewmodel(
 
             isLoadingTrue()
 
-            val request = deleteCompromissoUseCase.deleteDate(
-                dateId = idCompromisso,
-                dateTitle = titulo.value
+            val request = deleteUseCase.deleteDate(
+                dateId = idDate,
+                dateTitle = title.value
             )
 
             when (request) {
@@ -432,7 +432,7 @@ class DatesViewmodel(
     }
 
 
-    fun verifyCompromisso() = verifyUseCase.existsCompromisso(_data.value!!)
+    fun verifyDate() = verifyUseCase.existsDate(_date.value!!)
 
 
     fun updateMainScreen() {
@@ -442,7 +442,7 @@ class DatesViewmodel(
     }
 
 
-    fun changeUserRelacionamento() {
+    fun changeUserRelationship() {
 
         userRelationshipUseCase.changeRelationshipState()
 

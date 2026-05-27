@@ -44,11 +44,11 @@ class MemoriesViewmodel(
 
     val isConnected = networkUseCase.isConected
 
-    private val _iconInicialValue = MutableStateFlow(0L)
-    val iconInicialValue = _iconInicialValue.asStateFlow()
+    private val _iconInitialValue = MutableStateFlow(0L)
+    val iconInitialValue = _iconInitialValue.asStateFlow()
 
-    fun setIconInicialValue(value: Long) {
-        _iconInicialValue.value = value
+    fun setIconInitialValue(value: Long) {
+        _iconInitialValue.value = value
         _idIcon.value = value
     }
 
@@ -60,29 +60,29 @@ class MemoriesViewmodel(
     }
 
 
-    private val _datainicialValue = MutableStateFlow<LocalDate?>(null)
-    val datainicialValue = _datainicialValue.asStateFlow()
+    private val _dateInitialValue = MutableStateFlow<LocalDate?>(null)
+    val dateInitialValue = _dateInitialValue.asStateFlow()
 
-    fun setDataInicialValue(date: LocalDate) {
+    fun setDateInitialValue(date: LocalDate) {
 
-        _datainicialValue.value = date
-        _data.value = date
+        _dateInitialValue.value = date
+        _date.value = date
 
     }
 
-    private val _data = MutableStateFlow<LocalDate?>(null)
-    val data = _data.asStateFlow()
+    private val _date = MutableStateFlow<LocalDate?>(null)
+    val date = _date.asStateFlow()
 
-    fun setData(date: LocalDate) {
-        _data.value = date
+    fun setDate(date: LocalDate) {
+        _date.value = date
     }
 
 
-    private val _localInicialValue = MutableStateFlow("")
-    val localInicialValue = _localInicialValue.asStateFlow()
+    private val _localInitialValue = MutableStateFlow("")
+    val localInitialValue = _localInitialValue.asStateFlow()
 
-    fun setlocalInicialValue(value: String) {
-        _localInicialValue.value = value
+    fun setlocalInitialValue(value: String) {
+        _localInitialValue.value = value
         _local.value = value
     }
 
@@ -94,35 +94,35 @@ class MemoriesViewmodel(
     }
 
 
-    private val _tituloInicialValue = MutableStateFlow("")
-    val tituloInicialValue = _tituloInicialValue.asStateFlow()
+    private val _titleInitialValue = MutableStateFlow("")
+    val titleInitialValue = _titleInitialValue.asStateFlow()
 
-    fun settituloInicialValue(value: String) {
-        _tituloInicialValue.value = value
-        _titulo.value = value
+    fun setTitleInitialValue(value: String) {
+        _titleInitialValue.value = value
+        _title.value = value
     }
 
-    private val _titulo = MutableStateFlow("")
-    val titulo = _titulo.asStateFlow()
+    private val _title = MutableStateFlow("")
+    val title = _title.asStateFlow()
 
-    fun setTitulo(text: String) {
-        _titulo.value = text
+    fun setTitle(text: String) {
+        _title.value = text
     }
 
 
-    private val _descricaoInicialValue = MutableStateFlow("")
-    val descricaoInicialValue = _descricaoInicialValue.asStateFlow()
+    private val _descriptionInitialValue = MutableStateFlow("")
+    val descriptionInitialValue = _descriptionInitialValue.asStateFlow()
 
-    fun setDescricaoInicialValue(value: String) {
-        _descricaoInicialValue.value = value
-        _descricao.value = value
+    fun setDescriptionInitialValue(value: String) {
+        _descriptionInitialValue.value = value
+        _description.value = value
     }
 
-    private val _descricao = MutableStateFlow("")
-    val descricao = _descricao.asStateFlow()
+    private val _description = MutableStateFlow("")
+    val description = _description.asStateFlow()
 
-    fun setDescricao(text: String) {
-        _descricao.value = text
+    fun setDescription(text: String) {
+        _description.value = text
     }
 
 
@@ -226,10 +226,10 @@ class MemoriesViewmodel(
 
                 val result = createUseCase.createMemories(
                     memory = MemoryCreateRequest(
-                        date = _data.value.toString().trim(),
+                        date = _date.value.toString().trim(),
                         local = _local.value.trim(),
-                        title = _titulo.value.trim(),
-                        description = _descricao.value.trim(),
+                        title = _title.value.trim(),
+                        description = _description.value.trim(),
                         iconId = _idIcon.value,
                         relationshipId = user.value.relationshipId!!,
                         authorId = user.value.id
@@ -291,10 +291,10 @@ class MemoriesViewmodel(
                 val result = editUseCase.editMemory(
                     memory = MemoryEditRequest(
                         id = id,
-                        date = _data.value.toString().trim(),
+                        date = _date.value.toString().trim(),
                         local = _local.value.trim(),
-                        title = _titulo.value.trim(),
-                        description = _descricao.value.trim(),
+                        title = _title.value.trim(),
+                        description = _description.value.trim(),
                         iconId = _idIcon.value,
                         relationshipId = user.value.relationshipId!!,
                         authorId = user.value.id

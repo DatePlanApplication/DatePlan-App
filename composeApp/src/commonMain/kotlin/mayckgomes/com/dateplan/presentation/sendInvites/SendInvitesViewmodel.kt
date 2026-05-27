@@ -155,7 +155,7 @@ class SendInvitesViewmodel(
                         changeShowConflitAlert(false)
 
                         val request = requestuseCase.sendInvite(
-                            idDestiny = publicId.value,
+                            idDestiny = publicId.value.trim(),
                             userPublicId = user.value.publicId
                         )
 
@@ -181,14 +181,6 @@ class SendInvitesViewmodel(
 
                                 changeShowConflitAlert(true)
 
-                                viewModelScope.launch {
-
-                                    delay(2000)
-
-                                    onDismiss()
-
-                                }
-
                             }
 
                             is InvitesResults.NotFound -> {
@@ -196,14 +188,6 @@ class SendInvitesViewmodel(
                                 clearId()
 
                                 changeShowNotFoundAlert(true)
-
-                                viewModelScope.launch {
-
-                                    delay(2000)
-
-                                    onDismiss()
-
-                                }
 
                             }
 

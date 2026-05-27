@@ -13,8 +13,12 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -35,9 +39,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -64,6 +74,8 @@ import dateplan.composeapp.generated.resources.warning_back_title
 import dateplan.composeapp.generated.resources.warning_memory_delete
 import dateplan.composeapp.generated.resources.warning_memory_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.core.utils.DateFormat
@@ -103,11 +115,24 @@ fun MemoriesScreen(
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
-    val idIcone by viewmodel.idIcon.collectAsStateWithLifecycle()
-    val data by viewmodel.data.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+
+    val focusManager = LocalFocusManager.current
+
+    val iconId by viewmodel.idIcon.collectAsStateWithLifecycle()
+    val date by viewmodel.date.collectAsStateWithLifecycle()
+
     val local by viewmodel.local.collectAsStateWithLifecycle()
-    val titulo by viewmodel.titulo.collectAsStateWithLifecycle()
-    val descricao by viewmodel.descricao.collectAsStateWithLifecycle()
+    val localFocusRequester = remember { FocusRequester() }
+    val localBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val title by viewmodel.title.collectAsStateWithLifecycle()
+    val titleFocusRequester = remember { FocusRequester() }
+    val titleBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val description by viewmodel.description.collectAsStateWithLifecycle()
+    val descriptionFocusRequester = remember { FocusRequester() }
+    val descriptionBringIntoViewRequester = remember { BringIntoViewRequester() }
 
     val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
     val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
@@ -120,31 +145,31 @@ fun MemoriesScreen(
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
 
-    val isValid by remember(data, titulo, local, descricao) {
+    val isValid by remember(date, title, local, description) {
         derivedStateOf {
-            data != null && titulo.isNotEmpty() && local.isNotEmpty()
+            date != null && title.isNotEmpty() && local.isNotEmpty()
         }
     }
 
-    val isChange by remember(data, local, titulo) {
+    val isChange by remember(date, local, title) {
 
         derivedStateOf {
-            idIcone != viewmodel.iconInicialValue.value ||
-                    data != viewmodel.datainicialValue.value ||
-                    local != viewmodel.localInicialValue.value ||
-                    titulo != viewmodel.tituloInicialValue.value ||
-                    descricao != viewmodel.descricaoInicialValue.value
+            iconId != viewmodel.iconInitialValue.value ||
+            date != viewmodel.dateInitialValue.value ||
+            local != viewmodel.localInitialValue.value ||
+            title != viewmodel.titleInitialValue.value ||
+            description != viewmodel.descriptionInitialValue.value
         }
     }
 
     LaunchedEffect(Unit) {
         if (isEdit) {
 
-            viewmodel.setIconInicialValue(actualMemory!!.iconId)
-            viewmodel.setDataInicialValue(DateParse(actualMemory.date))
-            viewmodel.setlocalInicialValue(actualMemory.local)
-            viewmodel.settituloInicialValue(actualMemory.title)
-            viewmodel.setDescricaoInicialValue(actualMemory.description)
+            viewmodel.setIconInitialValue(actualMemory!!.iconId)
+            viewmodel.setDateInitialValue(DateParse(actualMemory.date))
+            viewmodel.setlocalInitialValue(actualMemory.local)
+            viewmodel.setTitleInitialValue(actualMemory.title)
+            viewmodel.setDescriptionInitialValue(actualMemory.description)
 
         }
     }
@@ -372,7 +397,7 @@ fun MemoriesScreen(
                         ) {
 
                             Icon(
-                                imageVector = getListIcons()[idIcone.toInt()],
+                                imageVector = getListIcons()[iconId.toInt()],
                                 contentDescription = "Icon",
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -446,8 +471,8 @@ fun MemoriesScreen(
                     ) {
 
                         Text(
-                            text = if (data == null) stringResource(Res.string.not_defined) else DateFormat(
-                                data!!
+                            text = if (date == null) stringResource(Res.string.not_defined) else DateFormat(
+                                date!!
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onBackground
@@ -480,6 +505,23 @@ fun MemoriesScreen(
                 Spacer(Modifier.size(10.dp))
 
                 StyledTextfield(
+                    modifier = Modifier
+                        .focusRequester(localFocusRequester)
+                        .bringIntoViewRequester(localBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    localBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
                     value = local,
                     label = stringResource(Res.string.inputtext_local),
                     onValueChange = {
@@ -490,7 +532,13 @@ fun MemoriesScreen(
 
                         }
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {titleFocusRequester.requestFocus()}
+                    )
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -504,15 +552,38 @@ fun MemoriesScreen(
                 Spacer(Modifier.size(10.dp))
 
                 StyledTextfield(
-                    value = titulo,
+                    modifier = Modifier
+                        .focusRequester(titleFocusRequester)
+                        .bringIntoViewRequester(titleBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    titleBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = title,
                     label = stringResource(Res.string.inputtext_title),
                     onValueChange = {
 
-                        if (titulo.length < 500) {
-                            viewmodel.setTitulo(it)
+                        if (title.length < 500) {
+                            viewmodel.setTitle(it)
                         }
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {descriptionFocusRequester.requestFocus()}
+                    )
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -526,17 +597,40 @@ fun MemoriesScreen(
                 Spacer(Modifier.size(10.dp))
 
                 StyledTextfield(
-                    modifier = Modifier.height(140.dp),
-                    value = descricao,
+                    modifier = Modifier
+                        .height(140.dp)
+                        .focusRequester(descriptionFocusRequester)
+                        .bringIntoViewRequester(descriptionBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    descriptionBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = description,
                     label = stringResource(Res.string.inputtext_detalls),
                     singleLine = false,
                     onValueChange = {
 
-                        if (descricao.length < 500) {
-                            viewmodel.setDescricao(it)
+                        if (description.length < 500) {
+                            viewmodel.setDescription(it)
                         }
 
-                    }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = {focusManager.clearFocus()}
+                    )
                 )
 
                 Spacer(Modifier.size(20.dp))
@@ -552,7 +646,7 @@ fun MemoriesScreen(
                 onDismiss = { viewmodel.showDatePickerFalse() },
                 onConfirm = {
 
-                    viewmodel.setData(it)
+                    viewmodel.setDate(it)
 
                     viewmodel.showDatePickerFalse()
 
