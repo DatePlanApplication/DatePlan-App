@@ -1,6 +1,5 @@
 package mayckgomes.com.dateplan.domain.useCases.relationship
 
-import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationship
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult

@@ -152,7 +152,6 @@ open class Api : KoinComponent {
                         BearerTokens(response.accessToken, response.refreshToken)
 
                     } catch (_: Exception) {
-                        // Refresh falhou (rede, 500, etc.) → fallback imediato
                         attempt = 0
                         NavgationCallback.callback?.invoke()
                         null
