@@ -16,15 +16,17 @@ import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
+import mayckgomes.com.dateplan.domain.useCases.user.LogoutUser
 
 class ProfileViewmodel(
     private val userClass: SessionManager,
-    network: NetworkStatusState,
+    private val deleteUser: DeleteUser,
+    private val logoutUsecase: LogoutUser,
+    network: NetworkStatusUseCase,
     themeRepository: ThemeRepository,
-    notifiationsRepository: UserTimeNotificationRepository,
-    private val deleteUser: DeleteUser
+    notificationsRepository: UserTimeNotificationRepository
 ) : ViewModel() {
 
     val user: StateFlow<User> =
@@ -37,11 +39,11 @@ class ProfileViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val isConnected = network.isConected
+    val network = network.asStateFlow()
 
     val actualTheme = themeRepository.actualThemeFlow
 
-    val actualTime = notifiationsRepository.timeNotificationOptionFlow
+    val actualTime = notificationsRepository.timeNotificationOptionFlow
 
     private val _needCopy = MutableStateFlow(false)
     val needCopy = _needCopy.asStateFlow()
@@ -114,10 +116,31 @@ class ProfileViewmodel(
         back: () -> Unit
     ) {
 
-        back()
+        viewModelScope.launch{
+            val result = logoutUsecase.logout()
 
-        userClass.cleanActualUser()
+            when(result){
 
+                is UserResults.Success ->{
+
+                    userClass.cleanActualUser()
+
+                    back()
+
+                }
+
+                else -> {}
+
+            }
+        }
+
+    }
+
+    private val _showDeleteUserRelationshipError = MutableStateFlow(false)
+    val showDeleteUserRelationshipError = _showDeleteUserRelationshipError.asStateFlow()
+
+    fun setShowDeleteUserRelationshipError(value: Boolean){
+        _showDeleteUserRelationshipError.value = value
     }
 
     fun deleteUser(
@@ -134,11 +157,13 @@ class ProfileViewmodel(
 
                 is UserResults.Success -> back()
 
-                else -> {
+                is UserResults.Conflit -> {
 
                     setShowDeleteError(true)
 
                 }
+
+                else -> {}
 
             }
 

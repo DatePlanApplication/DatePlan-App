@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser
-import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 
 class DeleteUser(
@@ -16,15 +16,24 @@ class DeleteUser(
 
         return when (request) {
 
-            is UserApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 UserResults.Success(Unit)
 
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
 
                 UserResults.Offline
+
+            }
+
+            is ApiResult.Conflit -> {
+                UserResults.Conflit
+            }
+
+            else -> {
+                UserResults.Error
 
             }
         }

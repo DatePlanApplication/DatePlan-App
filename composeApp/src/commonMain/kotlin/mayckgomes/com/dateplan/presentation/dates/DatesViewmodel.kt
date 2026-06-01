@@ -23,7 +23,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
 import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 
@@ -36,7 +36,7 @@ class DatesViewmodel(
     private val verifyUseCase: VerifyDate,
     private val syncUseCase: SyncScreens,
     private val relationshipUseCase: GetRelationship,
-    private val networkUseCase: NetworkStatusState
+    networkUseCase: NetworkStatusUseCase
 ) : ViewModel() {
 
     val user: StateFlow<User> =
@@ -49,7 +49,7 @@ class DatesViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val isConnected = networkUseCase.isConected
+    val network = networkUseCase.asStateFlow()
 
     private val _iconInitialValue = MutableStateFlow(0L)
     val iconInitialValue = _iconInitialValue.asStateFlow()
@@ -286,7 +286,7 @@ class DatesViewmodel(
 
                         onConfirm()
 
-                        syncUseCase.updateHome()
+                        syncUseCase.updateAll()
 
                     }
 
@@ -296,10 +296,10 @@ class DatesViewmodel(
 
                     }
 
+                    is DateResults.Fail -> {}
+
 
                     else -> {
-
-                        networkUseCase.setIsConected(false)
 
                         setShowOfflineError(true)
 
@@ -326,7 +326,7 @@ class DatesViewmodel(
             isLoadingTrue()
 
             // verifica-se se tem relacionamento antes, pq caso o outro usuario acabe
-            // o relacionamento, o app ja trata na time e atualiza o estado.
+            // o relacionamento, o app ja trata a tempo e atualiza o estado.
             // com isso, deve-se verificar antes, para caso isso aconteça
             if (user.value.relationshipId == null) {
 
@@ -354,15 +354,11 @@ class DatesViewmodel(
 
                         onConfirm()
 
-                        networkUseCase.setIsConected(true)
-
-                        syncUseCase.updateHome()
+                        syncUseCase.updateAll()
 
                     }
 
                     is DateResults.Conflit -> {
-
-                        networkUseCase.setIsConected(true)
 
                         setShowDateNotExistsError(true)
 
@@ -370,19 +366,17 @@ class DatesViewmodel(
 
                     is DateResults.NotFound -> {
 
-                        networkUseCase.setIsConected(true)
-
                         setShowNoRelationshipError(true)
 
                     }
 
-                    else -> {
-
-                        networkUseCase.setIsConected(false)
+                    is DateResults.Offline -> {
 
                         setShowOfflineError(true)
 
                     }
+
+                    is DateResults.Fail -> {}
 
                 }
 
@@ -413,15 +407,29 @@ class DatesViewmodel(
 
                     onConfirm()
 
-                    syncUseCase.updateHome()
+                    syncUseCase.updateAll()
 
                 }
 
-                else -> {
+                is DateResults.Offline -> {
 
                     setShowOfflineError(true)
 
                 }
+
+                is DateResults.NotFound -> {
+
+                    setShowNoRelationshipError(true)
+
+                }
+
+                is DateResults.Conflit -> {
+
+                    setShowDateNotExistsError(true)
+
+                }
+
+                is DateResults.Fail -> {}
 
             }
 
@@ -454,7 +462,7 @@ class DatesViewmodel(
         return if (authorId == user.value.id) {
             user.value.name
         } else {
-            relationshipUseCase.getRelationshipOffline()!!.name_partner
+            relationshipUseCase.getPartnerName()?: "error"
         }
 
     }

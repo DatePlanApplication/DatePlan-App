@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
@@ -41,9 +40,10 @@ import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTe
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
-@Preview
 @Composable
-fun ChangePasswordScreen() {
+fun ChangePasswordScreen(
+    logout: () -> Unit
+) {
 
     val viewmodel: ChangePasswordViewmodel = koinViewModel()
 
@@ -182,7 +182,9 @@ fun ChangePasswordScreen() {
                             !isPasswordInvalidSymbol
                         ) {
 
-                            viewmodel.setNewPassword()
+                            viewmodel.setNewPassword(
+                                onSucess = {logout()}
+                            )
 
                         }
 

@@ -76,6 +76,8 @@ import dateplan.composeapp.generated.resources.warning_memory_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.isOffline
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.core.utils.DateFormat
@@ -143,7 +145,7 @@ fun MemoriesScreen(
     val showBackAlert by viewmodel.showBackDialog.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
+    val network by viewmodel.network.collectAsStateWithLifecycle()
 
     val isValid by remember(date, title, local, description) {
         derivedStateOf {
@@ -207,7 +209,7 @@ fun MemoriesScreen(
 
                 when {
 
-                    isConnected && isEdit -> {
+                    network.isOnline() && isEdit -> {
 
                         if (isLoading) {
 
@@ -287,7 +289,7 @@ fun MemoriesScreen(
 
                     }
 
-                    isConnected && !isEdit -> {
+                    network.isOnline() && !isEdit -> {
 
                         StyledButton(
                             enable = isValid && !isLoading,
@@ -320,7 +322,7 @@ fun MemoriesScreen(
 
                     }
 
-                    !isConnected -> {
+                    network.isOffline() -> {
 
                         Text(
                             modifier = Modifier.fillMaxWidth(),

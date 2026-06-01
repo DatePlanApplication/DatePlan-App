@@ -175,6 +175,7 @@
     <string name="delete-account">Delete account</string>
     <string name="delete-account-question">Do you really want to delete your account?</string>
     <string name="are-you-sure">Are you sure? This action is irreversible!</string>
+    <string name="delete-user-error">You must leave the relationship first!</string>
 
     <!-- change password -->
 
@@ -193,6 +194,7 @@
     <string name="invite-self">You cannot send an invite to yourself.</string>
     <string name="invite-empty">You need to enter an ID to send an invite</string>
     <string name="invite-not-found">User not found.</string>
+    <string name="invite-no-network">Connect to the internet to accept or decline requests.</string>
 
     <!-- invite -->
 

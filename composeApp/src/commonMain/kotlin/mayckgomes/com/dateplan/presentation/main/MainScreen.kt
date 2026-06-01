@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
@@ -60,7 +61,7 @@ fun MainScreen(
     val showInviteRequest by viewmodel.showInviteRequest.collectAsStateWithLifecycle()
     val showInviteList by viewmodel.showInviteList.collectAsStateWithLifecycle()
 
-    val isConected by viewmodel.network.collectAsStateWithLifecycle()
+    val network by viewmodel.network.collectAsStateWithLifecycle()
     val isTestingNetwork by viewmodel.isLoadingNetwork.collectAsStateWithLifecycle()
 
     val userClass: SessionManager = koinInject()
@@ -83,7 +84,7 @@ fun MainScreen(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                     title = {
 
-                        if (isConected) {
+                        if (network.isOnline()) {
 
                             LogoImage()
 
@@ -122,7 +123,7 @@ fun MainScreen(
                     },
                     actions = {
 
-                        if (pages.currentPage >= 1 && isConected && userData.user.relationshipId == null) {
+                        if (pages.currentPage >= 1 && network.isOnline() && userData.user.relationshipId == null) {
 
                             IconButton(
                                 onClick = { viewmodel.setShowInviteRequest(true) }

@@ -33,6 +33,7 @@ import dateplan.composeapp.generated.resources.home_no_date_msg1
 import dateplan.composeapp.generated.resources.home_no_date_msg2
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.home_no_relationship_msg2
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.core.utils.TimeParse
@@ -61,7 +62,7 @@ fun HomeScreen(
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
-    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
+    val network by viewmodel.network.collectAsStateWithLifecycle()
 
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
@@ -75,7 +76,7 @@ fun HomeScreen(
 
             floatingActionButton = {
 
-                if (user.relationshipId != null && isConnected) {
+                if (user.relationshipId != null && network == NetworkStatus.Online) {
                     FloatingActionButton(
                         onClick = {
                             editOrAdd(false)
@@ -102,7 +103,7 @@ fun HomeScreen(
                 state = pullToRefreshState,
                 modifier = Modifier.padding(top = if (user.plan == "gratis") 0.dp else 40.dp),
                 isRefreshing = loadingIndicator,
-                onRefresh = { viewmodel.updateDate() },
+                onRefresh = { viewmodel.getDates() },
                 indicator = {
                     Indicator(
                         modifier = Modifier.align(Alignment.TopCenter),
@@ -121,7 +122,7 @@ fun HomeScreen(
                         .padding(horizontal = 24.dp)
                 ) {
 
-                    if ((user.plan == "gratis" || user.plan == "Free") && isConnected) {
+                    if ((user.plan == "gratis" || user.plan == "Free") && network == NetworkStatus.Online) {
                         AdsBanner(
                             idAndroid = AdsId.home,
                             idIos = null

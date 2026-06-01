@@ -16,13 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
-import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
+import mayckgomes.com.dateplan.domain.models.invite.InviteResponse
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
 
 @Composable
 fun PedidoListItem(
-    pedido: InviteListResponse,
+    pedido: InviteResponse,
     onConfirm: () -> Unit,
     onDecline: () -> Unit
 ) {

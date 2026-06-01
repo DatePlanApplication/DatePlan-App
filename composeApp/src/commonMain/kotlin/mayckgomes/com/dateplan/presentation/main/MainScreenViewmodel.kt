@@ -15,12 +15,12 @@ import mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 
 class MainScreenViewmodel(
     userClass: SessionManager,
-    private val networkStatusState: NetworkStatusState,
+    private val networkStatusUseCase: NetworkStatusUseCase,
     private val verifyNetwork: ApiVerifyNetworkStatus,
     private val refreshScreens: SyncScreens
 ) : ViewModel() {
@@ -35,7 +35,7 @@ class MainScreenViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = networkStatusState.isConected
+    val network = networkStatusUseCase.asStateFlow()
 
     private val _showInviteRequest = MutableStateFlow(false)
     val showInviteRequest = _showInviteRequest.asStateFlow()
@@ -67,7 +67,15 @@ class MainScreenViewmodel(
 
             val isConnect = verifyNetwork.verifyNetworkStatus() == NetworkApiResult.Sucess
 
-            networkStatusState.setIsConected(isConnect)
+            if (isConnect){
+
+                networkStatusUseCase.setStatusOnline()
+
+            } else {
+
+                networkStatusUseCase.setStatusOffline()
+
+            }
 
             setIsLoadingNetwork(false)
         }

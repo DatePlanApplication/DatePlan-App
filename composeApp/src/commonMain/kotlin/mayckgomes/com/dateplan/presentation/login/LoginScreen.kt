@@ -275,7 +275,7 @@ fun LoginScreen(
                     Spacer(Modifier.height(20.dp))
                 }
 
-                null -> {}
+                else -> {}
 
 
             }

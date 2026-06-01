@@ -20,7 +20,7 @@ import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 
 class MemoriesViewmodel(
@@ -29,7 +29,7 @@ class MemoriesViewmodel(
     private val editUseCase: EditMemories,
     private val deleteUseCase: DeleteMemories,
     private val syncUseCase: SyncScreens,
-    private val networkUseCase: NetworkStatusState
+    networkUseCase: NetworkStatusUseCase
 ) : ViewModel() {
 
     val user: StateFlow<User> =
@@ -42,7 +42,7 @@ class MemoriesViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val isConnected = networkUseCase.isConected
+    val network = networkUseCase.asStateFlow()
 
     private val _iconInitialValue = MutableStateFlow(0L)
     val iconInitialValue = _iconInitialValue.asStateFlow()
@@ -251,13 +251,13 @@ class MemoriesViewmodel(
                     }
 
 
-                    else -> {
-
-                        networkUseCase.setIsConected(false)
+                    is MemoriesResults.Offline -> {
 
                         setShowOfflineError(true)
 
                     }
+
+                    else -> {}
 
                 }
 
@@ -317,17 +317,19 @@ class MemoriesViewmodel(
 
                     is MemoriesResults.NotFound -> {
 
-                        setShowNoRelationshipError(true)
-
                         changeUserRelationship()
+
+                        setShowNoRelationshipError(true)
 
                     }
 
-                    else -> {
+                    is MemoriesResults.Offline -> {
 
                         setShowOfflineError(true)
 
                     }
+
+                    else -> {}
 
                 }
 
@@ -359,13 +361,24 @@ class MemoriesViewmodel(
 
                 }
 
-                else -> {
+                is MemoriesResults.NotFound -> {
 
-                    networkUseCase.setIsConected(false)
+                    userClass.changeRelationshipState()
+
+                    setShowNoRelationshipError(true)
+                }
+
+                is MemoriesResults.Conflit -> {
+                    setShowMemoryNotExistsError(true)
+                }
+
+                is MemoriesResults.Offline -> {
 
                     setShowOfflineError(true)
 
                 }
+
+                else -> {}
 
             }
 

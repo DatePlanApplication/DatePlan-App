@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.user.ApiPasswordUpdate
-import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 
 class PasswordUpdateUser(
@@ -16,7 +16,7 @@ class PasswordUpdateUser(
 
         return when (request) {
 
-            is UserApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 UserResults.Success(Unit)
 
@@ -24,7 +24,7 @@ class PasswordUpdateUser(
 
             else -> {
 
-                UserResults.Offline
+                UserResults.Error
 
             }
 

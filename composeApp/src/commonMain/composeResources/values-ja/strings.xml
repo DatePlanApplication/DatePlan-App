@@ -175,6 +175,7 @@
     <string name="delete-account">アカウントを削除</string>
     <string name="delete-account-question">本当にアカウントを削除しますか？</string>
     <string name="are-you-sure">本当によろしいですか？この操作は元に戻せません！</string>
+    <string name="delete-user-error">先に関係を終了する必要があります。</string>
 
     <!-- change password -->
 
@@ -193,6 +194,7 @@
     <string name="invite-self">自分自身に招待を送ることはできません。</string>
     <string name="invite-empty">招待を送るにはIDを入力してください</string>
     <string name="invite-not-found">ユーザーが見つかりません。</string>
+    <string name="invite-no-network">リクエストを承認または拒否するには、インターネットに接続してください。</string>
 
     <!-- invites -->
 

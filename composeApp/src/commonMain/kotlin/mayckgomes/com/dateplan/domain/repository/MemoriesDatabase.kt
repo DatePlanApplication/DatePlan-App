@@ -19,9 +19,9 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
 
     private val scope = CoroutineScope(Dispatchers.IO)
 
-    fun getAll() {
+    fun getAll(): List<MemoryRequest> {
 
-        _data.value = database.selectAll().executeAsList().map {
+        return database.selectAll().executeAsList().map {
             MemoryRequest(
                 id = it.id,
                 date = it.date,
@@ -58,9 +58,7 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
 
     }
 
-    fun update(memories: List<MemoryRequest>) {
-
-        _data.value = memories
+    fun update(memories: List<MemoryRequest>): List<MemoryRequest> {
 
         scope.launch {
 
@@ -72,6 +70,9 @@ class MemoriesDatabase(driverFactory: DriverFactory) {
 
             }
         }
+
+        return memories
+
     }
 
 }

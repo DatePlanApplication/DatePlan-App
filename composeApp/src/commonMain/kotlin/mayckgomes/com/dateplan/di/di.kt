@@ -6,7 +6,6 @@ import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.remote.api.auth.refresh.ApiRefreshToken
 import mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate
@@ -24,7 +23,6 @@ import mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationship
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiEditRelationshipInitialDay
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship
-import mayckgomes.com.dateplan.data.remote.api.relationship.ApiVerifyRelationship
 import mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser
 import mayckgomes.com.dateplan.data.remote.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken
@@ -46,7 +44,7 @@ import mayckgomes.com.dateplan.domain.useCases.dates.EditDates
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.dates.VerifyDate
 import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
-import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.DeclineInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
@@ -56,16 +54,17 @@ import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.data.remote.api.user.ApiLogoutUser
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
-import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
+import mayckgomes.com.dateplan.domain.useCases.user.LogoutUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
@@ -118,13 +117,11 @@ val viewmodelModules = module {
             get(),
             get(),
             get(),
-            get(),
             get()
         )
     }
     single {
         RelationshipViewmodel(
-            get(),
             get(),
             get(),
             get(),
@@ -159,11 +156,11 @@ val viewmodelModules = module {
             get()
         )
     }
-    viewModel { ProfileViewmodel(get(), get(), get(), get(), get()) }
+    viewModel { ProfileViewmodel(get(), get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(), get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(), get(), get(), get(), get()) }
-    viewModel { ChangePasswordViewmodel(get(), get(), get()) }
+    viewModel { ChangePasswordViewmodel(get(), get()) }
     viewModel { EditNameViewmodel(get(), get(), get()) }
     viewModel { NotificationsViewmodel(get(), get(), get()) }
 
@@ -203,6 +200,7 @@ val userUseCasesModules = module {
     single { PasswordUpdateUser(get()) }
     single { SaveUser(get()) }
     single { DeleteUser(get()) }
+    single { LogoutUser(get()) }
 
 }
 
@@ -223,9 +221,8 @@ val dateUseCasesModules = module {
 val relationshipUseCasesModules = module {
 
     single { DeleteRelationship(get(), get(), get()) }
-    single { VerifyRelationship(get(), get()) }
     single { GetRelationship(get(), get(), get(), get()) }
-    single { EditRelationshipInitialDay(get(), get(), get(), get(), get()) }
+    single { EditRelationshipInitialDay(get(), get(), get(), get()) }
 
 
 }
@@ -235,8 +232,8 @@ val inviteUseCasesModules = module {
 
     single { SendInvite(get()) }
     single { GetInvites(get()) }
-    single { AcceptInvite(get(), get(), get(), get()) }
-    single { DenyInvite(get()) }
+    single { AcceptInvite(get(), get(), get()) }
+    single { DeclineInvite(get()) }
 
 }
 
@@ -267,7 +264,6 @@ val apiModules = module {
 
         single { ApiLoginUser() }
         single { ApiAutoLogin() }
-        single { ApiRefreshToken() }
 
     }
 
@@ -292,7 +288,6 @@ val apiModules = module {
         single { ApiGetRelationship() }
         single { ApiEditRelationshipInitialDay() }
         single { ApiDeleteRelationship() }
-        single { ApiVerifyRelationship() }
 
     }
 
@@ -311,6 +306,7 @@ val apiModules = module {
     single { ApiNameUpdate() }
     single { ApiDeleteUser() }
     single { ApiVerifyNetworkStatus() }
+    single { ApiLogoutUser() }
 
     includes(
         dateApiModule,
@@ -326,7 +322,7 @@ val apiModules = module {
 
 val networkStatusModules = module {
 
-    single { NetworkStatusState() }
+    single { NetworkStatusUseCase() }
 
     single { VerifyNetworkStatus(get()) }
 

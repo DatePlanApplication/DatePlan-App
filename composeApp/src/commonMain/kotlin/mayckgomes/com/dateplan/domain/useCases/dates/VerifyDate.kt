@@ -7,6 +7,6 @@ class VerifyDate(
     private val repository: DatesDataBase
 ) {
 
-    fun existsDate(date: LocalDate): Boolean = repository.verifyDate(date)
+    fun existsDate(date: LocalDate): Boolean = repository.existsDate(date)
 
 }

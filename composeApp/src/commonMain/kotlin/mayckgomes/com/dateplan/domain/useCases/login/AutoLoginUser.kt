@@ -5,11 +5,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
-import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginApiResults
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults
-import mayckgomes.com.dateplan.domain.models.login.UserAutoLoginRequest
-import mayckgomes.com.dateplan.domain.models.login.UserAutoLoginResponse
+import mayckgomes.com.dateplan.domain.models.auth.login.UserAutoLoginRequest
+import mayckgomes.com.dateplan.domain.models.auth.login.UserAutoLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
@@ -28,7 +28,7 @@ class AutoLoginUser(
         return when (val request =
             apiLogin.login(UserAutoLoginRequest(accessToken, refreshToken))) {
 
-            is AutoLoginApiResults.Sucess -> {
+            is ApiResult.Success -> {
 
                 val relationshipId =
                     if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
@@ -64,22 +64,26 @@ class AutoLoginUser(
 
             }
 
-            is AutoLoginApiResults.Unauthorized -> {
+            is ApiResult.Unauthorized -> {
 
                 AutoLoginResults.Unauthorized
 
             }
 
-            is AutoLoginApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
 
                 AutoLoginResults.NotFound
 
             }
 
-            is AutoLoginApiResults.Offline -> {
+            is ApiResult.NetworkError -> {
 
                 AutoLoginResults.Offline
 
+            }
+
+            else -> {
+                AutoLoginResults.Fail
             }
 
         }

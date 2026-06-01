@@ -1,21 +1,21 @@
 package mayckgomes.com.dateplan.domain.useCases.relationship
 
-import DatePlan.Relationship
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship
-import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult
 import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
+import mayckgomes.com.dateplan.domain.models.relationship.RelationshipDomain
 import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
 import mayckgomes.com.dateplan.domain.repository.WidgetRepository
 
 class GetRelationship(
     private val api: ApiGetRelationship,
     private val widget: UpdateWidget,
-    private val relationshiprepository: RelationshipDataBase,
+    private val relationshipRepository: RelationshipDataBase,
     private val widgetRepository: WidgetRepository
 ) {
 
@@ -25,69 +25,65 @@ class GetRelationship(
         userid: Long,
         userName: String
 
-    ): RelationshipResult<Relationship> {
+    ): RelationshipResult<RelationshipDomain> {
 
         return when (val request = api.getRelationship()) {
 
-            is RelationshipApiResult.Success -> {
+            is ApiResult.Success -> {
 
-                val relationship = Relationship(
+                val relationship = RelationshipDomain(
                     id = request.data.id,
-                    initial_day = request.data.initialDay,
-                    id_partner = if (userid == request.data.userId1) request.data.userId2 else request.data.userId1,
-                    name_partner = if (userName == request.data.nameUser1) request.data.nameUser2 else request.data.nameUser1
+                    initialDay = request.data.initialDay,
+                    idPartner = if (userid == request.data.userId1) request.data.userId2 else request.data.userId1,
+                    namePartner = if (userName == request.data.nameUser1) request.data.nameUser2 else request.data.nameUser1
 
                 )
 
                 scope.launch {
 
-                    relationshiprepository.clear()
-
-                    relationshiprepository.insert(
-                        id = relationship.id,
-                        initialDay = relationship.initial_day,
-                        idPartner = relationship.id_partner,
-                        namePartner = relationship.name_partner
-                    )
-
                     widgetRepository.setUserName(userName)
-                    widgetRepository.setPartnerName(relationship.name_partner)
-                    widgetRepository.setDayInitial(relationship.initial_day)
+                    widgetRepository.setPartnerName(relationship.namePartner)
+                    widgetRepository.setDayInitial(relationship.initialDay)
 
                     widget.update()
 
                 }
 
-                RelationshipResult.Have(relationship)
+                RelationshipResult.Sucess(relationshipRepository.update(relationship))
 
             }
 
-            is RelationshipApiResult.NotFound -> {
+            is ApiResult.NotFound -> {
 
                 scope.launch {
 
-                    relationshiprepository.clear()
+                    relationshipRepository.clear()
                     widget.update()
 
                 }
 
-                RelationshipResult.DontHave
+                RelationshipResult.NotFound
 
+
+            }
+
+            is ApiResult.NetworkError -> {
+
+                RelationshipResult.Sucess(relationshipRepository.getAll())
 
             }
 
             else -> {
 
-                RelationshipResult.Offline
+                RelationshipResult.Error
 
             }
 
         }
-    }
 
 
-    fun getRelationshipOffline(): Relationship? {
-        return relationshiprepository.getAll()
     }
+
+    fun getPartnerName() = relationshipRepository.getPartnerName()
 
 }

@@ -1,8 +1,8 @@
 package mayckgomes.com.dateplan.domain.useCases.user
 
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.user.ApiNameUpdate
-import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserApiResults
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 
 class NameUpdateUser(
@@ -19,7 +19,7 @@ class NameUpdateUser(
 
         return when (request) {
 
-            is UserApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 userClass.changeName(newName)
 
@@ -29,7 +29,7 @@ class NameUpdateUser(
 
             else -> {
 
-                UserResults.Offline
+                UserResults.Error
 
             }
 

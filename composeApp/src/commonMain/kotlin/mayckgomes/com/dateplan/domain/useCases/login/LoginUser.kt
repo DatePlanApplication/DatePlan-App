@@ -5,11 +5,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
-import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginApiResults
 import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
-import mayckgomes.com.dateplan.domain.models.login.UserLoginRequest
-import mayckgomes.com.dateplan.domain.models.login.UserLoginResponse
+import mayckgomes.com.dateplan.domain.models.auth.login.UserLoginRequest
+import mayckgomes.com.dateplan.domain.models.auth.login.UserLoginResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
@@ -24,7 +24,7 @@ class LoginUser(
 
         return when (val request = api.login(UserLoginRequest(email, password))) {
 
-            is LoginApiResults.Sucess -> {
+            is ApiResult.Success -> {
 
                 val relationshipId =
                     if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
@@ -60,15 +60,17 @@ class LoginUser(
 
             }
 
-            is LoginApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
                 LoginResults.NotFound
 
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
                 LoginResults.Offline
+            }
 
-
+            else -> {
+                LoginResults.Error
             }
 
         }

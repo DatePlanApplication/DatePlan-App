@@ -104,8 +104,6 @@ fun SplashScreen(
 
                     SplashNavgationManager.LoginOffline -> {
 
-                        viewmodel.setNetworkFalse()
-
                         viewmodel.loginOffline(
                             main
                         )

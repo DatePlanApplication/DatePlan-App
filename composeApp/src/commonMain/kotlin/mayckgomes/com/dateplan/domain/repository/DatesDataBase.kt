@@ -3,11 +3,8 @@ package mayckgomes.com.dateplan.domain.repository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.data.local.sqldelight.createDatesDatabase
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
@@ -16,14 +13,11 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
     private val database = createDatesDatabase(driverFactory)
 
-    private val _data = MutableStateFlow<List<DateResponse>>(emptyList())
-    val data = _data.asStateFlow()
-
     private val scope = CoroutineScope(Dispatchers.IO)
 
-    fun getAll() {
+    fun getAll(): List<DateResponse> {
 
-        _data.value = database.getAll().executeAsList().map {
+        return database.getAll().executeAsList().map {
             DateResponse(
                 id = it.id,
                 date = it.date,
@@ -39,7 +33,7 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
     }
 
-    fun insert(date: DateResponse) {
+    private fun insert(date: DateResponse) {
 
         scope.launch {
             database.insert(
@@ -62,9 +56,7 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
     }
 
-    fun update(dates: List<DateResponse>) {
-
-        _data.value = dates
+    fun update(dates: List<DateResponse>): List<DateResponse> {
 
         scope.launch {
 
@@ -76,17 +68,13 @@ class DatesDataBase(driverFactory: DriverFactory) {
 
             }
         }
+
+        return dates
     }
 
-    fun verifyDate(date: LocalDate): Boolean {
+    fun existsDate(date: LocalDate): Boolean {
 
-        val list = database.getAll().executeAsList().map {
-
-            DateParse(it.date)
-
-        }
-
-        return date in list
+        return database.existsDateWithDate(date.toString()).executeAsList().isNotEmpty()
 
     }
 

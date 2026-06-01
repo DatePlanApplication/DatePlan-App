@@ -72,6 +72,10 @@ class LoginViewmodel(
                     _loginState.value = LoginResults.Offline
 
                 }
+
+                is LoginResults.Error -> {
+                    _loginState.value = LoginResults.Error
+                }
             }
 
             isLoadingFalse()

@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.memories
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.memories.ApiCreateMemories
-import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 
@@ -15,7 +15,7 @@ class CreateMemories(
 
         return when (request) {
 
-            is MemoriesApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 MemoriesResults.Success(
                     Unit
@@ -23,15 +23,20 @@ class CreateMemories(
 
             }
 
-            is MemoriesApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
 
                 MemoriesResults.NotFound
 
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
 
                 MemoriesResults.Offline
+            }
+
+            else -> {
+                MemoriesResults.Error
+
             }
 
         }

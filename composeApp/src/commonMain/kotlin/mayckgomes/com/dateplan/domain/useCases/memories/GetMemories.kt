@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.memories
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.memories.ApiGetMemories
-import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryRequest
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
@@ -17,17 +17,23 @@ class GetMemories(
 
         return when (val request = api.getMemories()) {
 
-            is MemoriesApiResults.Success -> {
-
-                db.update(request.data)
+            is ApiResult.Success -> {
 
                 MemoriesResults.Success(
-                    request.data
+                    db.update(request.data)
                 )
 
             }
 
-            is MemoriesApiResults.NotFound -> {
+            is ApiResult.NetworkError -> {
+
+                MemoriesResults.Success(
+                    db.getAll()
+                )
+
+            }
+
+            is ApiResult.NotFound -> {
 
                 MemoriesResults.NotFound
 
@@ -35,18 +41,10 @@ class GetMemories(
 
             else -> {
 
-                MemoriesResults.Offline
+                MemoriesResults.Error
             }
 
         }
-
-    }
-
-    fun getMemoriesOffline(): List<MemoryRequest> {
-
-        db.getAll()
-
-        return db.data.value
 
     }
 

@@ -5,4 +5,5 @@ sealed class MemoriesResults<out T> {
     object NotFound : MemoriesResults<Nothing>()
     object Conflit : MemoriesResults<Nothing>()
     object Offline : MemoriesResults<Nothing>()
+    object Error : MemoriesResults<Nothing>()
 }

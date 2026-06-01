@@ -13,18 +13,16 @@ import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoL
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 
 class SplashViewmodel(
     private val loginRepository: UserLoginRepository,
     private val autoLoginUseCase: AutoLoginUser,
     private val verifyNetworkUseCase: VerifyNetworkStatus,
-    private val networkStatusState: NetworkStatusState,
+    private val networkStatusUseCase: NetworkStatusUseCase,
     private val userClass: SessionManager
 ) : ViewModel() {
-
-    val network = networkStatusState.isConected
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading = _isLoading.asStateFlow()
@@ -37,18 +35,20 @@ class SplashViewmodel(
     private val _splashState = MutableStateFlow<SplashNavgationManager?>(null)
     val splashState = _splashState.asStateFlow()
 
-    // how this fun have a coroutine, cant have a return, use splashState
+    // how this method have a coroutine, cant have a return, use splashState
     fun loadData() {
         viewModelScope.launch(Dispatchers.IO) {
 
             setIsLoading(true)
 
-            val apiResult = verifyNetworkUseCase.verifyNetwork()
+            val networkResult = verifyNetworkUseCase.verifyNetwork()
 
             val user = loginRepository.getLoginData()
-            val haveNetwork = apiResult == NetworkApiResult.Sucess
-            val isInMaintenance = apiResult == NetworkApiResult.Maintenance
-            val servicesIsNotAvailable = apiResult == NetworkApiResult.NoServiceAvailable
+
+            val haveNetwork = networkStatusUseCase.isOnline()
+            val isInMaintenance = networkResult == NetworkApiResult.Maintenance
+            val servicesIsNotAvailable = networkResult == NetworkApiResult.NoServiceAvailable
+
             val haveData = user.accessToken.isNotEmpty() && user.refreshToken.isNotEmpty()
 
             _splashState.value = when {
@@ -73,14 +73,10 @@ class SplashViewmodel(
 
                 !haveNetwork && haveData -> {
 
-                    setNetworkFalse()
-
                     SplashNavgationManager.LoginOffline
                 }
 
                 else -> {
-
-                    setNetworkFalse()
 
                     setIsLoading(false)
 
@@ -141,6 +137,12 @@ class SplashViewmodel(
 
                 }
 
+                is AutoLoginResults.Fail -> {
+
+                    login()
+
+                }
+
                 is AutoLoginResults.Offline -> {
 
                     _splashState.value = SplashNavgationManager.LoginOffline
@@ -149,10 +151,6 @@ class SplashViewmodel(
 
             }
         }
-    }
-
-    fun setNetworkFalse() {
-        networkStatusState.setIsConected(false)
     }
 
     private val _showWaitMsg = MutableStateFlow(false)

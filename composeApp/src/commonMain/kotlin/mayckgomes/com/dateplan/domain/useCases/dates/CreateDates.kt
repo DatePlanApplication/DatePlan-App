@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.dates
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
-import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.CreateDateRequest
 
@@ -11,23 +11,23 @@ class CreateDates(
 
     suspend fun createDate(date: CreateDateRequest): DateResults<Unit> {
 
-        return when (val request = api.createDate(date)) {
+        val request = api.createDate(date)
 
-            is DateApiResults.Success -> {
+        return when (request) {
 
-                DateResults.Success(
-                    request.data
-                )
+            is ApiResult.Success -> {
+
+                DateResults.Success(Unit)
 
             }
 
-            is DateApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
 
                 DateResults.NotFound
 
             }
 
-            is DateApiResults.Offline -> {
+            is ApiResult.NetworkError -> {
 
                 DateResults.Offline
 
@@ -35,7 +35,7 @@ class CreateDates(
 
             else -> {
 
-                DateResults.Offline
+                DateResults.Fail
 
             }
 

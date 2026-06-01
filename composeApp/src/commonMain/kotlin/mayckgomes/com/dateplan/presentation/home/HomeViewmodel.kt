@@ -11,10 +11,10 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
-import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -22,16 +22,13 @@ import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
-import mayckgomes.com.dateplan.domain.useCases.relationship.VerifyRelationship
 
 class HomeViewmodel(
     userClass: SessionManager,
+    networkUseCase: NetworkStatusUseCase,
     private val getDatesUseCase: GetDates,
     private val deleteDateUseCase: DeleteDate,
     private val createMemoriesUseCase: CreateMemories,
-    private val relacionamentoUseCase: VerifyRelationship,
-    private val networkUseCase: NetworkStatusState,
     private val userRelationshipUseCase: SessionManager
 ) : ViewModel() {
 
@@ -45,7 +42,7 @@ class HomeViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val isConnected = networkUseCase.isConected
+    val network = networkUseCase.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
@@ -110,74 +107,17 @@ class HomeViewmodel(
 
             setResultNone()
 
-            if (isConnected.value) {
+            when (val result = getDatesUseCase.getDates()) {
 
-                if (user.value.relationshipId == null) {
+                is DateResults.Success -> {
 
-                    setResultNoRelationship()
-
-                } else {
-
-                    when (val result = getDatesUseCase.getDates()) {
-
-                        is DateResults.Success -> {
-
-                            if (result.data.isEmpty()) {
-
-                                setResultNoDates()
-
-                            } else {
-
-                                setDatesList(result.data)
-
-                                setResultHaveDates()
-
-                            }
-
-                        }
-
-                        else -> {
-
-                            networkUseCase.setIsConected(false)
-
-                            val listOffline = getDatesUseCase.getDatesOffline()
-
-                            if (listOffline.isEmpty()) {
-
-                                setResultNoDates()
-
-                            } else {
-
-                                setDatesList(listOffline)
-
-                                setResultHaveDates()
-
-                            }
-
-
-                        }
-
-                    }
-
-                }
-
-            } else {
-
-                if (user.value.relationshipId == null) {
-
-                    setResultNoRelationship()
-
-                } else {
-
-                    val listOffline = getDatesUseCase.getDatesOffline()
-
-                    if (listOffline.isEmpty()) {
+                    if (result.data.isEmpty()) {
 
                         setResultNoDates()
 
                     } else {
 
-                        setDatesList(listOffline)
+                        setDatesList(result.data)
 
                         setResultHaveDates()
 
@@ -185,59 +125,7 @@ class HomeViewmodel(
 
                 }
 
-            }
-
-
-            isLoadingFalse()
-
-
-        }
-
-    }
-
-
-    fun updateDate() {
-
-        viewModelScope.launch {
-
-            loadingIndicatorTrue()
-
-            isLoadingTrue()
-
-            when (val relacionamento = relacionamentoUseCase.verifyRelacionamento()) {
-
-                is RelationshipResult.Offline -> {
-
-                    networkUseCase.setIsConected(false)
-
-                    if (user.value.relationshipId == null) {
-
-                        setResultNoRelationship()
-
-                    } else {
-
-                        val listOffline = getDatesUseCase.getDatesOffline()
-
-                        if (listOffline.isEmpty()) {
-
-                            setResultNoDates()
-
-                        } else {
-
-                            setDatesList(listOffline)
-
-                            setResultHaveDates()
-
-                        }
-
-                    }
-
-
-                }
-
-                is RelationshipResult.DontHave -> {
-
-                    networkUseCase.setIsConected(true)
+                is DateResults.NotFound -> {
 
                     userRelationshipUseCase.changeRelationshipState()
 
@@ -245,55 +133,17 @@ class HomeViewmodel(
 
                 }
 
-                is RelationshipResult.Have -> {
+                else -> {
 
-                    userRelationshipUseCase.changeRelationshipState(relacionamento.data)
-
-                    when (val result = getDatesUseCase.getDates()) {
-
-                        is DateResults.Success -> {
-
-                            networkUseCase.setIsConected(true)
-
-                            if (result.data.isEmpty()) {
-
-                                setResultNoDates()
-
-                            } else {
-
-                                setDatesList(result.data)
-
-                                setResultHaveDates()
-
-                            }
-
-                        }
-
-                        else -> {
-
-                            networkUseCase.setIsConected(false)
-
-                            val listOffline = getDatesUseCase.getDatesOffline()
-
-                            if (listOffline.isEmpty()) {
-
-                                setResultNoDates()
-
-                            } else {
-
-                                setDatesList(listOffline)
-
-                                setResultHaveDates()
-
-                            }
-                        }
-                    }
+                    setResultNoDates()
 
                 }
 
             }
 
+
             isLoadingFalse()
+
 
         }
 
@@ -349,16 +199,14 @@ class HomeViewmodel(
 
                     is MemoriesResults.NotFound -> {
 
+                        userRelationshipUseCase.changeRelationshipState()
+
                         setResultNoRelationship()
 
                     }
 
 
-                    else -> {
-
-                        networkUseCase.setIsConected(false)
-
-                    }
+                    else -> {}
 
                 }
 

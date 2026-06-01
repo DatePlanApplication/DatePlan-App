@@ -20,3 +20,6 @@ VALUES (?,?,?,?,?,?,?,?,?);
 clear:
 DELETE FROM dates;
 
+existsDateWithDate:
+SELECT * FROM dates WHERE date = ? LIMIT 1;
+

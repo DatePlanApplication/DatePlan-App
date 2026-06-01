@@ -5,4 +5,5 @@ sealed class InvitesResults<out T> {
     object Conflict : InvitesResults<Nothing>()
     object NotFound : InvitesResults<Nothing>()
     object Offline : InvitesResults<Nothing>()
+    object Error : InvitesResults<Nothing>()
 }

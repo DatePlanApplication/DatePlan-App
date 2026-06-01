@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.dates
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate
-import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.DeleteDateRequest
 
@@ -22,25 +22,31 @@ class DeleteDate(
             )
         )
 
-        if (result is DateApiResults.Success) {
-
-            alarmManager.deleteSingleDateAlarm(dateId, dateTitle)
-
-        }
-
         return when (result) {
 
-            is DateApiResults.Success -> {
+            is ApiResult.Success -> {
 
-                DateResults.Success(
-                    result.data
-                )
+                alarmManager.deleteSingleDateAlarm(dateId, dateTitle)
+
+                DateResults.Success(Unit)
+
+            }
+
+            is ApiResult.Conflit -> {
+
+                DateResults.Conflit
+
+            }
+
+            is ApiResult.NetworkError -> {
+
+                DateResults.Offline
 
             }
 
             else -> {
 
-                DateResults.Offline
+                DateResults.Fail
 
             }
 

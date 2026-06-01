@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.dates
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate
-import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.EditDateRequest
 
@@ -13,7 +13,7 @@ class EditDates(
 
         return when (val request = api.editDate(date)) {
 
-            is DateApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 DateResults.Success(
                     request.data
@@ -21,21 +21,27 @@ class EditDates(
 
             }
 
-            is DateApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
 
                 DateResults.NotFound
 
             }
 
-            is DateApiResults.Conflit -> {
+            is ApiResult.Conflit -> {
 
                 DateResults.Conflit
 
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
 
                 DateResults.Offline
+
+            }
+
+            else -> {
+
+                DateResults.Fail
 
             }
         }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
@@ -80,6 +81,7 @@ import dateplan.composeapp.generated.resources.warning_date_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.core.utils.DateFormat
@@ -152,7 +154,7 @@ fun DatesScreen(
     val showDuplicateDateAlert by viewmodel.showDuplicateDateAlert.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
+    val network by viewmodel.network.collectAsStateWithLifecycle()
 
     val isValid by remember(date, time, title, local, description) {
         derivedStateOf {
@@ -191,7 +193,7 @@ fun DatesScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(bottom = 62.dp),
+                .systemBarsPadding(),
 
             topBar = {
 
@@ -218,7 +220,7 @@ fun DatesScreen(
 
                 when {
 
-                    isConnected && isEdit -> {
+                    network == NetworkStatus.Online && isEdit -> {
 
                         if (isLoading) {
 
@@ -249,9 +251,9 @@ fun DatesScreen(
 
                                         if (isChange) {
 
-                                            val existsCompromisso = viewmodel.verifyDate()
+                                            val existsDate = viewmodel.verifyDate()
 
-                                            if (existsCompromisso) {
+                                            if (existsDate) {
 
                                                 viewmodel.setShowDuplicateDateAlert(true)
 
@@ -308,7 +310,7 @@ fun DatesScreen(
 
                     }
 
-                    isConnected && !isEdit -> {
+                    network == NetworkStatus.Online && !isEdit -> {
 
                         StyledButton(
                             enable = isValid && !isLoading,
@@ -349,7 +351,7 @@ fun DatesScreen(
 
                     }
 
-                    !isConnected -> {
+                    network == NetworkStatus.Offline -> {
 
                         Text(
                             modifier = Modifier.fillMaxWidth(),

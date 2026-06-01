@@ -1,15 +1,13 @@
 package mayckgomes.com.dateplan.domain.useCases.invites
 
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.invites.ApiAcceptInvite
-import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 
 class AcceptInvite(
     private val api: ApiAcceptInvite,
-    private val networkStatusState: NetworkStatusState,
     private val userClass: SessionManager,
     private val syncScreens: SyncScreens
 ) {
@@ -18,13 +16,13 @@ class AcceptInvite(
 
         return when (val request = api.acceptInvite(id)) {
 
-            is InvitesApiResults.Success -> {
+            is ApiResult.Success -> {
 
-                val relationshipId = request.value
+                val relationshipId = request.data.relationshipId
 
                 userClass.changeRelationshipState(relationshipId)
 
-                syncScreens.updateProfile()
+                syncScreens.updateAll()
 
                 InvitesResults.Success(
                     relationshipId
@@ -32,17 +30,20 @@ class AcceptInvite(
 
             }
 
-            is InvitesApiResults.Conflict -> {
+            is ApiResult.Conflit -> {
 
                 InvitesResults.Conflict
 
             }
 
-            else -> {
-
-                networkStatusState.setIsConected(false)
+            is ApiResult.NetworkError -> {
 
                 InvitesResults.Offline
+            }
+
+            else -> {
+
+                InvitesResults.Error
 
             }
 

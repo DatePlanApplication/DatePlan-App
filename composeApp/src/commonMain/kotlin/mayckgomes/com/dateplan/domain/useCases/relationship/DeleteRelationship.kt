@@ -1,11 +1,9 @@
 package mayckgomes.com.dateplan.domain.useCases.relationship
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationship
-import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipApiResult
+import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.RelationshipResult
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
 
 class DeleteRelationship(
@@ -14,18 +12,39 @@ class DeleteRelationship(
     private val alarmManager: ScheduleDatesInterface
 ) {
 
-    suspend fun deleteRelationship() {
+    suspend fun deleteRelationship(): RelationshipResult<Unit> {
 
         val request = api.deleteRelationship()
 
-        if (request == RelationshipApiResult.Success(Unit)) {
+        return when(request){
 
-            userClass.changeRelationshipState(null)
+            is ApiResult.Success -> {
 
-            CoroutineScope(Dispatchers.Main).launch {
                 alarmManager.deleteAllDateAlarm()
 
+                RelationshipResult.Sucess(Unit)
+
             }
+
+            is ApiResult.NetworkError -> {
+
+                RelationshipResult.Offline
+
+            }
+
+            is ApiResult.NotFound -> {
+
+                RelationshipResult.NotFound
+
+            }
+
+            else -> {
+
+                RelationshipResult.Error
+
+            }
+
+
 
         }
 

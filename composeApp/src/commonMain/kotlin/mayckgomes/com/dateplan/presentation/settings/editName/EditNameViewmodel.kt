@@ -13,13 +13,13 @@ import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 
 class EditNameViewmodel(
     userClass: SessionManager,
     private val editNameUseCase: NameUpdateUser,
-    private val networkStatusState: NetworkStatusState
+    private val networkStatusUseCase: NetworkStatusUseCase
 ) : ViewModel() {
 
     val user: StateFlow<User> =
@@ -77,8 +77,6 @@ class EditNameViewmodel(
 
                 is UserResults.Success -> {
 
-                    networkStatusState.setIsConected(true)
-
                     setShowErrorMessage(false)
 
                     setShowSucessMessage(true)
@@ -86,8 +84,6 @@ class EditNameViewmodel(
                 }
 
                 else -> {
-
-                    networkStatusState.setIsConected(false)
 
                     setShowSucessMessage(false)
 

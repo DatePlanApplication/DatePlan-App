@@ -14,13 +14,11 @@ import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 
 class ChangePasswordViewmodel(
     userClass: SessionManager,
-    private val changePasswordUseCase: PasswordUpdateUser,
-    private val networkStatusState: NetworkStatusState
+    private val changePasswordUseCase: PasswordUpdateUser
 ) : ViewModel() {
 
     val user: StateFlow<User> =
@@ -68,7 +66,9 @@ class ChangePasswordViewmodel(
         _showSucessMessage.value = value
     }
 
-    fun setNewPassword() {
+    fun setNewPassword(
+        onSucess: () -> Unit
+    ) {
 
         setShowErrorMessage(false)
         setShowSucessMessage(false)
@@ -86,17 +86,15 @@ class ChangePasswordViewmodel(
 
                 is UserResults.Success -> {
 
-                    networkStatusState.setIsConected(true)
-
                     setShowErrorMessage(false)
 
                     setShowSucessMessage(true)
 
+                    onSucess()
+
                 }
 
                 else -> {
-
-                    networkStatusState.setIsConected(false)
 
                     setShowSucessMessage(false)
 

@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.dates
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiGetDates
-import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateApiResults
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
@@ -15,41 +15,35 @@ class GetDates(
 
     suspend fun getDates(): DateResults<List<DateResponse>> {
 
-        return try {
+        return when (val result = api.getDates()) {
 
-            when (
+            is ApiResult.Success -> {
+                scheduleNotifications.scheduleNotifications(result.data)
 
-                val result = api.getDates()
-
-            ) {
-
-                is DateApiResults.Success -> {
-
+                DateResults.Success(
                     db.update(result.data)
-
-                    scheduleNotifications.scheduleNotifications(result.data)
-
-                    DateResults.Success(
-                        db.data.value
-                    )
-                }
-
-                else -> {
-
-                    DateResults.Offline
-                }
+                )
             }
 
-        } catch (_: Exception) {
+            is ApiResult.NetworkError -> {
 
-            DateResults.Offline
+                DateResults.Success(
+                    db.getAll()
+                )
+
+            }
+
+            is ApiResult.NotFound -> {
+
+                DateResults.NotFound
+
+            }
+
+            else -> {
+                DateResults.Fail
+            }
         }
     }
 
-    fun getDatesOffline(): List<DateResponse> {
-
-        db.getAll()
-
-        return db.data.value
-    }
+    fun getDatesOffline() = db.getAll()
 }

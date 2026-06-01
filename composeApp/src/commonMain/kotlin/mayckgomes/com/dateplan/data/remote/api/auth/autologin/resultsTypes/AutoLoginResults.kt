@@ -5,4 +5,5 @@ sealed class AutoLoginResults<out T> {
     object NotFound : AutoLoginResults<Nothing>()
     object Unauthorized : AutoLoginResults<Nothing>()
     object Offline : AutoLoginResults<Nothing>()
+    object Fail : AutoLoginResults<Nothing>()
 }

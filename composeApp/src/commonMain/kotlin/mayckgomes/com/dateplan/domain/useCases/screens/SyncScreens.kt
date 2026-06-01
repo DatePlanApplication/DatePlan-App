@@ -22,23 +22,23 @@ class SyncScreens(
     }
 
 
-    fun updateHome() {
+    private fun updateHome() {
 
-        homeViewmodel.updateDate()
+        homeViewmodel.getDates()
 
     }
 
-    fun updateProfile() {
+    private fun updateRelationship() {
 
-        relationshipViewmodel.updatePartnerName()
-        relationshipViewmodel.updateMemories()
+        relationshipViewmodel.getPartnerName()
+        relationshipViewmodel.getMemories()
 
     }
 
     fun updateAll() {
 
         CoroutineScope(Dispatchers.IO).launch {
-            launch { updateProfile() }
+            launch { updateRelationship() }
             launch { updateHome() }
         }
 

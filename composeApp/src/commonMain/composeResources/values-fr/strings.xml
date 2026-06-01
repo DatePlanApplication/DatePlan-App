@@ -36,12 +36,12 @@
     <string name="exit">Quitter</string>
 
     <string name="warning">Attention</string>
-    <string name="warning-back-title">Voulez-vous vraiment revenir ?</string>
-    <string name="warning-back-main">Les options non enregistrées seront perdues !</string>
+    <string name="warning-back-title">Voulez-vous vraiment revenir en arrière ?</string>
+    <string name="warning-back-main">Les modifications non enregistrées seront perdues !</string>
     <string name="warning-date-conflict">Un rendez-vous existe déjà à cette date, souhaitez-vous continuer ?</string>
-    <string name="warning-date-no-exists">Le rendez-vous actuel n'existe plus</string>
-    <string name="warning-memory-no-exists">La mémoire actuelle n’existe plus</string>
-    <string name="warning-relationship-no-exists">La relation actuelle n'existe plus</string>
+    <string name="warning-date-no-exists">Ce rendez-vous n'existe plus</string>
+    <string name="warning-memory-no-exists">Ce souvenir n'existe plus</string>
+    <string name="warning-relationship-no-exists">Cette relation n'existe plus</string>
     <string name="warning-date-delete">Êtes-vous sûr de vouloir supprimer ce rendez-vous ?</string>
     <string name="warning-memory-delete">Êtes-vous sûr de vouloir supprimer ce souvenir ?</string>
     <string name="help">Aide</string>
@@ -62,7 +62,7 @@
     <string name="inputtext-local">Entrez un lieu...</string>
     <string name="inputtext-title">Entrez un titre...</string>
     <string name="inputtext-detalls">Entrez une description (facultatif)...</string>
-    <string name="inputtext-id">Entrez l'ID...</string>
+    <string name="inputtext-id">Entrez l'identifiant...</string>
 
     <!-- inputtext titles -->
 
@@ -78,50 +78,50 @@
 
     <!-- inputtext errors -->
 
-    <string name="name-empty">Vous devez entrer un nom</string>
-    <string name="email-empty">Vous devez entrer un e-mail</string>
-    <string name="password-empty">Vous devez entrer un mot de passe</string>
+    <string name="name-empty">Vous devez saisir un nom</string>
+    <string name="email-empty">Vous devez saisir un e-mail</string>
+    <string name="password-empty">Vous devez saisir un mot de passe</string>
 
     <string name="email-conflited">Un compte avec cet e-mail existe déjà !</string>
-    <string name="email-valid">Vous devez entrer un e-mail valide</string>
-    <string name="password-valid">Vous devez entrer un mot de passe valide</string>
+    <string name="email-valid">Veuillez saisir un e-mail valide</string>
+    <string name="password-valid">Veuillez saisir un mot de passe valide</string>
 
-    <string name="password-size">Le mot de passe doit contenir 8 caractères</string>
+    <string name="password-size">Le mot de passe doit contenir au moins 8 caractères</string>
     <string name="password-uppercase">Le mot de passe doit contenir une lettre majuscule</string>
     <string name="password-number">Le mot de passe doit contenir un chiffre</string>
     <string name="password-symbol">Le mot de passe doit contenir un caractère spécial</string>
 
-    <string name="email-or-password-incorrect">E-mail ou mot de passe incorrect</string>
+    <string name="email-or-password-incorrect">Adresse e-mail ou mot de passe incorrect</string>
 
     <!-- errors -->
 
-    <string name="error">Une erreur est survenue</string>
-    <string name="error-msg">Une erreur est survenue, veuillez réessayer plus tard.</string>
+    <string name="error">Une erreur s'est produite</string>
+    <string name="error-msg">Une erreur s'est produite, veuillez réessayer plus tard.</string>
     <string name="error-network-msg">Connectez-vous à Internet avant de vous connecter.</string>
     <string name="error-unexpected">Une erreur inattendue s'est produite.</string>
 
     <!-- buttons labels -->
 
-    <string name="login">Connexion</string>
+    <string name="login">Se connecter</string>
     <string name="signup">S'inscrire</string>
     <string name="select">Sélectionner</string>
 
     <!-- welcome -->
 
-    <string name="welcome1">Voulez-vous organiser vos rendez-vous avec la personne que vous aimez ?</string>
+    <string name="welcome1">Souhaitez-vous organiser vos rendez-vous avec la personne que vous aimez ?</string>
     <string name="welcome2">Je peux vous aider !</string>
     <string name="next">Commencer</string>
 
     <!-- login -->
 
     <string name="login-title">Connectez-vous pour continuer</string>
-    <string name="login-msg">Pas de compte ?</string>
+    <string name="login-msg">Vous n'avez pas de compte ?</string>
     <string name="divider-text">Ou</string>
 
     <!-- register -->
 
-    <string name="register-title">Inscrivez-vous</string>
-    <string name="privacy-policy-txt1">Pour continuer à vous inscrire dans l'application, vous devez lire et accepter notre </string>
+    <string name="register-title">Inscription</string>
+    <string name="privacy-policy-txt1">Pour continuer votre inscription, vous devez lire et accepter notre </string>
     <string name="privacy-policy-txt2">Politique de confidentialité</string>
     <string name="checkbox-txt">J'ai lu et j'accepte</string>
 
@@ -132,15 +132,15 @@
 
     <!-- home -->
 
-    <string name="home-no-relationship-msg1">Il semble que vous n'avez pas encore commencé une relation ! Ajoutez quelqu'un pour continuer !</string>
-    <string name="home-no-relationship-msg2">Allez dans Profil pour envoyer une invitation.</string>
+    <string name="home-no-relationship-msg1">Il semble que vous n'ayez pas encore commencé une relation ! Ajoutez quelqu'un pour continuer !</string>
+    <string name="home-no-relationship-msg2">Allez dans Profil pour envoyer une invitation !</string>
 
-    <string name="home-no-date-msg1">Vous n'avez pas encore de rendez-vous.</string>
-    <string name="home-no-date-msg2">Appuyez sur + et créez-en un.</string>
+    <string name="home-no-date-msg1">Vous n'avez encore aucun rendez-vous.</string>
+    <string name="home-no-date-msg2">Appuyez sur + pour en créer un !</string>
 
     <string name="delete-date-msg1">Terminer le rendez-vous ?</string>
     <string name="delete-date-msg2">Terminer</string>
-    <string name="add-to-memory">Ajouter aux souvenirs</string>
+    <string name="add-to-memory">Ajouter aux souvenirs et terminer.</string>
 
     <!-- profile -->
 
@@ -148,21 +148,34 @@
     <string name="id">ID :</string>
     <string name="relationship">Relation</string>
 
-    <string name="profile-no-relationship-msg1">Vous n'êtes pas encore en couple,</string>
+    <string name="profile-no-relationship-msg1">Vous n'êtes pas encore dans une relation,</string>
     <string name="profile-no-relationship-msg2">Envoyez une invitation !</string>
 
-    <string name="break-relationship">Terminer la relation</string>
-    <string name="break-relationship-msg">Voulez-vous terminer la relation ?</string>
+    <string name="break-relationship">Mettre fin à la relation</string>
+    <string name="break-relationship-msg">Voulez-vous mettre fin à cette relation ?</string>
 
     <string name="settings">Paramètres</string>
     <string name="logout">Se déconnecter</string>
 
-    <string name="2-hour-before">2h avant</string>
-    <string name="1-hour-before">1h avant</string>
-    <string name="30-minutes-before">30min avant</string>
+    <string name="2-hour-before">2 h avant</string>
+    <string name="1-hour-before">1 h avant</string>
+    <string name="30-minutes-before">30 min avant</string>
 
     <string name="show-notifications-text">Notifications</string>
-    <string name="show-notifications">Afficher la notification</string>
+    <string name="show-notifications">Afficher les notifications</string>
+
+    <string name="edit-name">Modifier le nom</string>
+    <string name="change-password">Changer le mot de passe</string>
+    <string name="app-preferences">Préférences de l'application</string>
+    <string name="theme">Thème</string>
+    <string name="dark">Sombre</string>
+    <string name="light">Clair</string>
+    <string name="system">Système</string>
+    <string name="privacy-security">Confidentialité et sécurité</string>
+    <string name="delete-account">Supprimer le compte</string>
+    <string name="delete-account-question">Voulez-vous vraiment supprimer votre compte ?</string>
+    <string name="are-you-sure">Êtes-vous sûr ? Cette action est irréversible !</string>
+    <string name="delete-user-error">Vous devez d'abord quitter la relation !</string>
 
     <!-- change password -->
 
@@ -175,32 +188,32 @@
     <!-- send invites -->
 
     <string name="send-invite">Envoyer une invitation</string>
-    <string name="user-id">ID de l’utilisateur</string>
+    <string name="user-id">ID utilisateur</string>
     <string name="invite-sucess">Invitation envoyée !</string>
     <string name="invite-conflict">Cet utilisateur est déjà dans une relation.</string>
-    <string name="invite-self">Vous ne pouvez pas vous envoyer une invitation.</string>
+    <string name="invite-self">Vous ne pouvez pas vous envoyer une invitation à vous-même.</string>
     <string name="invite-empty">Vous devez saisir un ID pour envoyer une invitation</string>
     <string name="invite-not-found">Utilisateur introuvable.</string>
+    <string name="invite-no-network">Connectez-vous à Internet pour accepter ou refuser les demandes.</string>
 
-    <!-- invite -->
+    <!-- invites -->
 
     <string name="invites">Invitations reçues</string>
-    <string name="no-invite">Vous n'avez encore aucune invitation.</string>
+    <string name="no-invites">Vous n'avez encore aucune invitation.</string>
 
     <!-- dates -->
 
     <string name="not-defined">Non défini</string>
     <string name="create-date">Créer un rendez-vous</string>
-    <string name="edit-date">Modifier un rendez-vous</string>
+    <string name="edit-date">Modifier le rendez-vous</string>
     <string name="last-edit-by">Dernière modification par :</string>
-    <string name="date-network-error">Connectez-vous pour modifier ou supprimer un rendez-vous.</string>
+    <string name="date-network-error">Connectez-vous à Internet pour modifier ou supprimer un rendez-vous.</string>
 
     <!-- relationship -->
 
-    <string name="start-day">Jour de début</string>
+    <string name="start-day">Date de début</string>
     <string name="days-together">Jours ensemble</string>
-    <string name="widget-description">Utilisez le widget pour voir les jours passés ensemble sur l’écran d’accueil</string>
-
+    <string name="widget-description">Utilisez le widget pour voir le nombre de jours passés ensemble sur l'écran principal</string>
 
     <!-- memories -->
 
@@ -209,13 +222,13 @@
     <string name="add-memory">Ajouter un souvenir</string>
     <string name="edit-memory">Modifier le souvenir</string>
     <string name="memories-description">Un endroit où vous pouvez conserver les moments importants de cette relation.</string>
-    <string name="no-memories">Vous n’avez pas encore de souvenirs.</string>
-    <string name="memories-network-error">Connectez-vous à internet pour modifier ou supprimer un souvenir.</string>
+    <string name="no-memories">Vous n'avez pas encore de souvenirs.</string>
+    <string name="memories-network-error">Connectez-vous à Internet pour modifier ou supprimer un souvenir.</string>
 
     <!-- splash -->
 
     <string name="maintenance-msg">Nous sommes en maintenance, veuillez revenir plus tard.</string>
-    <string name="wait-msg">La première connexion de la journée prendre un peu plus de temps.</string>
+    <string name="wait-msg">La première connexion de la journée peut prendre un peu plus de temps.</string>
     <string name="no-service">Ce service n'est plus disponible, veuillez mettre à jour votre application.</string>
 
 </resources>

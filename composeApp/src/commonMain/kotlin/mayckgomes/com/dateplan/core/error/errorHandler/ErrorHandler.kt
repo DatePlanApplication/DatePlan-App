@@ -8,7 +8,7 @@ class ErrorHandler(
     private val dialogUseCase: ErrorDialogUseCase
 ) {
 
-    fun error(error: Exception){
+    fun handle(error: Exception){
 
         errorReport.report(error)
 

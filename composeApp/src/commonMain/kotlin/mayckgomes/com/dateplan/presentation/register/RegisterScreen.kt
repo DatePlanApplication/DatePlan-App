@@ -419,6 +419,8 @@ fun RegisterScreen(
 
                     }
 
+                    is RegisterResults.Error -> {}
+
                     else -> {
 
                         Text(

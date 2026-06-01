@@ -11,23 +11,21 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
-import mayckgomes.com.dateplan.domain.models.invite.InviteListResponse
+import mayckgomes.com.dateplan.domain.models.invite.InviteResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
-import mayckgomes.com.dateplan.domain.useCases.invites.DenyInvite
+import mayckgomes.com.dateplan.domain.useCases.invites.DeclineInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 
 class AcceptInvitesViewmodel(
     userClass: SessionManager,
-    private val networkUseCase: NetworkStatusState,
+    networkUseCase: NetworkStatusUseCase,
     private val getInvites: GetInvites,
     private val acceptInvite: AcceptInvite,
-    private val denyInvites: DenyInvite,
+    private val declineInvites: DeclineInvite,
 ) : ViewModel() {
-
-    val isConnected = networkUseCase.isConected
 
     val user: StateFlow<User> =
         userClass.actualUser
@@ -38,6 +36,7 @@ class AcceptInvitesViewmodel(
                 initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
             )
 
+    val network = networkUseCase.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()
@@ -54,11 +53,18 @@ class AcceptInvitesViewmodel(
         _showConflitDialog.value = value
     }
 
+    private val _showOfflineDialog = MutableStateFlow(false)
+    val showOfflineDialog = _showOfflineDialog.asStateFlow()
 
-    private val _list = MutableStateFlow<List<InviteListResponse>>(emptyList())
+    fun setShowOfflineDialog(value: Boolean) {
+        _showOfflineDialog.value = value
+    }
+
+
+    private val _list = MutableStateFlow<List<InviteResponse>>(emptyList())
     val list = _list.asStateFlow()
 
-    fun setList(list: List<InviteListResponse>) {
+    fun setList(list: List<InviteResponse>) {
         _list.value = list
     }
 
@@ -90,11 +96,11 @@ class AcceptInvitesViewmodel(
 
                 }
 
-                else -> {
-
-                    networkUseCase.setIsConected(false)
-
+                is InvitesResults.Offline -> {
+                    setShowOfflineDialog(true)
                 }
+
+                else ->{}
 
             }
 
@@ -103,7 +109,7 @@ class AcceptInvitesViewmodel(
 
     }
 
-    fun denyInvite(
+    fun declineInvite(
         id: Long
     ) {
 
@@ -111,7 +117,7 @@ class AcceptInvitesViewmodel(
 
             setIsLoading(true)
 
-            val request = denyInvites.denyInvite(id = id)
+            val request = declineInvites.declineInvite(id = id)
 
             when (request) {
 
@@ -120,10 +126,11 @@ class AcceptInvitesViewmodel(
 
                 }
 
-                else -> {
-
-                    networkUseCase.setIsConected(false)
+                is InvitesResults.Offline -> {
+                    setShowOfflineDialog(true)
                 }
+
+                else ->{}
 
             }
 
@@ -147,9 +154,12 @@ class AcceptInvitesViewmodel(
 
                 }
 
+                is InvitesResults.Offline -> {
+                    setShowOfflineDialog(true)
+                }
+
                 else -> {
 
-                    networkUseCase.setIsConected(false)
 
                 }
             }

@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.invites
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.invites.ApiSendInvite
-import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.InviteRequest
 
@@ -23,23 +23,28 @@ class SendInvite(
         )
 
         return when (request) {
-            is InvitesApiResults.Success -> {
+            is ApiResult.Success -> {
                 InvitesResults.Success(
                     Unit
                 )
 
             }
 
-            is InvitesApiResults.Conflict -> {
+            is ApiResult.Conflit -> {
                 InvitesResults.Conflict
             }
 
-            is InvitesApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
                 InvitesResults.NotFound
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
                 InvitesResults.Offline
+            }
+
+            else -> {
+                InvitesResults.Error
+
             }
         }
 

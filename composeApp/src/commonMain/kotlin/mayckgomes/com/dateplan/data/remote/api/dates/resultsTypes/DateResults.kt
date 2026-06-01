@@ -6,5 +6,6 @@ sealed class DateResults<out T> {
     object Conflit : DateResults<Nothing>()
     object NotFound : DateResults<Nothing>()
     object Offline : DateResults<Nothing>()
+    object Fail : DateResults<Nothing>()
 
 }

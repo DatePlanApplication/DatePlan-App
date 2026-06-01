@@ -1,20 +1,20 @@
 package mayckgomes.com.dateplan.domain.useCases.invites
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite
-import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesApiResults
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 
-class DenyInvite(
+class DeclineInvite(
     private val api: ApiDeclineInvite
 ) {
 
-    suspend fun denyInvite(id: Long): InvitesResults<Unit> {
+    suspend fun declineInvite(id: Long): InvitesResults<Unit> {
 
         val request = api.declineInvite(id)
 
         return when (request) {
 
-            is InvitesApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 InvitesResults.Success(
                     Unit
@@ -22,10 +22,15 @@ class DenyInvite(
 
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
 
                 InvitesResults.Offline
 
+            }
+
+            else -> {
+
+                InvitesResults.Error
             }
 
         }

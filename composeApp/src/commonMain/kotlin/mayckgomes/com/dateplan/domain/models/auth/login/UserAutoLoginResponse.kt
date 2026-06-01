@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.domain.models.login
+package mayckgomes.com.dateplan.domain.models.auth.login
 
 import kotlinx.serialization.Serializable
 

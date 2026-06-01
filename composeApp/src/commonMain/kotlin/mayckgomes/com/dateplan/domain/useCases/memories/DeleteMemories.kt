@@ -1,7 +1,7 @@
 package mayckgomes.com.dateplan.domain.useCases.memories
 
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.memories.ApiDeleteMemories
-import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesApiResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 
 class DeleteMemories(
@@ -14,7 +14,7 @@ class DeleteMemories(
 
         return when (request) {
 
-            is MemoriesApiResults.Success -> {
+            is ApiResult.Success -> {
 
                 MemoriesResults.Success(
                     Unit
@@ -22,17 +22,21 @@ class DeleteMemories(
 
             }
 
-            is MemoriesApiResults.NotFound -> {
+            is ApiResult.NotFound -> {
 
                 MemoriesResults.NotFound
 
             }
 
-            else -> {
+            is ApiResult.NetworkError -> {
 
                 MemoriesResults.Offline
 
 
+            }
+
+            else -> {
+                MemoriesResults.Error
             }
 
         }

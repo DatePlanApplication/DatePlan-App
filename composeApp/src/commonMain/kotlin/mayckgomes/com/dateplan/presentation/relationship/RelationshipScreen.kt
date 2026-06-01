@@ -57,9 +57,11 @@ import dateplan.composeapp.generated.resources.memories_description
 import dateplan.composeapp.generated.resources.no_memories
 import dateplan.composeapp.generated.resources.relationship
 import dateplan.composeapp.generated.resources.start_day
+import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import dateplan.composeapp.generated.resources.widget_description
 import dateplan.composeapp.generated.resources.widget_preview
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
@@ -96,7 +98,7 @@ fun RelationshipScreen() {
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
-    val isConnected by viewmodel.isConnected.collectAsStateWithLifecycle()
+    val network by viewmodel.network.collectAsStateWithLifecycle()
     val isLoadingRelationship by viewmodel.isLoadingRelationship.collectAsStateWithLifecycle()
     val isLoadingMemories by viewmodel.isLoadingMemories.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
@@ -109,6 +111,8 @@ fun RelationshipScreen() {
     val showWidgetHelpDialog by viewmodel.showWidgetHelpDialog.collectAsStateWithLifecycle()
 
     val showMemoryBottomSheet by viewmodel.showMemoryBottomSheet.collectAsStateWithLifecycle()
+
+    val showNoRelationshipError by viewmodel.showNoRelationshipError.collectAsStateWithLifecycle()
 
     val dayOne by viewmodel.dayInitial.collectAsStateWithLifecycle()
     val nomePar by viewmodel.partnerName.collectAsStateWithLifecycle()
@@ -171,7 +175,7 @@ fun RelationshipScreen() {
                         .verticalScroll(rememberScrollState())
                 ) {
 
-                    if ((user.plan == "gratis" || user.plan == "Free") && isConnected) {
+                    if ((user.plan == "gratis" || user.plan == "Free") && network.isOnline()) {
                         AdsBanner(
                             idAndroid = AdsId.relationship,
                             idIos = null
@@ -370,7 +374,7 @@ fun RelationshipScreen() {
                                     .padding(12.dp)
                                     .clickable {
 
-                                        if (isConnected) {
+                                        if (network.isOnline()) {
                                             viewmodel.setShowDatePicker(true)
                                         }
 
@@ -388,7 +392,7 @@ fun RelationshipScreen() {
                                         style = MaterialTheme.typography.bodyMedium
                                     )
 
-                                    if (isConnected) {
+                                    if (network.isOnline()) {
                                         Icon(
                                             imageVector = Icons.Edit,
                                             contentDescription = "edit date",
@@ -444,7 +448,7 @@ fun RelationshipScreen() {
 
                     Spacer(Modifier.size(20.dp))
 
-                    if (isConnected) {
+                    if (network.isOnline()) {
                         StyledButton(
                             onClick = {
 
@@ -577,6 +581,16 @@ fun RelationshipScreen() {
                 type = SimpleDialogTypes.Help,
                 textMain = stringResource(Res.string.memories_description),
                 onConfirmRequest = { viewmodel.setShowMemoriesHelpDialog(false) }
+            )
+
+        }
+
+        if (showNoRelationshipError) {
+
+            SimpleDialog(
+                type = SimpleDialogTypes.Warning,
+                textMain = stringResource(Res.string.warning_relationship_no_exists),
+                onConfirmRequest = { viewmodel.setshowNoRelationshipError(false) }
             )
 
         }

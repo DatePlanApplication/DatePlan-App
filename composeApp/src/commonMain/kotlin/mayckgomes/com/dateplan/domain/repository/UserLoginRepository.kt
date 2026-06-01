@@ -11,8 +11,8 @@ class UserLoginRepository(
     private val accessTokenByRepository = repository.getDirect("accessToken", "")
     private val refreshTokenByRepository = repository.getDirect("refreshToken", "")
 
-    val accessToken = MutableStateFlow(accessTokenByRepository)
-    val refreshToken = MutableStateFlow(refreshTokenByRepository)
+    private val accessToken = MutableStateFlow(accessTokenByRepository)
+    private val refreshToken = MutableStateFlow(refreshTokenByRepository)
 
     fun getAccessToken() = accessToken.value
 

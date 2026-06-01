@@ -28,7 +28,7 @@ import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.core.utils.TimeFormat
 import mayckgomes.com.dateplan.core.utils.TimeParse
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
@@ -43,9 +43,8 @@ fun HomeListItem(
     onSucess: () -> Unit
 ) {
 
-    val iconsList =
-        getListIcons()
-    val network: NetworkStatusState = koinInject()
+    val iconsList = getListIcons()
+    val network: NetworkStatusUseCase = koinInject()
 
     AppTheme {
 
@@ -108,7 +107,7 @@ fun HomeListItem(
                     }
                 }
 
-                if (dateTime <= LocalDateTime.now() && network.isConected.value) {
+                if (dateTime <= LocalDateTime.now() && network.isOnline()) {
 
                     Spacer(Modifier.size(15.dp))
 

@@ -5,10 +5,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser
-import mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterApiResults
 import mayckgomes.com.dateplan.data.remote.api.auth.register.resultsTypes.RegisterResults
-import mayckgomes.com.dateplan.domain.models.register.UserRegisterRequest
+import mayckgomes.com.dateplan.domain.models.auth.register.UserRegisterRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
@@ -23,7 +23,7 @@ class RegisterUser(
 
         return when (val request = api.registerUser(UserRegisterRequest(name, email, password))) {
 
-            is RegisterApiResults.Sucess -> {
+            is ApiResult.Success -> {
 
                 val relationshipId =
                     if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
@@ -59,12 +59,16 @@ class RegisterUser(
 
             }
 
-            is RegisterApiResults.Conflit -> {
+            is ApiResult.Conflit -> {
                 RegisterResults.Conflit
             }
 
-            is RegisterApiResults.Offline -> {
+            is ApiResult.NetworkError -> {
                 RegisterResults.Offline
+            }
+
+            else -> {
+                RegisterResults.Error
             }
 
         }

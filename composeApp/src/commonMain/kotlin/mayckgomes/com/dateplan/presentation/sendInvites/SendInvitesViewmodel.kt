@@ -15,11 +15,11 @@ import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResul
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkStatusState
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 
 class SendInvitesViewmodel(
     private val requestuseCase: SendInvite,
-    private val networkUseCase: NetworkStatusState,
+    networkUseCase: NetworkStatusUseCase,
     userClass: SessionManager
 
 ) : ViewModel() {
@@ -33,7 +33,7 @@ class SendInvitesViewmodel(
                 initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
             )
 
-    val isConnected = networkUseCase.isConected
+    val network = networkUseCase.asStateFlow()
 
 
     private val _publicId = MutableStateFlow("")
@@ -191,13 +191,11 @@ class SendInvitesViewmodel(
 
                             }
 
-                            else -> {
+                            is InvitesResults.Offline -> {
 
                                 clearId()
 
                                 changeShowOfflineAlert(true)
-
-                                networkUseCase.setIsConected(false)
 
                                 viewModelScope.launch {
 
@@ -208,6 +206,8 @@ class SendInvitesViewmodel(
                                 }
 
                             }
+
+                            else -> {}
                         }
 
                     }
@@ -216,8 +216,6 @@ class SendInvitesViewmodel(
             } catch (_: Exception) {
 
                 changeShowOfflineAlert(true)
-
-                networkUseCase.setIsConected(false)
 
                 viewModelScope.launch {
 
