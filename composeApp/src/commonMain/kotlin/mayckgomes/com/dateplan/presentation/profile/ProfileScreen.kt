@@ -402,7 +402,7 @@ fun ProfileScreen(
             ) {
 
                 ChangePasswordScreen(
-                    logout = {logout}
+                    logout = logout
                 )
 
             }

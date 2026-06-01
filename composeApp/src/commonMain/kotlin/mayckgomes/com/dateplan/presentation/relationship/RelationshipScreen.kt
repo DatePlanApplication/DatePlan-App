@@ -23,7 +23,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -79,7 +78,6 @@ import mayckgomes.com.dateplan.presentation.components.shimmerComponents.shimmer
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePicker
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime
-import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -88,7 +86,9 @@ import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class, ExperimentalMaterial3Api::class)
 @Composable
-fun RelationshipScreen() {
+fun RelationshipScreen(
+    memory: (Boolean) -> Unit
+) {
 
     val viewmodel: RelationshipViewmodel = koinInject()
     val actualMemory: ActualMemory = koinInject()
@@ -109,8 +109,6 @@ fun RelationshipScreen() {
 
     val showMemoriesHelpDialog by viewmodel.showMemoriesHelpDialog.collectAsStateWithLifecycle()
     val showWidgetHelpDialog by viewmodel.showWidgetHelpDialog.collectAsStateWithLifecycle()
-
-    val showMemoryBottomSheet by viewmodel.showMemoryBottomSheet.collectAsStateWithLifecycle()
 
     val showNoRelationshipError by viewmodel.showNoRelationshipError.collectAsStateWithLifecycle()
 
@@ -454,7 +452,7 @@ fun RelationshipScreen() {
 
                                 actualMemory.setMemory(null)
 
-                                viewmodel.setShowMemoryBottomSheet(true)
+                                memory(false)
                             },
                             conteinerColor = MaterialTheme.colorScheme.primary,
                             text = {
@@ -503,7 +501,7 @@ fun RelationshipScreen() {
 
                                             actualMemory.setMemory(it)
 
-                                            viewmodel.setShowMemoryBottomSheet(true)
+                                            memory(true)
 
                                         }
                                     )
@@ -516,7 +514,9 @@ fun RelationshipScreen() {
                         } else {
 
                             Box(
-                                modifier = Modifier.size(500.dp),
+                                modifier = Modifier
+                                    .fillMaxSize(1f)
+                                    .padding(24.dp),
                                 contentAlignment = Alignment.Center
 
                             ) {
@@ -604,28 +604,6 @@ fun RelationshipScreen() {
                 onConfirmRequest = { viewmodel.setShowWidgetHelpDialog(false) }
             )
 
-        }
-
-        if (showMemoryBottomSheet) {
-
-            ModalBottomSheet(
-                modifier = Modifier.fillMaxSize(),
-                onDismissRequest = { viewmodel.setShowMemoryBottomSheet(false) },
-                containerColor = MaterialTheme.colorScheme.background
-            ) {
-
-                MemoriesScreen(
-                    back = { viewmodel.setShowMemoryBottomSheet(false) },
-                    backAndUpdate = {
-
-                        viewmodel.getMemories()
-
-                        viewmodel.setShowMemoryBottomSheet(false)
-                    },
-                    isEdit = actualMemory.getMemory() != null
-                )
-
-            }
         }
     }
 }

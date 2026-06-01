@@ -249,15 +249,6 @@ class RelationshipViewmodel(
         _showWidgetHelpDialog.value = value
     }
 
-    private val _showMemoryBottomSheet = MutableStateFlow(false)
-    val showMemoryBottomSheet = _showMemoryBottomSheet.asStateFlow()
-
-    fun setShowMemoryBottomSheet(value: Boolean) {
-
-        _showMemoryBottomSheet.value = value
-
-    }
-
     private val _showNoRelationshipError = MutableStateFlow(false)
     val showNoRelationshipError = _showNoRelationshipError.asStateFlow()
 

@@ -141,11 +141,11 @@ open class Api : KoinComponent {
                     try {
                         val refreshToken = tokens.refreshToken
 
-                        val response: UserRefreshTokenResponse = client.post("/auth/refreshToken") {
+                        val response = client.post("/auth/refreshToken") {
                             headers {
                                 append(HttpHeaders.Authorization, "Bearer $refreshToken")
                             }
-                        }.body()
+                        }.body<UserRefreshTokenResponse>()
 
                         attempt = 0  // sucesso → reseta o contador
                         loginRepository.saveLoginData(response.accessToken, response.refreshToken)

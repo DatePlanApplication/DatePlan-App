@@ -183,7 +183,7 @@ fun ChangePasswordScreen(
                         ) {
 
                             viewmodel.setNewPassword(
-                                onSucess = {logout()}
+                                onSucess = logout
                             )
 
                         }

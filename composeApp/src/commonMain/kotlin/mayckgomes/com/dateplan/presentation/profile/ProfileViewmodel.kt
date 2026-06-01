@@ -159,7 +159,7 @@ class ProfileViewmodel(
 
                 is UserResults.Conflit -> {
 
-                    setShowDeleteError(true)
+                    setShowDeleteUserRelationshipError(true)
 
                 }
 

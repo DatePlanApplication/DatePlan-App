@@ -50,7 +50,7 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    editOrAdd: (Boolean) -> Unit
+    date: (Boolean) -> Unit
 ) {
 
     val viewmodel: HomeViewmodel = koinInject()
@@ -79,7 +79,7 @@ fun HomeScreen(
                 if (user.relationshipId != null && network == NetworkStatus.Online) {
                     FloatingActionButton(
                         onClick = {
-                            editOrAdd(false)
+                            date(false)
                         },
                         containerColor = MaterialTheme.colorScheme.background,
                         modifier = Modifier
@@ -235,7 +235,7 @@ fun HomeScreen(
 
                                                 actualDate.setDate(it)
 
-                                                editOrAdd(true)
+                                                date(true)
                                             },
 
                                             onDeleteDate = {
