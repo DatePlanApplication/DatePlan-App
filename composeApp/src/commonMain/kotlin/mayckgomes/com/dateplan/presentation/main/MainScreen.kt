@@ -52,7 +52,8 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun MainScreen(
     logout: () -> Unit,
-    editOrAdd: (Boolean) -> Unit
+    date: (Boolean) -> Unit,
+    memory: (Boolean) -> Unit
 
 ) {
 
@@ -214,10 +215,12 @@ fun MainScreen(
                 when (pages.currentPage) {
 
                     0 -> HomeScreen(
-                        editOrAdd = { editOrAdd(it) }
+                        date = { date(it) }
                     )
 
-                    1 -> RelationshipScreen()
+                    1 -> RelationshipScreen(
+                        memory = { memory(it) }
+                    )
 
 
                     2 -> ProfileScreen(

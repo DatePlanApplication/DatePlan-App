@@ -11,6 +11,7 @@ import kotlinx.serialization.Serializable
 import mayckgomes.com.dateplan.presentation.dates.DatesScreen
 import mayckgomes.com.dateplan.presentation.login.LoginScreen
 import mayckgomes.com.dateplan.presentation.main.MainScreen
+import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
 import mayckgomes.com.dateplan.presentation.register.RegisterScreen
 import mayckgomes.com.dateplan.presentation.splash.SplashScreen
 import mayckgomes.com.dateplan.presentation.welcome.WelcomeScreen
@@ -31,10 +32,14 @@ object MainRoute
 object SplashRoute
 
 @Serializable
-data class EditAddRoute(
+data class EditAddDateRoute(
     val isEdit: Boolean
 )
 
+@Serializable
+data class EditAddMemoryRoute(
+    val isEdit: Boolean
+)
 
 @Composable
 fun Navgation() {
@@ -103,15 +108,20 @@ fun Navgation() {
             MainScreen(
                 logout = {
 
-                    navController.popBackStack(route = WelcomeRoute, inclusive = true)
-                    navController.navigate(WelcomeRoute)
+                    navController.popBackStack(route = LoginRoute, inclusive = true)
+                    navController.navigate(LoginRoute)
 
                 },
 
-                editOrAdd = {
+                date = {
 
-                    navController.navigate(EditAddRoute(it))
+                    navController.navigate(EditAddDateRoute(it))
 
+                },
+
+                memory = {
+
+                    navController.navigate(EditAddMemoryRoute(it))
                 }
             )
         }
@@ -143,10 +153,19 @@ fun Navgation() {
 
         }
 
-        composable<EditAddRoute> {
+        composable<EditAddDateRoute> {
 
             DatesScreen(
-                isEdit = it.toRoute<EditAddRoute>().isEdit,
+                isEdit = it.toRoute<EditAddDateRoute>().isEdit,
+                back = { navController.navigateUp() }
+            )
+
+        }
+
+        composable<EditAddMemoryRoute> {
+
+            MemoriesScreen(
+                isEdit = it.toRoute<EditAddDateRoute>().isEdit,
                 back = { navController.navigateUp() }
             )
 

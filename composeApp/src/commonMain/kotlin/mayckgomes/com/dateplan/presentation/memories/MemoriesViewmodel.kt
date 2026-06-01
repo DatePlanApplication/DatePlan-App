@@ -242,6 +242,8 @@ class MemoriesViewmodel(
 
                         update()
 
+                        syncUseCase.updateAll()
+
                     }
 
                     is MemoriesResults.NotFound -> {
@@ -307,6 +309,8 @@ class MemoriesViewmodel(
 
                         update()
 
+                        syncUseCase.updateAll()
+
                     }
 
                     is MemoriesResults.Conflit -> {
@@ -358,6 +362,8 @@ class MemoriesViewmodel(
                 is MemoriesResults.Success -> {
 
                     update()
+
+                    syncUseCase.updateAll()
 
                 }
 

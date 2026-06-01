@@ -104,8 +104,7 @@ import kotlin.time.ExperimentalTime
 @Composable
 fun MemoriesScreen(
     back: () -> Unit,
-    isEdit: Boolean,
-    backAndUpdate: () -> Unit
+    isEdit: Boolean
 ) {
 
     val viewmodel: MemoriesViewmodel = koinViewModel()
@@ -243,7 +242,7 @@ fun MemoriesScreen(
                                             viewmodel.editMemory(
                                                 id = actualMemory!!.id
                                             ) {
-                                                backAndUpdate()
+                                                back()
                                             }
 
 
@@ -298,7 +297,7 @@ fun MemoriesScreen(
 
                                 viewmodel.createMemory {
 
-                                    backAndUpdate()
+                                    back()
 
                                 }
 
@@ -671,7 +670,7 @@ fun MemoriesScreen(
                     viewmodel.deleteMemory(
                         idMemory = actualMemory!!.id
                     ) {
-                        backAndUpdate()
+                        back()
                     }
 
                 }
@@ -720,7 +719,7 @@ fun MemoriesScreen(
                 textMain = stringResource(Res.string.warning_memory_no_exists),
                 onConfirmRequest = {
 
-                    backAndUpdate()
+                    back()
 
                 }
             )
