@@ -7,7 +7,6 @@ import mayckgomes.com.dateplan.data.remote.api.relationship.resultsTypes.Relatio
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
 
 class DeleteRelationship(
-    private val userClass: SessionManager,
     private val api: ApiDeleteRelationship,
     private val alarmManager: ScheduleDatesInterface
 ) {

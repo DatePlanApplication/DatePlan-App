@@ -161,7 +161,7 @@ val viewmodelModules = module {
     viewModel { MainScreenViewmodel(get(), get(), get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(), get(), get(), get(), get()) }
     viewModel { ChangePasswordViewmodel(get(), get()) }
-    viewModel { EditNameViewmodel(get(), get(), get()) }
+    viewModel { EditNameViewmodel(get(), get()) }
     viewModel { NotificationsViewmodel(get(), get(), get()) }
 
 
@@ -220,7 +220,7 @@ val dateUseCasesModules = module {
 
 val relationshipUseCasesModules = module {
 
-    single { DeleteRelationship(get(), get(), get()) }
+    single { DeleteRelationship(get(), get()) }
     single { GetRelationship(get(), get(), get(), get()) }
     single { EditRelationshipInitialDay(get(), get(), get(), get()) }
 

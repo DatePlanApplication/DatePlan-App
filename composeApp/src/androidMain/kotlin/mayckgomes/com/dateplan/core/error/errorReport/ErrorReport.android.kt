@@ -10,11 +10,4 @@ actual class ErrorReport {
             .recordException(error)
 
     }
-
-    actual fun report(error: String) {
-
-        FirebaseCrashlytics.getInstance()
-            .recordException(NonException(error))
-
-    }
 }

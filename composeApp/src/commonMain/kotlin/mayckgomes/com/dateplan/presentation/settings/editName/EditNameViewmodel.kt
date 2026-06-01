@@ -18,8 +18,7 @@ import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 
 class EditNameViewmodel(
     userClass: SessionManager,
-    private val editNameUseCase: NameUpdateUser,
-    private val networkStatusUseCase: NetworkStatusUseCase
+    private val editNameUseCase: NameUpdateUser
 ) : ViewModel() {
 
     val user: StateFlow<User> =
