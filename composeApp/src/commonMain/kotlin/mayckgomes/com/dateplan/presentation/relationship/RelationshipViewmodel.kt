@@ -112,6 +112,12 @@ class RelationshipViewmodel(
 
                 }
 
+                is RelationshipResult.Offline -> {
+
+                    setshowOfflineError(true)
+
+                }
+
                 else -> {}
 
             }
@@ -196,6 +202,12 @@ class RelationshipViewmodel(
 
                 }
 
+                is RelationshipResult.Offline -> {
+
+                    setshowOfflineError(true)
+
+                }
+
                 else -> {}
 
             }
@@ -255,6 +267,15 @@ class RelationshipViewmodel(
     fun setshowNoRelationshipError(value: Boolean){
 
         _showNoRelationshipError.value = value
+
+    }
+
+    private val _showOfflineError = MutableStateFlow(false)
+    val showOfflineError = _showOfflineError.asStateFlow()
+
+    fun setshowOfflineError(value: Boolean){
+
+        _showOfflineError.value = value
 
     }
 

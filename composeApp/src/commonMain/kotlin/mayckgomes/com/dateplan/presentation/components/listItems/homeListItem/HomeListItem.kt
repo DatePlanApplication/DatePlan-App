@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.components.listItems.homeListItem
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,13 +23,13 @@ import dateplan.composeapp.generated.resources.add_to_memory
 import dateplan.composeapp.generated.resources.delete_date_msg1
 import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.core.utils.TimeFormat
 import mayckgomes.com.dateplan.core.utils.TimeParse
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
-import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
 import network.chaintech.kmp_date_time_picker.utils.now
 import org.jetbrains.compose.resources.stringResource
@@ -39,8 +40,7 @@ fun HomeListItem(
     dateResponse: DateResponse,
     onClick: () -> Unit,
     onDeleteDate: () -> Unit,
-    onAddToMemory: () -> Unit,
-    onSucess: () -> Unit
+    onAddToMemory: () -> Unit
 ) {
 
     val iconsList = getListIcons()
@@ -107,52 +107,51 @@ fun HomeListItem(
                     }
                 }
 
-                if (dateTime <= LocalDateTime.now() && network.isOnline()) {
+                AnimatedVisibility (dateTime <= LocalDateTime.now() && network.isOnline()) {
 
-                    Spacer(Modifier.size(15.dp))
+                    Column{
+                        Spacer(Modifier.size(15.dp))
 
-                    Row(
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+
+                            Text(
+                                text = stringResource(Res.string.delete_date_msg1),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            Text(
+                                text = stringResource(Res.string.delete_date_msg2),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.clickable {
+
+                                    onDeleteDate()
+
+                                }
+                            )
+
+                        }
+
+                        Spacer(Modifier.size(15.dp))
 
                         Text(
-                            text = stringResource(Res.string.delete_date_msg1),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        Text(
-                            text = stringResource(Res.string.delete_date_msg2),
+                            text = stringResource(Res.string.add_to_memory),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable {
+                            modifier = Modifier
+                                .align(Alignment.End)
+                                .clickable {
 
-                                onDeleteDate()
-                                onSucess()
+                                    onAddToMemory()
 
-                            }
+                                }
                         )
-
                     }
-
-                    Spacer(Modifier.size(15.dp))
-
-                    Text(
-                        text = stringResource(Res.string.add_to_memory),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .align(Alignment.End)
-                            .clickable {
-
-                                onAddToMemory()
-                                onSucess()
-
-                            }
-                    )
-
                 }
 
             }

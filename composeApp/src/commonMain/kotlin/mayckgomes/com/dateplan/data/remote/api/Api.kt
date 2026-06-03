@@ -112,9 +112,6 @@ open class Api : KoinComponent {
                             request.url.encodedPath != "/auth/refreshToken"
                 }
 
-                val maxRetries = 2
-                var attempt = 0
-
                 loadTokens {
 
                     val tokens = loginRepository.getLoginData()
@@ -122,37 +119,41 @@ open class Api : KoinComponent {
                     val access = tokens.accessToken
                     val refresh = tokens.refreshToken
 
+                    println("LOAD ACCESS -> ${tokens.accessToken.take(40)}")
+                    println("LOAD REFRESH -> ${tokens.refreshToken.take(40)}")
+
                     BearerTokens(access, refresh)
                 }
 
                 refreshTokens {
-
-                    val tokens = loginRepository.getLoginData()
-
-                    // Chegou no limite → fallback
-                    if (attempt >= maxRetries) {
-                        attempt = 0
-                        NavgationCallback.callback?.invoke()    // 👈 dispara o fallback
-                        return@refreshTokens null
-                    }
-
-                    attempt++
-
                     try {
-                        val refreshToken = tokens.refreshToken
+
+                        println("REFRESH INICIADO")
+
+                        val refreshToken = loginRepository.getRefreshToken()
+
+                        println("REFRESH TOKEN USADO:")
+                        println(refreshToken)
 
                         val response = client.post("/auth/refreshToken") {
                             headers {
                                 append(HttpHeaders.Authorization, "Bearer $refreshToken")
                             }
-                        }.body<UserRefreshTokenResponse>()
+                        }
+                            .body<UserRefreshTokenResponse>()
 
-                        attempt = 0  // sucesso → reseta o contador
-                        loginRepository.saveLoginData(response.accessToken, response.refreshToken)
+
+                        loginRepository.saveLoginData(
+                            response.accessToken,
+                            response.refreshToken
+                        )
+
+                        println("NOVO ACCESS -> ${response.accessToken.take(40)}")
+                        println("NOVO REFRESH -> ${response.refreshToken.take(40)}")
+
                         BearerTokens(response.accessToken, response.refreshToken)
 
                     } catch (_: Exception) {
-                        attempt = 0
                         NavgationCallback.callback?.invoke()
                         null
                     }
@@ -209,6 +210,10 @@ open class Api : KoinComponent {
 
             ApiResult.UnknownError
         }
+    }
+
+    init {
+        println("API INSTANCE -> ${this.hashCode()}")
     }
 
 }

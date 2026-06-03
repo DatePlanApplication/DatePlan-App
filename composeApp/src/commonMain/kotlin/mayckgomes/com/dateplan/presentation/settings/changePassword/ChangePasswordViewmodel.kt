@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -18,6 +19,7 @@ import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 
 class ChangePasswordViewmodel(
     userClass: SessionManager,
+    networkStatusUseCase: NetworkStatusUseCase,
     private val changePasswordUseCase: PasswordUpdateUser
 ) : ViewModel() {
 
@@ -30,6 +32,8 @@ class ChangePasswordViewmodel(
                 started = SharingStarted.Eagerly,
                 initialValue = User.EMPTY
             )
+
+    val network = networkStatusUseCase.asStateFlow()
 
     private val _password = MutableStateFlow("")
     val password = _password.asStateFlow()
@@ -52,11 +56,11 @@ class ChangePasswordViewmodel(
         _showPassword.value = value
     }
 
-    private val _showErrorMessage = MutableStateFlow(false)
-    val showErrorMessage = _showErrorMessage.asStateFlow()
+    private val _showOfflineErrorMessage = MutableStateFlow(false)
+    val showOfflineErrorMessage = _showOfflineErrorMessage.asStateFlow()
 
-    fun setShowErrorMessage(value: Boolean) {
-        _showErrorMessage.value = value
+    fun setShowOfflineErrorMessage(value: Boolean) {
+        _showOfflineErrorMessage.value = value
     }
 
     private val _showSucessMessage = MutableStateFlow(false)
@@ -70,9 +74,8 @@ class ChangePasswordViewmodel(
         onSucess: () -> Unit
     ) {
 
-        setShowErrorMessage(false)
+        setShowOfflineErrorMessage(false)
         setShowSucessMessage(false)
-
 
         viewModelScope.launch {
 
@@ -86,7 +89,7 @@ class ChangePasswordViewmodel(
 
                 is UserResults.Success -> {
 
-                    setShowErrorMessage(false)
+                    setShowOfflineErrorMessage(false)
 
                     setShowSucessMessage(true)
 
@@ -94,13 +97,15 @@ class ChangePasswordViewmodel(
 
                 }
 
-                else -> {
+                is UserResults.Offline -> {
 
                     setShowSucessMessage(false)
 
-                    setShowErrorMessage(true)
+                    setShowOfflineErrorMessage(true)
 
                 }
+
+                else -> {}
             }
 
             setIsLoading(false)

@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.relationship
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -50,6 +51,7 @@ import dateplan.composeapp.generated.resources.break_relationship_msg
 import dateplan.composeapp.generated.resources.cancel
 import dateplan.composeapp.generated.resources.`continue`
 import dateplan.composeapp.generated.resources.days_together
+import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.memories
 import dateplan.composeapp.generated.resources.memories_description
@@ -111,6 +113,7 @@ fun RelationshipScreen(
     val showWidgetHelpDialog by viewmodel.showWidgetHelpDialog.collectAsStateWithLifecycle()
 
     val showNoRelationshipError by viewmodel.showNoRelationshipError.collectAsStateWithLifecycle()
+    val showOfflineError by viewmodel.showOfflineError.collectAsStateWithLifecycle()
 
     val dayOne by viewmodel.dayInitial.collectAsStateWithLifecycle()
     val nomePar by viewmodel.partnerName.collectAsStateWithLifecycle()
@@ -446,7 +449,8 @@ fun RelationshipScreen(
 
                     Spacer(Modifier.size(20.dp))
 
-                    if (network.isOnline()) {
+                    AnimatedVisibility (network.isOnline()) {
+
                         StyledButton(
                             onClick = {
 
@@ -463,8 +467,9 @@ fun RelationshipScreen(
                             }
                         )
 
-                        Spacer(Modifier.size(10.dp))
                     }
+
+                    Spacer(Modifier.size(10.dp))
 
                     if (isLoadingMemories) {
 
@@ -605,5 +610,16 @@ fun RelationshipScreen(
             )
 
         }
+
+        if (showOfflineError){
+
+            SimpleDialog(
+                textMain = stringResource(Res.string.error_network_msg),
+                onConfirmRequest = { viewmodel.setshowOfflineError(false) },
+                type = SimpleDialogTypes.Warning
+            )
+
+        }
+
     }
 }

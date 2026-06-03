@@ -97,7 +97,8 @@
 
     <string name="error">Ocurrió un error</string>
     <string name="error-msg">Ocurrió un error, intente nuevamente más tarde.</string>
-    <string name="error-network-msg">Conéctese a internet antes de iniciar sesión.</string>
+    <string name="error-network-login-msg">Conéctese a internet antes de iniciar sesión.</string>
+    <string name="error-network-msg">Conéctate a Internet para continuar.</string>
     <string name="error-unexpected">Ocurrió un error inesperado.</string>
 
     <!-- buttons labels -->

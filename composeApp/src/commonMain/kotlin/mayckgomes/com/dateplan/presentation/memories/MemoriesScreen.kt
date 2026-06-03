@@ -59,12 +59,12 @@ import dateplan.composeapp.generated.resources.date
 import dateplan.composeapp.generated.resources.delete
 import dateplan.composeapp.generated.resources.detalls
 import dateplan.composeapp.generated.resources.edit_memory
-import dateplan.composeapp.generated.resources.error_msg
 import dateplan.composeapp.generated.resources.icon
 import dateplan.composeapp.generated.resources.inputtext_detalls
 import dateplan.composeapp.generated.resources.inputtext_local
 import dateplan.composeapp.generated.resources.inputtext_title
 import dateplan.composeapp.generated.resources.local
+import dateplan.composeapp.generated.resources.memories_network_error
 import dateplan.composeapp.generated.resources.not_defined
 import dateplan.composeapp.generated.resources.save
 import dateplan.composeapp.generated.resources.select
@@ -325,7 +325,7 @@ fun MemoriesScreen(
 
                         Text(
                             modifier = Modifier.fillMaxWidth(),
-                            text = stringResource(Res.string.error_msg),
+                            text = stringResource(Res.string.memories_network_error),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center
@@ -729,7 +729,7 @@ fun MemoriesScreen(
         if (showOfflineError) {
 
             SimpleDialog(
-                textMain = stringResource(Res.string.error_msg),
+                textMain = stringResource(Res.string.memories_network_error),
                 onConfirmRequest = {
 
                     back()

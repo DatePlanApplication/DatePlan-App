@@ -27,6 +27,12 @@ class NameUpdateUser(
 
             }
 
+            is ApiResult.NetworkError -> {
+
+                UserResults.Offline
+
+            }
+
             else -> {
 
                 UserResults.Error

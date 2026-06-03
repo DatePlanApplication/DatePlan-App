@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
-import dateplan.composeapp.generated.resources.error_network_msg
+import dateplan.composeapp.generated.resources.error_network_login_msg
 import dateplan.composeapp.generated.resources.maintenance_msg
 import dateplan.composeapp.generated.resources.no_service
 import dateplan.composeapp.generated.resources.wait_msg
@@ -179,7 +179,7 @@ fun SplashScreen(
                             Spacer(Modifier.size(15.dp))
 
                             Text(
-                                text = stringResource(Res.string.error_network_msg),
+                                text = stringResource(Res.string.error_network_login_msg),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.primary
                             )

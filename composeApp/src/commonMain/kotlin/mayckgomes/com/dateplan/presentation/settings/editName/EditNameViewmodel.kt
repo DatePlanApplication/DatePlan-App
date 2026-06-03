@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -17,6 +18,7 @@ import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 
 class EditNameViewmodel(
     userClass: SessionManager,
+    networkStatusUseCase: NetworkStatusUseCase,
     private val editNameUseCase: NameUpdateUser
 ) : ViewModel() {
 
@@ -29,6 +31,8 @@ class EditNameViewmodel(
                 initialValue = (userClass.actualUser.value as UserSession.Authenticated).user
             )
 
+    val network = networkStatusUseCase.asStateFlow()
+
     private val _name = MutableStateFlow("")
     val name = _name.asStateFlow()
 
@@ -36,11 +40,12 @@ class EditNameViewmodel(
         _name.value = value
     }
 
-    private val _showErrorMessage = MutableStateFlow(false)
-    val showErrorMessage = _showErrorMessage.asStateFlow()
 
-    fun setShowErrorMessage(value: Boolean) {
-        _showErrorMessage.value = value
+    private val _showOfflineErrorMessage = MutableStateFlow(false)
+    val showOfflineErrorMessage = _showOfflineErrorMessage.asStateFlow()
+
+    fun setShowOfflineErrorMessage(value: Boolean) {
+        _showOfflineErrorMessage.value = value
     }
 
     private val _showSucessMessage = MutableStateFlow(false)
@@ -59,7 +64,7 @@ class EditNameViewmodel(
 
     fun setNewName() {
 
-        setShowErrorMessage(false)
+        setShowOfflineErrorMessage(false)
         setShowSucessMessage(false)
 
 
@@ -75,19 +80,22 @@ class EditNameViewmodel(
 
                 is UserResults.Success -> {
 
-                    setShowErrorMessage(false)
+                    setShowOfflineErrorMessage(false)
 
                     setShowSucessMessage(true)
 
                 }
 
-                else -> {
+                is UserResults.Offline -> {
 
                     setShowSucessMessage(false)
 
-                    setShowErrorMessage(true)
+                    setShowOfflineErrorMessage(true)
 
                 }
+
+                else -> {}
+
             }
 
             setIsLoading(false)

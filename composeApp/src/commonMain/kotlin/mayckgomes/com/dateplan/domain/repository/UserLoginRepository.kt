@@ -18,19 +18,19 @@ class UserLoginRepository(
 
     fun getRefreshToken() = refreshToken.value
 
-    suspend fun setAccessToken(value: String) {
+    fun setAccessToken(value: String) {
 
         accessToken.value = value
 
-        repository.put("accessToken", value)
+        repository.putDirect("accessToken", value)
 
     }
 
-    suspend fun setRefreshToken(value: String) {
+    fun setRefreshToken(value: String) {
 
         refreshToken.value = value
 
-        repository.put("refreshToken", value)
+        repository.putDirect("refreshToken", value)
 
     }
 
@@ -43,7 +43,10 @@ class UserLoginRepository(
 
     }
 
-    suspend fun saveLoginData(accessToken: String, refreshToken: String) {
+    fun saveLoginData(accessToken: String, refreshToken: String) {
+
+        println("SALVANDO ACCESS -> ${accessToken.take(40)}")
+        println("SALVANDO REFRESH -> ${refreshToken.take(40)}")
 
         setAccessToken(accessToken)
         setRefreshToken(refreshToken)
@@ -52,11 +55,14 @@ class UserLoginRepository(
 
     fun clearLoginData() {
 
+        accessToken.value = ""
+        refreshToken.value = ""
+
         repository.putDirect("accessToken", "")
         repository.putDirect("refreshToken", "")
 
-        accessToken.value = ""
-        refreshToken.value = ""
+        println("ACCESS APÓS LIMPAR -> ${getAccessToken()}")
+        println("REFRESH APÓS LIMPAR -> ${getRefreshToken()}")
 
     }
 

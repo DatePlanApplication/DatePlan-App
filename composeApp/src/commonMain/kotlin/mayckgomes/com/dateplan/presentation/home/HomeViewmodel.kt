@@ -89,6 +89,16 @@ class HomeViewmodel(
     }
 
 
+    private val _showOfflineError = MutableStateFlow(false)
+    val showOfflineError = _showOfflineError.asStateFlow()
+
+    fun setshowOfflineError(value: Boolean){
+
+        _showOfflineError.value = value
+
+    }
+
+
     private val _datesList = MutableStateFlow<List<DateResponse>>(emptyList())
     val datesList = _datesList.asStateFlow()
 
@@ -149,73 +159,99 @@ class HomeViewmodel(
 
     }
 
-    fun deleteDate(id: Long, title: String) {
+    fun deleteDate(id: Long, title: String, onSucess: () -> Unit) {
 
         viewModelScope.launch {
 
             isLoadingTrue()
 
-            deleteDateUseCase.deleteDate(
+            val result = deleteDateUseCase.deleteDate(
                 dateId = id,
                 dateTitle = title
             )
 
-        }
-    }
+            when(result){
 
+                is DateResults.Success -> {
 
-    fun addToMemory(date: DateResponse) {
+                    onSucess()
 
-        viewModelScope.launch {
+                }
 
-            if (user.value.relationshipId == null) {
+                is DateResults.Offline -> {
 
-                setResultNoRelationship()
+                    setshowOfflineError(true)
+                    isLoadingFalse()
 
-            } else {
+                }
 
-                val result = createMemoriesUseCase.createMemories(
-                    memory = MemoryCreateRequest(
-                        date = date.date,
-                        local = date.local,
-                        title = date.title,
-                        description = date.description,
-                        iconId = date.iconId,
-                        relationshipId = date.relationshipId,
-                        authorId = user.value.id
-                    )
-                )
+                else -> {
 
-                when (result) {
-
-                    is MemoriesResults.Success -> {
-
-                        deleteDate(
-                            id = date.id,
-                            title = date.title
-                        )
-
-                    }
-
-                    is MemoriesResults.NotFound -> {
-
-                        userRelationshipUseCase.changeRelationshipState()
-
-                        setResultNoRelationship()
-
-                    }
-
-
-                    else -> {}
+                    isLoadingFalse()
 
                 }
 
             }
 
-            isLoadingFalse()
-
         }
+    }
 
+
+    fun addToMemory(date: DateResponse, onSucess: () -> Unit) {
+
+        viewModelScope.launch{
+
+            isLoadingTrue()
+
+            val result = createMemoriesUseCase.createMemories(
+                memory = MemoryCreateRequest(
+                    date = date.date,
+                    local = date.local,
+                    title = date.title,
+                    description = date.description,
+                    iconId = date.iconId,
+                    relationshipId = date.relationshipId,
+                    authorId = user.value.id
+                )
+            )
+
+            when (result) {
+
+                is MemoriesResults.Success -> {
+
+                    deleteDate(
+                        id = date.id,
+                        title = date.title,
+                        onSucess = onSucess
+                    )
+
+                }
+
+                is MemoriesResults.NotFound -> {
+
+                    userRelationshipUseCase.changeRelationshipState()
+
+                    setResultNoRelationship()
+
+                    isLoadingFalse()
+
+                }
+
+                is MemoriesResults.Offline -> {
+
+                    setshowOfflineError(true)
+                    isLoadingFalse()
+
+                }
+
+                else -> {
+
+                    isLoadingFalse()
+
+                }
+
+            }
+        }
     }
 
 }

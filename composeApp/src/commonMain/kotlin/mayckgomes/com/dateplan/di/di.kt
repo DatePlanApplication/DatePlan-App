@@ -160,8 +160,8 @@ val viewmodelModules = module {
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
     viewModel { MainScreenViewmodel(get(), get(), get(), get()) }
     viewModel { AcceptInvitesViewmodel(get(), get(), get(), get(), get()) }
-    viewModel { ChangePasswordViewmodel(get(), get()) }
-    viewModel { EditNameViewmodel(get(), get()) }
+    viewModel { ChangePasswordViewmodel(get(), get(), get()) }
+    viewModel { EditNameViewmodel(get(), get(), get()) }
     viewModel { NotificationsViewmodel(get(), get(), get()) }
 
 

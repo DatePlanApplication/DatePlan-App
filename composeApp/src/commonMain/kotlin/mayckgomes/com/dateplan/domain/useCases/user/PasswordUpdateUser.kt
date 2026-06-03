@@ -22,6 +22,12 @@ class PasswordUpdateUser(
 
             }
 
+            is ApiResult.NetworkError -> {
+
+                UserResults.Offline
+
+            }
+
             else -> {
 
                 UserResults.Error

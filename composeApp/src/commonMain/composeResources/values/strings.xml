@@ -97,7 +97,8 @@
 
     <string name="error">An error occurred</string>
     <string name="error-msg">An error occurred, please try again later.</string>
-    <string name="error-network-msg">Connect to the internet before logging in.</string>
+    <string name="error-network-login-msg">Connect to the internet before logging in.</string>
+    <string name="error-network-msg">Connect to the internet to continue.</string>
     <string name="error-unexpected">An unexpected error occurred.</string>
 
     <!-- buttons labels -->

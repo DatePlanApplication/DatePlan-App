@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.profile
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -320,9 +321,9 @@ fun ProfileScreen(
                 }
             )
 
-            if (network.isOnline()) {
+            Spacer(Modifier.height(30.dp))
 
-                Spacer(Modifier.height(30.dp))
+            AnimatedVisibility (network.isOnline()) {
 
                 StyledOutlinedButton(
                     onClick = {
@@ -354,7 +355,11 @@ fun ProfileScreen(
                     }
                 )
 
-                Spacer(Modifier.height(30.dp))
+            }
+
+            Spacer(Modifier.height(30.dp))
+
+            AnimatedVisibility(network.isOnline()){
 
                 TextButton(
                     enabled = network.isOnline(),
@@ -369,8 +374,8 @@ fun ProfileScreen(
                     )
 
                 }
-
             }
+
         }
 
         if (needCopy) {

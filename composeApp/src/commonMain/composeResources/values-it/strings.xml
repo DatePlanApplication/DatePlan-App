@@ -97,7 +97,8 @@
 
     <string name="error">Si è verificato un errore</string>
     <string name="error-msg">Si è verificato un errore, riprova più tardi.</string>
-    <string name="error-network-msg">Connettiti a Internet prima di effettuare l'accesso.</string>
+    <string name="error-network-login-msg">Connettiti a Internet prima di effettuare l'accesso.</string>
+    <string name="error-network-msg">Connettiti a Internet per continuare.</string>
     <string name="error-unexpected">Si è verificato un errore imprevisto.</string>
 
     <!-- buttons labels -->

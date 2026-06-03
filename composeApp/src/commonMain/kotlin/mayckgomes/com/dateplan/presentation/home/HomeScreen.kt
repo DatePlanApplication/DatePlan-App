@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.home
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.dates
+import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.home_no_date_msg1
 import dateplan.composeapp.generated.resources.home_no_date_msg2
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
@@ -41,6 +43,8 @@ import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
 import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialogTypes
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.listItems.homeListItem.HomeListItem
 import mayckgomes.com.dateplan.presentation.components.shimmerComponents.ShimmerListItem
@@ -56,6 +60,7 @@ fun HomeScreen(
     val viewmodel: HomeViewmodel = koinInject()
 
     val actualDate: ActualDate = koinInject()
+
     val syncScreens: SyncScreens = koinInject()
 
     val pullToRefreshState = rememberPullToRefreshState()
@@ -67,7 +72,9 @@ fun HomeScreen(
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val loadingResult by viewmodel.loadingResult.collectAsStateWithLifecycle()
-    val compromissosList by viewmodel.datesList.collectAsStateWithLifecycle()
+    val datesList by viewmodel.datesList.collectAsStateWithLifecycle()
+
+    val showOfflineError by viewmodel.showOfflineError.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -76,7 +83,7 @@ fun HomeScreen(
 
             floatingActionButton = {
 
-                if (user.relationshipId != null && network == NetworkStatus.Online) {
+                AnimatedVisibility (user.relationshipId != null && network == NetworkStatus.Online) {
                     FloatingActionButton(
                         onClick = {
                             date(false)
@@ -217,7 +224,7 @@ fun HomeScreen(
                                     Modifier.fillMaxSize()
                                 ) {
 
-                                    val datesListSorted = compromissosList.sortedWith(
+                                    val datesListSorted = datesList.sortedWith(
                                         compareBy(
                                             {
                                                 DateParse(it.date)
@@ -240,16 +247,20 @@ fun HomeScreen(
 
                                             onDeleteDate = {
 
-                                                viewmodel.deleteDate(it.id, it.title)
+                                                viewmodel.deleteDate(
+                                                    id = it.id,
+                                                    title = it.title,
+                                                    onSucess = {syncScreens.updateAll()}
+                                                )
 
                                             },
                                             onAddToMemory = {
 
-                                                viewmodel.addToMemory(it)
+                                                viewmodel.addToMemory(
+                                                    date = it,
+                                                    onSucess = {syncScreens.updateAll()}
+                                                )
 
-                                            },
-                                            onSucess = {
-                                                syncScreens.updateAll()
                                             }
                                         )
 
@@ -267,6 +278,17 @@ fun HomeScreen(
                     }
                 }
             }
+
+            if (showOfflineError){
+
+                SimpleDialog(
+                    textMain = stringResource(Res.string.error_network_msg),
+                    onConfirmRequest = { viewmodel.setshowOfflineError(false) },
+                    type = SimpleDialogTypes.Warning
+                )
+
+            }
+
         }
     }
 }

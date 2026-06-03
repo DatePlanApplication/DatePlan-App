@@ -7,9 +7,11 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     kotlin("plugin.serialization") version "2.1.20"
-    id("app.cash.sqldelight") version "2.2.1"
+    id("app.cash.sqldelight") version "2.3.2"
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
+    id("com.google.firebase.firebase-perf")
+
 }
 
 kotlin {
@@ -50,6 +52,7 @@ kotlin {
             implementation(libs.google.firebase.messaging)
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.analytics)
+            implementation(libs.firebase.perf)
 
             // database
 

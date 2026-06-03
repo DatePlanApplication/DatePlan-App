@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.settings.editName
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,10 +24,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.edit_name
-import dateplan.composeapp.generated.resources.error_msg
+import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.inputtext_new_name
 import dateplan.composeapp.generated.resources.name_edited
 import dateplan.composeapp.generated.resources.name_empty
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
@@ -41,9 +43,11 @@ fun EditNameScreen() {
     val viewmodel: EditNameViewmodel = koinViewModel()
 
     val name by viewmodel.name.collectAsStateWithLifecycle()
-    val showErrorMessage by viewmodel.showErrorMessage.collectAsStateWithLifecycle()
+    val showOfflineErrorMessage by viewmodel.showOfflineErrorMessage.collectAsStateWithLifecycle()
     val showSucessMessage by viewmodel.showSucessMessage.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+
+    val network by viewmodel.network.collectAsStateWithLifecycle()
 
     var isNameEmpty by rememberSaveable { mutableStateOf(false) }
 
@@ -100,12 +104,12 @@ fun EditNameScreen() {
 
                 when {
 
-                    showErrorMessage -> {
+                    showOfflineErrorMessage -> {
 
                         Spacer(Modifier.size(12.dp))
 
                         Text(
-                            text = stringResource(Res.string.error_msg),
+                            text = stringResource(Res.string.error_network_msg),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -130,26 +134,29 @@ fun EditNameScreen() {
 
                 Spacer(Modifier.size(12.dp))
 
-                StyledButton(
-                    onClick = {
+                AnimatedVisibility(network.isOnline()){
 
-                        isNameEmpty = name.trim().isEmpty()
+                    StyledButton(
+                        onClick = {
 
-                        if (!isNameEmpty) {
+                            isNameEmpty = name.trim().isEmpty()
 
-                            viewmodel.setNewName()
+                            if (!isNameEmpty) {
 
-                        }
+                                viewmodel.setNewName()
 
-                    },
-                    conteinerColor = MaterialTheme.colorScheme.primary
-                ) {
+                            }
 
-                    Text(
-                        text = stringResource(Res.string.edit_name),
-                        color = MaterialTheme.colorScheme.background
-                    )
+                        },
+                        conteinerColor = MaterialTheme.colorScheme.primary
+                    ) {
 
+                        Text(
+                            text = stringResource(Res.string.edit_name),
+                            color = MaterialTheme.colorScheme.background
+                        )
+
+                    }
                 }
 
             }

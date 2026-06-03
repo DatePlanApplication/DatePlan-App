@@ -97,7 +97,8 @@
 
     <string name="error">エラーが発生しました</string>
     <string name="error-msg">エラーが発生しました。後でもう一度お試しください。</string>
-    <string name="error-network-msg">ログインする前にインターネットに接続してください。</string>
+    <string name="error-network-login-msg">ログインする前にインターネットに接続してください。</string>
+    <string name="error-network-msg">続行するにはインターネットに接続してください。</string>
     <string name="error-unexpected">予期しないエラーが発生しました。</string>
 
     <!-- buttons labels -->

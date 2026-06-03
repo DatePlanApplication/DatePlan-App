@@ -1,4 +1,4 @@
-package mayckgomes.com.dateplan.presentation.components.pedidoListItem
+package mayckgomes.com.dateplan.presentation.components.listItems.InviteListItem
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -21,7 +21,7 @@ import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
 
 @Composable
-fun PedidoListItem(
+fun InviteListItem(
     pedido: InviteResponse,
     onConfirm: () -> Unit,
     onDecline: () -> Unit

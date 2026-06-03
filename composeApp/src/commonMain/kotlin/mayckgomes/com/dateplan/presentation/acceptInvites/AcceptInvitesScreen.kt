@@ -31,7 +31,7 @@ import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
-import mayckgomes.com.dateplan.presentation.components.pedidoListItem.PedidoListItem
+import mayckgomes.com.dateplan.presentation.components.listItems.InviteListItem.InviteListItem
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -153,7 +153,7 @@ fun AcceptInvitesScreen(
 
                             items(list) {
 
-                                PedidoListItem(
+                                InviteListItem(
                                     pedido = it,
                                     onConfirm = {
                                         viewmodel.acceptInvite(it.id) {
