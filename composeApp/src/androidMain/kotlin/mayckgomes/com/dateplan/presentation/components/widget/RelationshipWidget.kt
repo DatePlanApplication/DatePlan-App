@@ -2,7 +2,6 @@ package mayckgomes.com.dateplan.presentation.components.widget
 
 import android.content.Context
 import android.util.Log
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -24,6 +23,8 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 import mayckgomes.com.dateplan.R
 import mayckgomes.com.dateplan.core.utils.DateParse
@@ -33,13 +34,16 @@ import network.chaintech.kmp_date_time_picker.utils.now
 class RelationshipWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-
         val widgetController = RelationshipWidgetController()
 
-        val data = try {
-            widgetController.getData()
-        } catch (_: Exception) {
-            WidgetData.DontHave
+        lateinit var data: WidgetData
+
+        withContext(Dispatchers.IO){
+            data = try {
+                widgetController.getData()
+            } catch (_: Exception) {
+                WidgetData.DontHave
+            }
         }
 
         if (data is WidgetData.Have) {
@@ -50,17 +54,14 @@ class RelationshipWidget : GlanceAppWidget() {
 
         provideContent {
 
-            GlanceTheme(colors = if (widgetController.isDarkTheme(context)) widgetController.darkColors else widgetController.lightColors) {
-
+            GlanceTheme(
+                    colors = widgetController.colors
+            ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = GlanceModifier
                         .fillMaxSize()
-                        .background(
-                            if (widgetController.isDarkTheme(context)) Color.White.copy(
-                                alpha = 0.20f
-                            ) else Color.Black.copy(alpha = 0.20f)
-                        )
+                        .background(GlanceTheme.colors.background)
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
 
@@ -75,7 +76,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                 Text(
                                     text = "${data.userName} & ${data.partnerName}",
                                     style = TextStyle(
-                                        color = GlanceTheme.colors.background,
+                                        color = GlanceTheme.colors.onSurface,
                                         fontSize = 20.sp,
                                         fontWeight = FontWeight.Bold
                                     )
@@ -92,7 +93,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                                 .toEpochDays() - DateParse(data.initialDay).toEpochDays()
                                         }",
                                         style = TextStyle(
-                                            color = GlanceTheme.colors.background,
+                                            color = GlanceTheme.colors.onSurface,
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -103,7 +104,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                     Text(
                                         text = context.getString(R.string.days_together),
                                         style = TextStyle(
-                                            color = GlanceTheme.colors.background,
+                                            color = GlanceTheme.colors.onSurface,
                                             fontSize = 15.sp
                                         )
                                     )
@@ -124,7 +125,7 @@ class RelationshipWidget : GlanceAppWidget() {
                                 Text(
                                     text = context.getString(R.string.home_no_relationship_msg),
                                     style = TextStyle(
-                                        color = GlanceTheme.colors.background,
+                                        color = GlanceTheme.colors.onSurface,
                                         fontSize = 14.sp,
                                         textAlign = TextAlign.Center,
                                         fontWeight = FontWeight.Bold
@@ -139,6 +140,5 @@ class RelationshipWidget : GlanceAppWidget() {
                 }
             }
         }
-
     }
 }

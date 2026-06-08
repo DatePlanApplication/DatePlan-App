@@ -1,7 +1,5 @@
 package mayckgomes.com.dateplan.presentation.components.widget
 
-import android.content.Context
-import android.content.res.Configuration
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
@@ -15,31 +13,24 @@ class RelationshipWidgetController : KoinComponent {
 
     val repository by inject<WidgetRepository>()
 
-    val lightColors = ColorProviders(
-        lightColorScheme(
-            background = Color(0xFFF0F0F0),
-            onBackground = Color(0xFFF0F0F0F),
-            primary = Color(0xFFFF0000),
-            surface = Color(0xFFD9D9D9),
-            onSurface = Color(0xFF848484),
-        )
+    val lightColors = lightColorScheme(
+        background = Color(0xFFF0F0F0).copy(alpha = 0.20f),
+        onBackground = Color(0xFF0F0F0F).copy(alpha = 0.20f),
+        primary = Color(0xFFFF0000),
+        surface = Color(0xFFF0F0F0),
+        onSurface = Color(0xFF0F0F0F),
     )
 
-    val darkColors = ColorProviders(
-        darkColorScheme(
-            background = Color(0xFFF0F0F0F),
-            onBackground = Color(0xFFF0F0F0),
-            primary = Color(0xFFFF0000),
-            surface = Color(0xFF242424),
-            onSurface = Color(0xFF848484)
-        )
+    val darkColors = darkColorScheme(
+        background = Color(0xFF0F0F0F).copy(alpha = 0.20f),
+        onBackground = Color(0xFFF0F0F0).copy(alpha = 0.20f),
+        primary = Color(0xFFFF0000),
+        surface = Color(0xFF0F0F0F),
+        onSurface = Color(0xFFF0F0F0)
     )
 
+    val colors = ColorProviders(light = lightColors, dark = darkColors)
 
-    fun isDarkTheme(context: Context): Boolean {
-        return (context.resources.configuration.uiMode and
-                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-    }
 
     fun getData(): WidgetData {
 

@@ -24,7 +24,7 @@ class RelationshipWidgetReceiver : GlanceAppWidgetReceiver() {
 
         val pendingResult = goAsync()
 
-        val widget = RelationshipWidget()
+        val widget = glanceAppWidget
 
         CoroutineScope(Dispatchers.IO).launch {
             try {

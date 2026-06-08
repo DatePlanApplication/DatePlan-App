@@ -179,7 +179,8 @@ fun RelationshipScreen(
                     if ((user.plan == "gratis" || user.plan == "Free") && network.isOnline()) {
                         AdsBanner(
                             idAndroid = AdsId.relationship,
-                            idIos = null
+                            idIos = null,
+                            modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(Modifier.height(10.dp))
                     } else {
@@ -222,13 +223,21 @@ fun RelationshipScreen(
 
                             if (isLoadingRelationship) {
 
-                                Text(
-                                    text = "                              ",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    modifier = Modifier
-                                        .align(Alignment.Center)
-                                        .shimmerEffect()
-                                )
+                                Column(
+                                    modifier = Modifier.align(Alignment.Center),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ){
+                                    Text(
+                                        text = "                              ",
+                                        style = MaterialTheme.typography.headlineLarge,
+                                        modifier = Modifier
+                                            .shimmerEffect()
+                                    )
+                                    Spacer(Modifier.height(10.dp))
+                                    Text(
+                                        text = "❤️"
+                                    )
+                                }
 
                             } else {
 
@@ -478,7 +487,7 @@ fun RelationshipScreen(
                                 .size(500.dp)
                         ) {
 
-                            items(4) {
+                            items(2) {
 
                                 ShimmerListItem()
 
