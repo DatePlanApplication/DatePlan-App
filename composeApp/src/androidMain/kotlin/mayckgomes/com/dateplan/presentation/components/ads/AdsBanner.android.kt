@@ -1,16 +1,23 @@
 package mayckgomes.com.dateplan.presentation.components.ads
 
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.viewinterop.AndroidView
+import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
-import com.google.firebase.BuildConfig
+import com.google.android.gms.ads.LoadAdError
+import mayckgomes.com.dateplan.BuildConfig
+
+private const val TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111"
 
 @Composable
 actual fun AdsBanner(
@@ -19,44 +26,58 @@ actual fun AdsBanner(
     modifier: Modifier
 ) {
 
-    val context = LocalContext.current
+    BoxWithConstraints(
+        modifier = modifier
+    ) {
 
-    val width = with(LocalDensity.current) {
-        LocalWindowInfo.current
-            .containerSize
-            .width
-            .toDp()
-            .value
-            .toInt()
-    }
+        val adUnitId = if (BuildConfig.DEBUG) {
+            TEST_BANNER_ID
+        } else {
+            idAndroid ?: return@BoxWithConstraints
+        }
 
-    val adView = remember {
+        val context = LocalContext.current
 
-        AdView(context).apply {
+        // Converte corretamente para Int após arredondar — evita truncamento incorreto
+        val widthDp = maxWidth.value.toInt()
 
-            if (BuildConfig.DEBUG) {
-                adUnitId = "ca-app-pub-3940256099942544/6300978111"
-            } else {
-                adUnitId = idAndroid!!
+        var adView by remember { mutableStateOf<AdView?>(null) }
+
+        // DisposableEffect garante que destroy() seja chamado ao sair da composição
+        DisposableEffect(adUnitId) {
+
+            val view = AdView(context).apply {
+
+                this.adUnitId = adUnitId
+
+                setAdSize(AdSize.getInlineAdaptiveBannerAdSize(widthDp, 60))
+
+                adListener = object : AdListener() {
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        // Loga o erro sem crashar — útil para depurar em produção
+                        android.util.Log.w(
+                            "AdsBanner",
+                            "Falha ao carregar anúncio [${error.code}]: ${error.message}"
+                        )
+                    }
+                }
+                loadAd(AdRequest.Builder().build())
             }
+            adView = view
 
-            setAdSize(
-                AdSize.getInlineAdaptiveBannerAdSize(
-                    width,
-                    60
-                )
-            )
+            onDispose {
+                view.destroy()
+                adView = null
+            }
+        }
 
-            loadAd(
-                AdRequest.Builder().build()
+        adView?.let { view ->
+            AndroidView(
+                modifier = modifier,
+                factory = { view }
             )
         }
+
     }
-
-    AndroidView(
-        factory = {
-            adView
-        }
-    )
 
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -108,7 +109,6 @@ fun HomeScreen(
 
             PullToRefreshBox(
                 state = pullToRefreshState,
-                modifier = Modifier.padding(top = if (user.plan == "gratis") 0.dp else 40.dp),
                 isRefreshing = loadingIndicator,
                 onRefresh = { viewmodel.getDates() },
                 indicator = {
@@ -130,13 +130,19 @@ fun HomeScreen(
                 ) {
 
                     if ((user.plan == "gratis" || user.plan == "Free") && network == NetworkStatus.Online) {
+
                         AdsBanner(
                             idAndroid = AdsId.home,
-                            idIos = null
+                            idIos = null,
+                            modifier = Modifier.fillMaxWidth()
                         )
+
                         Spacer(Modifier.height(10.dp))
+
                     } else {
+
                         Spacer(Modifier.size(40.dp))
+
                     }
 
                     Text(

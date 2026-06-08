@@ -40,7 +40,7 @@ open class Api : KoinComponent {
 
     val networkStatus by inject<NetworkStatusUseCase>()
 
-    private val baseUrl = "http://192.168.0.1:8080"
+    private val baseUrl = "https://api.example.com"
 
     val client = HttpClient(CIO) {
 
@@ -119,21 +119,13 @@ open class Api : KoinComponent {
                     val access = tokens.accessToken
                     val refresh = tokens.refreshToken
 
-                    println("LOAD ACCESS -> ${tokens.accessToken.take(40)}")
-                    println("LOAD REFRESH -> ${tokens.refreshToken.take(40)}")
-
                     BearerTokens(access, refresh)
                 }
 
                 refreshTokens {
                     try {
 
-                        println("REFRESH INICIADO")
-
                         val refreshToken = loginRepository.getRefreshToken()
-
-                        println("REFRESH TOKEN USADO:")
-                        println(refreshToken)
 
                         val response = client.post("/auth/refreshToken") {
                             headers {
@@ -147,10 +139,6 @@ open class Api : KoinComponent {
                             response.accessToken,
                             response.refreshToken
                         )
-
-                        println("NOVO ACCESS -> ${response.accessToken.take(40)}")
-                        println("NOVO REFRESH -> ${response.refreshToken.take(40)}")
-
                         BearerTokens(response.accessToken, response.refreshToken)
 
                     } catch (_: Exception) {
@@ -211,9 +199,4 @@ open class Api : KoinComponent {
             ApiResult.UnknownError
         }
     }
-
-    init {
-        println("API INSTANCE -> ${this.hashCode()}")
-    }
-
 }

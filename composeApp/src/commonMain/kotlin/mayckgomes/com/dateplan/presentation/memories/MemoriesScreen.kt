@@ -352,7 +352,8 @@ fun MemoriesScreen(
                 if (user.plan == "gratis" || user.plan == "Free") {
                     AdsBanner(
                         idAndroid = AdsId.memories,
-                        idIos = null
+                        idIos = null,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     Spacer(Modifier.height(10.dp))

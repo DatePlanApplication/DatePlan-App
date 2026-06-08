@@ -108,7 +108,8 @@ fun ProfileScreen(
             if ((user.plan == "gratis" || user.plan == "Free") && network.isOnline()) {
                 AdsBanner(
                     idAndroid = AdsId.profile,
-                    idIos = null
+                    idIos = null,
+                    modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(10.dp))
             } else {

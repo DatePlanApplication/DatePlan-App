@@ -24,6 +24,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -70,6 +71,8 @@ fun MainScreen(
     val user = userClass.actualUser.collectAsStateWithLifecycle()
 
     val userData = user.value as UserSession.Authenticated
+
+    val scope = rememberCoroutineScope()
 
     val pages = rememberPagerState(initialPage = 0, pageCount = { 3 })
 
@@ -193,7 +196,7 @@ fun MainScreen(
                                 )
                             },
                             onClick = {
-                                CoroutineScope(Dispatchers.Main).launch {
+                                scope.launch {
                                     pages.scrollToPage(index)
                                 }
                             }
@@ -209,10 +212,10 @@ fun MainScreen(
             HorizontalPager(
                 state = pages,
                 modifier = Modifier.padding(padding),
-                userScrollEnabled = false
-            ) {
+                userScrollEnabled = true
+            ) {page ->
 
-                when (pages.currentPage) {
+                when (page) {
 
                     0 -> HomeScreen(
                         date = { date(it) }
