@@ -50,7 +50,6 @@ import dateplan.composeapp.generated.resources.show_notifications
 import dateplan.composeapp.generated.resources.show_notifications_text
 import dateplan.composeapp.generated.resources.system
 import dateplan.composeapp.generated.resources.theme
-import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.CopyFun
 import mayckgomes.com.dateplan.core.utils.OpenUrl
@@ -78,7 +77,7 @@ fun ProfileScreen(
 
     val user by viewModel.user.collectAsStateWithLifecycle()
 
-    val network by viewModel.network.collectAsStateWithLifecycle()
+    val isOnline by viewModel.isOnline.collectAsStateWithLifecycle()
 
     val needCopy by viewModel.needCopy.collectAsStateWithLifecycle()
 
@@ -105,7 +104,7 @@ fun ProfileScreen(
                 .verticalScroll(rememberScrollState())
         ) {
 
-            if ((user.plan == "gratis" || user.plan == "Free") && network.isOnline()) {
+            if ((user.plan == "gratis" || user.plan == "Free") && isOnline) {
                 AdsBanner(
                     idAndroid = AdsId.profile,
                     idIos = null,
@@ -165,7 +164,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(30.dp))
 
             SettingsItem(
-                enabled = network.isOnline(),
+                enabled = isOnline,
                 onClick = {
                     viewModel.setShowEditNameBottomSheet(true)
                 },
@@ -187,7 +186,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(12.dp))
 
             SettingsItem(
-                enabled = network.isOnline(),
+                enabled = isOnline,
                 onClick = {
                     viewModel.setShowChangePasswordBottomSheet(true)
                 },
@@ -217,7 +216,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(12.dp))
 
             SettingsItem(
-                enabled = network.isOnline(),
+                enabled = isOnline,
                 onClick = { viewModel.setShowNotificationsBottomSheet(true) },
                 icon = {
                     Icon(
@@ -305,7 +304,7 @@ fun ProfileScreen(
             Spacer(Modifier.height(12.dp))
 
             SettingsItem(
-                enabled = network.isOnline(),
+                enabled = isOnline,
                 onClick = { viewModel.setShowPolicyPrivacy(true) },
                 icon = {
                     Icon(
@@ -324,7 +323,7 @@ fun ProfileScreen(
 
             Spacer(Modifier.height(30.dp))
 
-            AnimatedVisibility (network.isOnline()) {
+            AnimatedVisibility (isOnline) {
 
                 StyledOutlinedButton(
                     onClick = {
@@ -336,7 +335,7 @@ fun ProfileScreen(
                     },
                     conteinerColor = MaterialTheme.colorScheme.background,
                     borderColor = MaterialTheme.colorScheme.primary,
-                    enable = network.isOnline(),
+                    enable = isOnline,
                     text = {
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(15.dp)
@@ -360,10 +359,10 @@ fun ProfileScreen(
 
             Spacer(Modifier.height(30.dp))
 
-            AnimatedVisibility(network.isOnline()){
+            AnimatedVisibility(isOnline){
 
                 TextButton(
-                    enabled = network.isOnline(),
+                    enabled = isOnline,
                     onClick = { viewModel.setShowDeleteMsg1(true) },
                     modifier = Modifier
                         .fillMaxWidth()

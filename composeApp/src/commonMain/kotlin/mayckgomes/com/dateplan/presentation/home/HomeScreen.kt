@@ -36,7 +36,6 @@ import dateplan.composeapp.generated.resources.home_no_date_msg1
 import dateplan.composeapp.generated.resources.home_no_date_msg2
 import dateplan.composeapp.generated.resources.home_no_relationship_msg1
 import dateplan.composeapp.generated.resources.home_no_relationship_msg2
-import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.core.utils.TimeParse
@@ -68,7 +67,7 @@ fun HomeScreen(
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
-    val network by viewmodel.network.collectAsStateWithLifecycle()
+    val isOnline by viewmodel.isOnline.collectAsStateWithLifecycle()
 
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
@@ -84,7 +83,7 @@ fun HomeScreen(
 
             floatingActionButton = {
 
-                AnimatedVisibility (user.relationshipId != null && network == NetworkStatus.Online) {
+                AnimatedVisibility (user.relationshipId != null && isOnline) {
                     FloatingActionButton(
                         onClick = {
                             date(false)
@@ -129,7 +128,7 @@ fun HomeScreen(
                         .padding(horizontal = 24.dp)
                 ) {
 
-                    if ((user.plan == "gratis" || user.plan == "Free") && network == NetworkStatus.Online) {
+                    if ((user.plan == "gratis" || user.plan == "Free") && isOnline) {
 
                         AdsBanner(
                             idAndroid = AdsId.home,

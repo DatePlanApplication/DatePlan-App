@@ -29,7 +29,6 @@ import dateplan.composeapp.generated.resources.invite_self
 import dateplan.composeapp.generated.resources.invite_sucess
 import dateplan.composeapp.generated.resources.send_invite
 import dateplan.composeapp.generated.resources.user_id
-import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
@@ -45,7 +44,7 @@ fun SendInvitesScreen(
 
     val publicId by viewmodel.publicId.collectAsStateWithLifecycle()
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-    val network by viewmodel.network.collectAsStateWithLifecycle()
+    val isOnline by viewmodel.isOnline.collectAsStateWithLifecycle()
 
     val showConflitAlert by viewmodel.showConflitAlert.collectAsStateWithLifecycle()
     val showSucessAlert by viewmodel.showSucessAlert.collectAsStateWithLifecycle()
@@ -209,7 +208,7 @@ fun SendInvitesScreen(
                 Spacer(Modifier.size(12.dp))
 
                 StyledButton(
-                    enable = network.isOnline(),
+                    enable = isOnline,
                     onClick = {
                         viewmodel.sendInvite(
                             onDismiss = onDismiss

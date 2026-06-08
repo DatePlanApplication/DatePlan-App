@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
@@ -17,6 +18,7 @@ import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.domain.useCases.user.DeleteUser
 import mayckgomes.com.dateplan.domain.useCases.user.LogoutUser
 
@@ -24,7 +26,7 @@ class ProfileViewmodel(
     private val userClass: SessionManager,
     private val deleteUser: DeleteUser,
     private val logoutUsecase: LogoutUser,
-    network: NetworkStatusUseCase,
+    networkUseCase: NetworkStatusUseCase,
     themeRepository: ThemeRepository,
     notificationsRepository: UserTimeNotificationRepository
 ) : ViewModel() {
@@ -39,7 +41,15 @@ class ProfileViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = network.asStateFlow()
+    private val network = networkUseCase.asStateFlow()
+
+    val isOnline = network
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = network.value.isOnline()
+        )
 
     val actualTheme = themeRepository.actualThemeFlow
 

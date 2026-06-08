@@ -81,7 +81,6 @@ import dateplan.composeapp.generated.resources.warning_date_no_exists
 import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.core.utils.DateFormat
@@ -154,7 +153,7 @@ fun DatesScreen(
     val showDuplicateDateAlert by viewmodel.showDuplicateDateAlert.collectAsStateWithLifecycle()
 
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
-    val network by viewmodel.network.collectAsStateWithLifecycle()
+    val isOnline by viewmodel.isOnline.collectAsStateWithLifecycle()
 
     val isValid by remember(date, time, title, local, description) {
         derivedStateOf {
@@ -220,7 +219,7 @@ fun DatesScreen(
 
                 when {
 
-                    network == NetworkStatus.Online && isEdit -> {
+                    isOnline && isEdit -> {
 
                         if (isLoading) {
 
@@ -310,7 +309,7 @@ fun DatesScreen(
 
                     }
 
-                    network == NetworkStatus.Online && !isEdit -> {
+                    isOnline && !isEdit -> {
 
                         StyledButton(
                             enable = isValid && !isLoading,
@@ -351,7 +350,7 @@ fun DatesScreen(
 
                     }
 
-                    network == NetworkStatus.Offline -> {
+                    !isOnline -> {
 
                         Text(
                             modifier = Modifier.fillMaxWidth(),

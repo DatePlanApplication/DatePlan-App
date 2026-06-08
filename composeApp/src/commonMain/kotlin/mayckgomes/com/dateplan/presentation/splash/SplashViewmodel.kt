@@ -7,6 +7,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.Counter
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults
@@ -45,7 +46,7 @@ class SplashViewmodel(
 
             val user = loginRepository.getLoginData()
 
-            val haveNetwork = networkStatusUseCase.isOnline()
+            val haveNetwork = networkStatusUseCase.asStateFlow().value == NetworkStatus.Online
             val isInMaintenance = networkResult == NetworkApiResult.Maintenance
             val servicesIsNotAvailable = networkResult == NetworkApiResult.NoServiceAvailable
 

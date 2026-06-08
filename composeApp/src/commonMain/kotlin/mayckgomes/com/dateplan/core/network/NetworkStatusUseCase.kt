@@ -19,9 +19,6 @@ class NetworkStatusUseCase {
 
     }
 
-    fun isOnline() = _networkStatus.value == NetworkStatus.Online
-    fun isOffline() = _networkStatus.value == NetworkStatus.Offline
-
     fun asStateFlow() = _networkStatus.asStateFlow()
 
 }

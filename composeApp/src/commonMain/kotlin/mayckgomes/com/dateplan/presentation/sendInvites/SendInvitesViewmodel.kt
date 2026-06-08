@@ -11,12 +11,14 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 
 class SendInvitesViewmodel(
     private val requestuseCase: SendInvite,
@@ -35,8 +37,15 @@ class SendInvitesViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = networkUseCase.asStateFlow()
+    private val network = networkUseCase.asStateFlow()
 
+    val isOnline = network
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = network.value.isOnline()
+        )
 
     private val _publicId = MutableStateFlow("")
     val publicId = _publicId.asStateFlow()

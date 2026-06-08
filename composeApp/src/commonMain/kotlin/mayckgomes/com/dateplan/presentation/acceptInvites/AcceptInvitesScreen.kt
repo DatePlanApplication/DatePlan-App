@@ -26,7 +26,6 @@ import dateplan.composeapp.generated.resources.error_network_msg
 import dateplan.composeapp.generated.resources.invite_conflict
 import dateplan.composeapp.generated.resources.invites
 import dateplan.composeapp.generated.resources.no_invites
-import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
@@ -48,7 +47,7 @@ fun AcceptInvitesScreen(
     val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showConflitDialog by viewmodel.showConflitDialog.collectAsStateWithLifecycle()
     val showOfflineDialog by viewmodel.showOfflineDialog.collectAsStateWithLifecycle()
-    val network by viewmodel.network.collectAsStateWithLifecycle()
+    val isOnline by viewmodel.isOnline.collectAsStateWithLifecycle()
 
     val list by viewmodel.list.collectAsStateWithLifecycle()
 
@@ -98,7 +97,7 @@ fun AcceptInvitesScreen(
 
                 when {
 
-                    network == NetworkStatus.Offline -> {
+                    !isOnline -> {
 
                         Column(
                             modifier = Modifier.fillMaxWidth(),

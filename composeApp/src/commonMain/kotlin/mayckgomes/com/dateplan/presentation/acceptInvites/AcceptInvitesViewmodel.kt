@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.invites.resultsTypes.InvitesResults
 import mayckgomes.com.dateplan.domain.models.invite.InviteResponse
@@ -19,6 +20,7 @@ import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.DeclineInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 
 class AcceptInvitesViewmodel(
     userClass: SessionManager,
@@ -38,7 +40,15 @@ class AcceptInvitesViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = networkUseCase.asStateFlow()
+    private val network = networkUseCase.asStateFlow()
+
+    val isOnline = network
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = network.value.isOnline()
+        )
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()

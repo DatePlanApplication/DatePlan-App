@@ -62,7 +62,6 @@ import dateplan.composeapp.generated.resources.warning_relationship_no_exists
 import dateplan.composeapp.generated.resources.widget_description
 import dateplan.composeapp.generated.resources.widget_preview
 import kotlinx.datetime.LocalDate
-import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
@@ -100,7 +99,7 @@ fun RelationshipScreen(
 
     val user by viewmodel.user.collectAsStateWithLifecycle()
 
-    val network by viewmodel.network.collectAsStateWithLifecycle()
+    val isOnline by viewmodel.isOnline.collectAsStateWithLifecycle()
     val isLoadingRelationship by viewmodel.isLoadingRelationship.collectAsStateWithLifecycle()
     val isLoadingMemories by viewmodel.isLoadingMemories.collectAsStateWithLifecycle()
     val loadingIndicator by viewmodel.loadingIndicator.collectAsStateWithLifecycle()
@@ -176,7 +175,7 @@ fun RelationshipScreen(
                         .verticalScroll(rememberScrollState())
                 ) {
 
-                    if ((user.plan == "gratis" || user.plan == "Free") && network.isOnline()) {
+                    if ((user.plan == "gratis" || user.plan == "Free") && isOnline) {
                         AdsBanner(
                             idAndroid = AdsId.relationship,
                             idIos = null,
@@ -384,7 +383,7 @@ fun RelationshipScreen(
                                     .padding(12.dp)
                                     .clickable {
 
-                                        if (network.isOnline()) {
+                                        if (isOnline) {
                                             viewmodel.setShowDatePicker(true)
                                         }
 
@@ -402,7 +401,7 @@ fun RelationshipScreen(
                                         style = MaterialTheme.typography.bodyMedium
                                     )
 
-                                    if (network.isOnline()) {
+                                    if (isOnline) {
                                         Icon(
                                             imageVector = Icons.Edit,
                                             contentDescription = "edit date",
@@ -458,7 +457,7 @@ fun RelationshipScreen(
 
                     Spacer(Modifier.size(20.dp))
 
-                    AnimatedVisibility (network.isOnline()) {
+                    AnimatedVisibility (isOnline) {
 
                         StyledButton(
                             onClick = {

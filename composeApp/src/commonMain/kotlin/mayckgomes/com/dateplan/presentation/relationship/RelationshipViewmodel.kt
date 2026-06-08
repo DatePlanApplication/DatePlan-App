@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
@@ -21,6 +22,7 @@ import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
@@ -46,7 +48,15 @@ class RelationshipViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = networkStatusUseCase.asStateFlow()
+    private val network = networkStatusUseCase.asStateFlow()
+
+    val isOnline = network
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = network.value.isOnline()
+        )
 
     fun getPartnerName() {
 

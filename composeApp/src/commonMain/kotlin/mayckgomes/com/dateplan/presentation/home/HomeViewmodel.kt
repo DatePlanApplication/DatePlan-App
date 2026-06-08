@@ -11,7 +11,9 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
@@ -42,7 +44,16 @@ class HomeViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = networkUseCase.asStateFlow()
+    private val network = networkUseCase.asStateFlow()
+
+    val isOnline = network
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = network.value.isOnline()
+        )
+
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading = _isLoading.asStateFlow()

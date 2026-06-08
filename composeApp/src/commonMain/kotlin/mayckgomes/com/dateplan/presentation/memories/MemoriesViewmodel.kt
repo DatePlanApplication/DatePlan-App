@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
@@ -21,6 +22,7 @@ import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 
 class MemoriesViewmodel(
@@ -42,7 +44,15 @@ class MemoriesViewmodel(
                 initialValue = User.EMPTY
             )
 
-    val network = networkUseCase.asStateFlow()
+    private val network = networkUseCase.asStateFlow()
+
+    val isOnline = network
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = network.value.isOnline()
+        )
 
     private val _iconInitialValue = MutableStateFlow(0L)
     val iconInitialValue = _iconInitialValue.asStateFlow()

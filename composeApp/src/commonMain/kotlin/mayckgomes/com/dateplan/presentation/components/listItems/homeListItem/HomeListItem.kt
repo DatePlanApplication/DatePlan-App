@@ -23,6 +23,7 @@ import dateplan.composeapp.generated.resources.add_to_memory
 import dateplan.composeapp.generated.resources.delete_date_msg1
 import dateplan.composeapp.generated.resources.delete_date_msg2
 import kotlinx.datetime.LocalDateTime
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
@@ -107,7 +108,7 @@ fun HomeListItem(
                     }
                 }
 
-                AnimatedVisibility (dateTime <= LocalDateTime.now() && network.isOnline()) {
+                AnimatedVisibility (dateTime <= LocalDateTime.now() && network.asStateFlow().value == NetworkStatus.Online) {
 
                     Column{
                         Spacer(Modifier.size(15.dp))
