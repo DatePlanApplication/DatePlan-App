@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -37,6 +38,7 @@ import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesScreen
+import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.navBarList.navBarItens
@@ -57,6 +59,7 @@ fun MainScreen(
 ) {
 
     val viewmodel: MainScreenViewmodel = koinViewModel()
+    val acceptInvitesViewmodel = koinInject<AcceptInvitesViewmodel>()
 
     val showInviteRequest by viewmodel.showInviteRequest.collectAsStateWithLifecycle()
     val showInviteList by viewmodel.showInviteList.collectAsStateWithLifecycle()
@@ -257,6 +260,12 @@ fun MainScreen(
                 containerColor = MaterialTheme.colorScheme.background,
                 onDismissRequest = { viewmodel.setShowInviteList(false) }
             ) {
+
+                LaunchedEffect(showInviteList){
+
+                    acceptInvitesViewmodel.getInvites()
+
+                }
 
                 AcceptInvitesScreen(
                     onDimiss = { viewmodel.setShowInviteList(false) }
