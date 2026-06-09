@@ -182,8 +182,4 @@ class AcceptInvitesViewmodel(
 
     }
 
-    init {
-        getInvites()
-    }
-
 }

@@ -45,9 +45,6 @@ class UserLoginRepository(
 
     fun saveLoginData(accessToken: String, refreshToken: String) {
 
-        println("SALVANDO ACCESS -> ${accessToken.take(40)}")
-        println("SALVANDO REFRESH -> ${refreshToken.take(40)}")
-
         setAccessToken(accessToken)
         setRefreshToken(refreshToken)
 
@@ -60,9 +57,6 @@ class UserLoginRepository(
 
         repository.putDirect("accessToken", "")
         repository.putDirect("refreshToken", "")
-
-        println("ACCESS APÓS LIMPAR -> ${getAccessToken()}")
-        println("REFRESH APÓS LIMPAR -> ${getRefreshToken()}")
 
     }
 
