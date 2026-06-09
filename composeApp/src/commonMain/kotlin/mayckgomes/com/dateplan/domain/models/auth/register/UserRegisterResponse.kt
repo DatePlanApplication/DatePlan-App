@@ -25,6 +25,7 @@ data class UserRegisterUser(
     val publicId: String,
     val name: String,
     val relationshipId: String,
-    val plan: String
+    val plan: String,
+    val acceptPolicyPrivacyVersion: Long
 
 )

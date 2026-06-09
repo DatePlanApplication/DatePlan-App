@@ -17,7 +17,8 @@ class UserDataBase(driverFactory: DriverFactory) {
             publicId = dbUser.publicId,
             name = dbUser.name,
             relationshipId = dbUser.id_relationship,
-            plan = dbUser.plan
+            plan = dbUser.plan,
+            acceptPolicyPrivacyVersion = dbUser.acceptPolicyPrivacyVersion
         )
     }
 
@@ -26,7 +27,8 @@ class UserDataBase(driverFactory: DriverFactory) {
         publicId: String,
         name: String,
         idRelationship: Long?,
-        plan: String
+        plan: String,
+        acceptPolicyPrivacyVersion: Long
     ) {
 
         clearUser()
@@ -36,7 +38,8 @@ class UserDataBase(driverFactory: DriverFactory) {
             publicId = publicId,
             name = name,
             id_relationship = idRelationship,
-            plan = plan
+            plan = plan,
+            acceptPolicyPrivacyVersion = acceptPolicyPrivacyVersion
         )
     }
 

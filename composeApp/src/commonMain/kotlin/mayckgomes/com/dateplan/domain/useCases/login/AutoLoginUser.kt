@@ -39,7 +39,8 @@ class AutoLoginUser(
                         publicId = request.data.user.publicId,
                         name = request.data.user.name,
                         relationshipId = relationshipId,
-                        plan = request.data.user.plan
+                        plan = request.data.user.plan,
+                        acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion
                     ),
                     accessToken = request.data.tokens.accessToken,
                     refreshToken = request.data.tokens.refreshToken
@@ -55,7 +56,8 @@ class AutoLoginUser(
                             publicId = request.data.user.publicId,
                             name = request.data.user.name,
                             relationshipId = relationshipId,
-                            plan = request.data.user.plan
+                            plan = request.data.user.plan,
+                            acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion
                         )
                     }
                 }

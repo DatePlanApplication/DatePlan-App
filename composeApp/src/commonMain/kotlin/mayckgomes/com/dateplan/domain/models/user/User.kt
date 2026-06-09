@@ -5,7 +5,8 @@ data class User(
     val publicId: String,
     val name: String,
     val relationshipId: Long?,
-    val plan: String
+    val plan: String,
+    val acceptPolicyPrivacyVersion: Long
 ) {
 
     companion object {
@@ -14,7 +15,8 @@ data class User(
             publicId = "",
             name = "",
             relationshipId = -1,
-            plan = ""
+            plan = "",
+            acceptPolicyPrivacyVersion = -1,
         )
     }
 }

@@ -17,7 +17,8 @@ class SaveUser(
         publicId: String,
         name: String,
         relationshipId: Long?,
-        plan: String
+        plan: String,
+        acceptPolicyPrivacyVersion: Long
     ) {
 
         scope.launch {
@@ -27,7 +28,8 @@ class SaveUser(
                 publicId,
                 name,
                 relationshipId,
-                plan
+                plan,
+                acceptPolicyPrivacyVersion
             )
         }
 
