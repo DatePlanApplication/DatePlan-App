@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.di
 
 import mayckgomes.com.dateplan.core.error.errorDialogUsecase.ErrorDialogUseCase
 import mayckgomes.com.dateplan.core.error.errorHandler.ErrorHandler
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
@@ -24,9 +25,12 @@ import mayckgomes.com.dateplan.data.remote.api.relationship.ApiDeleteRelationshi
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiEditRelationshipInitialDay
 import mayckgomes.com.dateplan.data.remote.api.relationship.ApiGetRelationship
 import mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser
+import mayckgomes.com.dateplan.data.remote.api.user.ApiLogoutUser
 import mayckgomes.com.dateplan.data.remote.api.user.ApiNameUpdate
 import mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.remote.api.user.ApiPasswordUpdate
+import mayckgomes.com.dateplan.data.remote.api.user.ApiUpdatePolicyPrivacy
+import mayckgomes.com.dateplan.data.remote.api.user.ApiUpdateTermsOfUse
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
@@ -54,8 +58,6 @@ import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
-import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
-import mayckgomes.com.dateplan.data.remote.api.user.ApiLogoutUser
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
 import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
@@ -68,6 +70,9 @@ import mayckgomes.com.dateplan.domain.useCases.user.LogoutUser
 import mayckgomes.com.dateplan.domain.useCases.user.NameUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
+import mayckgomes.com.dateplan.domain.useCases.user.UpdatePolicyPrivacy
+import mayckgomes.com.dateplan.domain.useCases.user.UpdateTermsOfUse
+import mayckgomes.com.dateplan.presentation.aboutApp.AboutAppViewmodel
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.dates.DatesViewmodel
 import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
@@ -158,13 +163,13 @@ val viewmodelModules = module {
     }
     viewModel { ProfileViewmodel(get(), get(), get(), get(), get(), get()) }
     viewModel { SendInvitesViewmodel(get(), get(), get()) }
-    viewModel { MainScreenViewmodel(get(), get(), get(), get()) }
+    viewModel { MainScreenViewmodel(get(), get(), get(), get(), get(), get(), get(), get()) }
     // is single because preload data
     single { AcceptInvitesViewmodel(get(), get(), get(), get(), get()) }
     viewModel { ChangePasswordViewmodel(get(), get(), get()) }
     viewModel { EditNameViewmodel(get(), get(), get()) }
     viewModel { NotificationsViewmodel(get(), get(), get()) }
-
+    viewModel { AboutAppViewmodel(get()) }
 
 }
 
@@ -202,6 +207,8 @@ val userUseCasesModules = module {
     single { SaveUser(get()) }
     single { DeleteUser(get()) }
     single { LogoutUser(get()) }
+    single { UpdateTermsOfUse(get()) }
+    single { UpdatePolicyPrivacy(get()) }
 
 }
 
@@ -302,12 +309,18 @@ val apiModules = module {
     }
 
 
-    single { ApiNotificationToken() }
-    single { ApiPasswordUpdate() }
-    single { ApiNameUpdate() }
-    single { ApiDeleteUser() }
-    single { ApiVerifyNetworkStatus() }
-    single { ApiLogoutUser() }
+    val userApiModule = module {
+
+        single { ApiNotificationToken() }
+        single { ApiPasswordUpdate() }
+        single { ApiNameUpdate() }
+        single { ApiDeleteUser() }
+        single { ApiVerifyNetworkStatus() }
+        single { ApiLogoutUser() }
+        single { ApiUpdateTermsOfUse() }
+        single { ApiUpdatePolicyPrivacy() }
+
+    }
 
     includes(
         dateApiModule,
@@ -315,7 +328,8 @@ val apiModules = module {
         registerApiModule,
         memoriesApiModule,
         relationshipApiModule,
-        inviteApiModule
+        inviteApiModule,
+        userApiModule
     )
 
 }

@@ -40,7 +40,8 @@ open class Api : KoinComponent {
 
     val networkStatus by inject<NetworkStatusUseCase>()
 
-    private val baseUrl = "https://api.example.com"
+    //private val baseUrl = "https://api.example.com"
+    private val baseUrl = "http://192.168.0.1:8080"
 
     val client = HttpClient(CIO) {
 
@@ -195,6 +196,10 @@ open class Api : KoinComponent {
         } catch (e: Exception) {
 
             errorReport.handle(e)
+
+            println("===========================")
+            println(e.stackTraceToString())
+            println("===========================")
 
             ApiResult.UnknownError
         }

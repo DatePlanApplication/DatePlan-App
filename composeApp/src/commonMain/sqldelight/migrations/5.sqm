@@ -15,7 +15,8 @@ CREATE TABLE user (
     publicId TEXT NOT NULL,
     id_relationship INTEGER,
     plan TEXT NOT NULL,
-    acceptPolicyPrivacyVersion INTEGER NOT NULL
+    acceptPolicyPrivacyVersion INTEGER NOT NULL,
+    acceptTermsOfUseVersion INTEGER NOT NULL
 );
 
 

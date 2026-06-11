@@ -5,7 +5,7 @@ import mayckgomes.com.dateplan.data.remote.api.user.ApiLogoutUser
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 
 class LogoutUser(
-    val api: ApiLogoutUser
+    private val api: ApiLogoutUser
 ) {
 
     suspend fun logout(): UserResults<Unit>{

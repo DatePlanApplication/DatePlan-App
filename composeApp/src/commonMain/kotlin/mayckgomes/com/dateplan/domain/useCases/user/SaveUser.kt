@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.domain.models.auth.UserAuthData
 import mayckgomes.com.dateplan.domain.repository.UserDataBase
 
 class SaveUser(
@@ -13,23 +14,13 @@ class SaveUser(
     val scope = CoroutineScope(Dispatchers.IO)
 
     fun saveUser(
-        id: Long,
-        publicId: String,
-        name: String,
-        relationshipId: Long?,
-        plan: String,
-        acceptPolicyPrivacyVersion: Long
+        user: UserAuthData
     ) {
 
         scope.launch {
 
             repository.setUser(
-                id,
-                publicId,
-                name,
-                relationshipId,
-                plan,
-                acceptPolicyPrivacyVersion
+                user = user
             )
         }
 

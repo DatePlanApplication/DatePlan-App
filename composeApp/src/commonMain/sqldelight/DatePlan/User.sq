@@ -4,7 +4,8 @@ CREATE TABLE user (
     publicId TEXT NOT NULL,
     id_relationship INTEGER,
     plan TEXT NOT NULL,
-    acceptPolicyPrivacyVersion INTEGER NOT NULL
+    acceptPolicyPrivacyVersion INTEGER NOT NULL,
+    acceptTermsOfUseVersion INTEGER NOT NULL
 );
 
 getUser:
@@ -14,7 +15,7 @@ clear:
 DELETE FROM user;
 
 insert:
-INSERT INTO user (id, name, publicId, id_relationship, plan, acceptPolicyPrivacyVersion) VALUES (?,?,?,?,?,?);
+INSERT INTO user (id, name, publicId, id_relationship, plan, acceptPolicyPrivacyVersion, acceptTermsOfUseVersion) VALUES (?,?,?,?,?,?,?);
 
 updateRelationship:
 UPDATE user SET id_relationship = ?;

@@ -177,6 +177,7 @@
     <string name="delete-account-question">本当にアカウントを削除しますか？</string>
     <string name="are-you-sure">本当によろしいですか？この操作は元に戻せません！</string>
     <string name="delete-user-error">先に関係を終了する必要があります。</string>
+    <string name="about-app">アプリについて</string>
 
     <!-- change password -->
 
@@ -231,5 +232,13 @@
     <string name="maintenance-msg">現在メンテナンス中です。後でもう一度お試しください。</string>
     <string name="wait-msg">その日の最初のログインには少し時間がかかる場合があります。</string>
     <string name="no-service">このサービスは現在利用できません。アプリを更新してください。</string>
+
+    <!-- contracts -->
+
+    <string name="policy-privacy-contract">プライバシーポリシーが更新されました。アプリを引き続き利用するには同意してください。</string>
+    <string name="terms-of-use-contract">利用規約が更新されました。アプリを引き続き利用するには同意してください。</string>
+    <string name="all-contract">プライバシーポリシーと利用規約が更新されました。アプリを引き続き利用するには同意してください。</string>
+    <string name="policy-privacy">プライバシーポリシー</string>
+    <string name="terms-of-use">利用規約</string>
 
 </resources>

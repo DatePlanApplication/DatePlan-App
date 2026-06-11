@@ -177,6 +177,7 @@
     <string name="delete-account-question">¿Realmente deseas eliminar tu cuenta?</string>
     <string name="are-you-sure">¿Estás seguro? ¡Esta acción es irreversible!</string>
     <string name="delete-user-error">¡Debes salir de la relación primero!</string>
+    <string name="about-app">Acerca de la aplicación</string>
 
     <!-- change password -->
 
@@ -232,5 +233,13 @@
     <string name="maintenance-msg">Estamos en mantenimiento, por favor vuelve más tarde.</string>
     <string name="wait-msg">El primer inicio de sesión del día puede tardar un poco más.</string>
     <string name="no-service">Este servicio ya no está disponible, por favor actualiza tu aplicación.</string>
+
+    <!-- contracts -->
+
+    <string name="policy-privacy-contract">La Política de Privacidad ha sido actualizada. Acéptala para seguir usando la aplicación.</string>
+    <string name="terms-of-use-contract">Los Términos de Uso han sido actualizados. Acéptalos para seguir usando la aplicación.</string>
+    <string name="all-contract">La Política de Privacidad y los Términos de Uso han sido actualizados. Acéptalos para seguir usando la aplicación.</string>
+    <string name="policy-privacy">Política de Privacidad</string>
+    <string name="terms-of-use">Términos de Uso</string>
 
 </resources>

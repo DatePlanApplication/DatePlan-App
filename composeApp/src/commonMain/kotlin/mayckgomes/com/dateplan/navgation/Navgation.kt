@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
+import mayckgomes.com.dateplan.presentation.aboutApp.AboutAppScreen
 import mayckgomes.com.dateplan.presentation.dates.DatesScreen
 import mayckgomes.com.dateplan.presentation.login.LoginScreen
 import mayckgomes.com.dateplan.presentation.main.MainScreen
@@ -30,6 +31,9 @@ object MainRoute
 
 @Serializable
 object SplashRoute
+
+@Serializable
+object AboutAppRoute
 
 @Serializable
 data class EditAddDateRoute(
@@ -104,6 +108,12 @@ fun Navgation() {
             )
         }
 
+        composable<AboutAppRoute> {
+            AboutAppScreen(
+                back = { navController.navigateUp() }
+            )
+        }
+
         composable<MainRoute> {
             MainScreen(
                 logout = {
@@ -122,6 +132,12 @@ fun Navgation() {
                 memory = {
 
                     navController.navigate(EditAddMemoryRoute(it))
+                },
+
+                aboutApp = {
+
+                    navController.navigate(AboutAppRoute)
+
                 }
             )
         }

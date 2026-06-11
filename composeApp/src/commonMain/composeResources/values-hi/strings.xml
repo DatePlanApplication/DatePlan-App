@@ -177,6 +177,7 @@
     <string name="delete-account-question">क्या आप वाकई अपना खाता हटाना चाहते हैं?</string>
     <string name="are-you-sure">क्या आपको यकीन है? यह कार्रवाई अपरिवर्तनीय है!</string>
     <string name="delete-user-error">पहले आपको संबंध समाप्त करना होगा!</string>
+    <string name="about-app">ऐप के बारे में</string>
 
     <!-- change password -->
 
@@ -233,5 +234,13 @@
     <string name="maintenance-msg">हम वर्तमान में मेंटेनेंस पर हैं, कृपया बाद में फिर से आएं।</string>
     <string name="wait-msg">दिन का पहला लॉगिन थोड़ा अधिक समय ले सकता है।</string>
     <string name="no-service">यह सेवा अब उपलब्ध नहीं है, कृपया अपना ऐप अपडेट करें।</string>
+
+    <!-- contracts -->
+
+    <string name="policy-privacy-contract">गोपनीयता नीति को अपडेट किया गया है। ऐप का उपयोग जारी रखने के लिए कृपया इसे स्वीकार करें।</string>
+    <string name="terms-of-use-contract">उपयोग की शर्तों को अपडेट किया गया है। ऐप का उपयोग जारी रखने के लिए कृपया उन्हें स्वीकार करें।</string>
+    <string name="all-contract">गोपनीयता नीति और उपयोग की शर्तों को अपडेट किया गया है। ऐप का उपयोग जारी रखने के लिए कृपया उन्हें स्वीकार करें।</string>
+    <string name="policy-privacy">गोपनीयता नीति</string>
+    <string name="terms-of-use">उपयोग की शर्तें</string>
 
 </resources>

@@ -177,6 +177,7 @@
     <string name="delete-account-question">Do you really want to delete your account?</string>
     <string name="are-you-sure">Are you sure? This action is irreversible!</string>
     <string name="delete-user-error">You must leave the relationship first!</string>
+    <string name="about-app">About the App</string>
 
     <!-- change password -->
 
@@ -232,5 +233,13 @@
     <string name="maintenance-msg">We are currently under maintenance, please come back later.</string>
     <string name="wait-msg">The first login of the day may take a little longer.</string>
     <string name="no-service">This service is no longer available, please update your app.</string>
+
+    <!-- contracts -->
+
+    <string name="policy-privacy-contract">The Privacy Policy has been updated. Please accept it to continue using the app.</string>
+    <string name="terms-of-use-contract">The Terms of Use have been updated. Please accept them to continue using the app.</string>
+    <string name="all-contract">The Privacy Policy and Terms of Use have been updated. Please accept them to continue using the app.</string>
+    <string name="policy-privacy">Privacy Policy</string>
+    <string name="terms-of-use">Terms of Use</string>
 
 </resources>

@@ -25,17 +25,15 @@ class RegisterUser(
 
             is ApiResult.Success -> {
 
-                val relationshipId =
-                    if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
-
                 userClass.setUser(
                     user = User(
                         id = request.data.user.id,
                         publicId = request.data.user.publicId,
                         name = request.data.user.name,
-                        relationshipId = relationshipId,
+                        relationshipId = request.data.user.relationshipId,
                         plan = request.data.user.plan,
-                        acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion
+                        acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion,
+                        acceptTermsOfUseVersion = request.data.user.acceptTermsOfUseVersion
                     ),
                     accessToken = request.data.tokens.accessToken,
                     refreshToken = request.data.tokens.refreshToken
@@ -46,14 +44,7 @@ class RegisterUser(
                     launch { CreateNotificationToken(request.data.user.id) }
 
                     launch {
-                        userRepository.saveUser(
-                            id = request.data.user.id,
-                            publicId = request.data.user.publicId,
-                            name = request.data.user.name,
-                            relationshipId = relationshipId,
-                            plan = request.data.user.plan,
-                            acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion
-                        )
+                        userRepository.saveUser(user = request.data.user)
                     }
                 }
 

@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.domain.repository
 
 import mayckgomes.com.dateplan.data.local.sqldelight.DriverFactory
 import mayckgomes.com.dateplan.data.local.sqldelight.createUserDatabase
+import mayckgomes.com.dateplan.domain.models.auth.UserAuthData
 import mayckgomes.com.dateplan.domain.models.user.User
 
 class UserDataBase(driverFactory: DriverFactory) {
@@ -18,28 +19,25 @@ class UserDataBase(driverFactory: DriverFactory) {
             name = dbUser.name,
             relationshipId = dbUser.id_relationship,
             plan = dbUser.plan,
-            acceptPolicyPrivacyVersion = dbUser.acceptPolicyPrivacyVersion
+            acceptPolicyPrivacyVersion = dbUser.acceptPolicyPrivacyVersion,
+            acceptTermsOfUseVersion = dbUser.acceptTermsOfUseVersion
         )
     }
 
     fun setUser(
-        id: Long,
-        publicId: String,
-        name: String,
-        idRelationship: Long?,
-        plan: String,
-        acceptPolicyPrivacyVersion: Long
+        user: UserAuthData
     ) {
 
         clearUser()
 
         database.insert(
-            id = id,
-            publicId = publicId,
-            name = name,
-            id_relationship = idRelationship,
-            plan = plan,
-            acceptPolicyPrivacyVersion = acceptPolicyPrivacyVersion
+            id = user.id,
+            publicId = user.publicId,
+            name = user.name,
+            id_relationship = user.relationshipId,
+            plan = user.plan,
+            acceptPolicyPrivacyVersion = user.acceptPolicyPrivacyVersion,
+            acceptTermsOfUseVersion = user.acceptTermsOfUseVersion
         )
     }
 

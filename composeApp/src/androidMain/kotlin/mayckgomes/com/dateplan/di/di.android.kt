@@ -14,7 +14,7 @@ actual val platafromModules = module {
 
     single { DriverFactory() }
     single { KSafe(androidContext()) }
-    single<GetVersion> { GetVersionAndroid(androidContext()) }
+    single<GetVersion> { GetVersionAndroid() }
     single<ScheduleDatesInterface> { ScheduleDatesAndroid(get(), get(), androidContext()) }
     single { ErrorReport() }
 

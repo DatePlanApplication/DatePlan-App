@@ -9,7 +9,7 @@ import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.remote.api.auth.login.resultsTypes.LoginResults
 import mayckgomes.com.dateplan.domain.models.auth.login.UserLoginRequest
-import mayckgomes.com.dateplan.domain.models.auth.login.UserLoginResponse
+import mayckgomes.com.dateplan.domain.models.auth.UserAuthResponse
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.notifications.CreateNotificationToken
@@ -20,23 +20,21 @@ class LoginUser(
     private val userClass: SessionManager
 ) {
 
-    suspend fun login(email: String, password: String): LoginResults<UserLoginResponse> {
+    suspend fun login(email: String, password: String): LoginResults<UserAuthResponse> {
 
         return when (val request = api.login(UserLoginRequest(email, password))) {
 
             is ApiResult.Success -> {
-
-                val relationshipId =
-                    if (request.data.user.relationshipId == "null") null else request.data.user.relationshipId.toLong()
 
                 userClass.setUser(
                     user = User(
                         id = request.data.user.id,
                         publicId = request.data.user.publicId,
                         name = request.data.user.name,
-                        relationshipId = relationshipId,
+                        relationshipId = request.data.user.relationshipId,
                         plan = request.data.user.plan,
-                        acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion
+                        acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion,
+                        acceptTermsOfUseVersion = request.data.user.acceptTermsOfUseVersion
                     ),
                     accessToken = request.data.tokens.accessToken,
                     refreshToken = request.data.tokens.refreshToken
@@ -47,14 +45,7 @@ class LoginUser(
                     launch { CreateNotificationToken(request.data.user.id) }
 
                     launch {
-                        userRepository.saveUser(
-                            id = request.data.user.id,
-                            publicId = request.data.user.publicId,
-                            name = request.data.user.name,
-                            relationshipId = relationshipId,
-                            plan = request.data.user.plan,
-                            acceptPolicyPrivacyVersion = request.data.user.acceptPolicyPrivacyVersion
-                        )
+                        userRepository.saveUser(user = request.data.user)
                     }
                 }
 

@@ -40,6 +40,8 @@ import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesScreen
 import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.dialog.contractsDialog.ContractsDialog
+import mayckgomes.com.dateplan.presentation.components.dialog.contractsDialog.ContractsDialogType
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.navBarList.navBarItens
 import mayckgomes.com.dateplan.presentation.home.HomeScreen
@@ -54,7 +56,8 @@ import org.koin.compose.viewmodel.koinViewModel
 fun MainScreen(
     logout: () -> Unit,
     date: (Boolean) -> Unit,
-    memory: (Boolean) -> Unit
+    memory: (Boolean) -> Unit,
+    aboutApp: () -> Unit
 
 ) {
 
@@ -63,6 +66,9 @@ fun MainScreen(
 
     val showInviteRequest by viewmodel.showInviteRequest.collectAsStateWithLifecycle()
     val showInviteList by viewmodel.showInviteList.collectAsStateWithLifecycle()
+    val showUpdateAllContracts by viewmodel.showUpdateAllContracts.collectAsStateWithLifecycle()
+    val showUpdatePolicyPrivacy by viewmodel.showUpdatePolicyPrivacy.collectAsStateWithLifecycle()
+    val showUpdateTermsOfUse by viewmodel.showUpdateTermsOfUse.collectAsStateWithLifecycle()
 
     val network by viewmodel.network.collectAsStateWithLifecycle()
     val isTestingNetwork by viewmodel.isLoadingNetwork.collectAsStateWithLifecycle()
@@ -228,7 +234,8 @@ fun MainScreen(
 
 
                     2 -> ProfileScreen(
-                        logout = { logout() }
+                        logout = { logout() },
+                        aboutApp = { aboutApp() }
                     )
                 }
 
@@ -273,6 +280,66 @@ fun MainScreen(
 
             }
 
+        }
+
+        if(showUpdateAllContracts){
+            ContractsDialog(
+                type = ContractsDialogType.All,
+                onDimissRequest = {
+
+                    viewmodel.setshowUpdateAllContracts(false)
+
+                    viewmodel.logout(logout)
+
+                },
+                onConfirmRequest = {
+
+                    viewmodel.setshowUpdateAllContracts(false)
+
+                    viewmodel.updateAllContracts()
+
+                }
+            )
+        }
+
+        if(showUpdatePolicyPrivacy){
+            ContractsDialog(
+                type = ContractsDialogType.PolicyPrivacy,
+                onDimissRequest = {
+
+                    viewmodel.setshowUpdatePolicyPrivacy(false)
+
+                    viewmodel.logout(logout)
+
+                },
+                onConfirmRequest = {
+
+                    viewmodel.setshowUpdatePolicyPrivacy(false)
+
+                    viewmodel.updatePolicyPrivacy()
+
+                }
+            )
+        }
+
+        if(showUpdateTermsOfUse){
+            ContractsDialog(
+                type = ContractsDialogType.TermsOfUse,
+                onDimissRequest = {
+
+                    viewmodel.setshowUpdateTermsOfUse(false)
+
+                    viewmodel.logout(logout)
+
+                },
+                onConfirmRequest = {
+
+                    viewmodel.setshowUpdateTermsOfUse(false)
+
+                    viewmodel.updateTermsOfUse()
+
+                }
+            )
         }
 
         BackAction {}

@@ -1,15 +1,9 @@
 package mayckgomes.com.dateplan.core.utils
 
-import android.content.Context
-import com.google.firebase.BuildConfig
+import mayckgomes.com.dateplan.BuildConfig
 
-class GetVersionAndroid(private val context: Context) : GetVersion {
+class GetVersionAndroid() : GetVersion {
 
-    override fun getValue(): String {
-
-        val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-
-        return packageInfo.versionName ?: BuildConfig.VERSION_NAME
-    }
-
+    override fun getVersion(): String = BuildConfig.VERSION_NAME
+    override fun getBuildCode(): Int =  BuildConfig.VERSION_CODE
 }

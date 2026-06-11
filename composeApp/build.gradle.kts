@@ -51,7 +51,6 @@ kotlin {
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:34.2.0"))
             implementation(libs.google.firebase.messaging)
             implementation(libs.firebase.crashlytics)
-            implementation(libs.firebase.analytics)
             implementation(libs.firebase.perf)
 
             // database
@@ -144,9 +143,9 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 71
+        versionCode = 72
 
-        versionName = "3.1.1"
+        versionName = "4.0.0"
     }
     packaging {
         resources {

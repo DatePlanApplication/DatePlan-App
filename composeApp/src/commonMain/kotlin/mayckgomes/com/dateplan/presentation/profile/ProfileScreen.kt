@@ -29,6 +29,7 @@ import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources._1_hour_before
 import dateplan.composeapp.generated.resources._2_hour_before
 import dateplan.composeapp.generated.resources._30_minutes_before
+import dateplan.composeapp.generated.resources.about_app
 import dateplan.composeapp.generated.resources.app_preferences
 import dateplan.composeapp.generated.resources.are_you_sure
 import dateplan.composeapp.generated.resources.cancel
@@ -70,7 +71,8 @@ import org.koin.compose.viewmodel.koinViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-    logout: () -> Unit
+    logout: () -> Unit,
+    aboutApp: () -> Unit
 ) {
 
     val viewModel: ProfileViewmodel = koinViewModel()
@@ -316,6 +318,25 @@ fun ProfileScreen(
                 title = {
                     Text(
                         text = stringResource(Res.string.privacy_policy_txt2),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            SettingsItem(
+                onClick = { aboutApp() },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Heart,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                title = {
+                    Text(
+                        text = stringResource(Res.string.about_app),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
