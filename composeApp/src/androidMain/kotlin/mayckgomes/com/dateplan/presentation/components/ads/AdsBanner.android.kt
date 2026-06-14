@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.components.ads
 
+import android.util.Log
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -55,7 +56,7 @@ actual fun AdsBanner(
                 adListener = object : AdListener() {
                     override fun onAdFailedToLoad(error: LoadAdError) {
                         // Loga o erro sem crashar — útil para depurar em produção
-                        android.util.Log.w(
+                        Log.w(
                             "AdsBanner",
                             "Falha ao carregar anúncio [${error.code}]: ${error.message}"
                         )

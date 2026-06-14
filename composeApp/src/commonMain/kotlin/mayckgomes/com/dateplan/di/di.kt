@@ -6,6 +6,7 @@ import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
+import mayckgomes.com.dateplan.data.remote.api.auth.googleLogin.ApiGoogleLogin
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
@@ -40,6 +41,10 @@ import mayckgomes.com.dateplan.domain.repository.UserDataBase
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.repository.UserTimeNotificationRepository
 import mayckgomes.com.dateplan.domain.repository.WidgetRepository
+import mayckgomes.com.dateplan.domain.useCases.auth.AutoLoginUser
+import mayckgomes.com.dateplan.domain.useCases.auth.GoogleLoginUser
+import mayckgomes.com.dateplan.domain.useCases.auth.LoginUser
+import mayckgomes.com.dateplan.domain.useCases.auth.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
 import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteAlarmDate
@@ -51,8 +56,6 @@ import mayckgomes.com.dateplan.domain.useCases.invites.AcceptInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.DeclineInvite
 import mayckgomes.com.dateplan.domain.useCases.invites.GetInvites
 import mayckgomes.com.dateplan.domain.useCases.invites.SendInvite
-import mayckgomes.com.dateplan.domain.useCases.login.AutoLoginUser
-import mayckgomes.com.dateplan.domain.useCases.login.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.DeleteMemories
@@ -60,7 +63,6 @@ import mayckgomes.com.dateplan.domain.useCases.memories.EditMemories
 import mayckgomes.com.dateplan.domain.useCases.memories.GetMemories
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
-import mayckgomes.com.dateplan.domain.useCases.register.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.relationship.DeleteRelationship
 import mayckgomes.com.dateplan.domain.useCases.relationship.EditRelationshipInitialDay
 import mayckgomes.com.dateplan.domain.useCases.relationship.GetRelationship
@@ -72,22 +74,22 @@ import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.domain.useCases.user.UpdatePolicyPrivacy
 import mayckgomes.com.dateplan.domain.useCases.user.UpdateTermsOfUse
-import mayckgomes.com.dateplan.presentation.aboutApp.AboutAppViewmodel
-import mayckgomes.com.dateplan.presentation.acceptInvites.AcceptInvitesViewmodel
-import mayckgomes.com.dateplan.presentation.dates.DatesViewmodel
-import mayckgomes.com.dateplan.presentation.home.HomeViewmodel
-import mayckgomes.com.dateplan.presentation.login.LoginViewmodel
-import mayckgomes.com.dateplan.presentation.main.MainScreenViewmodel
-import mayckgomes.com.dateplan.presentation.memories.MemoriesViewmodel
-import mayckgomes.com.dateplan.presentation.profile.ProfileViewmodel
-import mayckgomes.com.dateplan.presentation.register.RegisterViewmodel
-import mayckgomes.com.dateplan.presentation.relationship.RelationshipViewmodel
-import mayckgomes.com.dateplan.presentation.sendInvites.SendInvitesViewmodel
-import mayckgomes.com.dateplan.presentation.settings.changePassword.ChangePasswordViewmodel
-import mayckgomes.com.dateplan.presentation.settings.editName.EditNameViewmodel
-import mayckgomes.com.dateplan.presentation.settings.notifications.NotificationsViewmodel
-import mayckgomes.com.dateplan.presentation.settings.theme.ThemeViewmodel
-import mayckgomes.com.dateplan.presentation.splash.SplashViewmodel
+import mayckgomes.com.dateplan.presentation.screens.auth.login.LoginViewmodel
+import mayckgomes.com.dateplan.presentation.screens.auth.register.RegisterViewmodel
+import mayckgomes.com.dateplan.presentation.screens.dates.DatesViewmodel
+import mayckgomes.com.dateplan.presentation.screens.invites.acceptInvites.AcceptInvitesViewmodel
+import mayckgomes.com.dateplan.presentation.screens.invites.sendInvites.SendInvitesViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.home.HomeViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.main.MainScreenViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.profile.aboutApp.AboutAppViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.profile.profile.ProfileViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.profile.settings.changePassword.ChangePasswordViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.profile.settings.editName.EditNameViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.profile.settings.notifications.NotificationsViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.profile.settings.theme.ThemeViewmodel
+import mayckgomes.com.dateplan.presentation.screens.main.relationship.RelationshipViewmodel
+import mayckgomes.com.dateplan.presentation.screens.memories.MemoriesViewmodel
+import mayckgomes.com.dateplan.presentation.screens.splash.SplashViewmodel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -110,9 +112,27 @@ val screenManagerModules = module {
 
 val viewmodelModules = module {
 
-    viewModel { SplashViewmodel(get(), get(), get(), get(), get()) }
-    viewModel { RegisterViewmodel(get()) }
-    viewModel { LoginViewmodel(get()) }
+    viewModel {
+        SplashViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        RegisterViewmodel(
+            get()
+        )
+    }
+    viewModel {
+        LoginViewmodel(
+            get(),
+            get(),
+            get()
+        )
+    }
 
     // home e profile são declarados singletons para a inicialização na main ocorrer na mesma instancia
     single {
@@ -137,7 +157,11 @@ val viewmodelModules = module {
         )
     }
     // é singleton pq é inicializado antes que a tela seja carregada
-    single { ThemeViewmodel(get()) }
+    single {
+        ThemeViewmodel(
+            get()
+        )
+    }
     viewModel {
         DatesViewmodel(
             get(),
@@ -161,15 +185,71 @@ val viewmodelModules = module {
             get()
         )
     }
-    viewModel { ProfileViewmodel(get(), get(), get(), get(), get(), get()) }
-    viewModel { SendInvitesViewmodel(get(), get(), get()) }
-    viewModel { MainScreenViewmodel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel {
+        ProfileViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        SendInvitesViewmodel(
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        MainScreenViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
     // is single because preload data
-    single { AcceptInvitesViewmodel(get(), get(), get(), get(), get()) }
-    viewModel { ChangePasswordViewmodel(get(), get(), get()) }
-    viewModel { EditNameViewmodel(get(), get(), get()) }
-    viewModel { NotificationsViewmodel(get(), get(), get()) }
-    viewModel { AboutAppViewmodel(get()) }
+    single {
+        AcceptInvitesViewmodel(
+            get(),
+            get(),
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        ChangePasswordViewmodel(
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        EditNameViewmodel(
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        NotificationsViewmodel(
+            get(),
+            get(),
+            get()
+        )
+    }
+    viewModel {
+        AboutAppViewmodel(
+            get()
+        )
+    }
 
 }
 
@@ -200,6 +280,7 @@ val userSessionModules = module {
 val userUseCasesModules = module {
 
     single { LoginUser(get(), get(), get()) }
+    single { GoogleLoginUser(get(), get(), get()) }
     single { RegisterUser(get(), get(), get()) }
     single { AutoLoginUser(get(), get(), get()) }
     single { NameUpdateUser(get(), get()) }
@@ -272,13 +353,13 @@ val apiModules = module {
 
         single { ApiLoginUser() }
         single { ApiAutoLogin() }
+        single { ApiGoogleLogin() }
 
     }
 
     val registerApiModule = module {
 
         single { ApiRegisterUser() }
-
 
     }
 

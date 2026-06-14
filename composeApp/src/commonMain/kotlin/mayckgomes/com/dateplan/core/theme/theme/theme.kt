@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import mayckgomes.com.dateplan.core.theme.typography.typography
 import mayckgomes.com.dateplan.domain.repository.ThemeRepository
-import mayckgomes.com.dateplan.presentation.settings.theme.ThemeType
+import mayckgomes.com.dateplan.presentation.screens.main.profile.settings.theme.ThemeType
 import org.koin.compose.koinInject
 
 @Composable

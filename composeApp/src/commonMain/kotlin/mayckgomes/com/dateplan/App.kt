@@ -2,7 +2,6 @@ package mayckgomes.com.dateplan
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.error_unexpected
@@ -15,7 +14,6 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
 @Composable
-@Preview
 fun App() {
     AppTheme {
 

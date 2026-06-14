@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dateplan.composeapp.generated.resources.Res
 import dateplan.composeapp.generated.resources.all_contract
@@ -209,7 +208,6 @@ fun ContractsDialog(
 
 }
 
-@Preview(showBackground = true)
 @Composable
 fun DialogPreview() {
 

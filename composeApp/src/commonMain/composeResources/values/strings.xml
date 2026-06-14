@@ -118,6 +118,8 @@
     <string name="login-title">Log in to continue</string>
     <string name="login-msg">Don't have an account?</string>
     <string name="divider-text">Or</string>
+    <string name="continue_with">Continue with</string>
+    <string name="google-conflict">An account with this email already exists and is not linked to Google.</string>
 
     <!-- register -->
 

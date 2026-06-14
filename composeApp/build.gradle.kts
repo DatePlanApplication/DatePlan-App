@@ -1,5 +1,11 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) load(file.inputStream())
+}
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -39,7 +45,7 @@ kotlin {
 
             // cmp
 
-            implementation(libs.ui.tooling.preview)
+            //implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
 
             // ads
@@ -52,6 +58,12 @@ kotlin {
             implementation(libs.google.firebase.messaging)
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.perf)
+
+            implementation(libs.androidx.credentials)
+            implementation(libs.google.firebase.auth.ktx)
+            implementation(libs.androidx.credentials.play.services.auth)
+            implementation(libs.googleid)
+            implementation(libs.kotlinx.coroutines.play.services)
 
             // database
 
@@ -78,7 +90,7 @@ kotlin {
             implementation(libs.material3)
             implementation(libs.ui)
             implementation(libs.components.resources)
-            implementation(libs.ui.tooling.preview)
+            //implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
@@ -153,15 +165,39 @@ android {
         }
     }
     buildTypes {
-        getByName("release") {
+        debug {
+
+            resValue("string", "app_name", "DatePlan Debug")
+            versionNameSuffix = "-debug"
+
+            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${localProperties["GOOGLE_WEB_CLIENT_ID"]}\"")
+
+        }
+        release {
+
             isMinifyEnabled = true
             isShrinkResources = true
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+
+            resValue("string", "app_name", "DatePlan")
+
             signingConfig = signingConfigs.getByName("debug")
+
+            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${localProperties["GOOGLE_WEB_CLIENT_ID"]}\"")
+
         }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -194,5 +230,15 @@ sqldelight {
 dependencies {
 
     debugImplementation(compose.uiTooling)
+}
+
+buildscript{
+
+    dependencies{
+
+
+
+    }
+
 }
 

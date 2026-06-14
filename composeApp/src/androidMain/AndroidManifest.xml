@@ -41,7 +41,7 @@
         </activity>
 
         <service
-            android:name=".notifications.MyFirebaseMessagingService"
+            android:name="mayckgomes.com.dateplan.notifications.MyFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -54,7 +54,7 @@
 
 
         <receiver
-            android:name="mayckgomes.com.dateplan.domain.compromissos.ScheduleDatesAfterRestart"
+            android:name="mayckgomes.com.dateplan.domain.useCases.compromissos.ScheduleDatesAfterRestart"
             android:enabled="true"
             android:exported="false">
             <intent-filter>

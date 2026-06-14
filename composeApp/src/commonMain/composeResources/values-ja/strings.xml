@@ -118,7 +118,9 @@
     <string name="login-title">続行するにはログインしてください</string>
     <string name="login-msg">アカウントをお持ちでないですか？</string>
     <string name="divider-text">または</string>
-
+    <string name="continue_with">で続行</string>
+    <string name="google-conflict">このメールアドレスには、Googleと連携していないアカウントが既に存在します。</string>
+    
     <!-- register -->
 
     <string name="register-title">登録</string>

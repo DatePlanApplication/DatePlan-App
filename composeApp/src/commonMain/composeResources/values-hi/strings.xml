@@ -118,6 +118,8 @@
     <string name="login-title">जारी रखने के लिए लॉगिन करें</string>
     <string name="login-msg">खाता नहीं है?</string>
     <string name="divider-text">या</string>
+    <string name="continue_with">इसके साथ जारी रखें</string>
+    <string name="google-conflict">इस ईमेल के साथ पहले से एक खाता मौजूद है जो Google से जुड़ा नहीं है।</string>
 
     <!-- register -->
 

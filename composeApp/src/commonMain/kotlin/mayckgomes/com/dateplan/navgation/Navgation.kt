@@ -8,14 +8,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
-import mayckgomes.com.dateplan.presentation.aboutApp.AboutAppScreen
-import mayckgomes.com.dateplan.presentation.dates.DatesScreen
-import mayckgomes.com.dateplan.presentation.login.LoginScreen
-import mayckgomes.com.dateplan.presentation.main.MainScreen
-import mayckgomes.com.dateplan.presentation.memories.MemoriesScreen
-import mayckgomes.com.dateplan.presentation.register.RegisterScreen
-import mayckgomes.com.dateplan.presentation.splash.SplashScreen
-import mayckgomes.com.dateplan.presentation.welcome.WelcomeScreen
+import mayckgomes.com.dateplan.presentation.screens.auth.login.LoginScreen
+import mayckgomes.com.dateplan.presentation.screens.auth.register.RegisterScreen
+import mayckgomes.com.dateplan.presentation.screens.auth.welcome.WelcomeScreen
+import mayckgomes.com.dateplan.presentation.screens.dates.DatesScreen
+import mayckgomes.com.dateplan.presentation.screens.main.main.MainScreen
+import mayckgomes.com.dateplan.presentation.screens.main.profile.aboutApp.AboutAppScreen
+import mayckgomes.com.dateplan.presentation.screens.memories.MemoriesScreen
+import mayckgomes.com.dateplan.presentation.screens.splash.SplashScreen
 
 @Serializable
 object WelcomeRoute
@@ -97,7 +97,7 @@ fun Navgation() {
         composable<LoginRoute> {
             LoginScreen(
                 register = { navController.navigate(RegisterRoute) },
-                login = { navController.navigate(MainRoute) }
+                main = { navController.navigate(MainRoute) }
             )
         }
 

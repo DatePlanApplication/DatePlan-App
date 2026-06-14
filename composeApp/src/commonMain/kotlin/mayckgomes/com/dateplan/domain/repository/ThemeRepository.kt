@@ -3,7 +3,7 @@ package mayckgomes.com.dateplan.domain.repository
 import com.russhwolf.settings.Settings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import mayckgomes.com.dateplan.presentation.settings.theme.ThemeType
+import mayckgomes.com.dateplan.presentation.screens.main.profile.settings.theme.ThemeType
 
 class ThemeRepository() {
 

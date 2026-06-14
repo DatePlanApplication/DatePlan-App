@@ -22,6 +22,7 @@ import dateplan.composeapp.generated.resources.eye
 import dateplan.composeapp.generated.resources.fitness
 import dateplan.composeapp.generated.resources.flight
 import dateplan.composeapp.generated.resources.games
+import dateplan.composeapp.generated.resources.google_icon
 import dateplan.composeapp.generated.resources.health
 import dateplan.composeapp.generated.resources.heart_icon
 import dateplan.composeapp.generated.resources.help
@@ -84,6 +85,9 @@ object Icons {
 
     val Logout: ImageVector
         @Composable get() = vectorResource(Res.drawable.logout)
+
+    val Google: ImageVector
+        @Composable get() = vectorResource(Res.drawable.google_icon)
 
     val Password: ImageVector
         @Composable get() = vectorResource(Res.drawable.password)

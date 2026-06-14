@@ -118,7 +118,9 @@
     <string name="login-title">Accedi per continuare</string>
     <string name="login-msg">Non hai un account?</string>
     <string name="divider-text">O</string>
-
+    <string name="continue_with">Continua con</string>
+    <string name="google-conflict">Esiste già un account con questa e-mail che non è collegato a Google.</string>
+    
     <!-- register -->
 
     <string name="register-title">Registrati</string>
