@@ -93,6 +93,7 @@ import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
 import mayckgomes.com.dateplan.presentation.components.ads.AdsId
 import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
@@ -100,6 +101,7 @@ import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDa
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTimePicker
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -747,7 +749,7 @@ fun DatesScreen(
         }
 
         if (showTimePicker) {
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTimePicker(
+            StyledTimePicker(
                 state = timePickerState,
                 onDismiss = {
                     viewmodel.showTimePickerFalse()
@@ -838,7 +840,7 @@ fun DatesScreen(
 
         if (showNoRelationshipError) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
+            SimpleDialog(
                 textMain = stringResource(Res.string.warning_relationship_no_exists),
                 onConfirmRequest = {
 
@@ -853,7 +855,7 @@ fun DatesScreen(
 
         if (showDateNotExistsError) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
+            SimpleDialog(
                 textMain = stringResource(Res.string.warning_date_no_exists),
                 onConfirmRequest = {
 
@@ -868,7 +870,7 @@ fun DatesScreen(
 
         if (showOfflineError) {
 
-            _root_ide_package_.mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog(
+            SimpleDialog(
                 textMain = stringResource(Res.string.date_network_error),
                 onConfirmRequest = {
 
