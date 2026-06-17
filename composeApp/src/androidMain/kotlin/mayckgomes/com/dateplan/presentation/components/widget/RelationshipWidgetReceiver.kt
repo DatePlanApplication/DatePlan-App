@@ -1,5 +1,6 @@
 package mayckgomes.com.dateplan.presentation.components.widget
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -13,30 +14,56 @@ import kotlinx.coroutines.launch
 class RelationshipWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = RelationshipWidget()
 
-    override fun onEnabled(context: Context?) {
+    override fun onEnabled(context: Context) {
         super.onEnabled(context)
+        Log.d("widget", "onEnabled: agendando midnight scheduler")
+        MidnightScheduler.schedule(context)
+    }
 
-        MidnightScheduler.schedule(context!!)
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        // Cancela o worker quando o último widget é removido
+        MidnightScheduler.cancel(context)
+    }
 
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        // Chamado pelo sistema quando o widget é adicionado ou no updatePeriodMillis
+        Log.d("widget", "onUpdate chamado pelo sistema")
+        CoroutineScope(Dispatchers.IO).launch {
+            glanceAppWidget.updateAll(context)
+            // Garante que o scheduler está ativo
+            MidnightScheduler.schedule(context)
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent) // <-- importante: deixa o Glance processar intents internas
 
-        val pendingResult = goAsync()
+        // Só reage a broadcasts externos relevantes (ex: ACTION_DATE_CHANGED do sistema)
+        when (intent.action) {
 
-        val widget = glanceAppWidget
+            Intent.ACTION_DATE_CHANGED,
+            AppWidgetManager.ACTION_APPWIDGET_UPDATE -> {
+                Log.d("widget", "onReceive: ${intent.action} — atualizando widget")
+                CoroutineScope(Dispatchers.IO).launch {
+                    glanceAppWidget.updateAll(context)
+                }
+            }
 
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED -> {
 
+                Log.d("widget", "RelationshipWidgetReceiver: reagendando MidnightScheduler após boot")
                 MidnightScheduler.schedule(context)
 
-                Log.d("widget", "Action: ${intent.action}")
+            }
 
-                widget.updateAll(context)
-
-            } finally {
-                pendingResult.finish()
+            else -> {
+                Log.d("widget", "onReceive ignorado: ${intent.action}")
             }
         }
     }

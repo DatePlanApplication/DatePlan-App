@@ -34,29 +34,29 @@ import network.chaintech.kmp_date_time_picker.utils.now
 class RelationshipWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val widgetController = RelationshipWidgetController()
 
-        lateinit var data: WidgetData
-
-        withContext(Dispatchers.IO){
-            data = try {
-                widgetController.getData()
-            } catch (_: Exception) {
+        // Lê os dados ANTES de chamar provideContent, no thread de IO
+        val data: WidgetData = withContext(Dispatchers.IO) {
+            try {
+                val controller = RelationshipWidgetController()
+                controller.getData().also { result ->
+                    if (result is WidgetData.Have) {
+                        Log.d("widget", "UserName: ${result.userName}")
+                        Log.d("widget", "PartnerName: ${result.partnerName}")
+                        Log.d("widget", "InitialDay: ${result.initialDay}")
+                    } else {
+                        Log.d("widget", "Sem dados de relacionamento")
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("widget", "Erro ao buscar dados do widget", e)
                 WidgetData.DontHave
             }
         }
 
-        if (data is WidgetData.Have) {
-            Log.d("widget", "UserNameData: ${data.userName}")
-            Log.d("widget", "PartnerNameData: ${data.partnerName}")
-            Log.d("widget", "InitialDayData: ${data.initialDay}")
-        }
-
+        // Agora provideContent recebe dados já resolvidos — sem "carregando"
         provideContent {
-
-            GlanceTheme(
-                    colors = widgetController.colors
-            ) {
+            GlanceTheme(colors = RelationshipWidgetController().colors) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = GlanceModifier
@@ -64,15 +64,12 @@ class RelationshipWidget : GlanceAppWidget() {
                         .background(GlanceTheme.colors.background)
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
-
                     when (data) {
-
                         is WidgetData.Have -> {
+                            val daysCount = LocalDate.now().toEpochDays() -
+                                    DateParse(data.initialDay).toEpochDays()
 
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
                                     text = "${data.userName} & ${data.partnerName}",
                                     style = TextStyle(
@@ -84,14 +81,9 @@ class RelationshipWidget : GlanceAppWidget() {
 
                                 Spacer(modifier = GlanceModifier.height(5.dp))
 
-                                Row(
-                                    modifier = GlanceModifier.padding(horizontal = 5.dp)
-                                ) {
+                                Row(modifier = GlanceModifier.padding(horizontal = 5.dp)) {
                                     Text(
-                                        text = " ❤️ ${
-                                            LocalDate.now()
-                                                .toEpochDays() - DateParse(data.initialDay).toEpochDays()
-                                        }",
+                                        text = " ❤️ $daysCount",
                                         style = TextStyle(
                                             color = GlanceTheme.colors.onSurface,
                                             fontSize = 15.sp,
@@ -110,18 +102,15 @@ class RelationshipWidget : GlanceAppWidget() {
                                     )
                                 }
                             }
-
                         }
 
                         is WidgetData.DontHave -> {
-
                             Box(
                                 modifier = GlanceModifier
                                     .fillMaxSize()
                                     .padding(12.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
-
                                 Text(
                                     text = context.getString(R.string.home_no_relationship_msg),
                                     style = TextStyle(
@@ -131,11 +120,8 @@ class RelationshipWidget : GlanceAppWidget() {
                                         fontWeight = FontWeight.Bold
                                     )
                                 )
-
                             }
-
                         }
-
                     }
                 }
             }

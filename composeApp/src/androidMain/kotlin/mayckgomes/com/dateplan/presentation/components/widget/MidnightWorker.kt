@@ -1,6 +1,7 @@
 package mayckgomes.com.dateplan.presentation.components.widget
 
 import android.content.Context
+import android.util.Log
 import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -11,12 +12,24 @@ class MidnightWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
+        Log.d("widget", "MidnightWorker: executando atualização da meia-noite")
 
-        // garante próxima execução mesmo se travar
-        MidnightScheduler.schedule(applicationContext)
+        return try {
+            // 1. Atualiza o widget com os dados mais recentes
+            RelationshipWidget().updateAll(applicationContext)
+            Log.d("widget", "MidnightWorker: widget atualizado com sucesso")
 
-        RelationshipWidget().updateAll(applicationContext)
+            // 2. Agenda a próxima execução para a meia-noite seguinte
+            MidnightScheduler.schedule(applicationContext)
 
-        return Result.success()
+            Result.success()
+        } catch (e: Exception) {
+            Log.e("widget", "MidnightWorker: erro ao atualizar widget", e)
+
+            // Reagenda mesmo em caso de falha, para não perder o ciclo
+            MidnightScheduler.schedule(applicationContext)
+
+            Result.retry()
+        }
     }
 }
