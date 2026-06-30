@@ -32,22 +32,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.BackAction
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.presentation.screens.invites.acceptInvites.AcceptInvitesScreen
-import mayckgomes.com.dateplan.presentation.screens.invites.acceptInvites.AcceptInvitesViewmodel
 import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.dialog.contractsDialog.ContractsDialog
 import mayckgomes.com.dateplan.presentation.components.dialog.contractsDialog.ContractsDialogType
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.navBarList.navBarItens
+import mayckgomes.com.dateplan.presentation.screens.invites.acceptInvites.AcceptInvitesScreen
+import mayckgomes.com.dateplan.presentation.screens.invites.acceptInvites.AcceptInvitesViewmodel
+import mayckgomes.com.dateplan.presentation.screens.invites.sendInvites.SendInvitesScreen
 import mayckgomes.com.dateplan.presentation.screens.main.home.HomeScreen
 import mayckgomes.com.dateplan.presentation.screens.main.profile.profile.ProfileScreen
 import mayckgomes.com.dateplan.presentation.screens.main.relationship.RelationshipScreen
-import mayckgomes.com.dateplan.presentation.screens.invites.sendInvites.SendInvitesScreen
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -99,35 +100,80 @@ fun MainScreen(
 
                             LogoImage()
 
-                        } else {
+                        }
 
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                        when(network){
+
+                            NetworkStatus.Online -> {
+
                                 LogoImage()
 
-                                Spacer(Modifier.width(5.dp))
+                            }
 
-                                if (isTestingNetwork) {
+                            NetworkStatus.Offline -> {
 
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(24.dp),
-                                        color = Color.Yellow
-                                    )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    LogoImage()
 
-                                } else {
+                                    Spacer(Modifier.width(5.dp))
 
-                                    Icon(
-                                        imageVector = Icons.Connection,
-                                        contentDescription = "network status",
-                                        tint = Color.Yellow,
-                                        modifier = Modifier.clickable {
+                                    if (isTestingNetwork) {
 
-                                            viewmodel.updateNetworkState()
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(24.dp),
+                                            color = Color.Yellow
+                                        )
 
-                                        }
-                                    )
+                                    } else {
+
+                                        Icon(
+                                            imageVector = Icons.Connection,
+                                            contentDescription = "network status",
+                                            tint = Color.Yellow,
+                                            modifier = Modifier.clickable {
+
+                                                viewmodel.updateNetworkState()
+
+                                            }
+                                        )
+                                    }
                                 }
+
+                            }
+
+                            NetworkStatus.Maintenance -> {
+
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    LogoImage()
+
+                                    Spacer(Modifier.width(5.dp))
+
+                                    if (isTestingNetwork) {
+
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(24.dp),
+                                            color = Color.Red
+                                        )
+
+                                    } else {
+
+                                        Icon(
+                                            imageVector = Icons.Build,
+                                            contentDescription = "network status",
+                                            tint = Color.Red,
+                                            modifier = Modifier.clickable {
+
+                                                viewmodel.updateNetworkState()
+
+                                            }
+                                        )
+                                    }
+                                }
+
                             }
 
                         }

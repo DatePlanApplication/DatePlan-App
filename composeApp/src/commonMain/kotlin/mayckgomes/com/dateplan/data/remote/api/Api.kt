@@ -5,6 +5,7 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.ServerResponseException
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BearerTokens
 import io.ktor.client.plugins.auth.providers.bearer
@@ -186,6 +187,12 @@ open class Api : KoinComponent {
 
                 else -> ApiResult.UnknownError
             }
+
+        } catch (_: ServerResponseException){
+
+            networkStatus.setStatusMaintenance()
+
+            return ApiResult.UnknownError
 
         } catch (_: IOException) {
 

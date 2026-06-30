@@ -19,6 +19,12 @@ class NetworkStatusUseCase {
 
     }
 
+    fun setStatusMaintenance(){
+
+        _networkStatus.value = NetworkStatus.Maintenance
+
+    }
+
     fun asStateFlow() = _networkStatus.asStateFlow()
 
 }

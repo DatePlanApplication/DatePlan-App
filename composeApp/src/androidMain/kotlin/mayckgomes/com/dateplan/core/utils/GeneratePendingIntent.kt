@@ -20,7 +20,7 @@ fun generatePendingIntent(
             "NOTIFICATION_TEXT",
             if (isAnteciped) "${context.getString(R.string.reminder_date_msg1)} $timeForAlarm ${
                 context.getString(R.string.reminder_date_msg2)
-            } $titulo" else "${context.getString(R.string.start_date_msg1)} $titulo, ${
+            } $titulo" else "${context.getString(R.string.start_date_msg1)} ${titulo.trim()}, ${
                 context.getString(
                     R.string.start_date_msg2
                 )

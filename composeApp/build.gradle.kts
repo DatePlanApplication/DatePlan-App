@@ -154,9 +154,9 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 72
+        versionCode = 73
 
-        versionName = "4.0.0"
+        versionName = "4.0.1"
     }
     packaging {
         resources {

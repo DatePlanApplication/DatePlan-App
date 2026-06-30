@@ -51,7 +51,7 @@ open class SessionManager() : KoinComponent {
 
     fun setUserByDb() {
 
-        val user = userRepository.getUser()
+        val user = userRepository.getUser()!!
 
         _actualUser.value = UserSession.Authenticated(user)
 

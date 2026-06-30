@@ -8,13 +8,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mayckgomes.com.dateplan.core.network.NetworkStatus
+import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.Counter
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.resultsTypes.AutoLoginResults
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import mayckgomes.com.dateplan.domain.useCases.auth.AutoLoginUser
 import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
-import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.domain.useCases.network.VerifyNetworkStatus
 
 class SplashViewmodel(
@@ -25,22 +25,14 @@ class SplashViewmodel(
     private val userClass: SessionManager
 ) : ViewModel() {
 
-    private val _isLoading = MutableStateFlow(true)
-    val isLoading = _isLoading.asStateFlow()
-
-    fun setIsLoading(value: Boolean) {
-        _isLoading.value = value
-
-    }
-
-    private val _splashState = MutableStateFlow<SplashNavgationManager?>(null)
+    private val _splashState = MutableStateFlow(SplashNavgationManager.Loading)
     val splashState = _splashState.asStateFlow()
 
     // how this method have a coroutine, cant have a return, use splashState
     fun loadData() {
         viewModelScope.launch(Dispatchers.IO) {
 
-            setIsLoading(true)
+            _splashState.value = SplashNavgationManager.Loading
 
             val networkResult = verifyNetworkUseCase.verifyNetwork()
 
@@ -56,14 +48,18 @@ class SplashViewmodel(
 
                 servicesIsNotAvailable -> {
 
-                    setIsLoading(false)
                     SplashNavgationManager.NoServiceAvailable
                 }
 
-                isInMaintenance -> {
+                isInMaintenance && !haveData -> {
 
-                    setIsLoading(false)
                     SplashNavgationManager.Maintenance
+                }
+
+                isInMaintenance && haveData -> {
+
+                    SplashNavgationManager.LoginOffline
+
                 }
 
                 haveNetwork && !haveData ->
@@ -79,14 +75,10 @@ class SplashViewmodel(
 
                 else -> {
 
-                    setIsLoading(false)
-
                     SplashNavgationManager.NetworkError
 
                 }
             }
-
-            setIsLoading(false)
         }
     }
 

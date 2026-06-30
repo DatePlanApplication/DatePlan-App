@@ -97,10 +97,10 @@
     <!-- errors -->
 
     <string name="error">Ocorreu um erro</string>
-    <string name="error-msg">Ocorreu um erro, tente novamente mais tarde.</string>
-    <string name="error-network-login-msg">Conecte-se a uma internet antes de logar.</string>
-    <string name="error-network-msg">Conecte-se a uma internet para continuar.</string>
-    <string name="error-unexpected">Ocorreu um erro inesperado.</string>
+    <string name="error-msg">Ocorreu um erro, tente novamente mais tarde</string>
+    <string name="error-network-login-msg">Conecte-se a uma internet antes de logar</string>
+    <string name="error-network-msg">Conecte-se a uma internet para continuar</string>
+    <string name="error-unexpected">Ocorreu um erro inesperado</string>
 
     <!-- buttons labels -->
 
@@ -110,7 +110,7 @@
 
     <!-- welcome -->
 
-    <string name="welcome1">Deseja organizar os compromissos com quem você ama?</string>
+    <string name="welcome1">Deseja planejar os momentos com quem você ama?</string>
     <string name="welcome2">Eu posso te ajudar!</string>
     <string name="next">Começar</string>
 
@@ -120,7 +120,7 @@
     <string name="login-msg">Não tem conta?</string>
     <string name="divider-text">Ou</string>
     <string name="continue_with">Continue com</string>
-    <string name="google-conflict">Já existe uma conta com este e-mail que não está vinculada ao Google.</string>
+    <string name="google-conflict">Já existe uma conta com este e-mail que não está vinculada ao Google</string>
 
     <!-- register -->
 
@@ -139,12 +139,12 @@
     <string name="home-no-relationship-msg1">Parece que você ainda não começou um relacionamento! Adicione alguem para continuar!</string>
     <string name="home-no-relationship-msg2">Vá em Perfil, para enviar um convite!</string>
 
-    <string name="home-no-date-msg1">Você ainda não tem compromissos.</string>
-    <string name="home-no-date-msg2">Aperte em + e crie um!.</string>
+    <string name="home-no-date-msg1">Você ainda não tem compromissos</string>
+    <string name="home-no-date-msg2">Aperte em + e crie um!</string>
 
     <string name="delete-date-msg1">Finalizar Compromisso?</string>
     <string name="delete-date-msg2">Finalizar</string>
-    <string name="add-to-memory">Adicionar ás memorias e finalizar.</string>
+    <string name="add-to-memory">Adicionar ás memorias e finalizar</string>
 
     <!-- profile -->
 
@@ -195,16 +195,16 @@
     <string name="send-invite">Enviar um convite</string>
     <string name="user-id">ID do usuário</string>
     <string name="invite-sucess">Convite enviado!</string>
-    <string name="invite-conflict">Este usuário já está em um relacionamento.</string>
-    <string name="invite-self">Você não pode enviar um convite a si mesmo.</string>
+    <string name="invite-conflict">Este usuário já está em um relacionamento</string>
+    <string name="invite-self">Você não pode enviar um convite a si mesmo</string>
     <string name="invite-empty">Precisa digitar um ID para enviar um convite</string>
-    <string name="invite-not-found">Usuário não encontrado.</string>
-    <string name="invite-no-network">Conecte-se para aceitar ou negar pedidos.</string>
+    <string name="invite-not-found">Usuário não encontrado</string>
+    <string name="invite-no-network">Conecte-se para aceitar ou negar pedidos</string>
 
     <!-- invites -->
 
     <string name="invites">Convites Recebidos</string>
-    <string name="no-invites">Você ainda não tem convites.</string>
+    <string name="no-invites">Você ainda não tem convites</string>
 
     <!-- dates -->
 
@@ -212,7 +212,7 @@
     <string name="create-date">Criar compromisso</string>
     <string name="edit-date">Editar compromisso</string>
     <string name="last-edit-by">Última vez editado por:</string>
-    <string name="date-network-error">Conecte-se para editar ou excluir um compromisso.</string>
+    <string name="date-network-error">Conecte-se para editar ou excluir um compromisso</string>
 
     <!-- relationship -->
 
@@ -226,21 +226,21 @@
     <string name="important-couple-moments">Momentos importantes do casal</string>
     <string name="add-memory">Adicionar memória</string>
     <string name="edit-memory">Editar memória</string>
-    <string name="memories-description">Lugar onde você pode guardar momentos importantes deste relacionamento.</string>
-    <string name="no-memories">Você ainda não tem memórias.</string>
-    <string name="memories-network-error">Conecte-se para editar ou excluir uma memória.</string>
+    <string name="memories-description">Lugar onde você pode guardar momentos importantes deste relacionamento</string>
+    <string name="no-memories">Você ainda não tem memórias</string>
+    <string name="memories-network-error">Conecte-se para editar ou excluir uma memória</string>
 
     <!-- splash -->
 
-    <string name="maintenance-msg">Estamos em manutenção, volte novamente mais tarde.</string>
-    <string name="wait-msg">O primeiro login no dia pode demorar um pouco.</string>
-    <string name="no-service">Esse serviço não está mais disponivel, por favor, atualize seu app.</string>
+    <string name="maintenance-msg">Estamos em manutenção, volte novamente mais tarde</string>
+    <string name="wait-msg">O primeiro login no dia pode demorar um pouco</string>
+    <string name="no-service">Esse serviço não está mais disponivel, por favor, atualize seu app</string>
 
     <!-- contracts -->
 
-    <string name="policy-privacy-contract">A Política de Privacidade foi atualizada. Aceite-a para continuar usando o aplicativo.</string>
-    <string name="terms-of-use-contract">Os Termos de Uso foram atualizados. Aceite-os para continuar usando o aplicativo.</string>
-    <string name="all-contract">A Política de Privacidade e os Termos de Uso foram atualizados. Aceite-os para continuar usando o aplicativo.</string>
+    <string name="policy-privacy-contract">A Política de Privacidade foi atualizada Aceite-a para continuar usando o aplicativo</string>
+    <string name="terms-of-use-contract">Os Termos de Uso foram atualizados Aceite-os para continuar usando o aplicativo</string>
+    <string name="all-contract">A Política de Privacidade e os Termos de Uso foram atualizados Aceite-os para continuar usando o aplicativo.</string>
     <string name="policy-privacy">Politica de Privacidade</string>
     <string name="terms-of-use">Termos de Uso</string>
 

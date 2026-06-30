@@ -9,19 +9,23 @@ class UserDataBase(driverFactory: DriverFactory) {
 
     private val database = createUserDatabase(driverFactory)
 
-    fun getUser(): User {
+    fun getUser(): User? {
 
-        val dbUser = database.getUser().executeAsOne()
+        val dbUser = database.getUser().executeAsOneOrNull()
 
-        return User(
-            id = dbUser.id,
-            publicId = dbUser.publicId,
-            name = dbUser.name,
-            relationshipId = dbUser.id_relationship,
-            plan = dbUser.plan,
-            acceptPolicyPrivacyVersion = dbUser.acceptPolicyPrivacyVersion,
-            acceptTermsOfUseVersion = dbUser.acceptTermsOfUseVersion
-        )
+        return if (dbUser != null) {
+            User(
+                id = dbUser.id,
+                publicId = dbUser.publicId,
+                name = dbUser.name,
+                relationshipId = dbUser.id_relationship,
+                plan = dbUser.plan,
+                acceptPolicyPrivacyVersion = dbUser.acceptPolicyPrivacyVersion,
+                acceptTermsOfUseVersion = dbUser.acceptTermsOfUseVersion
+            )
+        } else {
+            null
+        }
     }
 
     fun setUser(

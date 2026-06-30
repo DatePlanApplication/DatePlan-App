@@ -42,8 +42,6 @@ fun SplashScreen(
     val viewmodel: SplashViewmodel = koinViewModel()
 
     val splashState by viewmodel.splashState.collectAsStateWithLifecycle()
-
-    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
     val showWaitMsg by viewmodel.showWaitMsg.collectAsStateWithLifecycle()
 
     AppTheme {
@@ -61,32 +59,30 @@ fun SplashScreen(
                     .align(Alignment.Center)
                     .fillMaxWidth()
             ) {
+
                 LogoImage()
 
-                if (isLoading) {
+                when (splashState) {
 
-                    Spacer(Modifier.size(40.dp))
-
-                    GifPlayer(modifier = Modifier.size(70.dp))
-
-                    AnimatedVisibility(showWaitMsg) {
+                    SplashNavgationManager.Loading -> {
 
                         Spacer(Modifier.size(40.dp))
 
-                        Text(
-                            text = stringResource(Res.string.wait_msg),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            textAlign = TextAlign.Center
-                        )
+                        GifPlayer(modifier = Modifier.size(70.dp))
+
+                        AnimatedVisibility(showWaitMsg) {
+
+                            Spacer(Modifier.size(40.dp))
+
+                            Text(
+                                text = stringResource(Res.string.wait_msg),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+
                     }
-                }
-
-            }
-
-            if (!isLoading) {
-
-                when (splashState) {
 
                     SplashNavgationManager.Welcome -> welcome()
 
@@ -113,81 +109,62 @@ fun SplashScreen(
 
                         viewmodel.setshowWaitMsg(false)
 
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .align(Alignment.BottomCenter)
-                        ) {
+                        Spacer(Modifier.size(40.dp))
 
-                            Text(
-                                text = stringResource(Res.string.maintenance_msg),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                textAlign = TextAlign.Center
-                            )
+                        Text(
+                            text = stringResource(Res.string.maintenance_msg),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
 
-                            Spacer(Modifier.size(15.dp))
-
-                        }
+                        Spacer(Modifier.size(15.dp))
 
                     }
 
                     SplashNavgationManager.NoServiceAvailable -> {
                         viewmodel.setshowWaitMsg(false)
 
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .align(Alignment.BottomCenter)
-                        ) {
+                        Spacer(Modifier.size(40.dp))
 
-                            Text(
-                                text = stringResource(Res.string.no_service),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                textAlign = TextAlign.Center
-                            )
+                        Text(
+                            text = stringResource(Res.string.no_service),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
 
-                            Spacer(Modifier.size(15.dp))
-
-                        }
+                        Spacer(Modifier.size(15.dp))
                     }
 
                     else -> {
 
                         viewmodel.setshowWaitMsg(false)
 
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .align(Alignment.BottomCenter)
-                        ) {
+                        Spacer(Modifier.size(40.dp))
 
-                            IconButton(onClick = { viewmodel.loadData() }) {
+                        IconButton(onClick = { viewmodel.loadData() }) {
 
-                                Icon(
-                                    imageVector = Icons.Refresh,
-                                    contentDescription = "login refresh",
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-
-                            }
-
-                            Spacer(Modifier.size(15.dp))
-
-                            Text(
-                                text = stringResource(Res.string.error_network_login_msg),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary
+                            Icon(
+                                imageVector = Icons.Refresh,
+                                contentDescription = "login refresh",
+                                tint = MaterialTheme.colorScheme.primary
                             )
 
-                            Spacer(Modifier.size(15.dp))
                         }
+
+                        Spacer(Modifier.size(15.dp))
+
+                        Text(
+                            text = stringResource(Res.string.error_network_login_msg),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(Modifier.size(15.dp))
                     }
                 }
+
             }
 
         }
