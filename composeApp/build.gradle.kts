@@ -54,7 +54,7 @@ kotlin {
             // firebase
 
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:34.2.0"))
-            implementation(libs.google.firebase.messaging)
+            implementation(libs.firebase.messaging)
             implementation(libs.firebase.crashlytics)
             implementation(libs.firebase.perf)
 
@@ -78,6 +78,9 @@ kotlin {
             //gif
             implementation(libs.coil.compose)
             implementation(libs.coil.gif)
+
+            //di
+            implementation(libs.koin.android)
 
         }
         commonMain.dependencies {
@@ -103,6 +106,8 @@ kotlin {
 
             // di
 
+            implementation(project.dependencies.platform("io.insert-koin:koin-bom:4.2.0"))
+            implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.viewmodel.navigation)
@@ -198,15 +203,6 @@ android {
         compose = true
         buildConfig = true
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-    buildFeatures {
-        compose = true
-        buildConfig = true
-    }
-
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.15"
     }
