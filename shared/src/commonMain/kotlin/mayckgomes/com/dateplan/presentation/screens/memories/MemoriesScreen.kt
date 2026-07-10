@@ -1,0 +1,748 @@
+package mayckgomes.com.dateplan.presentation.screens.memories
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dateplan.shared.generated.resources.Res
+import dateplan.shared.generated.resources.add_memory
+import dateplan.shared.generated.resources.back
+import dateplan.shared.generated.resources.cancel
+import dateplan.shared.generated.resources.date
+import dateplan.shared.generated.resources.delete
+import dateplan.shared.generated.resources.detalls
+import dateplan.shared.generated.resources.edit_memory
+import dateplan.shared.generated.resources.icon
+import dateplan.shared.generated.resources.inputtext_detalls
+import dateplan.shared.generated.resources.inputtext_local
+import dateplan.shared.generated.resources.inputtext_title
+import dateplan.shared.generated.resources.local
+import dateplan.shared.generated.resources.memories_network_error
+import dateplan.shared.generated.resources.not_defined
+import dateplan.shared.generated.resources.save
+import dateplan.shared.generated.resources.select
+import dateplan.shared.generated.resources.title
+import dateplan.shared.generated.resources.warning_back_main
+import dateplan.shared.generated.resources.warning_back_title
+import dateplan.shared.generated.resources.warning_memory_delete
+import dateplan.shared.generated.resources.warning_memory_no_exists
+import dateplan.shared.generated.resources.warning_relationship_no_exists
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import mayckgomes.com.dateplan.core.theme.theme.AppTheme
+import mayckgomes.com.dateplan.core.utils.BackAction
+import mayckgomes.com.dateplan.core.utils.DateFormat
+import mayckgomes.com.dateplan.core.utils.DateParse
+import mayckgomes.com.dateplan.domain.useCases.memories.ActualMemory
+import mayckgomes.com.dateplan.presentation.components.LogoImage
+import mayckgomes.com.dateplan.presentation.components.ads.AdsBanner
+import mayckgomes.com.dateplan.presentation.components.ads.AdsId
+import mayckgomes.com.dateplan.presentation.components.dialog.dialog.Dialog
+import mayckgomes.com.dateplan.presentation.components.dialog.simpleDialog.SimpleDialog
+import mayckgomes.com.dateplan.presentation.components.icons.Icons
+import mayckgomes.com.dateplan.presentation.components.icons.getListIcons
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePicker
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledDatePickerTime
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledTextfield
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.ExperimentalTime
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class)
+@Composable
+fun MemoriesScreen(
+    back: () -> Unit,
+    isEdit: Boolean
+) {
+
+    val viewmodel: MemoriesViewmodel = koinViewModel()
+    val savedMemory: ActualMemory = koinInject()
+
+    val datePickerState = rememberDatePickerState()
+
+    val actualMemory = savedMemory.memory.value
+
+    val user by viewmodel.user.collectAsStateWithLifecycle()
+
+    val scope = rememberCoroutineScope()
+
+    val focusManager = LocalFocusManager.current
+
+    val iconId by viewmodel.idIcon.collectAsStateWithLifecycle()
+    val date by viewmodel.date.collectAsStateWithLifecycle()
+
+    val local by viewmodel.local.collectAsStateWithLifecycle()
+    val localFocusRequester = remember { FocusRequester() }
+    val localBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val title by viewmodel.title.collectAsStateWithLifecycle()
+    val titleFocusRequester = remember { FocusRequester() }
+    val titleBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val description by viewmodel.description.collectAsStateWithLifecycle()
+    val descriptionFocusRequester = remember { FocusRequester() }
+    val descriptionBringIntoViewRequester = remember { BringIntoViewRequester() }
+
+    val showDatePicker by viewmodel.showDatePicker.collectAsStateWithLifecycle()
+    val showMenu by viewmodel.showMenu.collectAsStateWithLifecycle()
+    val showOfflineError by viewmodel.showOfflineError.collectAsStateWithLifecycle()
+    val showNoRelationshipError by viewmodel.showNoRelationshipError.collectAsStateWithLifecycle()
+    val showMemoryNotExistsError by viewmodel.showMemoryNotExistsError.collectAsStateWithLifecycle()
+    val showDeleteAlert by viewmodel.showDeleteDialog.collectAsStateWithLifecycle()
+    val showBackAlert by viewmodel.showBackDialog.collectAsStateWithLifecycle()
+
+    val isLoading by viewmodel.isLoading.collectAsStateWithLifecycle()
+    val isOnline by viewmodel.isOnline.collectAsStateWithLifecycle()
+
+    val isValid by remember(date, title, local, description) {
+        derivedStateOf {
+            date != null && title.isNotEmpty() && local.isNotEmpty()
+        }
+    }
+
+    val isChange by remember(date, local, title) {
+
+        derivedStateOf {
+            iconId != viewmodel.iconInitialValue.value ||
+            date != viewmodel.dateInitialValue.value ||
+            local != viewmodel.localInitialValue.value ||
+            title != viewmodel.titleInitialValue.value ||
+            description != viewmodel.descriptionInitialValue.value
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        if (isEdit) {
+
+            viewmodel.setIconInitialValue(actualMemory!!.iconId)
+            viewmodel.setDateInitialValue(DateParse(actualMemory.date))
+            viewmodel.setlocalInitialValue(actualMemory.local)
+            viewmodel.setTitleInitialValue(actualMemory.title)
+            viewmodel.setDescriptionInitialValue(actualMemory.description)
+
+        }
+    }
+
+    AppTheme {
+
+        Scaffold(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .systemBarsPadding(),
+
+            topBar = {
+
+                TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                    title = {
+                        LogoImage()
+                    },
+                    navigationIcon = {
+
+                        IconButton(onClick = { viewmodel.setBackDialog(true) }) {
+                            Icon(
+                                imageVector = Icons.BackArrow,
+                                contentDescription = "Back"
+                            )
+                        }
+
+                    }
+                )
+
+            },
+
+            bottomBar = {
+
+                when {
+
+                    isOnline && isEdit -> {
+
+                        if (isLoading) {
+
+                            Row(
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                CircularProgressIndicator()
+
+                            }
+
+
+                        } else {
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+
+                                StyledButton(
+
+                                    modifier = Modifier
+                                        .fillMaxWidth(0.5f)
+                                        .padding(horizontal = 12.dp),
+
+                                    onClick = {
+
+                                        if (isChange) {
+
+                                            viewmodel.editMemory(
+                                                id = actualMemory!!.id
+                                            ) {
+                                                back()
+                                            }
+
+
+                                        } else {
+
+                                            back()
+
+                                        }
+
+                                    },
+
+                                    conteinerColor = MaterialTheme.colorScheme.primary
+                                ) {
+                                    Text(
+                                        text = stringResource(Res.string.save),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.background
+                                    )
+                                }
+
+                                StyledOutlinedButton(
+                                    modifier = Modifier
+                                        .fillMaxWidth(1f)
+                                        .padding(horizontal = 12.dp),
+                                    onClick = {
+
+                                        viewmodel.showDeleteDialogTrue()
+
+                                    },
+                                    conteinerColor = MaterialTheme.colorScheme.background,
+                                    borderColor = MaterialTheme.colorScheme.primary
+                                ) {
+                                    Text(
+                                        text = stringResource(Res.string.delete),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                    isOnline && !isEdit -> {
+
+                        StyledButton(
+                            enable = isValid && !isLoading,
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            onClick = {
+
+                                viewmodel.createMemory {
+
+                                    back()
+
+                                }
+
+                            },
+                            conteinerColor = MaterialTheme.colorScheme.primary
+                        ) {
+                            if (isLoading) {
+
+                                CircularProgressIndicator()
+
+                            } else {
+
+                                Text(
+                                    text = stringResource(Res.string.save),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.background
+                                )
+
+                            }
+                        }
+
+                    }
+
+                    !isOnline -> {
+
+                        Text(
+                            modifier = Modifier.fillMaxWidth(),
+                            text = stringResource(Res.string.memories_network_error),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            textAlign = TextAlign.Center
+                        )
+
+                    }
+
+                }
+
+            }
+
+        ) { paddingValues ->
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(horizontal = 24.dp)
+                    .verticalScroll(rememberScrollState())
+                    .imePadding()
+
+            ) {
+
+                if (user.plan == "gratis" || user.plan == "Free") {
+                    AdsBanner(
+                        idAndroid = AdsId.memories,
+                        idIos = null,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
+                } else {
+
+                    Spacer(Modifier.size(40.dp))
+
+                }
+
+                Text(
+                    text = if (isEdit) stringResource(Res.string.edit_memory) else stringResource(
+                        Res.string.add_memory
+                    ),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+
+                Spacer(Modifier.size(40.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+
+                    Text(
+                        text = stringResource(Res.string.icon),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Surface(
+                        color = MaterialTheme.colorScheme.background,
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.onBackground)
+                    ) {
+
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .padding(12.dp)
+                        ) {
+
+                            Icon(
+                                imageVector = getListIcons()[iconId.toInt()],
+                                contentDescription = "Icon",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+
+                            IconButton(onClick = {
+                                viewmodel.showMenuTrue()
+                            }) {
+
+                                Icon(
+                                    imageVector = Icons.DownArrow,
+                                    contentDescription = "Icon",
+                                    tint = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier.rotate(if (showMenu) 180f else 0f)
+                                )
+
+                            }
+
+                            DropdownMenu(
+                                containerColor = MaterialTheme.colorScheme.background,
+                                expanded = showMenu,
+                                onDismissRequest = { viewmodel.showMenuFalse() }
+                            ) {
+
+                                getListIcons().forEachIndexed { index, icon ->
+
+                                    DropdownMenuItem(
+                                        text = {
+                                            Icon(
+                                                imageVector = icon,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary
+                                            )
+                                        },
+                                        onClick = {
+                                            viewmodel.setIdIcon(index.toLong())
+                                            viewmodel.showMenuFalse()
+                                        }
+                                    )
+
+
+                                }
+
+                            }
+                        }
+
+                    }
+
+                }
+
+                Text(
+                    text = stringResource(Res.string.date),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.onBackground)
+                ) {
+
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .padding(12.dp)
+                    ) {
+
+                        Text(
+                            text = if (date == null) stringResource(Res.string.not_defined) else DateFormat(
+                                date!!
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+
+                        Button(
+                            onClick = { viewmodel.showDatePickerTrue() },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                text = stringResource(Res.string.select),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.background
+                            )
+                        }
+
+
+                    }
+
+                }
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = stringResource(Res.string.local),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    modifier = Modifier
+                        .focusRequester(localFocusRequester)
+                        .bringIntoViewRequester(localBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    localBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = local,
+                    label = stringResource(Res.string.inputtext_local),
+                    onValueChange = {
+
+                        if (local.length < 250) {
+
+                            viewmodel.setLocal(it)
+
+                        }
+
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {titleFocusRequester.requestFocus()}
+                    )
+                )
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = stringResource(Res.string.title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    modifier = Modifier
+                        .focusRequester(titleFocusRequester)
+                        .bringIntoViewRequester(titleBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    titleBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = title,
+                    label = stringResource(Res.string.inputtext_title),
+                    onValueChange = {
+
+                        if (title.length < 500) {
+                            viewmodel.setTitle(it)
+                        }
+
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onNext = {descriptionFocusRequester.requestFocus()}
+                    )
+                )
+
+                Spacer(Modifier.size(20.dp))
+
+                Text(
+                    text = stringResource(Res.string.detalls),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Spacer(Modifier.size(10.dp))
+
+                StyledTextfield(
+                    modifier = Modifier
+                        .height(140.dp)
+                        .focusRequester(descriptionFocusRequester)
+                        .bringIntoViewRequester(descriptionBringIntoViewRequester)
+                        .onFocusChanged { focusState ->
+
+                            if (focusState.isFocused) {
+
+                                scope.launch {
+
+                                    delay(50)
+                                    descriptionBringIntoViewRequester.bringIntoView()
+
+                                }
+
+                            }
+
+                        },
+                    value = description,
+                    label = stringResource(Res.string.inputtext_detalls),
+                    singleLine = false,
+                    onValueChange = {
+
+                        if (description.length < 500) {
+                            viewmodel.setDescription(it)
+                        }
+
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = {focusManager.clearFocus()}
+                    )
+                )
+
+                Spacer(Modifier.size(20.dp))
+            }
+
+        }
+
+        if (showDatePicker) {
+
+            StyledDatePicker(
+                state = datePickerState,
+                time = StyledDatePickerTime.Past,
+                onDismiss = { viewmodel.showDatePickerFalse() },
+                onConfirm = {
+
+                    viewmodel.setDate(it)
+
+                    viewmodel.showDatePickerFalse()
+
+                }
+            )
+
+        }
+
+        if (showDeleteAlert) {
+
+            Dialog(
+                textMain = stringResource(Res.string.warning_memory_delete),
+                textDimiss = stringResource(Res.string.cancel),
+                textConfirm = stringResource(Res.string.delete),
+                onDimissRequest = { viewmodel.showDeleteDialogFalse() },
+                onConfirmRequest = {
+
+                    viewmodel.showDeleteDialogFalse()
+
+                    viewmodel.deleteMemory(
+                        idMemory = actualMemory!!.id
+                    ) {
+                        back()
+                    }
+
+                }
+            )
+
+        }
+
+
+        if (showBackAlert) {
+
+            Dialog(
+                textTitle = stringResource(Res.string.warning_back_title),
+                textMain = stringResource(Res.string.warning_back_main),
+                textDimiss = stringResource(Res.string.cancel),
+                textConfirm = stringResource(Res.string.back),
+                onDimissRequest = { viewmodel.setBackDialog(false) },
+                onConfirmRequest = {
+
+                    back()
+
+                    viewmodel.setBackDialog(false)
+
+                }
+            )
+
+        }
+
+        if (showNoRelationshipError) {
+
+            SimpleDialog(
+                textMain = stringResource(Res.string.warning_relationship_no_exists),
+                onConfirmRequest = {
+
+                    viewmodel.changeUserRelationship()
+
+                    back()
+
+                }
+            )
+
+        }
+
+        if (showMemoryNotExistsError) {
+
+            SimpleDialog(
+                textMain = stringResource(Res.string.warning_memory_no_exists),
+                onConfirmRequest = {
+
+                    back()
+
+                }
+            )
+
+        }
+
+        if (showOfflineError) {
+
+            SimpleDialog(
+                textMain = stringResource(Res.string.memories_network_error),
+                onConfirmRequest = {
+
+                    back()
+
+                }
+            )
+
+        }
+
+        BackAction {
+
+            viewmodel.setBackDialog(true)
+
+        }
+
+    }
+}
