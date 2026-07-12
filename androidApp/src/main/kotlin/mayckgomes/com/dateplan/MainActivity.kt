@@ -11,8 +11,8 @@ import mayckgomes.com.dateplan.navgation.NavigationAndroid
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         MobileAds.initialize(this)
 
