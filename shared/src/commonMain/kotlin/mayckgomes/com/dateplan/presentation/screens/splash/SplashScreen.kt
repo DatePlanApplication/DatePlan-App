@@ -14,6 +14,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +45,41 @@ fun SplashScreen(
     val splashState by viewmodel.splashState.collectAsStateWithLifecycle()
     val showWaitMsg by viewmodel.showWaitMsg.collectAsStateWithLifecycle()
 
+    // Efeitos colaterais (chamadas de rede / navegação) ficam isolados aqui,
+    // fora do `when` de renderização abaixo. LaunchedEffect(splashState) só
+    // executa a lambda quando o valor de `splashState` muda — não a cada
+    // recomposição — evitando autoLogin/loginOffline serem disparados mais
+    // de uma vez enquanto a tela permanece no mesmo estado.
+    LaunchedEffect(splashState) {
+        when (splashState) {
+
+            SplashNavgationManager.Welcome -> welcome()
+
+            SplashNavgationManager.Main -> {
+                viewmodel.autoLogin(
+                    main = main,
+                    welcome = welcome,
+                    login = login
+                )
+            }
+
+            SplashNavgationManager.LoginOffline -> {
+                viewmodel.loginOffline(main)
+            }
+
+            SplashNavgationManager.Maintenance,
+            SplashNavgationManager.NoServiceAvailable -> {
+                viewmodel.setshowWaitMsg(false)
+            }
+
+            SplashNavgationManager.Loading -> Unit
+
+            SplashNavgationManager.NetworkError -> {
+                viewmodel.setshowWaitMsg(false)
+            }
+        }
+    }
+
     AppTheme {
         Box(
             contentAlignment = Alignment.Center,
@@ -62,6 +98,9 @@ fun SplashScreen(
 
                 LogoImage()
 
+                // Este `when` agora só decide O QUE RENDERIZAR.
+                // Nenhuma chamada de rede ou navegação acontece aqui dentro —
+                // isso já foi resolvido pelo LaunchedEffect acima.
                 when (splashState) {
 
                     SplashNavgationManager.Loading -> {
@@ -84,30 +123,20 @@ fun SplashScreen(
 
                     }
 
-                    SplashNavgationManager.Welcome -> welcome()
-
-
-                    SplashNavgationManager.Main -> {
-
-                        viewmodel.autoLogin(
-                            main = main,
-                            welcome = welcome,
-                            login = login
-                        )
-
-                    }
-
-
+                    // Welcome, Main e LoginOffline não renderizam nada nesta tela:
+                    // a navegação/login acontece no LaunchedEffect acima, então aqui
+                    // mantemos o loading visível até a troca de tela se completar.
+                    SplashNavgationManager.Welcome,
+                    SplashNavgationManager.Main,
                     SplashNavgationManager.LoginOffline -> {
 
-                        viewmodel.loginOffline(
-                            main
-                        )
+                        Spacer(Modifier.size(40.dp))
+
+                        GifPlayer(modifier = Modifier.size(70.dp))
+
                     }
 
                     SplashNavgationManager.Maintenance -> {
-
-                        viewmodel.setshowWaitMsg(false)
 
                         Spacer(Modifier.size(40.dp))
 
@@ -123,7 +152,6 @@ fun SplashScreen(
                     }
 
                     SplashNavgationManager.NoServiceAvailable -> {
-                        viewmodel.setshowWaitMsg(false)
 
                         Spacer(Modifier.size(40.dp))
 
@@ -137,9 +165,7 @@ fun SplashScreen(
                         Spacer(Modifier.size(15.dp))
                     }
 
-                    else -> {
-
-                        viewmodel.setshowWaitMsg(false)
+                    SplashNavgationManager.NetworkError -> {
 
                         Spacer(Modifier.size(40.dp))
 

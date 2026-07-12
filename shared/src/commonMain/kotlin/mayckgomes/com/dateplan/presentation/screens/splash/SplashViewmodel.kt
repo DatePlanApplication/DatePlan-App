@@ -28,74 +28,53 @@ class SplashViewmodel(
     private val _splashState = MutableStateFlow(SplashNavgationManager.Loading)
     val splashState = _splashState.asStateFlow()
 
-    // how this method have a coroutine, cant have a return, use splashState
+    private val _showWaitMsg = MutableStateFlow(false)
+    val showWaitMsg = _showWaitMsg.asStateFlow()
+
     fun loadData() {
         viewModelScope.launch(Dispatchers.IO) {
 
             _splashState.value = SplashNavgationManager.Loading
 
             val networkResult = verifyNetworkUseCase.verifyNetwork()
-
             val user = loginRepository.getLoginData()
 
             val haveNetwork = networkStatusUseCase.asStateFlow().value == NetworkStatus.Online
             val isInMaintenance = networkResult == NetworkApiResult.Maintenance
             val servicesIsNotAvailable = networkResult == NetworkApiResult.NoServiceAvailable
-
             val haveData = user.accessToken.isNotEmpty() && user.refreshToken.isNotEmpty()
 
             _splashState.value = when {
 
-                servicesIsNotAvailable -> {
+                servicesIsNotAvailable -> SplashNavgationManager.NoServiceAvailable
 
-                    SplashNavgationManager.NoServiceAvailable
-                }
+                isInMaintenance && !haveData -> SplashNavgationManager.Maintenance
 
-                isInMaintenance && !haveData -> {
+                isInMaintenance && haveData -> SplashNavgationManager.LoginOffline
 
-                    SplashNavgationManager.Maintenance
-                }
+                haveNetwork && !haveData -> SplashNavgationManager.Welcome
 
-                isInMaintenance && haveData -> {
+                haveNetwork && haveData -> SplashNavgationManager.Main
 
-                    SplashNavgationManager.LoginOffline
+                !haveNetwork && haveData -> SplashNavgationManager.LoginOffline
 
-                }
-
-                haveNetwork && !haveData ->
-                    SplashNavgationManager.Welcome
-
-                haveNetwork && haveData ->
-                    SplashNavgationManager.Main
-
-                !haveNetwork && haveData -> {
-
-                    SplashNavgationManager.LoginOffline
-                }
-
-                else -> {
-
-                    SplashNavgationManager.NetworkError
-
-                }
+                else -> SplashNavgationManager.NetworkError
             }
         }
     }
 
-    fun loginOffline(
-        main: () -> Unit,
-    ) {
-
+    fun loginOffline(main: () -> Unit) {
         viewModelScope.launch {
-
             userClass.setUserByDb()
-
             main()
-
         }
-
     }
 
+    /**
+     * Chamado pela UI via LaunchedEffect(splashState) quando splashState == Main.
+     * O próprio LaunchedEffect já garante que isto só roda uma vez por mudança
+     * de estado — não precisa de guard extra aqui.
+     */
     fun autoLogin(
         main: () -> Unit,
         welcome: () -> Unit,
@@ -112,58 +91,32 @@ class SplashViewmodel(
 
             when (request) {
 
-                is AutoLoginResults.Sucess -> {
+                is AutoLoginResults.Sucess -> main()
 
-                    main()
+                is AutoLoginResults.NotFound -> welcome()
 
-                }
+                is AutoLoginResults.Unauthorized -> login()
 
-                is AutoLoginResults.NotFound -> {
-
-                    welcome()
-
-                }
-
-                is AutoLoginResults.Unauthorized -> {
-
-                    login()
-
-                }
-
-                is AutoLoginResults.Fail -> {
-
-                    login()
-
-                }
+                is AutoLoginResults.Fail -> login()
 
                 is AutoLoginResults.Offline -> {
-
                     _splashState.value = SplashNavgationManager.LoginOffline
-
                 }
-
             }
         }
     }
 
-    private val _showWaitMsg = MutableStateFlow(false)
-    val showWaitMsg = _showWaitMsg.asStateFlow()
-
     fun setshowWaitMsg(value: Boolean) {
-
         _showWaitMsg.value = value
-
     }
 
     init {
-
         loadData()
         Counter()
             .start(
                 onTimeTarget = { setshowWaitMsg(true) },
                 target = 10
             )
-
     }
 
 }
