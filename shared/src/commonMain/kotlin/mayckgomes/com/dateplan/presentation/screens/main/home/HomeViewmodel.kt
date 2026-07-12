@@ -15,6 +15,7 @@ import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.session.SessionManager
+import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
 import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
@@ -24,10 +25,12 @@ import mayckgomes.com.dateplan.domain.models.user.UserSession
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
 import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
+import kotlin.time.Duration.Companion.milliseconds
 
 class HomeViewmodel(
     userClass: SessionManager,
     networkUseCase: NetworkStatusUseCase,
+    private val widgetUseCase: UpdateWidget,
     private val getDatesUseCase: GetDates,
     private val deleteDateUseCase: DeleteDate,
     private val createMemoriesUseCase: CreateMemories,
@@ -73,7 +76,7 @@ class HomeViewmodel(
     suspend fun loadingIndicatorTrue() {
         _loadingIndicator.value = true
 
-        delay(100)
+        delay(100.milliseconds)
 
         _loadingIndicator.value = false
 
@@ -149,6 +152,8 @@ class HomeViewmodel(
                 is DateResults.NotFound -> {
 
                     userRelationshipUseCase.changeRelationshipState()
+
+                    widgetUseCase.update()
 
                     setResultNoRelationship()
 
