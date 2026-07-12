@@ -50,7 +50,7 @@
 
         <receiver
                 android:name="mayckgomes.com.dateplan.presentation.components.notifications.NotificationReceiver"
-                android:exported="true" />
+                android:exported="false" />
 
 
         <receiver
