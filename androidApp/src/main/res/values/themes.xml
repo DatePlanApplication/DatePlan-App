@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.DatePlan.Splash" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:statusBarColor">@color/splash_status_bar</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
