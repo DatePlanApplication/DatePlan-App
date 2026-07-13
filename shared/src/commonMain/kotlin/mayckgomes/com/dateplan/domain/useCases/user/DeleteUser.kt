@@ -3,9 +3,11 @@ package mayckgomes.com.dateplan.domain.useCases.user
 import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.data.remote.api.user.ApiDeleteUser
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
+import mayckgomes.com.dateplan.domain.useCases.notifications.NotificationsManager
 
 class DeleteUser(
-    private val api: ApiDeleteUser
+    private val api: ApiDeleteUser,
+    private val notificationsUseCase: NotificationsManager
 ) {
 
     suspend fun deleteUser(
@@ -17,6 +19,8 @@ class DeleteUser(
         return when (request) {
 
             is ApiResult.Success -> {
+
+                notificationsUseCase.clearNotifications()
 
                 UserResults.Success(Unit)
 

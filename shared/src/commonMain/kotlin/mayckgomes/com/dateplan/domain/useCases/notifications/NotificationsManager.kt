@@ -4,13 +4,17 @@ import mayckgomes.com.dateplan.domain.models.date.DateResponse
 import mayckgomes.com.dateplan.domain.useCases.dates.ScheduleDatesInterface
 
 class NotificationsManager(
-    val notificationsInterface: ScheduleDatesInterface
+    private val notificationsInterface: ScheduleDatesInterface
 ) {
 
     fun scheduleNotifications(dateList: List<DateResponse>) {
 
         notificationsInterface.setDateAlarm(dateList)
 
+    }
+
+    fun clearNotifications(){
+        notificationsInterface.deleteAllDateAlarm()
     }
 
 }

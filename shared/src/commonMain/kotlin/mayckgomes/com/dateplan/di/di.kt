@@ -315,8 +315,8 @@ val userUseCasesModules = module {
     single { NameUpdateUser(get(), get()) }
     single { PasswordUpdateUser(get()) }
     single { SaveUser(get()) }
-    single { DeleteUser(get()) }
-    single { LogoutUser(get()) }
+    single { DeleteUser(get(), get()) }
+    single { LogoutUser(get(), get()) }
     single { UpdateTermsOfUse(get()) }
     single { UpdatePolicyPrivacy(get()) }
 
