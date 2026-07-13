@@ -28,9 +28,8 @@ open class SessionManager() : KoinComponent {
     private val widgetRepository by inject<WidgetRepository>()
     private val widget by inject<UpdateWidget>()
 
-    val _actualUser = MutableStateFlow<UserSession>(UserSession.Unauthenticated)
+    private val _actualUser = MutableStateFlow<UserSession>(UserSession.Unauthenticated)
     val actualUser = _actualUser.asStateFlow()
-
 
     fun setUser(
         user: User,
