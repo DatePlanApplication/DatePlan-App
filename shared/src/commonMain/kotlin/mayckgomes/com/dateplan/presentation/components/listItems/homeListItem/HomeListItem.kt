@@ -15,16 +15,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dateplan.shared.generated.resources.Res
 import dateplan.shared.generated.resources.add_to_memory
 import dateplan.shared.generated.resources.delete_date_msg1
 import dateplan.shared.generated.resources.delete_date_msg2
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.LocalDateTime
 import mayckgomes.com.dateplan.core.network.NetworkStatus
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
+import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateFormat
 import mayckgomes.com.dateplan.core.utils.DateParse
@@ -45,7 +54,15 @@ fun HomeListItem(
 ) {
 
     val iconsList = getListIcons()
-    val network: NetworkStatusUseCase = koinInject()
+    val networkUseCase: NetworkStatusUseCase = koinInject()
+
+    val isOnline by networkUseCase.asStateFlow()
+        .map { it == NetworkStatus.Online }
+        .stateIn(
+            scope = CoroutineScope(Dispatchers.IO),
+            started = SharingStarted.Eagerly,
+            initialValue = networkUseCase.asStateFlow().value.isOnline()
+        ).collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -108,7 +125,7 @@ fun HomeListItem(
                     }
                 }
 
-                AnimatedVisibility (dateTime <= LocalDateTime.now() && network.asStateFlow().value == NetworkStatus.Online) {
+                AnimatedVisibility (dateTime <= LocalDateTime.now() && isOnline) {
 
                     Column{
                         Spacer(Modifier.size(15.dp))

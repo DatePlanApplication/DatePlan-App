@@ -41,8 +41,8 @@ open class Api : KoinComponent {
 
     val networkStatus by inject<NetworkStatusUseCase>()
 
-    private val baseUrl = "https://api.example.com"
-    //private val baseUrl = "http://192.168.0.1:8080"
+    //private val baseUrl = "https://api.example.com"
+    private val baseUrl = "http://192.168.0.1:8080"
 
     val client = HttpClient(CIO) {
 

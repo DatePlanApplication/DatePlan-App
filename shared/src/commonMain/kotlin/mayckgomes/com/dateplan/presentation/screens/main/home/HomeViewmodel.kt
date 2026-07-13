@@ -17,14 +17,12 @@ import mayckgomes.com.dateplan.core.network.isOnline
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
 import mayckgomes.com.dateplan.data.remote.api.dates.resultsTypes.DateResults
-import mayckgomes.com.dateplan.data.remote.api.memories.resultsTypes.MemoriesResults
 import mayckgomes.com.dateplan.domain.models.date.DateResponse
-import mayckgomes.com.dateplan.domain.models.memories.MemoryCreateRequest
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
+import mayckgomes.com.dateplan.domain.useCases.dates.ConvertDateToMemory
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
 import mayckgomes.com.dateplan.domain.useCases.dates.GetDates
-import mayckgomes.com.dateplan.domain.useCases.memories.CreateMemories
 import kotlin.time.Duration.Companion.milliseconds
 
 class HomeViewmodel(
@@ -33,7 +31,7 @@ class HomeViewmodel(
     private val widgetUseCase: UpdateWidget,
     private val getDatesUseCase: GetDates,
     private val deleteDateUseCase: DeleteDate,
-    private val createMemoriesUseCase: CreateMemories,
+    private val createMemoriesUseCase: ConvertDateToMemory,
     private val userRelationshipUseCase: SessionManager
 ) : ViewModel() {
 
@@ -106,9 +104,18 @@ class HomeViewmodel(
     private val _showOfflineError = MutableStateFlow(false)
     val showOfflineError = _showOfflineError.asStateFlow()
 
-    fun setshowOfflineError(value: Boolean){
+    fun setShowOfflineError(value: Boolean){
 
         _showOfflineError.value = value
+
+    }
+
+    private val _showDateNotExistsError = MutableStateFlow(false)
+    val showDateNotExistsError = _showDateNotExistsError.asStateFlow()
+
+    fun setShowDateNotExistsError(value: Boolean){
+
+        _showDateNotExistsError.value = value
 
     }
 
@@ -196,7 +203,7 @@ class HomeViewmodel(
 
                 is DateResults.Offline -> {
 
-                    setshowOfflineError(true)
+                    setShowOfflineError(true)
                     isLoadingFalse()
 
                 }
@@ -219,54 +226,35 @@ class HomeViewmodel(
 
             isLoadingTrue()
 
-            val result = createMemoriesUseCase.createMemories(
-                memory = MemoryCreateRequest(
-                    date = date.date,
-                    local = date.local,
-                    title = date.title,
-                    description = date.description,
-                    iconId = date.iconId,
-                    relationshipId = date.relationshipId,
-                    authorId = user.value.id
-                )
+            val result = createMemoriesUseCase.convert(
+                dateId = date.id
             )
 
             when (result) {
 
-                is MemoriesResults.Success -> {
+                is DateResults.Success -> {
 
-                    deleteDate(
-                        id = date.id,
-                        title = date.title,
-                        onSucess = onSucess
-                    )
+                    onSucess()
 
                 }
 
-                is MemoriesResults.NotFound -> {
+                is DateResults.Conflit -> {
 
-                    userRelationshipUseCase.changeRelationshipState()
-
-                    setResultNoRelationship()
-
-                    isLoadingFalse()
+                    setShowDateNotExistsError(true)
 
                 }
 
-                is MemoriesResults.Offline -> {
+                is DateResults.Offline -> {
 
-                    setshowOfflineError(true)
-                    isLoadingFalse()
-
-                }
-
-                else -> {
-
-                    isLoadingFalse()
+                    setShowOfflineError(true)
 
                 }
+
+                else -> {}
 
             }
+
+            isLoadingFalse()
         }
     }
 

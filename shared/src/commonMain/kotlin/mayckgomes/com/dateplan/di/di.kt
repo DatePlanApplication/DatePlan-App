@@ -13,6 +13,7 @@ import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiGetDates
+import mayckgomes.com.dateplan.data.remote.api.dates.ApiConvertToMemory
 import mayckgomes.com.dateplan.data.remote.api.invites.ApiAcceptInvite
 import mayckgomes.com.dateplan.data.remote.api.invites.ApiDeclineInvite
 import mayckgomes.com.dateplan.data.remote.api.invites.ApiGetInvites
@@ -46,6 +47,7 @@ import mayckgomes.com.dateplan.domain.useCases.auth.GoogleLoginUser
 import mayckgomes.com.dateplan.domain.useCases.auth.LoginUser
 import mayckgomes.com.dateplan.domain.useCases.auth.RegisterUser
 import mayckgomes.com.dateplan.domain.useCases.dates.ActualDate
+import mayckgomes.com.dateplan.domain.useCases.dates.ConvertDateToMemory
 import mayckgomes.com.dateplan.domain.useCases.dates.CreateDates
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteAlarmDate
 import mayckgomes.com.dateplan.domain.useCases.dates.DeleteDate
@@ -304,6 +306,7 @@ val dateUseCasesModules = module {
     single { DeleteDate(get(), get()) }
     single { DeleteAlarmDate(get()) }
     single { VerifyDate(get()) }
+    single { ConvertDateToMemory(get()) }
 
 }
 
@@ -347,6 +350,7 @@ val apiModules = module {
         single { ApiCreateDate() }
         single { ApiEditDate() }
         single { ApiDeleteDate() }
+        single { ApiConvertToMemory() }
 
     }
 

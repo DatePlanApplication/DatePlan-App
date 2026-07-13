@@ -36,6 +36,7 @@ import dateplan.shared.generated.resources.home_no_date_msg1
 import dateplan.shared.generated.resources.home_no_date_msg2
 import dateplan.shared.generated.resources.home_no_relationship_msg1
 import dateplan.shared.generated.resources.home_no_relationship_msg2
+import dateplan.shared.generated.resources.warning_date_no_exists
 import mayckgomes.com.dateplan.core.theme.theme.AppTheme
 import mayckgomes.com.dateplan.core.utils.DateParse
 import mayckgomes.com.dateplan.core.utils.TimeParse
@@ -75,6 +76,7 @@ fun HomeScreen(
     val datesList by viewmodel.datesList.collectAsStateWithLifecycle()
 
     val showOfflineError by viewmodel.showOfflineError.collectAsStateWithLifecycle()
+    val showDatesNotExistsError by viewmodel.showDateNotExistsError.collectAsStateWithLifecycle()
 
     AppTheme {
 
@@ -288,7 +290,22 @@ fun HomeScreen(
 
                 SimpleDialog(
                     textMain = stringResource(Res.string.error_network_msg),
-                    onConfirmRequest = { viewmodel.setshowOfflineError(false) },
+                    onConfirmRequest = { viewmodel.setShowOfflineError(false) },
+                    type = SimpleDialogTypes.Warning
+                )
+
+            }
+
+            if (showDatesNotExistsError){
+
+                SimpleDialog(
+                    textMain = stringResource(Res.string.warning_date_no_exists),
+                    onConfirmRequest = {
+
+                        syncScreens.updateAll()
+
+                        viewmodel.setShowDateNotExistsError(false)
+                    },
                     type = SimpleDialogTypes.Warning
                 )
 
