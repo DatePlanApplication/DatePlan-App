@@ -1,14 +1,38 @@
 package mayckgomes.com.dateplan.di
 
+import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.engine.cio.CIO
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.auth.Auth
+import io.ktor.client.plugins.auth.providers.BearerTokens
+import io.ktor.client.plugins.auth.providers.bearer
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.defaultRequest
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.accept
+import io.ktor.client.request.headers
+import io.ktor.client.request.post
+import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
+import io.ktor.http.contentType
+import io.ktor.http.encodedPath
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.json.Json
 import mayckgomes.com.dateplan.core.error.errorDialogUsecase.ErrorDialogUseCase
 import mayckgomes.com.dateplan.core.error.errorHandler.ErrorHandler
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.core.session.SessionManager
 import mayckgomes.com.dateplan.core.utils.UpdateWidget
+import mayckgomes.com.dateplan.data.remote.api.ApiAuthClient
+import mayckgomes.com.dateplan.data.remote.api.ApiClient
 import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
 import mayckgomes.com.dateplan.data.remote.api.auth.googleLogin.ApiGoogleLogin
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser
+import mayckgomes.com.dateplan.data.remote.api.baseUrl
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate
@@ -33,6 +57,7 @@ import mayckgomes.com.dateplan.data.remote.api.user.ApiNotificationToken
 import mayckgomes.com.dateplan.data.remote.api.user.ApiPasswordUpdate
 import mayckgomes.com.dateplan.data.remote.api.user.ApiUpdatePolicyPrivacy
 import mayckgomes.com.dateplan.data.remote.api.user.ApiUpdateTermsOfUse
+import mayckgomes.com.dateplan.domain.models.auth.login.UserRefreshTokenResponse
 import mayckgomes.com.dateplan.domain.repository.DatesDataBase
 import mayckgomes.com.dateplan.domain.repository.MemoriesDatabase
 import mayckgomes.com.dateplan.domain.repository.RelationshipDataBase
@@ -76,6 +101,7 @@ import mayckgomes.com.dateplan.domain.useCases.user.PasswordUpdateUser
 import mayckgomes.com.dateplan.domain.useCases.user.SaveUser
 import mayckgomes.com.dateplan.domain.useCases.user.UpdatePolicyPrivacy
 import mayckgomes.com.dateplan.domain.useCases.user.UpdateTermsOfUse
+import mayckgomes.com.dateplan.navgation.NavgationCallback
 import mayckgomes.com.dateplan.presentation.screens.auth.login.LoginViewmodel
 import mayckgomes.com.dateplan.presentation.screens.auth.register.RegisterViewmodel
 import mayckgomes.com.dateplan.presentation.screens.dates.DatesViewmodel
@@ -344,6 +370,141 @@ val memoriesUseCasesModules = module {
 
 val apiModules = module {
 
+    val apiClients = module {
+
+        single {
+            ApiAuthClient(
+
+                authClient = HttpClient(CIO) {
+
+                val loginRepository: UserLoginRepository = get()
+
+                val client = get<ApiClient>() .client
+
+                expectSuccess = true
+
+                install(ContentNegotiation) {
+                    json(Json {
+                        isLenient = true
+                        ignoreUnknownKeys = true
+                    })
+                }
+
+                install(HttpTimeout) {
+                    requestTimeoutMillis = 100000
+                }
+
+                install(Logging) {
+                    logger = object : Logger {
+                        override fun log(message: String) {
+                            println(message)
+                        }
+                    }
+                    level = LogLevel.ALL
+                }
+
+                install(Auth) {
+
+                    bearer {
+                        // Quantas vezes tenta o refresh antes de desistir
+                        sendWithoutRequest { request ->
+                            request.url.encodedPath != "/auth/login" &&
+                                    request.url.encodedPath != "/auth/register" &&
+                                    request.url.encodedPath != "/auth/refreshToken"
+                        }
+
+                        loadTokens {
+
+                            val tokens = loginRepository.getLoginData()
+
+                            val access = tokens.accessToken
+                            val refresh = tokens.refreshToken
+
+                            BearerTokens(access, refresh)
+                        }
+
+                        refreshTokens {
+                            try {
+
+                                val refreshToken = loginRepository.getRefreshToken()
+
+                                val response = client.post("/auth/refreshToken") {
+                                    headers {
+                                        append(HttpHeaders.Authorization, "Bearer $refreshToken")
+                                    }
+                                }
+                                    .body<UserRefreshTokenResponse>()
+
+
+                                loginRepository.saveLoginData(
+                                    response.accessToken,
+                                    response.refreshToken
+                                )
+                                BearerTokens(response.accessToken, response.refreshToken)
+
+                            } catch (_: Exception) {
+                                NavgationCallback.callback?.invoke()
+                                null
+                            }
+                        }
+                    }
+                }
+
+                defaultRequest {
+
+                    url(baseUrl)
+
+                    contentType(ContentType.Application.Json)
+
+                    accept(ContentType.Application.Json)
+
+                }
+
+            })
+        }
+
+        single {
+            ApiClient(
+                client = HttpClient(CIO) {
+
+                expectSuccess = true
+
+                install(ContentNegotiation) {
+                    json(Json {
+                        isLenient = true
+                        ignoreUnknownKeys = true
+                    })
+                }
+
+                install(HttpTimeout) {
+                    requestTimeoutMillis = 100000
+                }
+
+                install(Logging) {
+                    logger = object : Logger {
+                        override fun log(message: String) {
+                            println(message)
+                        }
+                    }
+                    level = LogLevel.ALL
+                }
+
+                defaultRequest {
+
+                    url(baseUrl)
+
+                    contentType(ContentType.Application.Json)
+
+                    accept(ContentType.Application.Json)
+
+                }
+
+            }
+            )
+        }
+
+    }
+
     val dateApiModule = module {
 
         single { ApiGetDates() }
@@ -415,7 +576,8 @@ val apiModules = module {
         memoriesApiModule,
         relationshipApiModule,
         inviteApiModule,
-        userApiModule
+        userApiModule,
+        apiClients
     )
 
 }
