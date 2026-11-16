@@ -1,0 +1,17 @@
+# Copie para local.properties (arquivo ignorado pelo git) e ajuste.
+# O Android Studio também grava sdk.dir neste arquivo.
+
+# Client ID "Web" do OAuth (Google Cloud Console) usado no login com Google
+GOOGLE_WEB_CLIENT_ID=
+
+# URL do backend. Padrão: http://10.0.2.2:8080 (localhost visto pelo emulador)
+API_BASE_URL=http://10.0.2.2:8080
+
+# AdMob (opcional). Sem isso, são usados os IDs de teste do Google.
+# NUNCA clique em anúncios reais durante o desenvolvimento.
+#ADMOB_APP_ID=
+#ADMOB_BANNER_DATE=
+#ADMOB_BANNER_MEMORIES=
+#ADMOB_BANNER_PROFILE=
+#ADMOB_BANNER_RELATIONSHIP=
+#ADMOB_BANNER_HOME=

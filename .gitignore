@@ -17,4 +17,11 @@ captures
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
-*.json
+
+# Configs privadas (use os arquivos .example como modelo)
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+keystore.properties
+.env
