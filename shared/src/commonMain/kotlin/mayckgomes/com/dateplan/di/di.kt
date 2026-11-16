@@ -32,7 +32,7 @@ import mayckgomes.com.dateplan.data.remote.api.auth.autologin.ApiAutoLogin
 import mayckgomes.com.dateplan.data.remote.api.auth.googleLogin.ApiGoogleLogin
 import mayckgomes.com.dateplan.data.remote.api.auth.login.ApiLoginUser
 import mayckgomes.com.dateplan.data.remote.api.auth.register.ApiRegisterUser
-import mayckgomes.com.dateplan.data.remote.api.baseUrl
+import mayckgomes.com.dateplan.core.utils.AppConfig
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiCreateDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiDeleteDate
 import mayckgomes.com.dateplan.data.remote.api.dates.ApiEditDate
@@ -379,6 +379,8 @@ val apiModules = module {
 
                 val loginRepository: UserLoginRepository = get()
 
+                val appConfig: AppConfig = get()
+
                 val client = get<ApiClient>() .client
 
                 expectSuccess = true
@@ -452,7 +454,7 @@ val apiModules = module {
 
                 defaultRequest {
 
-                    url(baseUrl)
+                    url(appConfig.apiBaseUrl)
 
                     contentType(ContentType.Application.Json)
 
@@ -466,6 +468,8 @@ val apiModules = module {
         single {
             ApiClient(
                 client = HttpClient(CIO) {
+
+                val appConfig: AppConfig = get()
 
                 expectSuccess = true
 
@@ -491,7 +495,7 @@ val apiModules = module {
 
                 defaultRequest {
 
-                    url(baseUrl)
+                    url(appConfig.apiBaseUrl)
 
                     contentType(ContentType.Application.Json)
 

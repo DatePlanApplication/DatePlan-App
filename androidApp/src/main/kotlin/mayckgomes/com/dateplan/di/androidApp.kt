@@ -20,6 +20,7 @@ val androidAppModules = module {
         AppConfig(
             isDebug = BuildConfig.DEBUG,
             idWebClient = BuildConfig.GOOGLE_WEB_CLIENT_ID,
+            apiBaseUrl = BuildConfig.API_BASE_URL,
         )
     }
 

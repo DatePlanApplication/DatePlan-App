@@ -13,8 +13,16 @@ plugins {
 
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
-    if (file.exists()) load(file.inputStream())
+    if (file.exists()) file.inputStream().use { load(it) }
 }
+
+// Lê um valor do local.properties (veja local.properties.example) ou usa o padrão.
+fun localProp(name: String, default: String): String =
+    localProperties.getProperty(name)?.takeIf { it.isNotBlank() } ?: default
+
+// Valores de teste públicos do Google: seguros para desenvolvimento e forks.
+val admobTestAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobTestBanner = "ca-app-pub-3940256099942544/6300978111"
 
 kotlin {
     compilerOptions {
@@ -80,6 +88,17 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 73
         versionName = "4.0.1"
+
+        manifestPlaceholders["admobAppId"] = localProp("ADMOB_APP_ID", admobTestAppId)
+
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${localProp("GOOGLE_WEB_CLIENT_ID", "")}\"")
+        // 10.0.2.2 = localhost da máquina host, visto pelo emulador Android
+        buildConfigField("String", "API_BASE_URL", "\"${localProp("API_BASE_URL", "http://10.0.2.2:8080")}\"")
+        buildConfigField("String", "ADMOB_BANNER_DATE", "\"${localProp("ADMOB_BANNER_DATE", admobTestBanner)}\"")
+        buildConfigField("String", "ADMOB_BANNER_MEMORIES", "\"${localProp("ADMOB_BANNER_MEMORIES", admobTestBanner)}\"")
+        buildConfigField("String", "ADMOB_BANNER_PROFILE", "\"${localProp("ADMOB_BANNER_PROFILE", admobTestBanner)}\"")
+        buildConfigField("String", "ADMOB_BANNER_RELATIONSHIP", "\"${localProp("ADMOB_BANNER_RELATIONSHIP", admobTestBanner)}\"")
+        buildConfigField("String", "ADMOB_BANNER_HOME", "\"${localProp("ADMOB_BANNER_HOME", admobTestBanner)}\"")
     }
     packaging {
         resources {
@@ -90,9 +109,6 @@ android {
         debug {
 
             versionNameSuffix = "-debug"
-
-            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${localProperties["GOOGLE_WEB_CLIENT_ID"]}\"")
-
         }
         release {
 
@@ -104,10 +120,8 @@ android {
                 "proguard-rules.pro"
             )
 
+            // Para publicar de verdade, configure a sua própria signingConfig (não versionada).
             signingConfig = signingConfigs.getByName("debug")
-
-            buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${localProperties["GOOGLE_WEB_CLIENT_ID"]}\"")
-
         }
     }
     compileOptions {
