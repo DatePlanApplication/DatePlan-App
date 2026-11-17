@@ -18,7 +18,6 @@ import mayckgomes.com.dateplan.data.remote.api.network.ApiVerifyNetworkStatus
 import mayckgomes.com.dateplan.data.remote.api.user.resultsTypes.UserResults
 import mayckgomes.com.dateplan.domain.models.user.User
 import mayckgomes.com.dateplan.domain.models.user.UserSession
-import mayckgomes.com.dateplan.domain.useCases.network.NetworkApiResult
 import mayckgomes.com.dateplan.domain.useCases.screens.SyncScreens
 import mayckgomes.com.dateplan.domain.useCases.user.LogoutUser
 import mayckgomes.com.dateplan.domain.useCases.user.UpdatePolicyPrivacy
@@ -105,17 +104,8 @@ class MainScreenViewmodel(
 
             setIsLoadingNetwork(true)
 
-            val isConnect = verifyNetwork.verifyNetworkStatus() == NetworkApiResult.Sucess
-
-            if (isConnect){
-
-                networkStatusUseCase.setStatusOnline()
-
-            } else {
-
-                networkStatusUseCase.setStatusOffline()
-
-            }
+            // A verificação já atualiza o NetworkStatus (Online, Offline ou Maintenance)
+            verifyNetwork.verifyNetworkStatus()
 
             setIsLoadingNetwork(false)
         }

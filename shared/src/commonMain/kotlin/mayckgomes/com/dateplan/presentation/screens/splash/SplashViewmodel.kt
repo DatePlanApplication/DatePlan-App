@@ -39,26 +39,24 @@ class SplashViewmodel(
             val networkResult = verifyNetworkUseCase.verifyNetwork()
             val user = loginRepository.getLoginData()
 
-            val haveNetwork = networkStatusUseCase.asStateFlow().value == NetworkStatus.Online
-            val isInMaintenance = networkResult == NetworkApiResult.Maintenance
-            val servicesIsNotAvailable = networkResult == NetworkApiResult.NoServiceAvailable
             val haveData = user.accessToken.isNotEmpty() && user.refreshToken.isNotEmpty()
 
-            _splashState.value = when {
+            _splashState.value = when (networkResult) {
 
-                servicesIsNotAvailable -> SplashNavgationManager.NoServiceAvailable
+                NetworkApiResult.NoServiceAvailable -> SplashNavgationManager.NoServiceAvailable
 
-                isInMaintenance && !haveData -> SplashNavgationManager.Maintenance
+                NetworkApiResult.Sucess ->
+                    if (haveData) SplashNavgationManager.Main else SplashNavgationManager.Welcome
 
-                isInMaintenance && haveData -> SplashNavgationManager.LoginOffline
+                // Sem internet: usa os dados locais ou avisa que não há rede
+                NetworkApiResult.Offline ->
+                    if (haveData) SplashNavgationManager.LoginOffline else SplashNavgationManager.NetworkError
 
-                haveNetwork && !haveData -> SplashNavgationManager.Welcome
-
-                haveNetwork && haveData -> SplashNavgationManager.Main
-
-                !haveNetwork && haveData -> SplashNavgationManager.LoginOffline
-
-                else -> SplashNavgationManager.NetworkError
+                // Servidor fora do ar (ou verificação inconclusiva)
+                NetworkApiResult.Maintenance,
+                NetworkApiResult.Fail,
+                NetworkApiResult.Error ->
+                    if (haveData) SplashNavgationManager.LoginOffline else SplashNavgationManager.Maintenance
             }
         }
     }
