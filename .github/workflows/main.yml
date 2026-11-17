@@ -1,9 +1,10 @@
-name: Build Debug APK (KMP)
+name: Build Debug APK
 
 on:
   workflow_dispatch:
   push:
     branches: [ "main" ]
+  pull_request:
 
 jobs:
   build:
@@ -26,23 +27,21 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
+
+      - name: Use placeholder Firebase config
+        run: cp androidApp/google-services.json.example androidApp/google-services.json
 
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew :composeApp:assembleDebug --stacktrace
-
-      - name: Show APK path
-        run: |
-          echo "APKs encontrados:"
-          find composeApp -name "*.apk"
+        run: ./gradlew :androidApp:assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: debug-apk
-          path: composeApp/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/debug/*.apk
