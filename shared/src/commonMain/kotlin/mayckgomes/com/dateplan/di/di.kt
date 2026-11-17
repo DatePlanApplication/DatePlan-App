@@ -3,6 +3,7 @@ package mayckgomes.com.dateplan.di
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
+import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BearerTokens
@@ -393,7 +394,9 @@ val apiModules = module {
                 }
 
                 install(HttpTimeout) {
-                    requestTimeoutMillis = 100000
+                    // Sem connectTimeout o app esperava até o requestTimeout com o servidor fora do ar
+                    connectTimeoutMillis = 10_000
+                    requestTimeoutMillis = 60_000
                 }
 
                 install(Logging) {
@@ -445,9 +448,18 @@ val apiModules = module {
                                 )
                                 BearerTokens(response.accessToken, response.refreshToken)
 
-                            } catch (_: Exception) {
-                                NavgationCallback.callback?.invoke()
-                                null
+                            } catch (e: ClientRequestException) {
+
+                                // Só encerra a sessão se o servidor rejeitou o refresh token.
+                                // Falha de rede ou servidor fora do ar são propagadas e tratadas no safeRequest.
+                                val code = e.response.status.value
+
+                                if (code == 400 || code == 401 || code == 403) {
+                                    NavgationCallback.callback?.invoke()
+                                    null
+                                } else {
+                                    throw e
+                                }
                             }
                         }
                     }
@@ -482,7 +494,9 @@ val apiModules = module {
                 }
 
                 install(HttpTimeout) {
-                    requestTimeoutMillis = 100000
+                    // Sem connectTimeout o app esperava até o requestTimeout com o servidor fora do ar
+                    connectTimeoutMillis = 10_000
+                    requestTimeoutMillis = 60_000
                 }
 
                 install(Logging) {
