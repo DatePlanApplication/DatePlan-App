@@ -402,7 +402,8 @@ val apiModules = module {
                             println(message)
                         }
                     }
-                    level = LogLevel.ALL
+                    level = if (appConfig.isDebug) LogLevel.HEADERS else LogLevel.NONE
+                    sanitizeHeader { header -> header.equals(HttpHeaders.Authorization, ignoreCase = true) }
                 }
 
                 install(Auth) {
@@ -490,7 +491,8 @@ val apiModules = module {
                             println(message)
                         }
                     }
-                    level = LogLevel.ALL
+                    level = if (appConfig.isDebug) LogLevel.HEADERS else LogLevel.NONE
+                    sanitizeHeader { header -> header.equals(HttpHeaders.Authorization, ignoreCase = true) }
                 }
 
                 defaultRequest {

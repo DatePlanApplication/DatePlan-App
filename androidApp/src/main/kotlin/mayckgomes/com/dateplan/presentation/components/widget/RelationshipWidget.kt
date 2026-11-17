@@ -41,9 +41,7 @@ class RelationshipWidget : GlanceAppWidget() {
                 val controller = RelationshipWidgetController()
                 controller.getData().also { result ->
                     if (result is WidgetData.Have) {
-                        Log.d("widget", "UserName: ${result.userName}")
-                        Log.d("widget", "PartnerName: ${result.partnerName}")
-                        Log.d("widget", "InitialDay: ${result.initialDay}")
+                        Log.d("widget", "Dados de relacionamento carregados")
                     } else {
                         Log.d("widget", "Sem dados de relacionamento")
                     }
