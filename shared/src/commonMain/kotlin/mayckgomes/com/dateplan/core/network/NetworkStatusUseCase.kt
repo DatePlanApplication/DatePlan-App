@@ -25,6 +25,12 @@ class NetworkStatusUseCase {
 
     }
 
+    fun setStatus(status: NetworkStatus) {
+
+        _networkStatus.value = status
+
+    }
+
     fun asStateFlow() = _networkStatus.asStateFlow()
 
 }

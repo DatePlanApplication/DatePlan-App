@@ -2,16 +2,14 @@ package mayckgomes.com.dateplan.data.remote.api
 
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ServerResponseException
-import kotlinx.io.IOException
+import kotlinx.coroutines.CancellationException
 import mayckgomes.com.dateplan.core.error.errorHandler.ErrorHandler
+import mayckgomes.com.dateplan.core.network.NetworkFailureClassifier
 import mayckgomes.com.dateplan.core.network.NetworkStatusUseCase
 import mayckgomes.com.dateplan.data.remote.api.apiResults.ApiResult
 import mayckgomes.com.dateplan.domain.repository.UserLoginRepository
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-
-const val baseUrl = "https://api.example.com"
-//const val baseUrl = "http://192.168.0.1:8080"
 
 open class Api : KoinComponent {
 
@@ -25,18 +23,32 @@ open class Api : KoinComponent {
 
     val authClient = inject<ApiAuthClient>().value.authClient
 
+    /**
+     * O status de rede só muda depois de conhecer o resultado da requisição:
+     * - servidor respondeu (2xx, 4xx, 500)  -> Online
+     * - 502/503/504                         -> Maintenance (servidor fora do ar)
+     * - falha de conexão                    -> Offline (DNS/rede) ou Maintenance (servidor inalcançável)
+     * Falhas de conexão e 502/503/504 retornam [ApiResult.NetworkError].
+     */
     protected suspend inline fun <T> safeRequest(
         crossinline block: suspend () -> T
     ): ApiResult<T> {
 
         return try {
 
+            val result = block()
+
             networkStatus.setStatusOnline()
 
-            ApiResult.Success(block())
+            ApiResult.Success(result)
+
+        } catch (e: CancellationException) {
+
+            throw e
 
         } catch (e: ClientRequestException) {
 
+            // O servidor respondeu, então está no ar
             networkStatus.setStatusOnline()
 
             when (e.response.status.value) {
@@ -50,27 +62,42 @@ open class Api : KoinComponent {
                 else -> ApiResult.UnknownError
             }
 
-        } catch (_: ServerResponseException){
+        } catch (e: ServerResponseException) {
 
-            networkStatus.setStatusMaintenance()
+            if (NetworkFailureClassifier.isServerDown(e.response.status.value)) {
 
-            return ApiResult.UnknownError
+                networkStatus.setStatusMaintenance()
 
-        } catch (_: IOException) {
+                ApiResult.NetworkError
 
-            networkStatus.setStatusOffline()
+            } else {
 
-            ApiResult.NetworkError
+                // 500 e similares: o servidor está no ar, mas esse endpoint falhou
+                networkStatus.setStatusOnline()
+
+                ApiResult.UnknownError
+            }
 
         } catch (e: Exception) {
 
-            errorReport.handle(e)
+            val status = NetworkFailureClassifier.fromException(e)
 
-            println("===========================")
-            println(e.stackTraceToString())
-            println("===========================")
+            if (status != null) {
 
-            ApiResult.UnknownError
+                networkStatus.setStatus(status)
+
+                ApiResult.NetworkError
+
+            } else {
+
+                errorReport.handle(e)
+
+                println("===========================")
+                println(e.stackTraceToString())
+                println("===========================")
+
+                ApiResult.UnknownError
+            }
         }
     }
 }
