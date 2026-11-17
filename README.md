@@ -1,24 +1,63 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# DatePlan 💕
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Aplicativo para casais organizarem compromissos, memórias e a vida a dois. Disponível no Google Play.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Feito com **Kotlin Multiplatform** e **Compose Multiplatform**, com backend em Spring Boot (repositório separado: `dateplan-api-v2`).
 
-### Running the apps
+## Status
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+| Plataforma | Situação |
+|------------|----------|
+| Android    | ✅ Funcional |
+| iOS        | 🚧 Experimental: o login com Google ainda não está implementado |
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## Estrutura
 
----
+- [`/androidApp`](./androidApp): aplicativo Android (Activity, notificações, widget, alarmes, Firebase, AdMob).
+- [`/shared`](./shared/src): código compartilhado (UI Compose, dados, domínio, DI com Koin, SQLDelight).
+  - `commonMain`: código comum a todas as plataformas.
+  - `androidMain` / `iosMain`: implementações específicas de cada plataforma.
+- [`/iosApp`](./iosApp): ponto de entrada iOS (SwiftUI).
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Pré-requisitos
+
+- JDK 17+
+- Android Studio recente (com Android SDK)
+- Um projeto no [Firebase](https://console.firebase.google.com) (Cloud Messaging, Crashlytics, Performance)
+- Um client ID OAuth do tipo **Web** no Google Cloud Console (login com Google)
+- Um backend DatePlan rodando (veja abaixo)
+
+## Como rodar (Android)
+
+1. Clone o repositório.
+2. Crie seu `androidApp/google-services.json` pelo console do Firebase, usando o package `mayckgomes.com.dateplan`
+   (ou o seu, se você alterar o `applicationId`). Há um modelo em
+   [`androidApp/google-services.json.example`](./androidApp/google-services.json.example), suficiente apenas para **compilar**.
+3. Copie `local.properties.example` para `local.properties` e preencha:
+   - `GOOGLE_WEB_CLIENT_ID`: client ID OAuth Web.
+   - `API_BASE_URL`: URL do backend (padrão `http://10.0.2.2:8080`, o localhost visto pelo emulador).
+   - IDs do AdMob são opcionais. Sem eles, o app usa os IDs de teste do Google.
+4. Rode:
+
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+> ⚠️ Nunca use os IDs reais do AdMob em builds de desenvolvimento nem clique em anúncios reais: isso pode suspender a conta.
+
+## Backend
+
+O app consome uma API REST própria (autenticação JWT com refresh, relacionamentos, compromissos, memórias, convites e notificações).
+Para rodar o app de ponta a ponta é preciso uma instância dessa API apontada por `API_BASE_URL`.
+
+## Contribuindo
+
+Veja [CONTRIBUTING.md](./CONTRIBUTING.md). Participar implica seguir o [Código de Conduta](./CODE_OF_CONDUCT.md).
+Para vulnerabilidades, siga o [SECURITY.md](./SECURITY.md).
+
+## Licença
+
+Código sob a licença [MIT](./LICENSE).
+
+O nome "DatePlan", o logotipo e os ícones do app são identidade do projeto e **não** estão cobertos pela licença do código:
+forks devem usar nome e identidade visual próprios. A fonte Alexandria é distribuída sob a SIL Open Font License.
