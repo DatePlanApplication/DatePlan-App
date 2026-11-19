@@ -6,12 +6,13 @@ class GetVersionIOS : GetVersion {
 
     override fun getVersion(): String {
         return NSBundle.mainBundle.infoDictionary
-        ?.get("CFBundleShortVersionString") as? String ?: "Unknown"
+            ?.get("CFBundleShortVersionString") as? String ?: "Unknown"
     }
 
     override fun getBuildCode(): Int {
-        return NSBundle.mainBundle.infoDictionary
-            ?.get("CFBundleVersion") as? Int ?: 0
+        // CFBundleVersion é String no Info.plist; "as? Int" sempre dava null (0).
+        return (NSBundle.mainBundle.infoDictionary
+            ?.get("CFBundleVersion") as? String)?.toIntOrNull() ?: 0
     }
 
 }
