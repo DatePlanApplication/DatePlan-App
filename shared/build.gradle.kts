@@ -71,6 +71,9 @@ kotlin {
 
             //di
             implementation(libs.koin.android)
+
+            // engine HTTP (no iOS é o Darwin)
+            implementation(libs.ktor.client.cio)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -110,7 +113,6 @@ kotlin {
             // api client
 
             implementation(libs.ktor.client.core)
-            implementation(libs.ktor.client.cio)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.logging)
@@ -126,6 +128,8 @@ kotlin {
 
         }
         iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+
             // database
 
             implementation(libs.native.driver)

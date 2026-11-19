@@ -2,7 +2,6 @@ package mayckgomes.com.dateplan.di
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
@@ -376,7 +375,7 @@ val apiModules = module {
         single {
             ApiAuthClient(
 
-                authClient = HttpClient(CIO) {
+                authClient = HttpClient {
 
                 val loginRepository: UserLoginRepository = get()
 
@@ -480,7 +479,7 @@ val apiModules = module {
 
         single {
             ApiClient(
-                client = HttpClient(CIO) {
+                client = HttpClient {
 
                 val appConfig: AppConfig = get()
 

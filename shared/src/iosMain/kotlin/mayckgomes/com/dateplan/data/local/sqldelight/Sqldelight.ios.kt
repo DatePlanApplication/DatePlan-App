@@ -6,6 +6,7 @@ import app.cash.sqldelight.driver.native.NativeSqliteDriver
 
 actual class DriverFactory actual constructor() {
     actual fun createDriver(): SqlDriver {
-        return NativeSqliteDriver(Database.Schema, "test.db")
+        // Mesmo nome do Android ("test.db" era um resto de template).
+        return NativeSqliteDriver(Database.Schema, "dateplan.db")
     }
 }

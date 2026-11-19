@@ -26,7 +26,10 @@ object NetworkFailureClassifier {
         "nodename nor servname",
         "network is unreachable",
         "not connected to the internet",
-        "no internet"
+        "no internet",
+        // Darwin (iOS / NSURLError -1009 e -1003)
+        "connection appears to be offline",
+        "hostname could not be found"
     )
 
     fun isServerDown(statusCode: Int): Boolean = statusCode in serverDownCodes

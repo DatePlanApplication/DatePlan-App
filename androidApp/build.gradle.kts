@@ -86,8 +86,8 @@ android {
         applicationId = "mayckgomes.com.dateplan"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 73
-        versionName = "4.0.1"
+        versionCode = 74
+        versionName = "4.0.2"
 
         manifestPlaceholders["admobAppId"] = localProp("ADMOB_APP_ID", admobTestAppId)
 
