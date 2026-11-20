@@ -17,3 +17,9 @@ Obrigado pelo interesse! Contribuições são bem-vindas.
 - Código compartilhado vai em `shared/commonMain`; só use `androidMain`/`iosMain` quando for específico da plataforma.
 - Não inclua segredos, `google-services.json`, keystores nem IDs reais de anúncios.
 - Evite logar dados pessoais ou tokens.
+
+## Licença das contribuições
+
+Ao enviar um pull request, você declara que é autor do que está enviando e concorda que a contribuição seja
+licenciada sob a [PolyForm Noncommercial 1.0.0](./LICENSE). Você também autoriza o mantenedor a relicenciar o
+projeto no futuro, incluindo para uso comercial.

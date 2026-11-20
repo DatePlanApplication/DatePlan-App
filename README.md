@@ -57,7 +57,7 @@ Para vulnerabilidades, siga o [SECURITY.md](./SECURITY.md).
 
 ## Licença
 
-Código sob a licença [MIT](./LICENSE).
+Código sob a licença [PolyForm Noncommercial 1.0.0](./LICENSE): você pode ler, estudar, modificar e usar para fins **não comerciais** (pessoal, estudo, pesquisa, hobby, instituições sem fins lucrativos). Uso comercial **não** é permitido sem autorização por escrito do autor. É um projeto *source-available*, não open source segundo a OSI.
 
 O nome "DatePlan", o logotipo e os ícones do app são identidade do projeto e **não** estão cobertos pela licença do código:
 forks devem usar nome e identidade visual próprios. A fonte Alexandria é distribuída sob a SIL Open Font License.
