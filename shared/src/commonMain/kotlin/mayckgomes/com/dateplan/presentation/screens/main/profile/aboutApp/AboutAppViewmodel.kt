@@ -23,6 +23,15 @@ class AboutAppViewmodel(
 
     }
 
+    private val _goToGitHub = MutableStateFlow(false)
+    val goToGitHub = _goToGitHub.asStateFlow()
+
+    fun setgoToGitHub(value: Boolean){
+
+        _goToGitHub.value = value
+
+    }
+
     private val _goFeedbackForm = MutableStateFlow(false)
     val goFeedbackForm = _goFeedbackForm.asStateFlow()
 

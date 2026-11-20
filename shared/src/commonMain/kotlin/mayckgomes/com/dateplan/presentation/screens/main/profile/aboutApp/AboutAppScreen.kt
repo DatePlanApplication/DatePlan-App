@@ -2,6 +2,7 @@ package mayckgomes.com.dateplan.presentation.screens.main.profile.aboutApp
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -36,6 +37,7 @@ fun AboutAppScreen(
     val viewmodel: AboutAppViewmodel = koinViewModel()
 
     val goToBugReport by viewmodel.goToBugReport.collectAsStateWithLifecycle()
+    val goToGitHub by viewmodel.goToGitHub.collectAsStateWithLifecycle()
     val goToFeedbackForm by viewmodel.goFeedbackForm.collectAsStateWithLifecycle()
 
     AppTheme {
@@ -44,7 +46,7 @@ fun AboutAppScreen(
             topBar = {
                 CenterAlignedTopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                    title = {LogoImage()},
+                    title = {},
                     navigationIcon = {
                         IconButton(
                             onClick = { back() }
@@ -69,13 +71,40 @@ fun AboutAppScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                Spacer(Modifier.size(25.dp))
+                LogoImage()
+
+                Spacer(Modifier.size(50.dp))
 
                 Text("App version: ${viewmodel.getVersion()}")
 
                 Spacer(Modifier.size(25.dp))
 
                 Text("Build code: ${viewmodel.getBuildCode()}")
+
+                Spacer(Modifier.size(25.dp))
+
+                StyledButton(
+                    onClick = { viewmodel.setgoToGitHub(true) },
+                    conteinerColor = MaterialTheme.colorScheme.primary,
+                    text = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ){
+                            Text(
+                                text = "Open on GitHub",
+                                color = MaterialTheme.colorScheme.background
+                            )
+                            Spacer(Modifier.size(5.dp))
+                            Icon(
+                                imageVector = Icons.GitHub,
+                                contentDescription = "GitHub",
+                                tint = MaterialTheme.colorScheme.background,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                )
 
                 Spacer(Modifier.size(25.dp))
 
@@ -110,6 +139,13 @@ fun AboutAppScreen(
 
             Redirect.BugReport()
             viewmodel.setgoToBugReport(false)
+
+        }
+
+        if (goToGitHub){
+
+            Redirect.GitHub()
+            viewmodel.setgoToGitHub(false)
 
         }
 

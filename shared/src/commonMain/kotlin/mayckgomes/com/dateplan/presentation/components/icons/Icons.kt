@@ -22,6 +22,7 @@ import dateplan.shared.generated.resources.eye
 import dateplan.shared.generated.resources.fitness
 import dateplan.shared.generated.resources.flight
 import dateplan.shared.generated.resources.games
+import dateplan.shared.generated.resources.github
 import dateplan.shared.generated.resources.google_icon
 import dateplan.shared.generated.resources.health
 import dateplan.shared.generated.resources.heart_icon
@@ -166,5 +167,8 @@ object Icons {
 
     val Shopping: ImageVector
         @Composable get() = vectorResource(Res.drawable.shopping)
+
+    val GitHub: ImageVector
+        @Composable get() = vectorResource(Res.drawable.github)
 
 }

@@ -20,6 +20,11 @@ object Redirect {
     }
 
     @Composable
+    fun GitHub(){
+        OpenUrl("https://github.com/DatePlanApplication")
+    }
+
+    @Composable
     fun Feedback(){
         OpenUrl("https://dateplanapp.netlify.app/feedback-form")
     }
