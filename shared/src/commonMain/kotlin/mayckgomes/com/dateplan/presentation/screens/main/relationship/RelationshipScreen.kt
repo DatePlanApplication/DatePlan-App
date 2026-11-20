@@ -501,7 +501,8 @@ fun RelationshipScreen(
 
                             LazyColumn(
                                 modifier = Modifier
-                                    .size(500.dp)
+                                    .fillMaxWidth(1f)
+                                    .height(500.dp)
                             ) {
 
                                 items(memoriesList.sortedBy {
