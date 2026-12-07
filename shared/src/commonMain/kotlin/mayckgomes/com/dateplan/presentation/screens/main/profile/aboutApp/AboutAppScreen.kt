@@ -12,6 +12,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -26,6 +27,7 @@ import mayckgomes.com.dateplan.core.utils.Redirect
 import mayckgomes.com.dateplan.presentation.components.LogoImage
 import mayckgomes.com.dateplan.presentation.components.icons.Icons
 import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledButton
+import mayckgomes.com.dateplan.presentation.components.styledComponents.StyledOutlinedButton
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,9 +85,10 @@ fun AboutAppScreen(
 
                 Spacer(Modifier.size(25.dp))
 
-                StyledButton(
+                StyledOutlinedButton(
                     onClick = { viewmodel.setgoToGitHub(true) },
-                    conteinerColor = MaterialTheme.colorScheme.primary,
+                    conteinerColor = MaterialTheme.colorScheme.background,
+                    borderColor = MaterialTheme.colorScheme.primary,
                     text = {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -93,13 +96,13 @@ fun AboutAppScreen(
                         ){
                             Text(
                                 text = "Open on GitHub",
-                                color = MaterialTheme.colorScheme.background
+                                color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(Modifier.size(5.dp))
                             Icon(
                                 imageVector = Icons.GitHub,
                                 contentDescription = "GitHub",
-                                tint = MaterialTheme.colorScheme.background,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -108,26 +111,28 @@ fun AboutAppScreen(
 
                 Spacer(Modifier.size(25.dp))
 
-                StyledButton(
+                StyledOutlinedButton(
                     onClick = { viewmodel.setgoToBugReport(true) },
-                    conteinerColor = MaterialTheme.colorScheme.primary,
+                    conteinerColor = MaterialTheme.colorScheme.background,
+                    borderColor = MaterialTheme.colorScheme.primary,
                     text = {
                         Text(
                             text = "Bug Report",
-                            color = MaterialTheme.colorScheme.background
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 )
 
                 Spacer(Modifier.size(25.dp))
 
-                StyledButton(
+                StyledOutlinedButton(
                     onClick = { viewmodel.setgoFeedbackForm(true) },
-                    conteinerColor = MaterialTheme.colorScheme.primary,
+                    conteinerColor = MaterialTheme.colorScheme.background,
+                    borderColor = MaterialTheme.colorScheme.primary,
                     text = {
                         Text(
                             text = "Feedback",
-                            color = MaterialTheme.colorScheme.background
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 )
