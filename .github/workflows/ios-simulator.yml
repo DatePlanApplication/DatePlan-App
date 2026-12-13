@@ -36,12 +36,20 @@ jobs:
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
           GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: |
+          CONFIG=iosApp/Configuration/Config.xcconfig
+
+          # Remove quebras de linha que tenham vindo junto nos secrets
+          API_BASE_URL=$(printf '%s' "$API_BASE_URL" | tr -d '\r\n')
+          GOOGLE_WEB_CLIENT_ID=$(printf '%s' "$GOOGLE_WEB_CLIENT_ID" | tr -d '\r\n')
+
           if [ -n "$API_BASE_URL" ]; then
-            ESCAPED_URL="${API_BASE_URL//\/\//\/\$()\/}"
-            sed -i '' "s|^API_BASE_URL=.*|API_BASE_URL=${ESCAPED_URL}|" iosApp/Configuration/Config.xcconfig
+            # No xcconfig, "//" vira comentário: troca por "/$()/"
+            SLASHES='/$()/'
+            ESCAPED_URL="${API_BASE_URL//\/\//$SLASHES}"
+            sed -i '' "s|^API_BASE_URL=.*|API_BASE_URL=${ESCAPED_URL}|" "$CONFIG"
           fi
           if [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then
-            sed -i '' "s|^GOOGLE_WEB_CLIENT_ID=.*|GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID}|" iosApp/Configuration/Config.xcconfig
+            sed -i '' "s|^GOOGLE_WEB_CLIENT_ID=.*|GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID}|" "$CONFIG"
           fi
 
       - name: Build iOS Simulator arm64 (.app without code signing)
