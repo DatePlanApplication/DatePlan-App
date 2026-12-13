@@ -31,6 +31,19 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Inject iOS config from GitHub Secrets
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          if [ -n "$API_BASE_URL" ]; then
+            ESCAPED_URL="${API_BASE_URL//\/\//\/\$()\/}"
+            sed -i '' "s|^API_BASE_URL=.*|API_BASE_URL=${ESCAPED_URL}|" iosApp/Configuration/Config.xcconfig
+          fi
+          if [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then
+            sed -i '' "s|^GOOGLE_WEB_CLIENT_ID=.*|GOOGLE_WEB_CLIENT_ID=${GOOGLE_WEB_CLIENT_ID}|" iosApp/Configuration/Config.xcconfig
+          fi
+
       - name: Build iOS Simulator arm64 (.app without code signing)
         run: |
           xcodebuild \
